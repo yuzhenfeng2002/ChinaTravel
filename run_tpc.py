@@ -5,7 +5,28 @@ import numpy as np
 import sys
 import os
 import json
-from func_timeout import func_timeout, FunctionTimedOut
+try:
+    from func_timeout import func_timeout, FunctionTimedOut
+except ModuleNotFoundError:
+    import signal
+
+    class FunctionTimedOut(TimeoutError):
+        pass
+
+    def func_timeout(timeout, func, args=(), kwargs=None):
+        kwargs = kwargs or {}
+
+        def _handle_timeout(signum, frame):
+            raise FunctionTimedOut()
+
+        previous_handler = signal.getsignal(signal.SIGALRM)
+        signal.signal(signal.SIGALRM, _handle_timeout)
+        previous_timer = signal.setitimer(signal.ITIMER_REAL, float(timeout))
+        try:
+            return func(*args, **kwargs)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, previous_timer[0], previous_timer[1])
+            signal.signal(signal.SIGALRM, previous_handler)
 
 project_root_path = os.path.dirname(os.path.abspath(__file__))
 if project_root_path not in sys.path:

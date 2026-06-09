@@ -1,4 +1,11 @@
 def init_agent(kwargs):
+    if kwargs["method"] == "TPCAgent":
+        from .tpc_agent.tpc_agent import TPCAgent
+
+        return TPCAgent(
+            **kwargs
+        )
+
     lang = kwargs.get("lang", "zh")
     from .nesy_agent.rule_driven_rec import RuleDrivenAgent
     from .nesy_agent.llm_driven_rec import LLMDrivenAgent
@@ -20,8 +27,6 @@ def init_agent(kwargs):
         )
 
     from .nesy_verifier import LLMModuloAgent
-
-    from .tpc_agent.tpc_agent import TPCAgent
 
     if kwargs["method"] == "RuleNeSy":
         agent = RuleDrivenAgent(
@@ -66,19 +71,18 @@ def init_agent(kwargs):
         agent = LLMModuloAgent(
             **kwargs
         )
-    elif kwargs["method"] == "TPCAgent":
-        agent = TPCAgent(
-            **kwargs
-        )
     else:
         raise Exception("Not Implemented")
     return agent
 
 
 def init_llm(llm_name, max_model_len=None):
-    from .llms import Deepseek, GPT4o, GLM4Plus, Qwen, Mistral, Llama, EmptyLLM
+    if llm_name == "TPCLLM":
+        from .tpc_agent.tpc_llm import TPCLLM
 
-    from .tpc_agent.tpc_llm import TPCLLM
+        return TPCLLM()
+
+    from .llms import Deepseek, GPT4o, GLM4Plus, Qwen, Mistral, Llama, EmptyLLM
 
     if llm_name == "deepseek":
         llm = Deepseek()
@@ -94,8 +98,6 @@ def init_llm(llm_name, max_model_len=None):
         llm = Llama(llm_name)
     elif llm_name == "rule":
         return EmptyLLM()
-    elif llm_name == "TPCLLM":
-        llm = TPCLLM()
     else:
         raise Exception("Not Implemented")
 

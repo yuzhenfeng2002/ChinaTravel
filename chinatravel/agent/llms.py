@@ -101,10 +101,11 @@ class Deepseek(AbstractLLM):
 
     def _get_response(self, messages, one_line, json_mode):
         kwargs = {
-            "model": "deepseek-chat",
+            "model": "deepseek-v4-flash",
             "max_tokens": 4096,
             "temperature": 0,
             "top_p": 0.00000001,
+            "extra_body": {"thinking": {"type": "disabled"}},
         }
         if one_line:
             kwargs["stop"] = ["\n"]

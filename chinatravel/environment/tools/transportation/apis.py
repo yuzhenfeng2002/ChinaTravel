@@ -1,7 +1,7 @@
 import os
 import json
 import heapq
-from geopy.distance import geodesic
+from chinatravel.environment.distance import geodesic
 
 from chinatravel.environment.tools.poi.apis import Poi
 from chinatravel.environment.language import CITY_SLUGS, city_names, normalize_lang, relative_database_path

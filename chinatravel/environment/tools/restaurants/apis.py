@@ -2,7 +2,7 @@ import pandas as pd
 from pandas import DataFrame
 from typing import Callable
 import os
-from geopy.distance import geodesic
+from chinatravel.environment.distance import geodesic
 
 import sys
 

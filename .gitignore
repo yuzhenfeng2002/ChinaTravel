@@ -7,6 +7,8 @@ eval_exp.sh
 cache/
 results/
 eval_res/
+ablations/
+run_backups/
 debug.sh
 eval_1000.sh
 human150.sh

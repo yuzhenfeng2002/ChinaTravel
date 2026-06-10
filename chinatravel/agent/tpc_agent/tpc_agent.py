@@ -56,8 +56,11 @@ class TPCAgent(BaseAgent):
                     HAS_GUROBI,
                     LocalSearchEngine,
                     MilpPlanner,
+                    PortfolioRefinementEngine,
                     RepairEngine,
                     build_plan_json,
+                    env_bool,
+                    env_int,
                     evaluate_one,
                     parse_query,
                     score_proxy,
@@ -75,6 +78,27 @@ class TPCAgent(BaseAgent):
                 )
                 self._write_or_bridge_log(uid, log_payload)
                 return False, plan
+
+            enable_refinement = env_bool("TPC_ENABLE_REFINEMENT", False)
+            enable_llm_critic = env_bool("TPC_ENABLE_LLM_CRITIC", False)
+            enable_deterministic_intents = env_bool("TPC_ENABLE_DETERMINISTIC_INTENTS", False)
+            enable_stochastic = env_bool("TPC_ENABLE_STOCHASTIC_LOCAL_SEARCH", True)
+            use_gurobi = bool(HAS_GUROBI and env_bool("TPC_USE_GUROBI", bool(HAS_GUROBI)))
+            refinement_rounds = max(0, env_int("TPC_REFINEMENT_ROUNDS", 2))
+            refinement_top_k = max(1, env_int("TPC_REFINEMENT_TOP_K", 4))
+            random_seed = env_int("TPC_RANDOM_SEED", 0)
+            feature_flags = {
+                "TPC_ENABLE_REFINEMENT": enable_refinement,
+                "TPC_ENABLE_LLM_CRITIC": enable_llm_critic,
+                "TPC_ENABLE_DETERMINISTIC_INTENTS": enable_deterministic_intents,
+                "TPC_ENABLE_STOCHASTIC_LOCAL_SEARCH": enable_stochastic,
+                "TPC_USE_GUROBI": use_gurobi,
+                "TPC_REFINEMENT_ROUNDS": refinement_rounds,
+                "TPC_REFINEMENT_TOP_K": refinement_top_k,
+                "TPC_RANDOM_SEED": random_seed,
+                "HAS_GUROBI": bool(HAS_GUROBI),
+            }
+            log_payload["feature_flags"] = feature_flags
 
             stage_started = time.time()
             task = parse_query(planning_query, backbone_llm=self.backbone_llm)
@@ -109,11 +133,22 @@ class TPCAgent(BaseAgent):
 
             evaluator_after = evaluate_one(planning_query, plan, lang=self.lang)
             planner_choice = "greedy"
-            milp_log: Dict[str, Any] = {"available": bool(HAS_GUROBI), "status": "skipped_no_gurobi"}
-            candidate_plans: List[Dict[str, Any]] = [{"label": "greedy", "plan": dict(plan)}]
+            milp_log: Dict[str, Any] = {
+                "available": bool(HAS_GUROBI),
+                "enabled": bool(use_gurobi),
+                "status": "skipped_no_gurobi" if not HAS_GUROBI else "skipped_disabled",
+            }
+            candidate_plans: List[Dict[str, Any]] = [
+                {
+                    "label": "greedy",
+                    "source": "greedy",
+                    "plan": dict(plan),
+                    "metadata": {"repair_changes": list(repair_report.changes or [])},
+                }
+            ]
             stage_times["greedy_repair"] = time.time() - stage_started
 
-            if HAS_GUROBI:
+            if use_gurobi:
                 milp_log["status"] = "started"
                 try:
                     milp_time_limit = min(20.0, time_budget.stage_time_left("milp"))
@@ -146,7 +181,16 @@ class TPCAgent(BaseAgent):
                         if isinstance(milp_repaired_plan, Mapping):
                             milp_plan = dict(milp_repaired_plan)
                         milp_evaluator_after = evaluate_one(planning_query, milp_plan, lang=self.lang)
-                        candidate_plans.append({"label": "milp", "plan": dict(milp_plan)})
+                        candidate_plans.append(
+                            {
+                                "label": "milp",
+                                "source": "milp",
+                                "plan": dict(milp_plan),
+                                "metadata": {
+                                    "repair_changes": list(milp_repair_report.changes or []),
+                                },
+                            }
+                        )
 
                         greedy_score = score_proxy(planning_query, plan)
                         milp_score = score_proxy(planning_query, milp_plan)
@@ -202,6 +246,17 @@ class TPCAgent(BaseAgent):
                     local_search_log = search_result.to_dict()
                     local_search_log["status"] = "completed"
                     local_search_log["pre_search_score"] = list(pre_search_score)
+                    candidate_plans.append(
+                        {
+                            "label": "local_search",
+                            "source": "local_search",
+                            "plan": dict(search_result.plan),
+                            "metadata": {
+                                "score": list(search_result.score),
+                                "evaluated_candidates": search_result.evaluated_candidates,
+                            },
+                        }
+                    )
                     if search_result.score > pre_search_score:
                         plan = dict(search_result.plan)
                         evaluator_after = search_result.best_evaluation or evaluate_one(planning_query, plan, lang=self.lang)
@@ -216,6 +271,82 @@ class TPCAgent(BaseAgent):
                         "error": _exception_payload(exc),
                     }
                     stage_times["repair_search"] = time.time() - stage_started
+
+            refinement_log: Dict[str, Any] = {
+                "enabled": bool(enable_refinement),
+                "status": "disabled",
+                "rounds_completed": 0,
+                "candidates_considered": len(candidate_plans),
+                "selected_label": None,
+                "best_score": None,
+                "llm_critic_status": [],
+                "intents": [],
+                "used_milp_count": 0,
+                "used_local_count": 0,
+                "used_stochastic_count": 0,
+                "errors": [],
+            }
+            if enable_refinement:
+                stage_started = time.time()
+                refinement_log["status"] = "started"
+                try:
+                    if time_budget.stage_time_left("repair_search") <= 4.0:
+                        refinement_log["status"] = "skipped_time_budget"
+                    else:
+                        candidate_plans.append(
+                            {
+                                "label": "pre_refinement_current",
+                                "source": planner_choice,
+                                "plan": dict(plan),
+                                "metadata": {"planner_choice": planner_choice},
+                            }
+                        )
+                        refinement = PortfolioRefinementEngine(
+                            env_adapter=adapter,
+                            lang=self.lang,
+                            backbone_llm=self.backbone_llm,
+                            use_gurobi=use_gurobi,
+                            has_gurobi=HAS_GUROBI,
+                            enable_llm_critic=enable_llm_critic,
+                            enable_deterministic_intents=enable_deterministic_intents,
+                            enable_stochastic=enable_stochastic,
+                            seed=random_seed,
+                        ).refine(
+                            planning_query if isinstance(planning_query, Mapping) else {},
+                            task,
+                            pool,
+                            candidate_plans,
+                            deadline=time_budget.stage_deadline("repair_search"),
+                            max_rounds=refinement_rounds,
+                            top_k=refinement_top_k,
+                        )
+                        plan = dict(refinement.plan)
+                        evaluator_after = refinement.evaluation or evaluate_one(
+                            planning_query,
+                            plan,
+                            lang=self.lang,
+                        )
+                        planner_choice = "refinement:{}".format(refinement.selected_label)
+                        refinement_log.update(
+                            {
+                                "status": "completed",
+                                "rounds_completed": refinement.rounds_completed,
+                                "candidates_considered": refinement.candidates_considered,
+                                "selected_label": refinement.selected_label,
+                                "best_score": list(refinement.score or []),
+                            }
+                        )
+                        if isinstance(refinement.logs, Mapping):
+                            refinement_log.update(_json_safe(refinement.logs))
+                except Exception as exc:
+                    refinement_log.update(
+                        {
+                            "status": "error",
+                            "errors": refinement_log.get("errors", [])
+                            + [_exception_payload(exc)],
+                        }
+                    )
+                stage_times["refinement"] = time.time() - stage_started
 
             final_repair_report = None
             try:
@@ -270,6 +401,7 @@ class TPCAgent(BaseAgent):
                     "planner_choice": planner_choice,
                     "milp": milp_log,
                     "local_search": local_search_log,
+                    "refinement": refinement_log,
                     "plan_validation": validation,
                     "stage_times": stage_times,
                     "elapsed_time(sec)": plan["elapsed_time(sec)"],

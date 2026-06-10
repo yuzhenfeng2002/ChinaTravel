@@ -442,7 +442,7 @@ def _choose_transport(
 
     allowed = _allowed_innercity_modes(task)
     preferred = _preferred_modes(task, env_adapter, city, start, end, start_time, allowed)
-    for mode in list(preferred) + [mode for mode in ("taxi", "metro", "walk") if mode not in preferred]:
+    for mode in list(preferred) + [mode for mode in ("taxi", "metro", "walk") if mode in allowed and mode not in preferred]:
         raw_route = _safe_goto(env_adapter, city, start, end, start_time, mode)
         if not raw_route:
             continue
@@ -484,7 +484,8 @@ def _preferred_modes(
         if distance is not None and distance > threshold:
             ordered.append(mode)
 
-    for mode in ("taxi", "metro", "walk"):
+    mode_order = ("metro", "walk", "taxi") if _has_innercity_budget(task) else ("taxi", "metro", "walk")
+    for mode in mode_order:
         if mode in allowed_set and mode not in ordered:
             if mode == "walk":
                 distance = None
@@ -499,6 +500,14 @@ def _preferred_modes(
         if mode not in ordered:
             ordered.append(mode)
     return ordered
+
+
+def _has_innercity_budget(task: TaskIR) -> bool:
+    return any(
+        constraint.kind == ConstraintKind.INNERCITY_BUDGET.value
+        and constraint.operator == Operator.LEQ.value
+        for constraint in task.constraints
+    )
 
 
 def _allowed_innercity_modes(task: TaskIR) -> List[str]:

@@ -6,7 +6,7 @@ import copy
 import math
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
-from .ir import CandidatePool, ConstraintKind, Operator, PlanDraft, RepairReport, TaskIR
+from .ir import CandidatePool, ConstraintIR, ConstraintKind, Operator, PlanDraft, RepairReport, TaskIR
 from .plan_builder import add_minutes, calculate_cost, canonicalize_transport_route, parse_time
 from .scoring import total_cost
 from .utils import clean_text, normalize_token
@@ -33,13 +33,16 @@ class RepairEngine:
         for round_index in range(max(1, int(max_rounds))):
             before = _fingerprint(current)
             self._fix_missing_required_fields(current, task_ir, changes)
+            self._enforce_intercity_endpoints(current, task_ir, changes)
             self._fix_counts_and_costs(current, task_ir, changes)
             self._remove_repeated_places(current, task_ir, changes)
             self._replace_forbidden(current, task_ir, candidate_pool, changes, issues)
             self._force_required_named(current, task_ir, candidate_pool, changes, issues)
+            self._remove_repeated_places(current, task_ir, changes)
             self._switch_hotel(current, task_ir, candidate_pool, changes, issues)
             self._fix_time_windows(current, task_ir, candidate_pool, changes, issues)
             self._reduce_budget(current, task_ir, candidate_pool, changes)
+            self._enforce_intercity_endpoints(current, task_ir, changes)
             self._regenerate_missing_transports(current, task_ir, changes)
             self._fix_counts_and_costs(current, task_ir, changes)
             if _fingerprint(current) == before:
@@ -121,6 +124,61 @@ class RepairEngine:
             elif activity_type in {"attraction", "breakfast", "lunch", "dinner", "accommodation"}:
                 activity.setdefault("position", "")
 
+    def _enforce_intercity_endpoints(
+        self,
+        plan: Dict[str, Any],
+        task: TaskIR,
+        changes: List[str],
+    ) -> None:
+        itinerary = plan.get("itinerary")
+        if not isinstance(itinerary, list) or not itinerary:
+            return
+
+        intercity = [
+            (day_index, activity_index, activity)
+            for day_index, activity_index, activity in _activities_with_indices(plan)
+            if _is_intercity_activity(activity)
+        ]
+        if not intercity:
+            return
+
+        outbound_ref = next(
+            (item for item in intercity if _intercity_direction_from_activity(item[2], task) == "outbound"),
+            intercity[0],
+        )
+        return_ref = next(
+            (item for item in reversed(intercity) if _intercity_direction_from_activity(item[2], task) == "return"),
+            None,
+        )
+        if return_ref is None and len(intercity) > 1:
+            return_ref = intercity[-1]
+
+        outbound_activity = copy.deepcopy(outbound_ref[2])
+        outbound_activity["direction"] = "outbound"
+        return_activity = copy.deepcopy(return_ref[2]) if return_ref is not None else None
+        if return_activity is not None:
+            return_activity["direction"] = "return"
+
+        first_before = itinerary[0].get("activities", [None])[0] if itinerary[0].get("activities") else None
+        last_before = itinerary[-1].get("activities", [None])[-1] if itinerary[-1].get("activities") else None
+
+        for day_index, activity_index, _ in reversed(intercity):
+            try:
+                del itinerary[day_index]["activities"][activity_index]
+            except (IndexError, KeyError, TypeError):
+                continue
+
+        itinerary[0].setdefault("activities", []).insert(0, outbound_activity)
+        if return_activity is not None:
+            itinerary[-1].setdefault("activities", []).append(return_activity)
+
+        if (
+            len(intercity) > (2 if return_activity is not None else 1)
+            or not _same_intercity(first_before, outbound_activity)
+            or (return_activity is not None and not _same_intercity(last_before, return_activity))
+        ):
+            changes.append("enforced_intercity_endpoints")
+
     def _fix_counts_and_costs(
         self,
         plan: Dict[str, Any],
@@ -169,8 +227,6 @@ class RepairEngine:
         task: TaskIR,
         changes: List[str],
     ) -> None:
-        required_attractions = set(_tokens(_constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, forbid=False)))
-        required_restaurants = set(_tokens(_constraint_values(task, ConstraintKind.RESTAURANT_NAME.value, forbid=False)))
         seen = {"attraction": set(), "restaurant": set()}
 
         for day in plan.get("itinerary", []) or []:
@@ -182,8 +238,7 @@ class RepairEngine:
                 if group not in seen or not position:
                     kept.append(activity)
                     continue
-                required = position in (required_attractions if group == "attraction" else required_restaurants)
-                if position in seen[group] and not required:
+                if position in seen[group]:
                     changes.append("removed_repeated_{}".format(group))
                     continue
                 seen[group].add(position)
@@ -198,7 +253,7 @@ class RepairEngine:
         changes: List[str],
         issues: List[str],
     ) -> None:
-        for day_index, activity_index, activity in list(_activities_with_indices(plan)):
+        for day_index, activity_index, activity in reversed(list(_activities_with_indices(plan))):
             activity_type = activity.get("type")
             position = activity.get("position")
             if activity_type == "attraction" and _is_forbidden_attraction(task, activity):
@@ -232,7 +287,7 @@ class RepairEngine:
         changes: List[str],
         issues: List[str],
     ) -> None:
-        for name in _constraint_values(task, ConstraintKind.HOTEL_NAME.value, forbid=False):
+        for name in _required_constraint_values(task, ConstraintKind.HOTEL_NAME.value, plan):
             if _activity_named(plan, {"accommodation"}, name):
                 continue
             candidate = _candidate_by_name(pool.hotel_options, name)
@@ -241,7 +296,7 @@ class RepairEngine:
             else:
                 issues.append("required_hotel_missing_from_candidates:{}".format(clean_text(name)))
 
-        for name in _constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, forbid=False):
+        for name in _required_constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, plan):
             if _activity_named(plan, {"attraction"}, name):
                 continue
             candidate = _candidate_by_name(pool.attraction_options, name)
@@ -251,16 +306,17 @@ class RepairEngine:
             else:
                 issues.append("required_attraction_missing_from_candidates:{}".format(clean_text(name)))
 
-        for name in _constraint_values(task, ConstraintKind.RESTAURANT_NAME.value, forbid=False):
+        for name in _required_constraint_values(task, ConstraintKind.RESTAURANT_NAME.value, plan):
             if _activity_named(plan, {"breakfast", "lunch", "dinner"}, name):
                 continue
             candidate = _candidate_by_name(pool.restaurant_options, name)
             if candidate:
-                self._insert_activity(
-                    plan,
-                    _restaurant_activity(candidate, task, "lunch"),
-                    prefer_day=_least_busy_day(plan, "lunch"),
-                )
+                if not self._replace_soft_meal_with_required(plan, task, candidate, changes):
+                    self._insert_activity(
+                        plan,
+                        _restaurant_activity(candidate, task, "lunch"),
+                        prefer_day=_least_busy_day(plan, "lunch"),
+                    )
                 changes.append("forced_required_restaurant")
             else:
                 issues.append("required_restaurant_missing_from_candidates:{}".format(clean_text(name)))
@@ -339,25 +395,46 @@ class RepairEngine:
                 activity["end_time"] = add_minutes(start, duration)
                 changes.append("moved_required_poi_time")
 
-        for _, _, activity in _activities_with_indices(plan):
+        required_attractions = set(_tokens(_required_constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, plan)))
+        required_restaurants = set(_tokens(_required_constraint_values(task, ConstraintKind.RESTAURANT_NAME.value, plan)))
+
+        for day_index, activity_index, activity in reversed(list(_activities_with_indices(plan))):
             if activity.get("type") != "attraction":
                 if activity.get("type") in {"breakfast", "lunch", "dinner"}:
                     candidate = _candidate_by_name(pool.restaurant_options, activity.get("position"))
                     if candidate and not _candidate_open_for_activity(candidate, activity):
-                        replacement = _choose_open_restaurant(pool, task, activity)
-                        if replacement:
+                        is_required = normalize_token(activity.get("position")) in required_restaurants
+                        replacement = _choose_open_restaurant(
+                            pool,
+                            task,
+                            activity,
+                            exclude_plan=plan,
+                        )
+                        if replacement and not is_required:
                             meal_type = activity.get("type", "lunch")
                             activity.update(_restaurant_activity(replacement, task, meal_type, activity))
                             changes.append("replaced_closed_restaurant")
+                        elif not is_required and _activity_far_outside_window(activity, candidate):
+                            _remove_activity(day_index, activity_index, plan)
+                            changes.append("removed_closed_soft_restaurant")
                         else:
                             _move_inside_open_window(activity, candidate, changes)
                 continue
             candidate = _candidate_by_name(pool.attraction_options, activity.get("position"))
             if candidate and not _candidate_open_for_activity(candidate, activity):
-                replacement = _choose_open_attraction(pool, task, activity)
-                if replacement:
+                is_required = normalize_token(activity.get("position")) in required_attractions
+                replacement = _choose_open_attraction(
+                    pool,
+                    task,
+                    activity,
+                    exclude_plan=plan,
+                )
+                if replacement and not is_required:
                     activity.update(_attraction_activity(replacement, task, activity))
                     changes.append("replaced_closed_attraction")
+                elif not is_required and _activity_far_outside_window(activity, candidate):
+                    _remove_activity(day_index, activity_index, plan)
+                    changes.append("removed_closed_soft_attraction")
                 else:
                     _move_inside_open_window(activity, candidate, changes)
 
@@ -403,6 +480,7 @@ class RepairEngine:
             return
 
         city = task.target_city or plan.get("target_city", "")
+        required_positions = _required_named_positions(task, plan)
         prev_position = ""
         current_time = "08:30"
         seen_any = False
@@ -441,10 +519,17 @@ class RepairEngine:
                             _shift_activity_after_transport(activity, changes)
                         changes.append("regenerated_canonical_transport")
                     else:
+                        if _can_drop_missing_route_activity(activity, required_positions):
+                            try:
+                                day.get("activities", []).remove(activity)
+                                changes.append("dropped_soft_activity_without_route")
+                            except ValueError:
+                                pass
+                            continue
                         activity["transports"] = []
                 else:
                     activity["transports"] = []
-                if _should_drop_after_canonical_timing(activity):
+                if _should_drop_after_canonical_timing(activity, required_positions):
                     try:
                         day.get("activities", []).remove(activity)
                         changes.append("dropped_activity_after_canonical_timing")
@@ -473,10 +558,11 @@ class RepairEngine:
             for activity in day.get("activities", []) or []:
                 if activity.get("type") == "accommodation":
                     start_time = activity.get("start_time", hotel_activity["start_time"])
+                    end_time = activity.get("end_time", hotel_activity["end_time"])
                     activity.clear()
                     activity.update(copy.deepcopy(hotel_activity))
                     activity["start_time"] = start_time
-                    activity["end_time"] = "23:00"
+                    activity["end_time"] = _activity_end_after(start_time, end_time)
                     replaced = True
         if not replaced and nights:
             for day_index in range(nights):
@@ -500,10 +586,40 @@ class RepairEngine:
         activities = itinerary[day_index].setdefault("activities", [])
         insert_at = len(activities)
         for idx, existing in enumerate(activities):
-            if existing.get("type") in {"accommodation", "train", "airplane"} and idx > 0:
+            if _is_intercity_activity(existing) and (day_index == len(itinerary) - 1 or idx > 0):
+                insert_at = idx
+                break
+            if existing.get("type") == "accommodation" and idx > 0:
                 insert_at = idx
                 break
         activities.insert(insert_at, activity)
+
+    def _replace_soft_meal_with_required(
+        self,
+        plan: Dict[str, Any],
+        task: TaskIR,
+        candidate: Mapping[str, Any],
+        changes: List[str],
+    ) -> bool:
+        required = set(_tokens(_required_constraint_values(task, ConstraintKind.RESTAURANT_NAME.value, plan)))
+        meal_priority = {"lunch": 0, "dinner": 1, "breakfast": 2}
+        meals = sorted(
+            [
+                (day_index, activity_index, activity)
+                for day_index, activity_index, activity in _activities_with_indices(plan)
+                if activity.get("type") in {"breakfast", "lunch", "dinner"}
+                and normalize_token(activity.get("position")) not in required
+            ],
+            key=lambda item: (meal_priority.get(item[2].get("type"), 9), item[0], item[1]),
+        )
+        for day_index, activity_index, activity in meals:
+            meal_type = activity.get("type", "lunch")
+            replacement = _restaurant_activity(candidate, task, meal_type, activity)
+            if _candidate_open_for_activity(candidate, replacement):
+                _replace_activity(day_index, activity_index, plan, replacement)
+                changes.append("replaced_soft_meal_with_required_restaurant")
+                return True
+        return False
 
     def _replace_intercity_with_cheaper(
         self,
@@ -563,7 +679,7 @@ class RepairEngine:
         task: TaskIR,
         changes: List[str],
     ) -> None:
-        required = set(_tokens(_constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, forbid=False)))
+        required = set(_tokens(_required_constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, plan)))
         for day in reversed(plan.get("itinerary", []) or []):
             kept = []
             for activity in day.get("activities", []) or []:
@@ -701,6 +817,74 @@ def _constraint_values(task: TaskIR, kind: str, forbid: bool) -> List[Any]:
     return values
 
 
+def _required_constraint_values(task: TaskIR, kind: str, plan: Optional[Mapping[str, Any]] = None) -> List[Any]:
+    values: List[Any] = []
+    for constraint in task.constraints:
+        if constraint.kind != kind or constraint.operator == Operator.FORBID_ANY.value:
+            continue
+        if plan is not None and _or_group_already_satisfied(task, constraint, plan):
+            continue
+        values.extend(_flatten(constraint.value))
+    return values
+
+
+def _or_group_already_satisfied(
+    task: TaskIR,
+    constraint: ConstraintIR,
+    plan: Mapping[str, Any],
+) -> bool:
+    group_id = ""
+    if isinstance(getattr(constraint, "metadata", None), Mapping):
+        group_id = clean_text(constraint.metadata.get("or_group_id"))
+    if not group_id:
+        return False
+
+    for group in task.or_groups:
+        if group.id != group_id:
+            continue
+        return any(_constraint_satisfied(plan, sibling) for sibling in group.constraints)
+    return False
+
+
+def _constraint_satisfied(plan: Mapping[str, Any], constraint: ConstraintIR) -> bool:
+    kind = constraint.kind
+    operator = constraint.operator
+    targets = set(_tokens(_flatten(constraint.value)))
+
+    if kind in {
+        ConstraintKind.ATTRACTION_NAME.value,
+        ConstraintKind.RESTAURANT_NAME.value,
+        ConstraintKind.HOTEL_NAME.value,
+    }:
+        type_map = {
+            ConstraintKind.ATTRACTION_NAME.value: {"attraction"},
+            ConstraintKind.RESTAURANT_NAME.value: {"breakfast", "lunch", "dinner"},
+            ConstraintKind.HOTEL_NAME.value: {"accommodation"},
+        }
+        present = _used_positions(plan, type_map[kind])
+        if operator == Operator.FORBID_ANY.value:
+            return not (present & targets)
+        if operator == Operator.REQUIRE_ALL.value:
+            return bool(targets) and targets <= present
+        return bool(present & targets)
+
+    budget_kind = {
+        ConstraintKind.BUDGET_TOTAL.value: "total",
+        ConstraintKind.BUDGET_INTERCITY.value: "intercity",
+        ConstraintKind.BUDGET_HOTEL.value: "hotel",
+        ConstraintKind.BUDGET_RESTAURANT.value: "restaurant",
+        ConstraintKind.BUDGET_ATTRACTION.value: "attraction",
+        ConstraintKind.INNERCITY_BUDGET.value: "innercity",
+    }.get(kind)
+    if budget_kind and operator == Operator.LEQ.value:
+        try:
+            return _plan_cost_for_budget_kind(plan, budget_kind) <= float(constraint.value)
+        except (TypeError, ValueError):
+            return False
+
+    return False
+
+
 def _flatten(value: Any) -> List[Any]:
     if value is None:
         return []
@@ -717,6 +901,12 @@ def _flatten(value: Any) -> List[Any]:
 
 def _tokens(values: Iterable[Any]) -> List[str]:
     return [normalize_token(value) for value in values if not isinstance(value, Mapping) and normalize_token(value)]
+
+
+def _required_named_positions(task: TaskIR, plan: Optional[Mapping[str, Any]] = None) -> set:
+    required = set(_tokens(_required_constraint_values(task, ConstraintKind.ATTRACTION_NAME.value, plan)))
+    required.update(_tokens(_required_constraint_values(task, ConstraintKind.RESTAURANT_NAME.value, plan)))
+    return required
 
 
 def _matches_any(value: Any, targets: Sequence[Any]) -> bool:
@@ -772,8 +962,21 @@ def _choose_attraction(pool: CandidatePool, task: TaskIR, exclude_plan: Optional
     return dict(min(candidates, key=_candidate_price)) if candidates else None
 
 
-def _choose_open_attraction(pool: CandidatePool, task: TaskIR, activity: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+def _choose_open_attraction(
+    pool: CandidatePool,
+    task: TaskIR,
+    activity: Mapping[str, Any],
+    exclude_plan: Optional[Mapping[str, Any]] = None,
+) -> Optional[Dict[str, Any]]:
+    used = _used_positions(exclude_plan, {"attraction"})
+    current = normalize_token(activity.get("position"))
     candidates = [record for record in pool.attraction_options if not _candidate_forbidden_attraction(task, record)]
+    candidates = [
+        record
+        for record in candidates
+        if normalize_token(_candidate_name(record)) == current
+        or normalize_token(_candidate_name(record)) not in used
+    ]
     open_candidates = [
         record for record in candidates if _candidate_open_for_activity(record, activity)
     ]
@@ -796,9 +999,22 @@ def _choose_restaurant(
     return dict(min(candidates, key=_candidate_price)) if candidates else None
 
 
-def _choose_open_restaurant(pool: CandidatePool, task: TaskIR, activity: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+def _choose_open_restaurant(
+    pool: CandidatePool,
+    task: TaskIR,
+    activity: Mapping[str, Any],
+    exclude_plan: Optional[Mapping[str, Any]] = None,
+) -> Optional[Dict[str, Any]]:
     meal = activity.get("type", "lunch")
+    used = _used_positions(exclude_plan, {"breakfast", "lunch", "dinner"})
+    current = normalize_token(activity.get("position"))
     candidates = [record for record in pool.restaurant_options if not _candidate_forbidden_restaurant(task, record)]
+    candidates = [
+        record
+        for record in candidates
+        if normalize_token(_candidate_name(record)) == current
+        or normalize_token(_candidate_name(record)) not in used
+    ]
     meal_candidates = [
         record
         for record in candidates
@@ -1144,13 +1360,20 @@ def _shift_activity_after_transport(activity: Dict[str, Any], changes: List[str]
     if parse_time(activity.get("start_time")) >= parse_time(transport_end):
         return
     duration = max(30, parse_time(activity.get("end_time")) - parse_time(activity.get("start_time")))
-    activity["start_time"] = _clock(transport_end)
-    activity["end_time"] = add_minutes(activity["start_time"], duration)
+    transport_end_minutes = parse_time(transport_end)
+    if activity.get("type") == "accommodation" and transport_end_minutes + duration >= 24 * 60:
+        activity["start_time"] = _clock_from_absolute_minutes(transport_end_minutes)
+        activity["end_time"] = _clock_from_absolute_minutes(transport_end_minutes + duration)
+    else:
+        activity["start_time"] = _clock(transport_end)
+        activity["end_time"] = add_minutes(activity["start_time"], duration)
     _fix_accommodation_duration(activity, changes)
     changes.append("shifted_activity_after_transport")
 
 
-def _should_drop_after_canonical_timing(activity: Mapping[str, Any]) -> bool:
+def _should_drop_after_canonical_timing(activity: Mapping[str, Any], required_positions: Optional[set] = None) -> bool:
+    if normalize_token(activity.get("position")) in (required_positions or set()):
+        return False
     activity_type = activity.get("type")
     if activity_type in {"train", "airplane", "accommodation"}:
         return False
@@ -1169,6 +1392,22 @@ def _should_drop_after_canonical_timing(activity: Mapping[str, Any]) -> bool:
     return False
 
 
+def _can_drop_missing_route_activity(activity: Mapping[str, Any], required_positions: Optional[set] = None) -> bool:
+    if activity.get("type") in {"train", "airplane", "accommodation"}:
+        return False
+    if normalize_token(activity.get("position")) in (required_positions or set()):
+        return False
+    return True
+
+
+def _activity_end_after(start_time: Any, end_time: Any, default_duration: int = 60) -> str:
+    start_minutes = parse_time(start_time)
+    end_minutes = parse_time(end_time)
+    if end_minutes > start_minutes:
+        return _clock_from_absolute_minutes(end_minutes)
+    return _clock_from_absolute_minutes(start_minutes + max(30, int(default_duration)))
+
+
 def _fix_accommodation_duration(activity: Dict[str, Any], changes: List[str]) -> None:
     if activity.get("type") != "accommodation":
         return
@@ -1177,6 +1416,55 @@ def _fix_accommodation_duration(activity: Dict[str, Any], changes: List[str]) ->
     if parse_time(activity.get("start_time")) < parse_time("23:59"):
         activity["end_time"] = "23:59"
         changes.append("fixed_late_accommodation_duration")
+
+
+def _is_intercity_activity(activity: Mapping[str, Any]) -> bool:
+    return activity.get("type") in {"train", "airplane"} or "TrainID" in activity or "FlightID" in activity
+
+
+def _intercity_direction_from_activity(activity: Mapping[str, Any], task: TaskIR) -> str:
+    direction = normalize_token(activity.get("direction"))
+    if direction in {"outbound", "go"}:
+        return "outbound"
+    if direction in {"return", "back"}:
+        return "return"
+
+    start = activity.get("start")
+    end = activity.get("end")
+    if _city_in_text(task.start_city, start) and _city_in_text(task.target_city, end):
+        return "outbound"
+    if _city_in_text(task.target_city, start) and _city_in_text(task.start_city, end):
+        return "return"
+    return ""
+
+
+def _city_in_text(city: Any, text: Any) -> bool:
+    city_text = normalize_token(city)
+    haystack = normalize_token(text)
+    return bool(city_text and haystack and city_text in haystack)
+
+
+def _same_intercity(left: Optional[Mapping[str, Any]], right: Optional[Mapping[str, Any]]) -> bool:
+    if not isinstance(left, Mapping) or not isinstance(right, Mapping):
+        return False
+    return (
+        clean_text(left.get("type")) == clean_text(right.get("type"))
+        and clean_text(left.get("TrainID") or left.get("FlightID")) == clean_text(right.get("TrainID") or right.get("FlightID"))
+        and clean_text(left.get("start")) == clean_text(right.get("start"))
+        and clean_text(left.get("end")) == clean_text(right.get("end"))
+    )
+
+
+def _activity_far_outside_window(activity: Mapping[str, Any], candidate: Mapping[str, Any]) -> bool:
+    open_time = _clock(_candidate_get(candidate, "open_time", "opentime"), default="")
+    end_time = _clock(_candidate_get(candidate, "end_time", "endtime", "close_time"), default="")
+    if not open_time or not end_time:
+        return False
+    start = parse_time(activity.get("start_time"))
+    end = parse_time(activity.get("end_time"))
+    open_minutes = parse_time(open_time)
+    close_minutes = parse_time(end_time)
+    return end <= open_minutes or start >= close_minutes
 
 
 def _budget_violated(plan: Mapping[str, Any], task: TaskIR) -> bool:
@@ -1323,6 +1611,11 @@ def _clock(value: Any, default: str = "00:00") -> str:
 
 def _clock_from_minutes(minutes: int) -> str:
     minutes = max(0, int(minutes)) % (24 * 60)
+    return "{:02d}:{:02d}".format(minutes // 60, minutes % 60)
+
+
+def _clock_from_absolute_minutes(minutes: int) -> str:
+    minutes = max(0, int(minutes))
     return "{:02d}:{:02d}".format(minutes // 60, minutes % 60)
 
 

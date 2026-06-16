@@ -451,7 +451,7 @@ def _choose_transport(
             continue
         return route
 
-    logger.warning("no inner-city route found for %s -> %s", start, end)
+    logger.info("no inner-city route found for %s -> %s", start, end)
     return []
 
 

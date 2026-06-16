@@ -1,13 +1,10 @@
 from abc import ABC, abstractmethod
 from openai import OpenAI
 from json_repair import repair_json
-from transformers import AutoTokenizer
-from transformers import AutoConfig
 
 # from modelscope import AutoModelForCausalLM, AutoTokenizer
 import tiktoken
 
-from vllm import LLM, SamplingParams
 import re
 import sys
 import os
@@ -18,6 +15,34 @@ project_root_path = os.path.dirname(
 
 if project_root_path not in sys.path:
     sys.path.insert(0, project_root_path)
+
+
+def _auto_tokenizer():
+    from transformers import AutoTokenizer
+
+    return AutoTokenizer
+
+
+def _auto_config():
+    from transformers import AutoConfig
+
+    return AutoConfig
+
+
+def _vllm_classes():
+    from vllm import LLM, SamplingParams
+
+    return LLM, SamplingParams
+
+
+def _token_ids(tokenizer, text):
+    return tokenizer(
+        text,
+        add_special_tokens=False,
+        truncation=False,
+        verbose=False,
+    )["input_ids"]
+
 
 def chat_template(messages):
     """
@@ -78,12 +103,13 @@ class Deepseek(AbstractLLM):
         )
         self.name = "DeepSeek-V3"
 
+        AutoTokenizer = _auto_tokenizer()
         self.tokenizer = AutoTokenizer.from_pretrained(self.path)
 
     def _send_request(self, messages, kwargs):
 
         text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        input_tokens = self.tokenizer(text)["input_ids"]
+        input_tokens = _token_ids(self.tokenizer, text)
 
         self.input_token_count += len(input_tokens)
         self.input_token_maxx = max(self.input_token_maxx, len(input_tokens))
@@ -93,7 +119,7 @@ class Deepseek(AbstractLLM):
             .choices[0]
             .message.content
         )
-        output_tokens = self.tokenizer(res_str)["input_ids"]
+        output_tokens = _token_ids(self.tokenizer, res_str)
         self.output_token_count += len(output_tokens)
         
         res_str = res_str.strip()
@@ -211,6 +237,9 @@ class GPT4o(AbstractLLM):
 class Qwen(AbstractLLM):
     def __init__(self, model_name, max_model_len=None):
         super().__init__()
+        LLM, SamplingParams = _vllm_classes()
+        AutoConfig = _auto_config()
+        AutoTokenizer = _auto_tokenizer()
         self.path = os.path.join(
             project_root_path, "chinatravel", "local_llm", model_name
         )
@@ -268,7 +297,7 @@ class Qwen(AbstractLLM):
                 enable_thinking=True # Switch between thinking and non-thinking modes. Default is True.
             )
 
-            input_tokens = self.tokenizer(text)["input_ids"]
+            input_tokens = _token_ids(self.tokenizer, text)
             self.input_token_count += len(input_tokens)       
             self.input_token_maxx = max(self.input_token_maxx, len(input_tokens))
             
@@ -302,7 +331,7 @@ class Qwen(AbstractLLM):
                 messages, tokenize=False, add_generation_prompt=True
             )
             
-            input_tokens = self.tokenizer(text)["input_ids"]
+            input_tokens = _token_ids(self.tokenizer, text)
             self.input_token_count += len(input_tokens)        
             self.input_token_maxx = max(self.input_token_maxx, len(input_tokens))
             
@@ -330,6 +359,9 @@ class Qwen(AbstractLLM):
 class Mistral(AbstractLLM):
     def __init__(self, max_model_len=None):
         super().__init__()
+        LLM, SamplingParams = _vllm_classes()
+        AutoConfig = _auto_config()
+        AutoTokenizer = _auto_tokenizer()
         self.path = os.path.join(
             project_root_path, "chinatravel", "local_llm", "Mistral-7B-Instruct-v0.3",
         )
@@ -374,7 +406,7 @@ class Mistral(AbstractLLM):
             messages, tokenize=False, add_generation_prompt=True
         )
         
-        input_tokens = self.tokenizer(text)["input_ids"]
+        input_tokens = _token_ids(self.tokenizer, text)
         self.input_token_count += len(input_tokens)
         self.input_token_maxx = max(self.input_token_maxx, len(input_tokens))
 
@@ -401,6 +433,8 @@ class Mistral(AbstractLLM):
 class Llama(AbstractLLM):
     def __init__(self, model_name):
         super().__init__()
+        LLM, SamplingParams = _vllm_classes()
+        AutoTokenizer = _auto_tokenizer()
 
 
         Llama_supported = ["Llama3-3B", "Llama3-8B"]
@@ -429,7 +463,7 @@ class Llama(AbstractLLM):
             messages, tokenize=False, add_generation_prompt=True
         )
     
-        input_tokens = self.tokenizer(text)["input_ids"]
+        input_tokens = _token_ids(self.tokenizer, text)
         self.input_token_count += len(input_tokens)
         self.input_token_maxx = max(self.input_token_maxx, len(input_tokens))
         

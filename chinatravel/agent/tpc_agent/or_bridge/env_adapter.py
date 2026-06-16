@@ -157,7 +157,7 @@ class EnvAdapter:
             logger.warning("poi lookup failed for %s/%s: %s", city, poi, exc)
             result = None
         if isinstance(result, str) or result is None:
-            logger.warning("poi not found for %s/%s", city, poi)
+            logger.info("poi not found for %s/%s", city, poi)
             self._cache[key] = None
         else:
             self._cache[key] = (float(result[0]), float(result[1]))
@@ -237,10 +237,16 @@ class EnvAdapter:
 
     def _ensure_records(self, result: Any, label: str) -> List[Dict[str, Any]]:
         if result is None:
-            logger.warning("%s lookup returned no data", label)
+            if label == "goto":
+                logger.info("%s lookup returned no data", label)
+            else:
+                logger.warning("%s lookup returned no data", label)
             return []
         if isinstance(result, str):
-            logger.warning("%s lookup returned error: %s", label, result)
+            if label == "goto":
+                logger.info("%s lookup returned error: %s", label, result)
+            else:
+                logger.warning("%s lookup returned error: %s", label, result)
             return []
         if isinstance(result, pd.DataFrame):
             return result.to_dict("records")
@@ -312,7 +318,7 @@ class EnvAdapter:
     def _time_key(self, value: str) -> str:
         text = str(value or "00:00").strip()
         if not re_time(text):
-            logger.warning("invalid time %r; using 00:00", value)
+            logger.info("invalid time %r; using 00:00", value)
             return "00:00"
         hour, minute = text.split(":")
         return "{:02d}:{:02d}".format(int(hour), int(minute))

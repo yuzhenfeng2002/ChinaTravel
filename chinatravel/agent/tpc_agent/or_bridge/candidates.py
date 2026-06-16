@@ -418,7 +418,7 @@ class CandidateGenerator:
             for mode in modes:
                 df = self.adapter.intercity(start, target, mode)
                 if df.empty:
-                    logger.warning("no intercity candidates for %s %s -> %s", mode, start, target)
+                    logger.info("no intercity candidates for %s %s -> %s", mode, start, target)
                     continue
                 selected_rows = _select_intercity_rows(
                     df,
@@ -758,7 +758,13 @@ def _first_budget(task: TaskIR, kind: str) -> Optional[float]:
 
 def _forbidden_intercity(task: TaskIR) -> Dict[str, set]:
     result = {"outbound": set(), "return": set(), "any": set()}
-    for constraint in task.constraints:
+    constraints = [
+        constraint
+        for constraint in task.constraints
+        if constraint.kind == ConstraintKind.INTERCITY_MODE.value and constraint.operator == Operator.FORBID_ANY.value
+    ]
+    has_directional = any(_is_directional_intercity_constraint(constraint) for constraint in constraints)
+    for constraint in constraints:
         if constraint.kind != ConstraintKind.INTERCITY_MODE.value:
             continue
         if constraint.operator != Operator.FORBID_ANY.value:
@@ -769,6 +775,8 @@ def _forbidden_intercity(task: TaskIR) -> Dict[str, set]:
                     if scope in value:
                         result[scope].add(_intercity_mode(value[scope]))
             else:
+                if has_directional and _is_llm_intercity_duplicate(constraint):
+                    continue
                 result["any"].add(_intercity_mode(value))
     return result
 
@@ -799,6 +807,24 @@ def _allowed_intercity_modes(direction: str, forbidden: Dict[str, set], required
     modes -= forbidden["any"]
     modes -= forbidden[direction]
     return sorted(modes)
+
+
+def _is_directional_intercity_constraint(constraint: ConstraintIR) -> bool:
+    value = constraint.value
+    if isinstance(value, dict) and any(scope in value for scope in ("outbound", "return")):
+        return True
+    scope = str(getattr(constraint, "scope", "") or "").casefold()
+    return scope in {"outbound", "return"}
+
+
+def _is_llm_intercity_duplicate(constraint: ConstraintIR) -> bool:
+    metadata = getattr(constraint, "metadata", {}) or {}
+    if metadata.get("source_detail") == "nature_language_llm":
+        return True
+    if metadata.get("llm_raw"):
+        return True
+    source = str(getattr(constraint, "source", "") or "").casefold()
+    return "llm" in source
 
 
 def _intercity_mode(value: Any) -> str:

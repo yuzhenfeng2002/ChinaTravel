@@ -59,7 +59,7 @@ from .candidates import (
     TransportCandidate,
 )
 from .greedy_planner import GreedyPlanner
-from .milp_planner import HAS_GUROBI, MILPPlanner, MilpPlanner, generate_template_set
+from .milp_planner import HAS_GUROBI, MILPPlanner, MILPRequest, MilpPlanner, MilpRequest, generate_template_set
 from .local_search import LocalSearchEngine, LocalSearchResult
 from .repair import RepairEngine
 from .entity_resolver import EntityResolver, ResolvedEntity
@@ -154,7 +154,9 @@ __all__ = [
     "LocalSearchResult",
     "LLMCritic",
     "MILPPlanner",
+    "MILPRequest",
     "MilpPlanner",
+    "MilpRequest",
     "PortfolioRefinementEngine",
     "RestaurantCandidate",
     "TransportCandidate",

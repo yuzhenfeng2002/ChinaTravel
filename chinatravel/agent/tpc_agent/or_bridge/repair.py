@@ -917,7 +917,13 @@ def _matches_any(value: Any, targets: Sequence[Any]) -> bool:
         if isinstance(target, Mapping):
             continue
         target_text = normalize_token(target)
-        if target_text and (text == target_text or target_text in text or text in target_text):
+        if not target_text:
+            continue
+        if text == target_text:
+            return True
+        shorter = min(len(text), len(target_text))
+        longer = max(len(text), len(target_text))
+        if shorter >= 10 and (target_text in text or text in target_text) and (shorter / float(longer)) >= 0.85:
             return True
     return False
 
@@ -1058,6 +1064,10 @@ def _choose_hotel(
 
 
 def _candidate_by_name(records: Sequence[Mapping[str, Any]], name: Any) -> Optional[Dict[str, Any]]:
+    target = normalize_token(name)
+    for record in records:
+        if normalize_token(_candidate_name(record)) == target:
+            return dict(record)
     for record in records:
         if _matches_any(_candidate_name(record), [name]):
             return dict(record)

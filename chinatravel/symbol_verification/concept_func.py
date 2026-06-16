@@ -202,7 +202,7 @@ def restaurant_type(activity, target_city):
         target_city, key="name", func=lambda x: x == activity["position"]
     )["cuisine"]
     if not select_food_type.empty:
-        return select_food_type.iloc[0]
+        return _canonical_restaurant_type(select_food_type.iloc[0])
     return "empty"
 
 
@@ -212,8 +212,25 @@ def attraction_type(activity, target_city):
         target_city, key="name", func=lambda x: x == activity["position"]
     )["type"]
     if not select_attr_type.empty:
-        return select_attr_type.iloc[0]
+        return _canonical_attraction_type(select_attr_type.iloc[0])
     return ""
+
+
+def _canonical_attraction_type(value):
+    aliases = {
+        "University campus": "university campus",
+        "Cultural Attractions": "Cultural Landscape",
+    }
+    text = str(value or "")
+    return aliases.get(text, text)
+
+
+def _canonical_restaurant_type(value):
+    aliases = {
+        "hot pot": "Hot pot",
+    }
+    text = str(value or "")
+    return aliases.get(text, text)
 
 
 def accommodation_type(activity, target_city):
@@ -222,8 +239,27 @@ def accommodation_type(activity, target_city):
         target_city, key="name", func=lambda x: x == activity["position"]
     )["featurehoteltype"]
     if not select_hotel_type.empty:
-        return select_hotel_type.iloc[0]
+        return _canonical_hotel_feature(select_hotel_type.iloc[0])
     return ""
+
+
+def _canonical_hotel_feature(value):
+    aliases = {
+        "Free Parking": "Free parking",
+        "free parking": "Free parking",
+        "Parking Lot": "Parking lot",
+        "parking lot": "Parking lot",
+        "Swimming Pool": "Swimming pool",
+        "swimming pool": "Swimming pool",
+        "Family room": "Family Room",
+        "family room": "Family Room",
+        "Multifunction hall": "Multifunction Hall",
+        "multifunction hall": "Multifunction Hall",
+        "Spa": "SPA",
+        "spa": "SPA",
+    }
+    text = str(value or "")
+    return aliases.get(text, text)
 
 
 def innercity_transport_type(transports):

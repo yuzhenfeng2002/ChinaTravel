@@ -30,10 +30,43 @@ class TPCAgent(BaseAgent):
         self.total_time_limit = float(kwargs.get("timeout", kwargs.get("time_limit", 300)))
 
     def run(self, query, prob_idx, oralce_translation=False):
+        oracle_translation = oralce_translation
+        if _env_truthy("TPC_V2_ENABLE", False):
+            try:
+                from .or_loop.loop.engine import TPCV2Engine
+
+                v2_success, v2_plan = TPCV2Engine(
+                    lang=self.lang,
+                    backbone_llm=self.backbone_llm,
+                    total_timeout=self.total_time_limit,
+                    log_dir=self.log_dir,
+                ).run(query, prob_idx=prob_idx, oracle_translation=oracle_translation)
+                if v2_success and self._validate_plan(v2_plan).get("has_activity"):
+                    return True, v2_plan
+                self._write_or_loop_error_log(
+                    query,
+                    prob_idx,
+                    {
+                        "status": "v2_empty_or_unsuccessful",
+                        "success": bool(v2_success),
+                        "validation": self._validate_plan(v2_plan),
+                        "plan_error": v2_plan.get("error") if isinstance(v2_plan, Mapping) else None,
+                    },
+                )
+            except Exception as exc:
+                self._write_or_loop_error_log(
+                    query,
+                    prob_idx,
+                    {
+                        "status": "v2_exception_fallback_to_or_bridge",
+                        "error": _exception_payload(exc),
+                    },
+                )
+
         self.reset_clock()
         task = None
         uid = _query_uid(query, prob_idx)
-        planning_query = _without_oracle_fields(query) if not oralce_translation else query
+        planning_query = _without_oracle_fields(query) if not oracle_translation else query
         time_budget = _TimeBudgetManager(
             self.start_clock,
             _total_timeout_seconds(planning_query, self.total_time_limit),
@@ -41,7 +74,7 @@ class TPCAgent(BaseAgent):
         log_payload: Dict[str, Any] = {
             "uid": uid,
             "prob_idx": prob_idx,
-            "oracle_translation": bool(oralce_translation),
+            "oracle_translation": bool(oracle_translation),
             "status": "started",
             "time_budget": time_budget.to_dict(),
         }
@@ -558,6 +591,23 @@ class TPCAgent(BaseAgent):
         except Exception:
             pass
 
+    def _write_or_loop_error_log(self, query: Any, prob_idx: Any, payload: Mapping[str, Any]) -> None:
+        try:
+            uid = _query_uid(query, prob_idx)
+            log_dir = os.path.join(self.log_dir, "or_loop")
+            os.makedirs(log_dir, exist_ok=True)
+            log_path = os.path.join(log_dir, "{}.fallback.json".format(uid or "unknown"))
+            body = {
+                "uid": uid,
+                "planner_version": "or_loop_v2",
+                "fallback_to_or_bridge": True,
+            }
+            body.update(_json_safe(payload))
+            with open(log_path, "w", encoding="utf-8") as dump_f:
+                json.dump(_json_safe(body), dump_f, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+
 
 def _candidate_counts(pool: Any) -> Dict[str, int]:
     return {
@@ -571,6 +621,13 @@ def _candidate_counts(pool: Any) -> Dict[str, int]:
 
 class _SkipMilpSearch(Exception):
     pass
+
+
+def _env_truthy(name: str, default: bool = False) -> bool:
+    value = os.environ.get(name)
+    if value is None:
+        return bool(default)
+    return str(value).strip().casefold() in {"1", "true", "yes", "y", "on"}
 
 
 class _TimeBudgetManager:

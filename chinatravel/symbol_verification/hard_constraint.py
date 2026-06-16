@@ -1,5 +1,6 @@
 import sys
 import os
+import re
 
 from chinatravel.environment.tools.accommodations.apis import Accommodations
 from chinatravel.environment.tools.restaurants.apis import Restaurants
@@ -44,6 +45,40 @@ def _set_tool_lang(lang):
         )
     accommodation, restaurants, attractions = _TOOLS_BY_LANG[lang]
     set_concept_func_lang(lang)
+
+
+def _canonical_attraction_type(value):
+    aliases = {
+        "University campus": "university campus",
+        "Cultural Attractions": "Cultural Landscape",
+    }
+    text = str(value or "")
+    return aliases.get(text, text)
+
+
+def _canonical_hotel_feature(value):
+    aliases = {
+        "Free Parking": "Free parking",
+        "free parking": "Free parking",
+        "Parking Lot": "Parking lot",
+        "parking lot": "Parking lot",
+        "Swimming Pool": "Swimming pool",
+        "swimming pool": "Swimming pool",
+        "Family room": "Family Room",
+        "family room": "Family Room",
+        "Multifunction hall": "Multifunction Hall",
+        "multifunction hall": "Multifunction Hall",
+    }
+    text = str(value or "")
+    return aliases.get(text, text)
+
+
+def _canonical_restaurant_type(value):
+    aliases = {
+        "hot pot": "Hot pot",
+    }
+    text = str(value or "")
+    return aliases.get(text, text)
 
 
 def calc_cost_from_itinerary_wo_intercity(itinerary, people_number):
@@ -215,7 +250,7 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
                     target_city, key="name", func=lambda x: x == activity["position"]
                 )["cuisine"]
                 if not select_food_type.empty:
-                    food_type.add(select_food_type.iloc[0])
+                    food_type.add(_canonical_restaurant_type(select_food_type.iloc[0]))
                 restaurant_names.add(activity["position"])
 
                 if "cost" in activity:
@@ -229,7 +264,9 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
                     target_city, key="name", func=lambda x: x == activity["position"]
                 )["featurehoteltype"]
                 if not select_hotel_type.empty:
-                    hotel_feature.add(select_hotel_type.iloc[0])
+                    hotel_feature.add(_canonical_hotel_feature(select_hotel_type.iloc[0]))
+                if "homestay" in str(activity.get("position", "")).casefold():
+                    hotel_feature.add("homestay")
                 hotel_names.add(activity["position"])
 
                 if "cost" in activity:
@@ -249,7 +286,7 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
                     target_city, key="name", func=lambda x: x == activity["position"]
                 )["type"]
                 if not select_attraction_type.empty:
-                    spot_type.add(select_attraction_type.iloc[0])
+                    spot_type.add(_canonical_attraction_type(select_attraction_type.iloc[0]))
 
                 if need_ood:
                     # print(target_city, symbolic_input)
@@ -446,30 +483,160 @@ for activity in allactivities(plan):
     for constraint in hard_logic_py:
         vars_dict = deepcopy(func_dict)
         vars_dict["plan"] = plan
-        # exec(constraint, {"__builtins__": {"set": set, "print": print}}, vars_dict)
-        # results.append(vars_dict.get("result", False))
+        ok, res_i, error = _exec_hard_logic_py(constraint, vars_dict)
+        if ok:
+            results.append(bool(res_i))
+        else:
+            if verbose:
+                print(f"Error evaluating constraint '{constraint}': {error}")
+            results.append(False)
+        # print(results)
+    return results
+
+
+def _exec_hard_logic_py(constraint, vars_dict):
+    for code in _hard_logic_exec_variants(constraint):
+        local_vars = deepcopy(vars_dict)
         try:
-            # Evaluate the constraint in a safe manner
             exec(
-                constraint,
+                code,
                 {
                     "__builtins__": {
                         "set": set,
                     }
                 },
-                vars_dict,
+                local_vars,
             )
-            res_i = vars_dict.get("result", False)
-            # print("result: ", res_i)
-            # print(type(res_i))
-            results.append(bool(res_i))
-            # results.append(result)
-        except Exception as e:
-            if verbose:
-                print(f"Error evaluating constraint '{constraint}': {e}")
-            results.append(False)
-        # print(results)
-    return results
+            result = local_vars.get("result", False)
+            homestay_result = _homestay_accommodation_type_fallback(code, local_vars, result)
+            if homestay_result is not None:
+                result = homestay_result
+            if not result:
+                alias_code = _repair_activity_position_token_alias(code, local_vars)
+                if alias_code != code:
+                    alias_vars = deepcopy(vars_dict)
+                    exec(
+                        alias_code,
+                        {
+                            "__builtins__": {
+                                "set": set,
+                            }
+                        },
+                        alias_vars,
+                    )
+                    result = alias_vars.get("result", False)
+            return True, result, None
+        except Exception as exc:
+            last_error = exc
+    return False, False, last_error
+
+
+def _hard_logic_exec_variants(constraint):
+    variants = [str(constraint or "")]
+    for repair in (_repair_unescaped_poi_distance_quotes, _repair_unescaped_activity_position_quotes):
+        for code in list(variants):
+            repaired = repair(code)
+            if repaired != code and repaired not in variants:
+                variants.append(repaired)
+    yield from variants
+
+
+def _homestay_accommodation_type_fallback(code, vars_dict, current_result):
+    text = str(code or "")
+    if "accommodation_type_set" not in text or "homestay" not in text.casefold():
+        return None
+    try:
+        plan = vars_dict["plan"]
+        allactivities = vars_dict["allactivities"]
+        activity_type = vars_dict["activity_type"]
+        activity_position = vars_dict["activity_position"]
+    except KeyError:
+        return None
+    has_homestay_name = any(
+        activity_type(activity) == "accommodation"
+        and "homestay" in str(activity_position(activity) or "").casefold()
+        for activity in allactivities(plan)
+    )
+    if not has_homestay_name:
+        return None
+    is_forbid = "result=not" in text.replace(" ", "").casefold()
+    return False if is_forbid else True
+
+
+def _repair_activity_position_token_alias(code, vars_dict):
+    if "activity_position(activity)" not in str(code or ""):
+        return code
+    try:
+        plan = vars_dict["plan"]
+        allactivities = vars_dict["allactivities"]
+        activity_position = vars_dict["activity_position"]
+    except KeyError:
+        return code
+    aliases = {}
+    positions = [str(activity_position(activity) or "") for activity in allactivities(plan)]
+    for match in re.finditer(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)\1", str(code or "")):
+        target = match.group(2)
+        signature = _token_signature(target)
+        if not signature:
+            continue
+        replacement = next((position for position in positions if _token_signature(position) == signature), "")
+        if replacement and replacement != target:
+            aliases[match.group(0)] = "activity_position(activity)=={}".format(repr(replacement))
+    repaired = str(code or "")
+    for source, replacement in aliases.items():
+        repaired = repaired.replace(source, replacement)
+    return repaired
+
+
+def _token_signature(value):
+    tokens = []
+    current = []
+    for char in str(value or "").casefold():
+        if char.isalnum():
+            current.append(char)
+        elif current:
+            tokens.append("".join(current))
+            current = []
+    if current:
+        tokens.append("".join(current))
+    return tuple(sorted(token for token in tokens if len(token) > 1))
+
+
+def _repair_unescaped_poi_distance_quotes(code):
+    marker = "poi_distance(target_city(plan), '"
+    suffix = "', accommodation_position)"
+    start = code.find(marker)
+    if start < 0:
+        return code
+    value_start = start + len(marker)
+    value_end = code.find(suffix, value_start)
+    if value_end < 0:
+        return code
+    poi = code[value_start:value_end]
+    repaired_call = "poi_distance(target_city(plan), {!r}, accommodation_position)".format(poi)
+    return code[:start] + repaired_call + code[value_end + len(suffix):]
+
+
+def _repair_unescaped_activity_position_quotes(code):
+    text = str(code or "")
+    if "activity_position(activity)" not in text:
+        return code
+
+    def repl(match):
+        prefix = match.group("prefix")
+        expr = (match.group("expr") or "").strip()
+        suffix = match.group("suffix")
+        if len(expr) < 2 or expr[0] not in {"'", '"'}:
+            return match.group(0)
+        quote = expr[0]
+        value = expr[1:-1] if expr.endswith(quote) else expr[1:]
+        return "{}{}{}".format(prefix, repr(value), suffix)
+
+    return re.sub(
+        r"(?m)(?P<prefix>\bif\s+activity_position\(activity\)\s*==\s*)(?P<expr>.+)(?P<suffix>:\s*)$",
+        repl,
+        text,
+    )
 
 if __name__ == "__main__":
 

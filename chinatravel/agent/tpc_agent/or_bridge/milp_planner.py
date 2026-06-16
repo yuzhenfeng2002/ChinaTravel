@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 try:
@@ -19,6 +20,60 @@ from .plan_builder import build_plan_draft, parse_time
 from .utils import clean_text, normalize_token
 
 
+@dataclass
+class MilpRequest:
+    """Optional targeted constraints for a MILP reselection pass."""
+
+    forced_hotels: List[str] = field(default_factory=list)
+    forced_attractions: List[str] = field(default_factory=list)
+    forced_restaurants: List[str] = field(default_factory=list)
+    forbidden_hotels: List[str] = field(default_factory=list)
+    forbidden_attractions: List[str] = field(default_factory=list)
+    forbidden_restaurants: List[str] = field(default_factory=list)
+    required_attraction_types: List[str] = field(default_factory=list)
+    required_restaurant_cuisines: List[str] = field(default_factory=list)
+    hotel_features: List[str] = field(default_factory=list)
+    budget_limits: Dict[str, float] = field(default_factory=dict)
+    intercity_modes: List[str] = field(default_factory=list)
+    innercity_mode_preferences: List[str] = field(default_factory=list)
+    visit_time_windows: List[Dict[str, Any]] = field(default_factory=list)
+    template_hints: List[Dict[str, Any]] = field(default_factory=list)
+    time_limit: int = 30
+
+    @classmethod
+    def from_any(cls, value: Any) -> "MilpRequest":
+        if value is None:
+            return cls()
+        if isinstance(value, cls):
+            return value
+        if hasattr(value, "to_dict"):
+            value = value.to_dict()
+        elif hasattr(value, "__dict__"):
+            value = dict(value.__dict__)
+        if not isinstance(value, Mapping):
+            return cls()
+        return cls(
+            forced_hotels=_string_list(value.get("forced_hotels")),
+            forced_attractions=_string_list(value.get("forced_attractions")),
+            forced_restaurants=_string_list(value.get("forced_restaurants")),
+            forbidden_hotels=_string_list(value.get("forbidden_hotels")),
+            forbidden_attractions=_string_list(value.get("forbidden_attractions")),
+            forbidden_restaurants=_string_list(value.get("forbidden_restaurants")),
+            required_attraction_types=_string_list(value.get("required_attraction_types")),
+            required_restaurant_cuisines=_string_list(value.get("required_restaurant_cuisines")),
+            hotel_features=_string_list(value.get("hotel_features")),
+            budget_limits=_float_dict(value.get("budget_limits")),
+            intercity_modes=_string_list(value.get("intercity_modes")),
+            innercity_mode_preferences=_string_list(value.get("innercity_mode_preferences")),
+            visit_time_windows=[dict(item) for item in value.get("visit_time_windows") or [] if isinstance(item, Mapping)],
+            template_hints=[dict(item) for item in value.get("template_hints") or [] if isinstance(item, Mapping)],
+            time_limit=max(1, int(_safe_float(value.get("time_limit"), 30) or 30)),
+        )
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
 class MilpPlanner:
     """Solve compact slot-based selection over a fixed template portfolio."""
 
@@ -32,33 +87,54 @@ class MilpPlanner:
         task_ir: TaskIR,
         candidate_pool: CandidatePool,
         template_set: Optional[Sequence[Mapping[str, Any]]] = None,
+        request: Optional[Any] = None,
     ) -> Optional[PlanDraft]:
+        drafts = self.solve_many(task_ir, candidate_pool, template_set=template_set, request=request, max_solutions=1)
+        return drafts[0] if drafts else None
+
+    def solve_many(
+        self,
+        task_ir: TaskIR,
+        candidate_pool: CandidatePool,
+        template_set: Optional[Sequence[Mapping[str, Any]]] = None,
+        request: Optional[Any] = None,
+        max_solutions: int = 3,
+    ) -> List[PlanDraft]:
         if not HAS_GUROBI or gp is None:
-            return None
+            return []
 
-        templates = list(template_set or generate_template_set(task_ir))
+        request_obj = MilpRequest.from_any(request)
+        templates = _template_portfolio(task_ir, template_set, request_obj)
         if not templates:
-            return None
+            return []
 
-        best: Optional[PlanDraft] = None
-        best_objective = math.inf
+        previous_time_limit = self.time_limit
+        if request_obj.time_limit:
+            self.time_limit = max(1, min(int(previous_time_limit), int(request_obj.time_limit)))
+
+        drafts: List[Tuple[float, PlanDraft]] = []
         branches = _or_branches(task_ir)
+        request_constraints = _request_constraints(request_obj)
 
-        for branch_index, branch_constraints in enumerate(branches):
-            constraints = _constraints_for_branch(task_ir, branch_constraints)
-            for template in templates:
-                draft, objective = self._solve_one(task_ir, candidate_pool, template, constraints)
-                if draft is None:
-                    continue
-                draft.metadata["or_branch_index"] = branch_index
-                draft.metadata["or_branch_constraints"] = [
-                    constraint.to_dict() for constraint in branch_constraints
-                ]
-                if objective < best_objective:
-                    best = draft
-                    best_objective = objective
+        try:
+            for profile_name in _objective_profile_names(max_solutions):
+                for branch_index, branch_constraints in enumerate(branches):
+                    constraints = _constraints_for_branch(task_ir, branch_constraints) + request_constraints
+                    for template in templates:
+                        draft, objective = self._solve_one(task_ir, candidate_pool, template, constraints, profile_name)
+                        if draft is None:
+                            continue
+                        draft.metadata["or_branch_index"] = branch_index
+                        draft.metadata["or_branch_constraints"] = [
+                            constraint.to_dict() for constraint in branch_constraints
+                        ]
+                        draft.metadata["milp_request"] = request_obj.to_dict()
+                        draft.metadata["portfolio_label"] = profile_name
+                        drafts.append((objective, draft))
+        finally:
+            self.time_limit = previous_time_limit
 
-        return best
+        return _dedupe_drafts(drafts, max_solutions=max(1, int(max_solutions or 1)))
 
     def _solve_one(
         self,
@@ -66,12 +142,13 @@ class MilpPlanner:
         pool: CandidatePool,
         template: Mapping[str, Any],
         constraints: Sequence[ConstraintIR],
+        objective_profile: str = "feasibility",
     ) -> Tuple[Optional[PlanDraft], float]:
         data = _ModelData(task, pool, template, constraints)
         if not data.outbounds or not data.returns or not data.hotels:
             return None, math.inf
 
-        model = gp.Model("tpc_or_bridge")
+        model = _new_quiet_model("tpc_or_bridge")
         model.Params.OutputFlag = 0
         model.Params.TimeLimit = float(self.time_limit)
         model.Params.MIPGap = float(self.mip_gap)
@@ -99,8 +176,9 @@ class MilpPlanner:
                         name="y_{}_{}".format(candidate_index, slot_index),
                     )
 
-        slacks: List[Any] = []
+        budget_slacks: List[Any] = []
         required_slacks: List[Any] = []
+        attraction_miss: List[Any] = []
         meal_miss: List[Any] = []
 
         model.addConstr(_qsum(u[i] for i in range(len(data.outbounds))) == 1, "one_outbound")
@@ -108,10 +186,13 @@ class MilpPlanner:
         model.addConstr(_qsum(z[i] for i in range(len(data.hotels))) == 1, "one_hotel")
 
         for slot_index in range(len(data.attraction_slots)):
-            model.addConstr(
-                _qsum(var for (candidate_index, s_idx), var in x.items() if s_idx == slot_index) <= 1,
-                "attraction_slot_{}".format(slot_index),
-            )
+            slot_vars = [var for (candidate_index, s_idx), var in x.items() if s_idx == slot_index]
+            miss = model.addVar(vtype=gp.GRB.BINARY, name="attraction_miss_{}".format(slot_index))
+            attraction_miss.append(miss)
+            if slot_vars:
+                model.addConstr(_qsum(slot_vars) + miss == 1, "attraction_slot_{}".format(slot_index))
+            else:
+                model.addConstr(miss == 1, "attraction_slot_missing_{}".format(slot_index))
         for candidate_index in range(len(data.attractions)):
             model.addConstr(
                 _qsum(var for (a_idx, slot_index), var in x.items() if a_idx == candidate_index) <= 1,
@@ -132,24 +213,27 @@ class MilpPlanner:
                 "restaurant_unique_{}".format(candidate_index),
             )
 
-        self._add_budget_constraints(model, data, u, v, z, x, y, slacks)
+        self._add_budget_constraints(model, data, u, v, z, x, y, budget_slacks)
         self._add_required_constraints(model, data, z, x, y, required_slacks)
 
-        hard_slack_expr = _qsum(slacks)
+        profile = _objective_profile(objective_profile)
+        budget_slack_expr = _qsum(budget_slacks)
         required_slack_expr = _qsum(required_slacks)
+        missing_activity_expr = _qsum(attraction_miss) + _qsum(meal_miss)
         selected_attractions = _qsum(x.values())
         selected_meals = _qsum(y.values())
         cost_expr = data.intercity_cost_expr(u, v) + data.hotel_cost_expr(z) + data.attraction_cost_expr(x) + data.restaurant_cost_expr(y)
         transport_expr = 12.0 * selected_attractions + 8.0 * selected_meals
 
         objective = (
-            1_000_000.0 * hard_slack_expr
-            + 100_000.0 * required_slack_expr
-            + 25_000.0 * _qsum(meal_miss)
-            - 500.0 * selected_attractions
-            - 250.0 * selected_meals
-            + transport_expr
-            + cost_expr
+            profile["hard"] * 0.0
+            + profile["required"] * required_slack_expr
+            + profile["budget"] * budget_slack_expr
+            + profile["missing"] * missing_activity_expr
+            + profile["transport"] * transport_expr
+            + profile["cost"] * cost_expr
+            - profile["dav_reward"] * selected_attractions
+            - profile["ddr_reward"] * selected_meals
         )
         model.setObjective(objective, gp.GRB.MINIMIZE)
         model.optimize()
@@ -170,9 +254,12 @@ class MilpPlanner:
                 "planner": "milp",
                 "template": template.get("name", "unknown"),
                 "objective": float(model.ObjVal),
+                "objective_profile": objective_profile,
                 "status": int(model.Status),
                 "selected_attraction_slots": len(selected.get("attractions", [])),
                 "selected_restaurant_slots": len(selected.get("restaurants", [])),
+                "missing_attraction_slots": sum(1 for var in attraction_miss if getattr(var, "X", 0.0) > 0.5),
+                "missing_restaurant_slots": sum(1 for var in meal_miss if getattr(var, "X", 0.0) > 0.5),
             }
         )
         draft.score = -float(model.ObjVal)
@@ -460,6 +547,205 @@ def generate_template_set(task: TaskIR) -> List[Dict[str, Any]]:
     ]
 
 
+def _template_portfolio(
+    task: TaskIR,
+    template_set: Optional[Sequence[Mapping[str, Any]]],
+    request: MilpRequest,
+) -> List[Dict[str, Any]]:
+    templates: List[Dict[str, Any]] = []
+    for item in template_set or []:
+        if isinstance(item, Mapping):
+            templates.append(dict(item))
+    for item in request.template_hints:
+        if isinstance(item, Mapping):
+            templates.append(dict(item))
+    time_window_template = _template_from_time_windows(task, request.visit_time_windows)
+    if time_window_template:
+        templates.append(time_window_template)
+    if not templates:
+        templates.extend(generate_template_set(task))
+    else:
+        templates.extend(generate_template_set(task)[:2])
+    return _dedupe_templates(templates)
+
+
+def _template_from_time_windows(task: TaskIR, windows: Sequence[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+    slots = []
+    days = max(1, int(task.days or 1))
+    for index, window in enumerate(windows):
+        day = min(max(1, int(_safe_float(window.get("day"), 1) or 1)), days)
+        target_type = normalize_token(window.get("target_type") or window.get("type") or "attraction")
+        kind = "restaurant" if target_type == "restaurant" else "attraction"
+        meal = normalize_token(window.get("slot") or window.get("meal"))
+        start = _clock(window.get("start") or window.get("start_time") or window.get("from"), "09:30")
+        end = _clock(window.get("end") or window.get("end_time") or window.get("to"), "11:30")
+        slot = _slot(day, kind, meal if kind == "restaurant" else "", start, end)
+        slot["target_name"] = window.get("target_name") or window.get("name")
+        slot["time_window_index"] = index
+        slots.append(slot)
+    if not slots:
+        return None
+    return {"name": "request_time_windows", "slots": slots}
+
+
+def _dedupe_templates(templates: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    seen = set()
+    result = []
+    for template in templates:
+        key = (
+            normalize_token(template.get("name")),
+            tuple((slot.get("day"), slot.get("kind"), slot.get("meal"), slot.get("start"), slot.get("end")) for slot in template.get("slots", [])),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(dict(template))
+    return result
+
+
+def _request_constraints(request: MilpRequest) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    constraints.extend(_name_constraints(ConstraintKind.HOTEL_NAME.value, Operator.REQUIRE_ALL.value, request.forced_hotels, "milp_request_forced_hotel"))
+    constraints.extend(_name_constraints(ConstraintKind.ATTRACTION_NAME.value, Operator.REQUIRE_ALL.value, request.forced_attractions, "milp_request_forced_attraction"))
+    constraints.extend(_name_constraints(ConstraintKind.RESTAURANT_NAME.value, Operator.REQUIRE_ALL.value, request.forced_restaurants, "milp_request_forced_restaurant"))
+    constraints.extend(_name_constraints(ConstraintKind.HOTEL_NAME.value, Operator.FORBID_ANY.value, request.forbidden_hotels, "milp_request_forbidden_hotel"))
+    constraints.extend(_name_constraints(ConstraintKind.ATTRACTION_NAME.value, Operator.FORBID_ANY.value, request.forbidden_attractions, "milp_request_forbidden_attraction"))
+    constraints.extend(_name_constraints(ConstraintKind.RESTAURANT_NAME.value, Operator.FORBID_ANY.value, request.forbidden_restaurants, "milp_request_forbidden_restaurant"))
+    constraints.extend(_name_constraints(ConstraintKind.ATTRACTION_TYPE.value, Operator.REQUIRE_ALL.value, request.required_attraction_types, "milp_request_attraction_type"))
+    constraints.extend(_name_constraints(ConstraintKind.RESTAURANT_CUISINE.value, Operator.REQUIRE_ALL.value, request.required_restaurant_cuisines, "milp_request_restaurant_cuisine"))
+    constraints.extend(_name_constraints(ConstraintKind.HOTEL_FEATURE.value, Operator.REQUIRE_ALL.value, request.hotel_features, "milp_request_hotel_feature"))
+    if request.intercity_modes:
+        constraints.append(
+            ConstraintIR(
+                kind=ConstraintKind.INTERCITY_MODE.value,
+                operator=Operator.REQUIRE_ANY.value,
+                value=list(request.intercity_modes),
+                source="milp_request",
+                text="targeted intercity mode requirement",
+                confidence=1.0,
+            )
+        )
+    if request.innercity_mode_preferences:
+        constraints.append(
+            ConstraintIR(
+                kind=ConstraintKind.INNERCITY_MODE.value,
+                operator=Operator.PREFER.value,
+                value=list(request.innercity_mode_preferences),
+                source="milp_request",
+                text="targeted inner-city mode preference",
+                confidence=1.0,
+            )
+        )
+    for key, value in request.budget_limits.items():
+        kind = _budget_kind(key)
+        if not kind:
+            continue
+        constraints.append(
+            ConstraintIR(
+                kind=kind,
+                operator=Operator.LEQ.value,
+                value=float(value),
+                source="milp_request",
+                text="targeted {} budget".format(kind),
+                confidence=1.0,
+            )
+        )
+    for window in request.visit_time_windows:
+        constraints.append(
+            ConstraintIR(
+                kind=ConstraintKind.VISIT_TIME_WINDOW.value,
+                operator=Operator.REQUIRE_ALL.value,
+                value=dict(window),
+                source="milp_request",
+                text="targeted visit time window",
+                confidence=1.0,
+                day=int(_safe_float(window.get("day"), 0) or 0) or None,
+            )
+        )
+    return constraints
+
+
+def _name_constraints(kind: str, operator: str, values: Sequence[str], source: str) -> List[ConstraintIR]:
+    if not values:
+        return []
+    return [
+        ConstraintIR(
+            kind=kind,
+            operator=operator,
+            value=list(values),
+            source="milp_request",
+            text=source,
+            confidence=1.0,
+            metadata={"milp_request_source": source},
+        )
+    ]
+
+
+def _budget_kind(key: Any) -> str:
+    token = normalize_token(key)
+    mapping = {
+        "total": ConstraintKind.BUDGET_TOTAL.value,
+        "budget_total": ConstraintKind.BUDGET_TOTAL.value,
+        "intercity": ConstraintKind.BUDGET_INTERCITY.value,
+        "budget_intercity": ConstraintKind.BUDGET_INTERCITY.value,
+        "hotel": ConstraintKind.BUDGET_HOTEL.value,
+        "budget_hotel": ConstraintKind.BUDGET_HOTEL.value,
+        "restaurant": ConstraintKind.BUDGET_RESTAURANT.value,
+        "budget_restaurant": ConstraintKind.BUDGET_RESTAURANT.value,
+        "attraction": ConstraintKind.BUDGET_ATTRACTION.value,
+        "budget_attraction": ConstraintKind.BUDGET_ATTRACTION.value,
+        "innercity": ConstraintKind.INNERCITY_BUDGET.value,
+        "innercity_budget": ConstraintKind.INNERCITY_BUDGET.value,
+    }
+    return mapping.get(token, "")
+
+
+def _objective_profile_names(max_solutions: int) -> List[str]:
+    names = ["feasibility", "cost", "soft"]
+    return names[: max(1, min(len(names), int(max_solutions or 1)))]
+
+
+def _objective_profile(name: str) -> Dict[str, float]:
+    base = {
+        "hard": 1_000_000_000.0,
+        "required": 10_000_000.0,
+        "budget": 100_000.0,
+        "missing": 1_000.0,
+        "transport": 10.0,
+        "cost": 1.0,
+        "dav_reward": 120.0,
+        "ddr_reward": 80.0,
+    }
+    token = normalize_token(name)
+    if token == "cost":
+        base.update({"budget": 150_000.0, "cost": 2.0, "dav_reward": 40.0, "ddr_reward": 30.0})
+    elif token == "soft":
+        base.update({"missing": 2_500.0, "dav_reward": 500.0, "ddr_reward": 300.0, "cost": 0.5})
+    return base
+
+
+def _dedupe_drafts(drafts: Sequence[Tuple[float, PlanDraft]], max_solutions: int) -> List[PlanDraft]:
+    seen = set()
+    result: List[PlanDraft] = []
+    for objective, draft in sorted(drafts, key=lambda item: item[0]):
+        selected = draft.selected or {}
+        key = (
+            _candidate_name(selected.get("hotel", {})),
+            _candidate_get(selected.get("outbound_intercity", {}), "id", "TrainID", "FlightID"),
+            _candidate_get(selected.get("return_intercity", {}), "id", "TrainID", "FlightID"),
+            tuple(_candidate_name(item) for item in selected.get("attractions", [])),
+            tuple(_candidate_name(item) for item in selected.get("restaurants", [])),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        draft.metadata["ranked_objective"] = float(objective)
+        result.append(draft)
+        if len(result) >= max_solutions:
+            break
+    return result
+
+
 def _template_sparse_budget(days: int) -> Dict[str, Any]:
     slots = []
     for day in range(1, days + 1):
@@ -731,6 +1017,18 @@ def _qsum(values: Iterable[Any]) -> Any:
     return gp.quicksum(items) if items else 0.0
 
 
+def _new_quiet_model(name: str) -> Any:
+    try:
+        env = gp.Env(empty=True)
+        env.setParam("OutputFlag", 0)
+        env.start()
+        model = gp.Model(name, env=env)
+        model._tpc_env = env
+        return model
+    except Exception:
+        return gp.Model(name)
+
+
 def _cap(records: Sequence[Mapping[str, Any]], limit: int, key: Any) -> List[Dict[str, Any]]:
     priority = []
     regular = []
@@ -878,6 +1176,26 @@ def _flatten(value: Any) -> List[Any]:
     return [value]
 
 
+def _string_list(value: Any) -> List[str]:
+    result = []
+    for item in _flatten(value):
+        text = clean_text(item)
+        if text:
+            result.append(text)
+    return result
+
+
+def _float_dict(value: Any) -> Dict[str, float]:
+    result: Dict[str, float] = {}
+    if not isinstance(value, Mapping):
+        return result
+    for key, item in value.items():
+        number = _safe_float(item, None)
+        if number is not None:
+            result[str(key)] = float(number)
+    return result
+
+
 def _safe_float(value: Any, default: Optional[float] = 0.0) -> Optional[float]:
     if value in (None, ""):
         return default
@@ -899,3 +1217,4 @@ def _clock(value: Any, default: str = "00:00") -> str:
 
 
 MILPPlanner = MilpPlanner
+MILPRequest = MilpRequest

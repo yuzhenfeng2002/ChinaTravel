@@ -468,8 +468,16 @@ def _quality_accept_reason(current_score: Optional[ScoreReport], candidate: Cand
         return ""
     if current_score is None:
         return "no_incumbent"
-    current_quality = float(current_score.dav or 0.0) + float(current_score.ddr or 0.0)
-    candidate_quality = float(candidate_score.dav or 0.0) + float(candidate_score.ddr or 0.0)
+    current_dav = float(current_score.dav or 0.0)
+    current_ddr = float(current_score.ddr or 0.0)
+    candidate_dav = float(candidate_score.dav or 0.0)
+    candidate_ddr = float(candidate_score.ddr or 0.0)
+    current_quality = current_dav + current_ddr
+    candidate_quality = candidate_dav + candidate_ddr
+    ddr_gain = candidate_ddr - current_ddr
+    dav_drop = current_dav - candidate_dav
+    if ddr_gain > 0.08 and dav_drop <= max(0.12, ddr_gain * 0.75):
+        return "ddr_gap"
     if candidate_quality < current_quality - 1e-9:
         return ""
     if should_accept(CandidatePlan(label="incumbent", plan={"itinerary": [{"activities": [1]}]}, score=current_score), candidate):

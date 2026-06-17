@@ -224,16 +224,19 @@ class MilpPlanner:
         selected_meals = _qsum(y.values())
         cost_expr = data.intercity_cost_expr(u, v) + data.hotel_cost_expr(z) + data.attraction_cost_expr(x) + data.restaurant_cost_expr(y)
         transport_expr = 12.0 * selected_attractions + 8.0 * selected_meals
+        dav_target, ddr_target = _metric_targets(data.days)
+        cost_scale = _objective_cost_scale(data)
+        transport_scale = max(1.0, 105.0 * max(1, data.days))
 
         objective = (
             profile["hard"] * 0.0
             + profile["required"] * required_slack_expr
             + profile["budget"] * budget_slack_expr
             + profile["missing"] * missing_activity_expr
-            + profile["transport"] * transport_expr
-            + profile["cost"] * cost_expr
-            - profile["dav_reward"] * selected_attractions
-            - profile["ddr_reward"] * selected_meals
+            + profile["transport"] * (transport_expr / transport_scale)
+            + profile["cost"] * (cost_expr / cost_scale)
+            - profile["dav_reward"] * (selected_attractions / dav_target)
+            - profile["ddr_reward"] * (selected_meals / ddr_target)
         )
         model.setObjective(objective, gp.GRB.MINIMIZE)
         model.optimize()
@@ -260,6 +263,11 @@ class MilpPlanner:
                 "selected_restaurant_slots": len(selected.get("restaurants", [])),
                 "missing_attraction_slots": sum(1 for var in attraction_miss if getattr(var, "X", 0.0) > 0.5),
                 "missing_restaurant_slots": sum(1 for var in meal_miss if getattr(var, "X", 0.0) > 0.5),
+                "objective_metric_proxy": {
+                    "dav": min(1.0, len(selected.get("attractions", [])) / dav_target),
+                    "ddr": min(1.0, len(selected.get("restaurants", [])) / ddr_target),
+                    "cost_scale": cost_scale,
+                },
             }
         )
         draft.score = -float(model.ObjVal)
@@ -710,18 +718,33 @@ def _objective_profile(name: str) -> Dict[str, float]:
         "hard": 1_000_000_000.0,
         "required": 10_000_000.0,
         "budget": 100_000.0,
-        "missing": 1_000.0,
-        "transport": 10.0,
-        "cost": 1.0,
-        "dav_reward": 120.0,
-        "ddr_reward": 80.0,
+        "missing": 3_500.0,
+        "transport": 700.0,
+        "cost": 500.0,
+        "dav_reward": 2_600.0,
+        "ddr_reward": 2_200.0,
     }
     token = normalize_token(name)
     if token == "cost":
-        base.update({"budget": 150_000.0, "cost": 2.0, "dav_reward": 40.0, "ddr_reward": 30.0})
+        base.update({"budget": 150_000.0, "transport": 900.0, "cost": 900.0, "dav_reward": 1_800.0, "ddr_reward": 1_600.0})
     elif token == "soft":
-        base.update({"missing": 2_500.0, "dav_reward": 500.0, "ddr_reward": 300.0, "cost": 0.5})
+        base.update({"missing": 4_000.0, "transport": 500.0, "cost": 250.0, "dav_reward": 3_600.0, "ddr_reward": 3_200.0})
     return base
+
+
+def _metric_targets(days: int) -> Tuple[float, float]:
+    day_count = max(1, int(days or 1))
+    return float(4 * day_count), float(3 * day_count)
+
+
+def _objective_cost_scale(data: Any) -> float:
+    budgets = getattr(data, "budgets", {}) or {}
+    total_budget = _safe_float(budgets.get(ConstraintKind.BUDGET_TOTAL.value), 0.0) or 0.0
+    if total_budget > 0:
+        return max(1.0, total_budget)
+    people = max(1, int(getattr(data, "people", 1) or 1))
+    days = max(1, int(getattr(data, "days", 1) or 1))
+    return float(max(1, people * days * 1_200))
 
 
 def _dedupe_drafts(drafts: Sequence[Tuple[float, PlanDraft]], max_solutions: int) -> List[PlanDraft]:

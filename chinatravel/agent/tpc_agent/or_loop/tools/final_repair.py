@@ -1,5 +1,7 @@
 """Final repair tool."""
 
+import copy
+import math
 import re
 from typing import Any, Dict, List, Mapping, Optional
 
@@ -91,6 +93,7 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
     cleanup["normalized_chronology"].extend(_enforce_intercity_mode_constraints(plan, context))
     cleanup["normalized_names"].extend(_ensure_required_named_entities(plan, context))
     cleanup["normalized_names"].extend(_ensure_required_property_entities(plan, context))
+    cleanup["removed"].extend(_dedupe_attractions(plan, context)["removed"])
     cleanup["removed"].extend(_dedupe_restaurants(plan)["removed"])
     cleanup["normalized_chronology"].extend(_reschedule_required_attractions(plan, context))
     cleanup["normalized_chronology"].extend(_ensure_required_visit_order(plan, context))
@@ -98,18 +101,24 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
     cleanup["normalized_chronology"].extend(_enforce_required_time_windows(plan, context))
     cleanup["normalized_durations"].extend(_enforce_required_durations(plan, context))
     cleanup["normalized_chronology"].extend(_reschedule_closed_local_activities(plan, context))
+    cleanup["removed"].extend(_prune_closed_optional_activities(plan, context)["removed"])
     cleanup["normalized_chronology"].extend(_shift_required_late_arrivals(plan, context))
     cleanup["removed"].extend(_prune_chronology_blockers(plan, context)["removed"])
     cleanup["removed"].extend(_prune_missing_transport_optionals(plan, context)["removed"])
     cleanup["removed"].extend(_prune_return_departure_conflicts(plan, context)["removed"])
     cleanup["normalized_transports"] = _normalize_innercity_transport_costs(plan, context)
     cleanup["normalized_chronology"].extend(_satisfy_or_attraction_budget_branches(plan, context))
+    cleanup["removed"].extend(_dedupe_attractions(plan, context)["removed"])
     cleanup["removed"].extend(_dedupe_restaurants(plan)["removed"])
     pruned = _prune_unreachable_optional_attractions(plan, context)
     cleanup["removed"].extend(pruned["removed"])
     cleanup["normalized_accommodations"].extend(_normalize_late_accommodations(plan))
     cleanup["removed"].extend(_prune_accommodation_arrival_conflicts(plan, context)["removed"])
     cleanup["removed"].extend(_prune_backward_optional_attractions(plan, context)["removed"])
+    budget_pruned = _prune_optional_for_innercity_budget(plan, context)
+    if budget_pruned["removed"]:
+        cleanup["removed"].extend(budget_pruned["removed"])
+        cleanup["normalized_transports"] += budget_pruned["normalized_transports"]
     if cleanup["removed"] or cleanup["normalized_accommodations"] or cleanup["normalized_chronology"] or cleanup["normalized_meals"] or cleanup["normalized_durations"] or cleanup["normalized_names"]:
         for day in plan.get("itinerary", []) or []:
             _sort_day(day)
@@ -160,6 +169,10 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
                 _sort_day(day)
                 _repair_day_transports(context, day)
             cleanup["normalized_transports"] += _normalize_innercity_transport_costs(plan, context)
+        budget_pruned = _prune_optional_for_innercity_budget(plan, context)
+        if budget_pruned["removed"]:
+            cleanup["removed"].extend(budget_pruned["removed"])
+            cleanup["normalized_transports"] += budget_pruned["normalized_transports"]
     return cleanup
 
 
@@ -319,63 +332,143 @@ def _find_record_by_activity_name(records: List[Mapping[str, Any]], activity: Ma
 def _satisfy_or_attraction_budget_branches(plan: dict, context: ToolContext) -> List[dict]:
     changes: List[dict] = []
     for group in getattr(context.task, "or_groups", []) or []:
-        constraints = list(getattr(group, "constraints", []) or [])
-        if not constraints or _known_or_branch_satisfied(plan, constraints, context):
+        branches = _or_group_branches(group)
+        if not branches or any(_branch_satisfied(plan, branch, context) for branch in branches):
             continue
-        added_for_group = []
-        for constraint in sorted(constraints, key=_or_repair_priority):
-            if "forbid" in str(getattr(constraint, "operator", "") or ""):
-                continue
-            kind = str(getattr(constraint, "kind", "") or "")
-            raw_value = getattr(constraint, "value", None)
-            if kind == "visit_time_window" and isinstance(raw_value, Mapping):
-                change = _ensure_or_time_window(plan, context, dict(raw_value))
-                if change:
-                    added_for_group.append(change)
-                if _known_or_branch_satisfied(plan, constraints, context):
-                    break
-                continue
-            values = [str(value).strip() for value in _as_list(getattr(constraint, "value", None)) if str(value).strip()]
-            if not values:
-                continue
-            if kind in {"attraction_name", "restaurant_name", "hotel_name"}:
-                domain = {"attraction_name": "attraction", "restaurant_name": "restaurant", "hotel_name": "hotel"}[kind]
-                branch_values = values if str(getattr(constraint, "operator", "") or "") == "require_all" else values[:1]
-                for name in branch_values:
-                    change = _ensure_named_entity(plan, context, domain, name)
-                    if change:
-                        added_for_group.append(change)
-                if _known_or_branch_satisfied(plan, constraints, context):
-                    break
-            elif kind in {"restaurant_cuisine", "attraction_type", "hotel_feature"}:
-                domain = {"restaurant_cuisine": "restaurant", "attraction_type": "attraction", "hotel_feature": "hotel"}[kind]
-                if any(_property_present(plan, context, domain, value) for value in values):
-                    break
-                selected_value = _best_property_value(context, domain, values) or values[0]
-                record = _find_property_record(context, domain, selected_value)
-                if record:
-                    change = _insert_record_entity(plan, context, domain, record, property_value=selected_value)
-                    if change:
-                        added_for_group.append(change)
-                        break
-                else:
-                    added_for_group.append({"domain": domain, "property": selected_value, "missing_candidate": True})
-        if added_for_group:
-            changes.append({"or_group_id": getattr(group, "id", ""), "reason": "satisfy_or_attraction_branch", "added": added_for_group})
+        trials = []
+        for branch in branches:
+            trial_plan = copy.deepcopy(plan)
+            branch_changes = _apply_or_branch_repair(trial_plan, context, branch)
+            if _branch_satisfied(trial_plan, branch, context):
+                trials.append((_or_branch_repair_score(trial_plan, branch, branch_changes), trial_plan, branch, branch_changes))
+        if not trials:
+            continue
+        _score, selected_plan, selected_branch, selected_changes = sorted(trials, key=lambda item: item[0])[0]
+        if not selected_changes:
+            continue
+        plan.clear()
+        plan.update(selected_plan)
+        changes.append(
+            {
+                "or_group_id": getattr(group, "id", ""),
+                "reason": "satisfy_or_branch",
+                "branch": [_constraint_log_item(constraint) for constraint in selected_branch],
+                "added": selected_changes,
+            }
+        )
     return changes
+
+
+def _or_group_branches(group: Any) -> List[List[Any]]:
+    return _constraints_to_or_branches(list(getattr(group, "constraints", []) or []))
+
+
+def _constraints_to_or_branches(constraints: List[Any]) -> List[List[Any]]:
+    indexed: Dict[str, List[Any]] = {}
+    unindexed: List[List[Any]] = []
+    for constraint in constraints:
+        metadata = getattr(constraint, "metadata", {}) or {}
+        index = metadata.get("or_index")
+        if index in (None, ""):
+            unindexed.append([constraint])
+            continue
+        indexed.setdefault(str(index), []).append(constraint)
+    branches = [indexed[key] for key in sorted(indexed, key=lambda value: (len(str(value)), str(value)))]
+    branches.extend(unindexed)
+    return branches
+
+
+def _apply_or_branch_repair(plan: dict, context: ToolContext, branch: List[Any]) -> List[dict]:
+    changes: List[dict] = []
+    for constraint in sorted(branch, key=_or_repair_priority):
+        if _constraint_satisfied(plan, constraint, context):
+            continue
+        operator = str(getattr(constraint, "operator", "") or "")
+        kind = str(getattr(constraint, "kind", "") or "")
+        raw_value = getattr(constraint, "value", None)
+        values = [str(value).strip() for value in _as_list(raw_value) if str(value).strip()]
+        if "forbid" in operator:
+            domain = {"attraction_name": "attraction", "restaurant_name": "restaurant", "hotel_name": "hotel"}.get(kind)
+            if domain:
+                for name in values:
+                    changes.extend(_remove_named_entities(plan, domain, name))
+            continue
+        if kind == "visit_time_window" and isinstance(raw_value, Mapping):
+            change = _ensure_or_time_window(plan, context, dict(raw_value))
+            if change:
+                changes.append(change)
+            continue
+        if kind in {"attraction_name", "restaurant_name", "hotel_name"}:
+            domain = {"attraction_name": "attraction", "restaurant_name": "restaurant", "hotel_name": "hotel"}[kind]
+            branch_values = values if operator == "require_all" else values[:1]
+            for name in branch_values:
+                change = _ensure_named_entity(plan, context, domain, name)
+                if change:
+                    changes.append(change)
+            continue
+        if kind in {"restaurant_cuisine", "attraction_type", "hotel_feature"}:
+            domain = {"restaurant_cuisine": "restaurant", "attraction_type": "attraction", "hotel_feature": "hotel"}[kind]
+            selected_value = _best_property_value(context, domain, values) or (values[0] if values else "")
+            if not selected_value:
+                continue
+            record = _find_property_record(context, domain, selected_value)
+            if record:
+                change = _insert_record_entity(plan, context, domain, record, property_value=selected_value)
+                if change:
+                    changes.append(change)
+            else:
+                changes.append({"domain": domain, "property": selected_value, "missing_candidate": True})
+            continue
+        if kind == "room_type":
+            change = _ensure_room_type(plan, context, values)
+            if change:
+                changes.append(change)
+    return changes
+
+
+def _or_branch_repair_score(plan: Mapping[str, Any], branch: List[Any], changes: List[dict]) -> tuple:
+    missing = sum(1 for change in changes if change.get("missing_candidate"))
+    edit_count = max(1, sum(1 for change in changes if not change.get("missing_candidate")))
+    risk = sum(_constraint_repair_risk(constraint) for constraint in branch)
+    return (missing, risk, edit_count, _total_plan_cost(plan))
+
+
+def _constraint_repair_risk(constraint: Any) -> float:
+    kind = str(getattr(constraint, "kind", "") or "")
+    operator = str(getattr(constraint, "operator", "") or "")
+    if "forbid" in operator:
+        return 0.1
+    if kind == "hotel_name":
+        return 3.0
+    if kind in {"restaurant_name", "attraction_name"}:
+        return 1.0
+    if kind in {"hotel_feature", "room_type"}:
+        return 1.5
+    return 1.0
+
+
+def _constraint_log_item(constraint: Any) -> dict:
+    return {
+        "kind": str(getattr(constraint, "kind", "") or ""),
+        "operator": str(getattr(constraint, "operator", "") or ""),
+        "value": getattr(constraint, "value", None),
+    }
 
 
 def _or_repair_priority(constraint: Any) -> int:
     kind = str(getattr(constraint, "kind", "") or "")
-    if kind == "visit_time_window":
+    operator = str(getattr(constraint, "operator", "") or "")
+    if "forbid" in operator:
         return 0
-    if kind in {"restaurant_cuisine", "attraction_type", "hotel_feature"}:
+    if kind == "visit_time_window":
         return 1
-    if kind in {"attraction_name", "restaurant_name", "hotel_name"}:
+    if kind in {"restaurant_cuisine", "attraction_type", "hotel_feature"}:
         return 2
-    if kind in {"innercity_budget", "budget_total"}:
+    if kind in {"attraction_name", "restaurant_name", "hotel_name"}:
         return 3
-    return 4
+    if kind in {"innercity_budget", "budget_total"}:
+        return 4
+    return 5
 
 
 def _ensure_or_time_window(plan: dict, context: ToolContext, window: Mapping[str, Any]) -> Optional[dict]:
@@ -418,6 +511,18 @@ def _ensure_or_time_window(plan: dict, context: ToolContext, window: Mapping[str
 
 
 def _known_or_branch_satisfied(plan: Mapping[str, Any], constraints: List[Any], context: Optional[ToolContext] = None) -> bool:
+    branches = _constraints_to_or_branches(list(constraints or []))
+    return any(_branch_satisfied(plan, branch, context) for branch in branches)
+
+
+def _branch_satisfied(plan: Mapping[str, Any], constraints: List[Any], context: Optional[ToolContext] = None) -> bool:
+    constraints = [constraint for constraint in constraints or [] if constraint is not None]
+    if not constraints:
+        return False
+    return all(_constraint_satisfied(plan, constraint, context) for constraint in constraints)
+
+
+def _constraint_satisfied(plan: Mapping[str, Any], constraint: Any, context: Optional[ToolContext] = None) -> bool:
     attraction_names = {
         _norm_name(activity.get("position"))
         for day in plan.get("itinerary", []) or []
@@ -436,42 +541,104 @@ def _known_or_branch_satisfied(plan: Mapping[str, Any], constraints: List[Any], 
         for activity in day.get("activities", []) or []
         if isinstance(activity, Mapping) and activity.get("type") == "accommodation"
     }
-    for constraint in constraints:
-        kind = str(getattr(constraint, "kind", "") or "")
-        operator = str(getattr(constraint, "operator", "") or "")
-        value = getattr(constraint, "value", None)
-        if kind == "attraction_name" and "forbid" not in operator:
-            names = [_norm_name(item) for item in _as_list(value) if _norm_name(item)]
-            if names and all(name in attraction_names for name in names):
-                return True
-        elif kind == "restaurant_name" and "forbid" not in operator:
-            names = [_norm_name(item) for item in _as_list(value) if _norm_name(item)]
-            if names and all(name in restaurant_names for name in names):
-                return True
-        elif kind == "hotel_name" and "forbid" not in operator:
-            names = [_norm_name(item) for item in _as_list(value) if _norm_name(item)]
-            if names and all(name in hotel_names for name in names):
-                return True
-        elif kind in {"restaurant_cuisine", "attraction_type", "hotel_feature"} and "forbid" not in operator:
-            domain = {"restaurant_cuisine": "restaurant", "attraction_type": "attraction", "hotel_feature": "hotel"}[kind]
-            if context is not None and any(_property_present(plan, context, domain, item) for item in _as_list(value) if str(item).strip()):
-                return True
-        elif kind == "visit_time_window" and isinstance(value, Mapping) and "forbid" not in operator:
-            if _visit_time_window_satisfied(plan, value):
-                return True
-        elif kind == "innercity_budget":
-            try:
-                if _innercity_transport_cost(plan) <= float(value):
-                    return True
-            except (TypeError, ValueError):
-                continue
-        elif kind == "budget_total":
-            try:
-                if _total_plan_cost(plan) <= float(value):
-                    return True
-            except (TypeError, ValueError):
-                continue
+    kind = str(getattr(constraint, "kind", "") or "")
+    operator = str(getattr(constraint, "operator", "") or "")
+    value = getattr(constraint, "value", None)
+    if kind in {"attraction_name", "restaurant_name", "hotel_name"}:
+        present = {
+            "attraction_name": attraction_names,
+            "restaurant_name": restaurant_names,
+            "hotel_name": hotel_names,
+        }[kind]
+        names = [_norm_name(item) for item in _as_list(value) if _norm_name(item)]
+        if not names:
+            return False
+        if "forbid" in operator:
+            return all(name not in present for name in names)
+        if operator == "require_any":
+            return any(name in present for name in names)
+        return all(name in present for name in names)
+    if kind in {"restaurant_cuisine", "attraction_type", "hotel_feature"}:
+        if context is None:
+            return False
+        domain = {"restaurant_cuisine": "restaurant", "attraction_type": "attraction", "hotel_feature": "hotel"}[kind]
+        values = [item for item in _as_list(value) if str(item).strip()]
+        if not values:
+            return False
+        present = [_property_present(plan, context, domain, item) for item in values]
+        if "forbid" in operator:
+            return not any(present)
+        if operator == "require_all":
+            return all(present)
+        return any(present)
+    if kind == "room_type":
+        return _room_type_constraint_satisfied(plan, value, operator)
+    if kind == "innercity_mode":
+        modes = {_canonical_innercity_mode(item) for item in _as_list(value) if _canonical_innercity_mode(item)}
+        present = _plan_innercity_modes(plan)
+        if not modes:
+            return False
+        if "forbid" in operator:
+            return not bool(present & modes)
+        if operator == "require_all":
+            return modes <= present
+        return bool(present & modes)
+    if kind == "visit_time_window" and isinstance(value, Mapping) and "forbid" not in operator:
+        return _visit_time_window_satisfied(plan, value)
+    if kind == "innercity_budget":
+        try:
+            return _innercity_transport_cost(plan) <= float(value)
+        except (TypeError, ValueError):
+            return False
+    if kind == "budget_total":
+        try:
+            return _total_plan_cost(plan) <= float(value)
+        except (TypeError, ValueError):
+            return False
     return False
+
+
+def _room_type_constraint_satisfied(plan: Mapping[str, Any], value: Any, operator: str) -> bool:
+    accommodations = [
+        activity
+        for day in plan.get("itinerary", []) or []
+        for activity in day.get("activities", []) or []
+        if isinstance(activity, Mapping) and activity.get("type") == "accommodation"
+    ]
+    wanted = {_room_type_code(item) for item in _as_list(value) if _room_type_code(item)}
+    if not accommodations or not wanted:
+        return False
+    present = [_room_type_code(activity.get("room_type")) in wanted for activity in accommodations]
+    if "forbid" in str(operator or ""):
+        return not any(present)
+    if str(operator or "") == "require_any":
+        return any(present)
+    return all(present)
+
+
+def _plan_innercity_modes(plan: Mapping[str, Any]) -> set[str]:
+    modes: set[str] = set()
+    for day in plan.get("itinerary", []) or []:
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, Mapping):
+                continue
+            for transport in activity.get("transports", []) or []:
+                if isinstance(transport, Mapping):
+                    mode = _canonical_innercity_mode(transport.get("mode") or transport.get("type") or transport.get("position"))
+                    if mode:
+                        modes.add(mode)
+    return modes
+
+
+def _canonical_innercity_mode(value: Any) -> str:
+    text = str(value or "").strip().casefold()
+    if text in {"subway", "metro rail", "underground"}:
+        return "metro"
+    if text in {"walking", "on foot"}:
+        return "walk"
+    if text in {"cab"}:
+        return "taxi"
+    return text
 
 
 def _visit_time_window_satisfied(plan: Mapping[str, Any], window: Mapping[str, Any]) -> bool:
@@ -524,6 +691,59 @@ def _dedupe_restaurants(plan: dict) -> dict:
                 seen.add(key)
             kept.append(activity)
         day["activities"] = kept
+    return {"removed": removed}
+
+
+def _dedupe_attractions(plan: dict, context: ToolContext) -> dict:
+    required = _required_names(context.task)
+    seen: set[str] = set()
+    removed: List[dict] = []
+    for day in plan.get("itinerary", []) or []:
+        kept = []
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, dict) or activity.get("type") != "attraction":
+                kept.append(activity)
+                continue
+            key = _norm_name(activity.get("position") or activity.get("name"))
+            if key and key in seen:
+                removed.append(
+                    {
+                        "day": day.get("day"),
+                        "position": activity.get("position"),
+                        "type": activity.get("type"),
+                        "reason": "duplicate_attraction",
+                    }
+                )
+                continue
+            if key:
+                seen.add(key)
+            kept.append(activity)
+        day["activities"] = kept
+    if not removed:
+        return {"removed": removed}
+    for name in required:
+        if _find_activity_day(plan, name):
+            continue
+        # If a required duplicate was pruned, keep exactly one occurrence by
+        # restoring the earliest removed matching activity.
+        wanted = _norm_name(name)
+        restored = None
+        for item in removed:
+            if _norm_name(item.get("position")) == wanted:
+                restored = item
+                break
+        if restored:
+            day = _day_by_number(plan, restored.get("day"))
+            if day is not None:
+                record = _find_attraction_record(context, str(restored.get("position") or name))
+                if record:
+                    activity = make_activity(record, "attraction", context.task)
+                    activity["position"] = _candidate_name(record) or str(restored.get("position") or name)
+                    activity["start_time"] = "14:00"
+                    activity["end_time"] = "15:00"
+                    activity["transports"] = []
+                    day.setdefault("activities", []).append(activity)
+                    _sort_day(day)
     return {"removed": removed}
 
 
@@ -680,6 +900,13 @@ def _day_index(plan: Mapping[str, Any], day: Mapping[str, Any]) -> int:
     return 0
 
 
+def _day_by_number(plan: Mapping[str, Any], day_number: Any) -> Optional[dict]:
+    for day in plan.get("itinerary", []) or []:
+        if isinstance(day, dict) and day.get("day") == day_number:
+            return day
+    return None
+
+
 def _ensure_required_visit_order(plan: dict, context: ToolContext) -> List[dict]:
     changes: List[dict] = []
     for constraint in _all_constraints(context.task, include_or_groups=False):
@@ -738,6 +965,42 @@ def _ensure_named_entity(plan: dict, context: ToolContext, domain: str, name: st
     if not record:
         return {"domain": domain, "name": name, "missing_candidate": True}
     return _insert_record_entity(plan, context, domain, record, requested_name=name)
+
+
+def _remove_named_entities(plan: dict, domain: str, name: str) -> List[dict]:
+    wanted_type = {
+        "attraction": {"attraction"},
+        "restaurant": {"breakfast", "lunch", "dinner"},
+        "hotel": {"accommodation"},
+    }.get(domain, set())
+    needle = _norm_name(name)
+    if not needle:
+        return []
+    removed: List[dict] = []
+    for day in plan.get("itinerary", []) or []:
+        kept = []
+        for activity in day.get("activities", []) or []:
+            if (
+                isinstance(activity, dict)
+                and activity.get("type") in wanted_type
+                and _norm_name(activity.get("position") or activity.get("name")) == needle
+            ):
+                removed.append({"domain": domain, "name": activity.get("position"), "day": day.get("day"), "reason": "satisfy_or_forbid_branch"})
+                continue
+            kept.append(activity)
+        day["activities"] = kept
+    return removed
+
+
+def _ensure_room_type(plan: dict, context: ToolContext, values: List[str]) -> Optional[dict]:
+    wanted = {_room_type_code(value) for value in values if _room_type_code(value)}
+    if not wanted or _room_type_constraint_satisfied(plan, values, "eq"):
+        return None
+    record = _find_hotel_room_type_record(context, wanted)
+    if not record:
+        return {"domain": "hotel", "room_type": sorted(wanted), "missing_candidate": True}
+    changed_days = _replace_hotels_with_record(plan, context, record)
+    return {"domain": "hotel", "name": _candidate_name(record), "room_type": sorted(wanted), "days": changed_days}
 
 
 def _insert_record_entity(
@@ -867,6 +1130,15 @@ def _find_hotel_record(context: ToolContext, name: str) -> Optional[Mapping[str,
     return _find_named_record(context, "hotel", name)
 
 
+def _find_hotel_room_type_record(context: ToolContext, wanted: set[str]) -> Optional[Mapping[str, Any]]:
+    records = list(context.pool.records_for_domain("hotel"))
+    records.extend(_environment_records_for_activity_type(context, "accommodation", {}))
+    matches = [record for record in records if _room_type_code(_record_value(record, ("room_type", "numbed", "numBed"))) in wanted]
+    if not matches:
+        return None
+    return sorted(matches, key=lambda record: _float_value(_record_value(record, ("price", "Price", "cost")), 10**9))[0]
+
+
 def _find_named_record(context: ToolContext, domain: str, name: str) -> Optional[Mapping[str, Any]]:
     activity_type = {"restaurant": "lunch", "hotel": "accommodation", "attraction": "attraction"}.get(domain, domain)
     records = list(context.pool.records_for_domain(domain))
@@ -952,7 +1224,21 @@ def _canonical_property_value(value: Any) -> str:
     text = re.sub(r"\s+", " ", str(value or "")).strip()
     key = text.casefold()
     aliases = {
+        "asian": "asian cuisine",
+        "beijing": "beijing cuisine",
+        "cantonese": "cantonese cuisine",
+        "fujian": "fujian cuisine",
+        "hainan": "hainan cuisine",
+        "hakka": "hakka cuisine",
+        "halal": "halal cuisine",
         "hot pot": "hot pot",
+        "hubei": "hubei cuisine",
+        "huizhou": "huizhou cuisine",
+        "hunan": "hunan cuisine",
+        "japanese": "japanese cuisine",
+        "korean": "korean cuisine",
+        "sichuan": "sichuan cuisine",
+        "western": "western cuisine",
         "parking lot": "parking lot",
         "free parking": "free parking",
         "swimming pool": "swimming pool",
@@ -963,6 +1249,17 @@ def _canonical_property_value(value: Any) -> str:
         "homestay": "homestay",
     }
     return aliases.get(key, key)
+
+
+def _room_type_code(value: Any) -> str:
+    text = re.sub(r"\s+", " ", str(value or "")).strip().casefold()
+    if text in {"1", "1.0", "single", "single room", "single bed", "singlebed", "singleroom"}:
+        return "1"
+    if text in {"2", "2.0", "twin", "twin room", "twin bed", "double", "twinbed", "twinroom"}:
+        return "2"
+    if text in {"3", "3.0", "family", "family room", "family rooms", "familyroom"}:
+        return "3"
+    return text
 
 
 def _domain_for_required_target(context: ToolContext, target: str) -> str:
@@ -1127,6 +1424,74 @@ def _innercity_transport_cost(plan: Mapping[str, Any]) -> float:
                 if isinstance(transport, Mapping):
                     total += _float_value(transport.get("cost"), 0.0)
     return total
+
+
+def _prune_optional_for_innercity_budget(plan: dict, context: ToolContext) -> dict:
+    limit = _innercity_budget_limit(context)
+    if limit is None:
+        return {"removed": [], "normalized_transports": 0}
+    removed: List[dict] = []
+    normalized_transports = 0
+    required = _required_names(context.task)
+    while _innercity_transport_cost(plan) > limit + 1e-6:
+        candidate = _largest_optional_transport_activity(plan, required)
+        if candidate is None:
+            break
+        day, index, activity, transport_cost = candidate
+        day.setdefault("activities", []).pop(index)
+        removed.append(
+            {
+                "day": day.get("day"),
+                "position": activity.get("position") or activity.get("end"),
+                "type": activity.get("type"),
+                "transport_cost": transport_cost,
+                "reason": "innercity_budget_optional_prune",
+            }
+        )
+        for repair_day in plan.get("itinerary", []) or []:
+            _sort_day(repair_day)
+            _repair_day_transports(context, repair_day)
+        normalized_transports += _repair_cross_day_start_transports(plan, context)
+        normalized_transports += _normalize_innercity_transport_costs(plan, context)
+    return {"removed": removed, "normalized_transports": normalized_transports}
+
+
+def _largest_optional_transport_activity(plan: Mapping[str, Any], required: set[str]) -> Optional[tuple[dict, int, Mapping[str, Any], float]]:
+    best: Optional[tuple[dict, int, Mapping[str, Any], float]] = None
+    type_rank = {"attraction": 0, "dinner": 1, "lunch": 2, "breakfast": 3}
+    for day in plan.get("itinerary", []) or []:
+        activities = day.get("activities", []) or []
+        for index, activity in enumerate(activities):
+            if not _can_prune_for_chronology(activity, required):
+                continue
+            transport_cost = sum(
+                _float_value(transport.get("cost"), 0.0)
+                for transport in activity.get("transports", []) or []
+                if isinstance(transport, Mapping)
+            )
+            rank = (transport_cost, -type_rank.get(str(activity.get("type") or ""), 9), -index)
+            if best is None:
+                best = (day, index, activity, transport_cost)
+                best_rank = rank
+                continue
+            if rank > best_rank:
+                best = (day, index, activity, transport_cost)
+                best_rank = rank
+    return best
+
+
+def _innercity_budget_limit(context: ToolContext) -> Optional[float]:
+    limits: List[float] = []
+    for constraint in getattr(context.task, "constraints", []) or []:
+        if str(getattr(constraint, "kind", "") or "") != "innercity_budget":
+            continue
+        operator = str(getattr(constraint, "operator", "") or "")
+        if operator not in {"leq", "<=", "less_equal"}:
+            continue
+        value = _float_value(getattr(constraint, "value", None), math.nan)
+        if math.isfinite(value):
+            limits.append(value)
+    return min(limits) if limits else None
 
 
 def _total_plan_cost(plan: Mapping[str, Any]) -> float:
@@ -1396,6 +1761,39 @@ def _reschedule_closed_local_activities(plan: dict, context: ToolContext) -> Lis
             _prune_optional_overlaps(day, activity, context)
             changes.append({"day": day.get("day"), "position": activity.get("position"), "old": old, "new": {"start_time": new_start, "end_time": new_end, "type": activity.get("type")}})
     return changes
+
+
+def _prune_closed_optional_activities(plan: dict, context: ToolContext) -> dict:
+    required = _required_names(context.task)
+    removed: List[dict] = []
+    cache: Dict[str, List[Mapping[str, Any]]] = {}
+    for day in plan.get("itinerary", []) or []:
+        kept = []
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, dict) or activity.get("type") not in {"attraction", "breakfast", "lunch", "dinner"}:
+                kept.append(activity)
+                continue
+            name_key = _norm_name(activity.get("position") or activity.get("name"))
+            if name_key in required:
+                kept.append(activity)
+                continue
+            record = _record_for_activity(context, activity, cache)
+            open_time, close_time = _opening_window(record)
+            if not open_time or not close_time or _within_window(str(activity.get("start_time") or ""), str(activity.get("end_time") or ""), open_time, close_time):
+                kept.append(activity)
+                continue
+            removed.append(
+                {
+                    "day": day.get("day"),
+                    "position": activity.get("position"),
+                    "type": activity.get("type"),
+                    "start_time": activity.get("start_time"),
+                    "end_time": activity.get("end_time"),
+                    "reason": "closed_optional_activity",
+                }
+            )
+        day["activities"] = kept
+    return {"removed": removed}
 
 
 def _record_for_activity(context: ToolContext, activity: Mapping[str, Any], cache: Dict[str, List[Mapping[str, Any]]]) -> Mapping[str, Any]:

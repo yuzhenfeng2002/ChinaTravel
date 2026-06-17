@@ -67,6 +67,16 @@ def _convert_legacy_task(legacy_task: Any, raw_query: Mapping[str, Any]) -> Task
     metadata = dict(data.get("metadata") or {})
     hard_logic_constraints = parse_hard_logic(raw_query.get("hard_logic_py") or raw_query.get("hard_logic"))
     if hard_logic_constraints:
+        if or_groups:
+            before = len(hard_logic_constraints)
+            hard_logic_constraints = [
+                constraint
+                for constraint in hard_logic_constraints
+                if not _is_global_result_list_constraint(constraint)
+            ]
+            removed = before - len(hard_logic_constraints)
+            if removed:
+                metadata["result_list_global_constraints_skipped"] = removed
         added = _extend_unique(constraints, hard_logic_constraints)
         if added:
             metadata["hard_logic_constraints_added"] = added
@@ -188,6 +198,9 @@ def _postprocess_constraints(
         removed = _remove_or_group_constraints_from_global(constraints)
         if removed:
             changes.append({"action": "remove_or_group_constraints_from_global", "count": removed})
+        removed = _remove_global_result_list_constraints(constraints)
+        if removed:
+            changes.append({"action": "remove_global_result_list_constraints", "count": removed})
 
     if not or_groups:
         inferred = _infer_nl_constraints(text)
@@ -220,6 +233,9 @@ def _postprocess_constraints(
     removed_combined = _drop_redundant_combined_name_constraints(constraints)
     if removed_combined:
         changes.append({"action": "drop_redundant_combined_name_constraints", "count": removed_combined})
+    removed_partial = _drop_redundant_partial_name_constraints(constraints)
+    if removed_partial:
+        changes.append({"action": "drop_redundant_partial_name_constraints", "count": removed_partial})
     for group in or_groups:
         removed_split = _drop_time_window_split_attraction_names(group.constraints)
         if removed_split:
@@ -227,6 +243,9 @@ def _postprocess_constraints(
         removed_combined = _drop_redundant_combined_name_constraints(group.constraints)
         if removed_combined:
             changes.append({"action": "drop_redundant_combined_name_constraints_in_group", "count": removed_combined})
+        removed_partial = _drop_redundant_partial_name_constraints(group.constraints)
+        if removed_partial:
+            changes.append({"action": "drop_redundant_partial_name_constraints_in_group", "count": removed_partial})
 
     _dedupe_constraint_list(constraints)
     for group in or_groups:
@@ -456,6 +475,22 @@ def _remove_or_group_constraints_from_global(items: List[ConstraintIR]) -> int:
     return before - len(items)
 
 
+def _remove_global_result_list_constraints(items: List[ConstraintIR]) -> int:
+    before = len(items)
+    items[:] = [item for item in items if not _is_global_result_list_constraint(item)]
+    return before - len(items)
+
+
+def _is_global_result_list_constraint(constraint: ConstraintIR) -> bool:
+    if (constraint.metadata or {}).get("or_group_id"):
+        return False
+    if str(constraint.source or "") != "hard_logic_py":
+        return False
+    text = "{}\n{}".format(constraint.raw_text or "", constraint.text or "")
+    compact = re.sub(r"\s+", "", text)
+    return "result_list=[]" in compact and "result_list.append(result)" in compact
+
+
 def _drop_time_window_split_attraction_names(items: List[ConstraintIR]) -> int:
     window_names = []
     for constraint in items:
@@ -519,6 +554,48 @@ def _drop_redundant_combined_name_constraints(items: List[ConstraintIR]) -> int:
         kept.append(constraint)
     items[:] = kept
     return removed
+
+
+def _drop_redundant_partial_name_constraints(items: List[ConstraintIR]) -> int:
+    exact_by_kind: Dict[str, List[str]] = {}
+    for constraint in items:
+        if constraint.kind not in {"restaurant_name", "attraction_name", "hotel_name"}:
+            continue
+        if str(constraint.source or "") != "hard_logic_py":
+            continue
+        exact_by_kind.setdefault(str(constraint.kind), []).extend(
+            str(value).strip() for value in _as_list(constraint.value) if str(value).strip()
+        )
+    if not exact_by_kind:
+        return 0
+
+    kept: List[ConstraintIR] = []
+    removed = 0
+    for constraint in items:
+        kind = str(constraint.kind or "")
+        if kind not in exact_by_kind or str(constraint.source or "") == "hard_logic_py":
+            kept.append(constraint)
+            continue
+        values = [str(value).strip() for value in _as_list(constraint.value) if str(value).strip()]
+        if values and all(_covered_by_hard_logic_name(value, exact_by_kind[kind]) for value in values):
+            removed += 1
+            continue
+        kept.append(constraint)
+    items[:] = kept
+    return removed
+
+
+def _covered_by_hard_logic_name(value: str, hard_values: List[str]) -> bool:
+    key = _compact_name(value)
+    if not key:
+        return False
+    for hard_value in hard_values:
+        hard_key = _compact_name(hard_value)
+        if key == hard_key:
+            return True
+        if len(key) >= 6 and hard_key.startswith(key):
+            return True
+    return False
 
 
 def _all_values_are_parts_of_name(values: List[str], name: str) -> bool:
@@ -1517,7 +1594,41 @@ def _clean_cuisine_value(value: str) -> str:
     if text.casefold() == "bakery and desserts":
         return "Bakery and Desserts"
     text = re.sub(r"\s+cuisines?$", " cuisine", text, flags=re.IGNORECASE)
-    return text.strip()
+    aliases = {
+        "asian": "Asian cuisine",
+        "beijing": "Beijing cuisine",
+        "cantonese": "Cantonese cuisine",
+        "creative": "Creative Cuisine",
+        "farmhouse": "Farmhouse cuisine",
+        "fujian": "Fujian cuisine",
+        "fusion": "fusion cuisine",
+        "hainan": "Hainan cuisine",
+        "hakka": "Hakka cuisine",
+        "halal": "Halal cuisine",
+        "hubei": "Hubei cuisine",
+        "huizhou": "Huizhou cuisine",
+        "hunan": "Hunan cuisine",
+        "japanese": "Japanese cuisine",
+        "jiangsu-zhejiang": "Jiangsu-Zhejiang cuisine",
+        "korean": "Korean cuisine",
+        "latin american": "Latin American cuisine",
+        "middle eastern": "Middle Eastern cuisine",
+        "northeastern chinese": "Northeastern Chinese cuisine",
+        "northwestern chinese": "Northwestern Chinese cuisine",
+        "other chinese": "Other Chinese Cuisine",
+        "shandong": "Shandong Cuisine",
+        "shanghai": "Shanghai cuisine",
+        "sichuan": "Sichuan cuisine",
+        "southeast asian": "Southeast Asian cuisine",
+        "taiwanese": "Taiwanese cuisine",
+        "tibetan": "Tibetan cuisine",
+        "vegetarian": "Vegetarian cuisine",
+        "western": "Western cuisine",
+        "xinjiang": "Xinjiang cuisine",
+        "yunnan": "Yunnan cuisine",
+    }
+    cleaned = text.strip()
+    return aliases.get(cleaned.casefold(), cleaned)
 
 
 def _canonical_attraction_type_value(value: str) -> str:

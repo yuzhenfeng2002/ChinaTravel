@@ -71,14 +71,10 @@ class MilpOptimizeTool(BaseTool):
     def run(self, context: ToolContext, intent: Optional[RepairIntent] = None) -> ToolResult:
         request = MilpRequest.from_intent(intent)
         try:
-            if not _env_bool("TPC_V2_USE_GUROBI", False):
-                return ToolResult(self.tool_name, status="skipped", logs={"reason": "gurobi disabled", "request": request.to_dict()})
-
-            from ...or_bridge.milp_planner import HAS_GUROBI, MilpPlanner
+            use_dp = _env_bool("TPC_V2_USE_DP", True) and _dp_should_run(request, intent)
+            use_gurobi = _env_bool("TPC_V2_USE_GUROBI", False)
             from ...or_bridge.plan_builder import build_plan_json
 
-            if not HAS_GUROBI:
-                return ToolResult(self.tool_name, status="skipped", logs={"reason": "gurobi unavailable", "request": request.to_dict()})
             missing = _pool_missing_requirements(context.pool, request)
             if missing:
                 return ToolResult(
@@ -87,18 +83,47 @@ class MilpOptimizeTool(BaseTool):
                     intents=_make_expand_intents(missing),
                     logs={"reason": "required candidate missing from pool", "missing": missing, "request": request.to_dict()},
                 )
-            planner = MilpPlanner(time_limit=max(1, int(request.time_limit)))
-            if hasattr(planner, "solve_many"):
-                drafts = planner.solve_many(context.task, context.pool, request=request.to_dict(), max_solutions=3)
-            else:
-                draft = planner.solve(context.task, context.pool, request=request.to_dict())
-                drafts = [draft] if draft is not None else []
+            draft_batches = []
+            logs = {"request": request.to_dict(), "dp_enabled": use_dp, "gurobi_enabled": use_gurobi}
+            if use_dp:
+                from ...or_bridge.dp_planner import RouteDpPlanner
+
+                dp_planner = RouteDpPlanner(
+                    time_limit=max(1, int(request.time_limit)),
+                    label_limit=_env_int("TPC_V2_DP_LABEL_LIMIT", 16),
+                    candidates_per_slot=_env_int("TPC_V2_DP_CANDIDATES_PER_SLOT", 6),
+                )
+                dp_drafts = dp_planner.solve_many(
+                    context.task,
+                    context.pool,
+                    request=request.to_dict(),
+                    env_adapter=getattr(context.env_adapter, "legacy", context.env_adapter),
+                    max_solutions=3,
+                )
+                draft_batches.append(("route_dp_optimized", dp_drafts))
+                logs["dp_candidate_count"] = len(dp_drafts)
+            if use_gurobi:
+                from ...or_bridge.milp_planner import HAS_GUROBI, MilpPlanner
+
+                if HAS_GUROBI:
+                    planner = MilpPlanner(time_limit=max(1, int(request.time_limit)))
+                    if hasattr(planner, "solve_many"):
+                        milp_drafts = planner.solve_many(context.task, context.pool, request=request.to_dict(), max_solutions=3)
+                    else:
+                        draft = planner.solve(context.task, context.pool, request=request.to_dict())
+                        milp_drafts = [draft] if draft is not None else []
+                    draft_batches.append(("milp_optimized", milp_drafts))
+                    logs["milp_candidate_count"] = len(milp_drafts)
+                else:
+                    logs["gurobi_unavailable"] = True
+            drafts = [(label_prefix, draft) for label_prefix, batch in draft_batches for draft in (batch or []) if draft is not None]
             if not drafts:
-                return ToolResult(self.tool_name, status="skipped", logs={"reason": "no milp solution", "request": request.to_dict()})
+                reason = "no dp/milp solution" if use_dp or use_gurobi else "dp and gurobi disabled"
+                return ToolResult(self.tool_name, status="skipped", logs={**logs, "reason": reason})
             candidates = []
-            for index, draft in enumerate(drafts):
+            for index, (label_prefix, draft) in enumerate(drafts):
                 plan = build_plan_json(context.task, draft, env_adapter=getattr(context.env_adapter, "legacy", context.env_adapter))
-                label = "milp_optimized" if index == 0 else "milp_optimized_{}".format(index + 1)
+                label = label_prefix if index == 0 else "{}_{}".format(label_prefix, index + 1)
                 candidates.append(
                     CandidatePlan(
                         label=label,
@@ -112,7 +137,7 @@ class MilpOptimizeTool(BaseTool):
                         },
                     )
                 )
-            return ToolResult(self.tool_name, status="ok", candidates=candidates, plan=candidates[0].plan if candidates else None, logs={"request": request.to_dict(), "candidate_count": len(candidates)})
+            return ToolResult(self.tool_name, status="ok", candidates=candidates, plan=candidates[0].plan if candidates else None, logs={**logs, "candidate_count": len(candidates)})
         except Exception as exc:
             return ToolResult(self.tool_name, status="skipped", error="{}: {}".format(type(exc).__name__, exc), logs={"request": request.to_dict()})
 
@@ -230,6 +255,41 @@ def _env_bool(name: str, default: bool = False) -> bool:
     if value is None:
         return bool(default)
     return str(value).strip().casefold() in {"1", "true", "yes", "y", "on"}
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return int(os.environ.get(name, default))
+    except (TypeError, ValueError):
+        return int(default)
+
+
+def _dp_should_run(request: MilpRequest, intent: Optional[RepairIntent]) -> bool:
+    if _env_bool("TPC_V2_DP_FOR_QUALITY", False):
+        return True
+    if not _request_has_repair_constraints(request):
+        return _env_bool("TPC_V2_DP_FOR_EMPTY", False)
+    return True
+
+
+def _request_has_repair_constraints(request: MilpRequest) -> bool:
+    return any(
+        [
+            request.forced_hotels,
+            request.forced_attractions,
+            request.forced_restaurants,
+            request.forbidden_hotels,
+            request.forbidden_attractions,
+            request.forbidden_restaurants,
+            request.required_attraction_types,
+            request.required_restaurant_cuisines,
+            request.hotel_features,
+            request.budget_limits,
+            request.intercity_modes,
+            request.innercity_mode_preferences,
+            request.visit_time_windows,
+        ]
+    )
 
 
 __all__ = ["MilpOptimizeTool", "MilpRequest"]

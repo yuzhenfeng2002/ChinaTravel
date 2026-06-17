@@ -1751,7 +1751,21 @@ def _canonical_property_value(value: Any) -> str:
     text = re.sub(r"\s+", " ", str(value or "")).strip()
     key = text.casefold()
     aliases = {
+        "asian": "asian cuisine",
+        "beijing": "beijing cuisine",
+        "cantonese": "cantonese cuisine",
+        "fujian": "fujian cuisine",
+        "hainan": "hainan cuisine",
+        "hakka": "hakka cuisine",
+        "halal": "halal cuisine",
         "hot pot": "hot pot",
+        "hubei": "hubei cuisine",
+        "huizhou": "huizhou cuisine",
+        "hunan": "hunan cuisine",
+        "japanese": "japanese cuisine",
+        "korean": "korean cuisine",
+        "sichuan": "sichuan cuisine",
+        "western": "western cuisine",
         "parking lot": "parking lot",
         "free parking": "free parking",
         "swimming pool": "swimming pool",

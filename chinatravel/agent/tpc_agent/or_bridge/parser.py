@@ -482,10 +482,9 @@ def _parse_hard_intercity_modes(block: str) -> List[ConstraintIR]:
 
 
 def _parse_hard_time_constraints(block: str) -> List[ConstraintIR]:
-    poi_match = re.search(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)\1", block)
-    if not poi_match:
+    poi = _hard_activity_position(block)
+    if not poi:
         return []
-    poi = clean_text(poi_match.group(2))
     constraints: List[ConstraintIR] = []
 
     between = re.search(
@@ -526,6 +525,30 @@ def _parse_hard_time_constraints(block: str) -> List[ConstraintIR]:
                 )
             )
     return constraints
+
+
+def _hard_activity_position(block: str) -> str:
+    match = re.search(
+        r"activity_position\(activity\)\s*==\s*(['\"])(.*?)(?<!\\)\1\s*:",
+        str(block or ""),
+        flags=re.DOTALL,
+    )
+    if match:
+        return clean_text(match.group(2))
+    for line in str(block or "").splitlines():
+        if "activity_position(activity)" not in line or "==" not in line:
+            continue
+        match = re.search(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)(?<!\\)\1\s*:", line)
+        if match:
+            return clean_text(match.group(2))
+        rhs = line.split("==", 1)[1].strip()
+        if rhs.endswith(":"):
+            rhs = rhs[:-1].strip()
+        if len(rhs) >= 2 and rhs[0] in {"'", '"'} and rhs[-1] == rhs[0]:
+            rhs = rhs[1:-1]
+        return clean_text(rhs)
+    match = re.search(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)\1", block)
+    return clean_text(match.group(2)) if match else ""
 
 
 def _parse_nature_clause(text: str) -> List[ConstraintIR]:
@@ -595,6 +618,8 @@ def _parse_nl_budgets(text: str) -> List[ConstraintIR]:
         for pattern_template in patterns:
             pattern = pattern_template.format(_NUMBER)
             for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+                if kind == ConstraintKind.BUDGET_TOTAL.value and _budget_match_in_innercity_context(text, match):
+                    continue
                 constraints.append(
                     _constraint(
                         kind=kind,
@@ -607,6 +632,17 @@ def _parse_nl_budgets(text: str) -> List[ConstraintIR]:
                     )
                 )
     return constraints
+
+
+def _budget_match_in_innercity_context(text: str, match: re.Match) -> bool:
+    window = text[max(0, match.start() - 32) : match.end()]
+    return bool(
+        re.search(
+            r"(?:intra-city|inner-city|in-city|local|within\s+the\s+city|city)\s+(?:transportation|transport|travel)\s+budget",
+            window,
+            flags=re.IGNORECASE,
+        )
+    )
 
 
 def _parse_nl_room_type(text: str) -> List[ConstraintIR]:

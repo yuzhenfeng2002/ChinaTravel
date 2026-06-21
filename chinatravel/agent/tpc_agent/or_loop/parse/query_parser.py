@@ -65,7 +65,18 @@ def _convert_legacy_task(legacy_task: Any, raw_query: Mapping[str, Any]) -> Task
     constraints = [_convert_constraint(item) for item in data.get("constraints", []) or []]
     or_groups = [_convert_or_group(item) for item in data.get("or_groups", []) or []]
     metadata = dict(data.get("metadata") or {})
-    hard_logic_constraints = parse_hard_logic(raw_query.get("hard_logic_py") or raw_query.get("hard_logic"))
+    hard_logic_raw = raw_query.get("hard_logic_py") or raw_query.get("hard_logic")
+    hard_logic_constraints = parse_hard_logic(hard_logic_raw)
+    exact_or_groups = _parse_exact_hard_logic_or_groups(hard_logic_raw)
+    if exact_or_groups:
+        before = len(or_groups)
+        or_groups = [group for group in or_groups if not _is_hard_logic_result_list_or_group(group)]
+        replaced = before - len(or_groups)
+        _renumber_exact_hard_logic_or_groups(exact_or_groups, offset=len(or_groups))
+        or_groups.extend(exact_or_groups)
+        metadata["exact_hard_logic_or_groups_added"] = len(exact_or_groups)
+        if replaced:
+            metadata["legacy_hard_logic_or_groups_replaced"] = replaced
     if hard_logic_constraints:
         if or_groups:
             before = len(hard_logic_constraints)
@@ -95,6 +106,49 @@ def _convert_legacy_task(legacy_task: Any, raw_query: Mapping[str, Any]) -> Task
         raw_query=dict(raw_query),
         metadata=metadata,
     )
+
+
+def _parse_exact_hard_logic_or_groups(hard_logic_raw: Any) -> List[OrGroupIR]:
+    if hard_logic_raw in (None, ""):
+        return []
+    try:
+        from ...or_bridge.parser import parse_hard_logic as parse_bridge_hard_logic
+
+        _constraints, groups = parse_bridge_hard_logic(hard_logic_raw)
+    except Exception:
+        return []
+    converted = [_convert_or_group(group) for group in groups or []]
+    return [group for group in converted if _is_hard_logic_result_list_or_group(group)]
+
+
+def _is_hard_logic_result_list_or_group(group: OrGroupIR) -> bool:
+    source = str(getattr(group, "source", "") or "")
+    text = "{}\n{}".format(getattr(group, "raw_text", "") or "", getattr(group, "text", "") or "")
+    compact = re.sub(r"\s+", "", text)
+    if "result_list.append(result)" in compact:
+        return True
+    return source == "hard_logic_py" and any(
+        (getattr(constraint, "metadata", {}) or {}).get("or_group_id")
+        for constraint in getattr(group, "constraints", []) or []
+    )
+
+
+def _renumber_exact_hard_logic_or_groups(groups: List[OrGroupIR], offset: int = 0) -> None:
+    for index, group in enumerate(groups, start=1):
+        old_id = str(group.id or "")
+        new_id = "hard_logic_or_group_{}".format(offset + index)
+        group.id = new_id
+        group.metadata = {
+            **dict(group.metadata or {}),
+            "exact_hard_logic_or_group": True,
+            "legacy_group_id": old_id,
+        }
+        for constraint in group.constraints or []:
+            constraint.metadata = {
+                **dict(constraint.metadata or {}),
+                "or_group_id": new_id,
+                "exact_hard_logic": True,
+            }
 
 
 def _convert_constraint(item: Any) -> ConstraintIR:
@@ -347,6 +401,8 @@ def _repair_hard_logic_set_values(constraint: ConstraintIR) -> ConstraintIR:
 def _canonicalize_constraint_values(constraint: ConstraintIR, changes: List[Dict[str, Any]]) -> None:
     kind = str(constraint.kind or "")
     if kind == "hotel_near_poi" and isinstance(constraint.value, Mapping):
+        if _is_exact_hard_logic_constraint(constraint):
+            return
         before = _normal_value(constraint.value)
         value = dict(constraint.value)
         if value.get("poi"):
@@ -356,6 +412,8 @@ def _canonicalize_constraint_values(constraint: ConstraintIR, changes: List[Dict
             changes.append({"action": "canonicalize_hotel_near_poi", "kind": kind, "value": value})
         return
     if kind == "visit_time_window" and isinstance(constraint.value, Mapping):
+        if _is_exact_hard_logic_constraint(constraint):
+            return
         before = _normal_value(constraint.value)
         value = dict(constraint.value)
         for key in ("poi", "target", "name"):
@@ -384,6 +442,11 @@ def _canonicalize_constraint_values(constraint: ConstraintIR, changes: List[Dict
     after = _normal_value(constraint.value)
     if before != after:
         changes.append({"action": "canonicalize_constraint_values", "kind": kind, "value": values[:4]})
+
+
+def _is_exact_hard_logic_constraint(constraint: ConstraintIR) -> bool:
+    metadata = dict(getattr(constraint, "metadata", {}) or {})
+    return str(getattr(constraint, "source", "") or "") == "hard_logic_py" or bool(metadata.get("exact_hard_logic"))
 
 
 def _split_embedded_entity_names(constraint: ConstraintIR, changes: List[Dict[str, Any]]) -> None:
@@ -1371,15 +1434,34 @@ def _canonical_time_window_target(value: Any) -> str:
 
 def _extend_unique(target: List[ConstraintIR], additions: List[ConstraintIR]) -> int:
     added = 0
-    seen = {_constraint_key(item) for item in target}
+    by_key = {_constraint_key(item): item for item in target}
     for item in additions:
         key = _constraint_key(item)
-        if key in seen:
+        existing = by_key.get(key)
+        if existing is not None:
+            _merge_duplicate_constraint_metadata(existing, item)
             continue
         target.append(item)
-        seen.add(key)
+        by_key[key] = item
         added += 1
     return added
+
+
+def _merge_duplicate_constraint_metadata(existing: ConstraintIR, incoming: ConstraintIR) -> None:
+    incoming_source = str(incoming.source or "")
+    incoming_metadata = dict(incoming.metadata or {})
+    if incoming_source != "hard_logic_py" and not incoming_metadata.get("exact_hard_logic"):
+        return
+    existing.metadata = {
+        **dict(existing.metadata or {}),
+        **incoming_metadata,
+        "exact_hard_logic": True,
+        "hard_logic_source": incoming.raw_text or incoming.text or "",
+    }
+    if not existing.raw_text and incoming.raw_text:
+        existing.raw_text = incoming.raw_text
+    if not existing.text and incoming.text:
+        existing.text = incoming.text
 
 
 def _dedupe_constraint_list(items: List[ConstraintIR]) -> None:

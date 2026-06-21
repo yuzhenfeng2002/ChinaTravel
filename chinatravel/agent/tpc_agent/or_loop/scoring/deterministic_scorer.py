@@ -245,6 +245,11 @@ def _hard_logic_supervisor(
         if index >= len(hard_logic):
             continue
         code = str(hard_logic[index] or "")
+        syntax_issue = _hard_logic_syntax_issue(code, index)
+        if syntax_issue is not None:
+            _apply_issue_to_vector(vector, syntax_issue, pool)
+            issues.append(syntax_issue)
+            continue
         extracted = _issues_from_hard_logic_code(code, task, pool, activities, attraction_names, restaurant_names, hotel_names)
         for issue in extracted:
             _apply_issue_to_vector(vector, issue, pool)
@@ -283,6 +288,30 @@ def _hard_logic_list(query: Mapping[str, Any]) -> List[str]:
     return [str(value)]
 
 
+def _hard_logic_syntax_issue(code: str, index: int) -> Optional[Issue]:
+    try:
+        compile(str(code or ""), "<hard_logic_py_{}>".format(index), "exec")
+        return None
+    except SyntaxError as exc:
+        return _issue(
+            IssueCategory.HARD_LOGIC.value,
+            "official_hard_logic_syntax_error",
+            "Official hard-logic Python does not compile for logic_py_{}: {}".format(index, exc.msg),
+            [],
+            None,
+            None,
+            1,
+            metadata={
+                "hard_logic_index": index,
+                "exception": "SyntaxError",
+                "message": exc.msg,
+                "line": exc.lineno,
+                "source_logic": str(code or "")[:400],
+                "tool_gap": "requires evaluator/data correction; no registered itinerary repair tool can make invalid Python evaluate true",
+            },
+        )
+
+
 def _issues_from_hard_logic_code(
     code: str,
     task: TaskIR,
@@ -301,7 +330,7 @@ def _issues_from_hard_logic_code(
     duration = _logic_activity_duration(code, position)
     if position and duration:
         domain = _infer_domain_from_activity_or_pool(pool, activities, position)
-        activity = _find_activity(activities, position)
+        activity = _find_activity_exact(activities, position)
         if activity is not None:
             domain = _domain_for_activity(activity) or domain
         code_name = "visit_duration_target_missing" if activity is None else "visit_duration_violation"
@@ -326,13 +355,13 @@ def _issues_from_hard_logic_code(
             )
         )
         if activity is None and domain in {"attraction", "restaurant", "hotel"}:
-            issues.append(_missing_name_issue(pool, domain, position, code))
+            issues.append(_missing_name_issue(pool, domain, position, code, strict=True))
         return _dedupe_issues(issues)
 
     window = _logic_time_window(code, position)
     if position and window:
         domain = _infer_domain_from_activity_or_pool(pool, activities, position)
-        activity = _find_activity(activities, position)
+        activity = _find_activity_exact(activities, position)
         code_name = "time_window_target_missing" if activity is None else "time_window_violation"
         issues.append(
             _issue(
@@ -351,7 +380,7 @@ def _issues_from_hard_logic_code(
             )
         )
         if activity is None and domain in {"attraction", "restaurant", "hotel"}:
-            issues.append(_missing_name_issue(pool, domain, position, code))
+            issues.append(_missing_name_issue(pool, domain, position, code, strict=True))
         return _dedupe_issues(issues)
 
     hotel_near_poi = _logic_hotel_near_poi(code)
@@ -372,11 +401,11 @@ def _issues_from_hard_logic_code(
 
     values = _logic_set_values(code)
     if "restaurant_name_set" in code and values:
-        issues.extend(_missing_name_issues(pool, "restaurant", values, restaurant_names, code))
+        issues.extend(_missing_name_issues(pool, "restaurant", values, restaurant_names, code, strict=True))
     elif "accommodation_name_set" in code and values:
-        issues.extend(_missing_name_issues(pool, "hotel", values, hotel_names, code))
+        issues.extend(_missing_name_issues(pool, "hotel", values, hotel_names, code, strict=True))
     elif "attraction_name_set" in code and values:
-        issues.extend(_missing_name_issues(pool, "attraction", values, attraction_names, code))
+        issues.extend(_missing_name_issues(pool, "attraction", values, attraction_names, code, strict=True))
     elif "restaurant_type_set" in code and values:
         issues.extend(_property_logic_issues(pool, "restaurant", values, restaurant_names, code))
     elif "accommodation_type_set" in code and values:
@@ -457,7 +486,7 @@ def _issues_from_result_list_logic(
                     IssueCategory.TIME_WINDOW.value,
                     "or_branch_time_window",
                     "OR branch could be satisfied by time window: {}".format(position),
-                    _time_window_actions(domain, missing=_find_activity(activities, position) is None),
+                    _time_window_actions(domain, missing=_find_activity_exact(activities, position) is None),
                     domain,
                     position,
                     1,
@@ -473,7 +502,7 @@ def _issues_from_result_list_logic(
                     IssueCategory.TIME_WINDOW.value,
                     "or_branch_visit_duration",
                     "OR branch could be satisfied by visit duration: {}".format(position),
-                    _duration_actions(domain, missing=_find_activity(activities, position) is None),
+                    _duration_actions(domain, missing=_find_activity_exact(activities, position) is None),
                     domain,
                     position,
                     1,
@@ -498,11 +527,11 @@ def _issues_from_result_list_logic(
             continue
         values = _logic_set_values(chunk)
         if "restaurant_name_set" in chunk and values:
-            issues.extend(_missing_name_issues(pool, "restaurant", values, restaurant_names, chunk))
+            issues.extend(_missing_name_issues(pool, "restaurant", values, restaurant_names, chunk, strict=True))
         elif "accommodation_name_set" in chunk and values:
-            issues.extend(_missing_name_issues(pool, "hotel", values, hotel_names, chunk))
+            issues.extend(_missing_name_issues(pool, "hotel", values, hotel_names, chunk, strict=True))
         elif "attraction_name_set" in chunk and values:
-            issues.extend(_missing_name_issues(pool, "attraction", values, attraction_names, chunk))
+            issues.extend(_missing_name_issues(pool, "attraction", values, attraction_names, chunk, strict=True))
         elif "restaurant_type_set" in chunk and values:
             issues.extend(_property_logic_issues(pool, "restaurant", values, restaurant_names, chunk))
         elif "accommodation_type_set" in chunk and values:
@@ -535,18 +564,20 @@ def _missing_name_issues(
     values: Sequence[str],
     present_names: Sequence[str],
     source_logic: str,
+    strict: bool = False,
 ) -> List[Issue]:
     issues = []
     for value in values:
-        if _contains_name(present_names, value):
+        present = _contains_name_exact(present_names, value) if strict else _contains_name(present_names, value)
+        if present:
             continue
-        issues.append(_missing_name_issue(pool, domain, value, source_logic))
+        issues.append(_missing_name_issue(pool, domain, value, source_logic, strict=strict))
     return issues
 
 
-def _missing_name_issue(pool: CandidatePool, domain: str, value: str, source_logic: str) -> Issue:
+def _missing_name_issue(pool: CandidatePool, domain: str, value: str, source_logic: str, strict: bool = False) -> Issue:
     domain = _best_domain_for_name(pool, domain, value)
-    pool_has_candidate = _pool_has_name(pool, domain, value)
+    pool_has_candidate = _pool_has_name_exact(pool, domain, value) if strict else _pool_has_name(pool, domain, value)
     action = {
         "attraction": "force_required_attraction",
         "restaurant": "force_required_restaurant",
@@ -560,7 +591,13 @@ def _missing_name_issue(pool: CandidatePool, domain: str, value: str, source_log
         domain,
         value,
         1,
-        metadata={"constraint_kind": "{}_name".format(domain), "constraint_value": value, "pool_has_candidate": pool_has_candidate, "source_logic": source_logic[:400]},
+        metadata={
+            "constraint_kind": "{}_name".format(domain),
+            "constraint_value": value,
+            "pool_has_candidate": pool_has_candidate,
+            "strict_hard_logic_name": bool(strict),
+            "source_logic": source_logic[:400],
+        },
     )
 
 
@@ -1851,6 +1888,16 @@ def _find_activity(activities: Sequence[Mapping[str, Any]], name: str) -> Option
     return None
 
 
+def _find_activity_exact(activities: Sequence[Mapping[str, Any]], name: str) -> Optional[Mapping[str, Any]]:
+    target = _norm(name)
+    if not target:
+        return None
+    for activity in activities:
+        if _norm(_name(activity)) == target:
+            return activity
+    return None
+
+
 def _infer_domain_from_activity_or_pool(pool: Optional[CandidatePool], activities: Sequence[Mapping[str, Any]], name: str) -> str:
     activity = _find_activity(activities, name)
     if activity is not None:
@@ -2037,6 +2084,11 @@ def _contains_name(items: Sequence[str], target: str) -> bool:
     return False
 
 
+def _contains_name_exact(items: Sequence[str], target: str) -> bool:
+    target_norm = _norm(target)
+    return bool(target_norm) and any(_norm(item) == target_norm for item in items)
+
+
 def _name_match(item: Any, target: Any) -> bool:
     item_norm = _norm(item)
     target_norm = _norm(target)
@@ -2069,6 +2121,11 @@ def _token_signature(value: Any) -> tuple:
 
 def _pool_has_name(pool: CandidatePool, entity_type: str, name: str) -> bool:
     return any(_contains_name([_candidate_name(record)], name) for record in pool.records_for_domain(entity_type))
+
+
+def _pool_has_name_exact(pool: CandidatePool, entity_type: str, name: str) -> bool:
+    target = _norm(name)
+    return bool(target) and any(_norm(_candidate_name(record)) == target for record in pool.records_for_domain(entity_type))
 
 
 def _find_pool_record(pool: CandidatePool, entity_type: str, name: str) -> Optional[Mapping[str, Any]]:

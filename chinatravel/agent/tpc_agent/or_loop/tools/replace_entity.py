@@ -437,7 +437,7 @@ def _goto(context: ToolContext, start: str, end: str, start_time: Any) -> list:
         result = _canonicalize_innercity_segments(context, segments, mode)
         if not result:
             continue
-        if _route_has_unrealistic_walk(result, requested_mode=mode):
+        if _route_has_unrealistic_walk(result, requested_mode=mode, allow_long_metro_access=_has_transport_cost_pressure(context) and mode == "metro"):
             continue
         cost = sum(float(item.get("cost", 0.0) or 0.0) for item in result)
         if best_cost is None or cost < best_cost:
@@ -462,7 +462,7 @@ def _goto(context: ToolContext, start: str, end: str, start_time: Any) -> list:
         result = _canonicalize_innercity_segments(context, segments, mode)
         if not result:
             continue
-        if _route_has_unrealistic_walk(result, requested_mode=mode):
+        if _route_has_unrealistic_walk(result, requested_mode=mode, allow_long_metro_access=_has_transport_cost_pressure(context) and mode == "metro"):
             continue
         return result
     return best_result
@@ -517,8 +517,8 @@ def _canonicalize_innercity_segments(context: ToolContext, segments: Any, mode: 
     return result
 
 
-def _route_has_unrealistic_walk(route: list, requested_mode: str) -> bool:
-    max_walk_km = 2.0
+def _route_has_unrealistic_walk(route: list, requested_mode: str, allow_long_metro_access: bool = False) -> bool:
+    max_walk_km = 4.0 if allow_long_metro_access and requested_mode == "metro" else 2.0
     return any(
         isinstance(segment, Mapping)
         and str(segment.get("mode") or segment.get("type") or "").casefold() == "walk"

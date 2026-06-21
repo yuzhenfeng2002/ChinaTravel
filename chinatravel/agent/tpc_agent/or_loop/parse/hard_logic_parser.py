@@ -171,15 +171,17 @@ def _set_values(text: str) -> List[str]:
 
 
 def _activity_position(text: str) -> str:
+    match = re.search(
+        r"activity_position\(activity\)\s*==\s*(['\"])(.*?)(?<!\\)\1\s*:",
+        str(text or ""),
+        flags=re.DOTALL,
+    )
+    if match:
+        return match.group(2).strip()
     for line in text.splitlines():
-        if "activity_position(activity)" not in line or "==" not in line:
-            continue
-        rhs = line.split("==", 1)[1].strip()
-        if rhs.endswith(":"):
-            rhs = rhs[:-1].strip()
-        if len(rhs) >= 2 and rhs[0] in {"'", '"'} and rhs[-1] == rhs[0]:
-            rhs = rhs[1:-1]
-        return rhs.strip()
+        position = _activity_position_from_line(line)
+        if position:
+            return position
     return ""
 
 
@@ -210,17 +212,38 @@ def _activity_window(text: str, position: str) -> dict:
 
 
 def _activity_order(text: str) -> dict:
-    matches = re.findall(
-        r"if\s+activity_position\(activity\)\s*==\s*(['\"])(.*?)\1\s*:\s*\n\s*idx_activity([01])\s*=\s*i",
-        text,
-        flags=re.DOTALL,
-    )
-    if len(matches) < 2 or "idx_activity0<idx_activity1" not in re.sub(r"\s+", "", text):
+    if "idx_activity0<idx_activity1" not in re.sub(r"\s+", "", text):
         return {}
-    values = {index: name.strip() for _, name, index in matches}
+    values = {}
+    lines = str(text or "").splitlines()
+    for index, line in enumerate(lines):
+        name = _activity_position_from_line(line)
+        if not name:
+            continue
+        for follow in lines[index + 1 : index + 4]:
+            match = re.search(r"idx_activity([01])\s*=\s*i", follow)
+            if match:
+                values[match.group(1)] = name
+                break
+    if len(values) < 2:
+        return {}
     before = values.get("0")
     after = values.get("1")
     return {"before": before, "after": after} if before and after else {}
+
+
+def _activity_position_from_line(line: str) -> str:
+    if "activity_position(activity)" not in line or "==" not in line:
+        return ""
+    match = re.search(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)(?<!\\)\1\s*:", line)
+    if match:
+        return match.group(2).strip()
+    rhs = line.split("==", 1)[1].strip()
+    if rhs.endswith(":"):
+        rhs = rhs[:-1].strip()
+    if len(rhs) >= 2 and rhs[0] in {"'", '"'} and rhs[-1] == rhs[0]:
+        rhs = rhs[1:-1]
+    return rhs.strip()
 
 
 __all__ = ["parse_hard_logic"]

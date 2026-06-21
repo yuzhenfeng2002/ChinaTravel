@@ -171,8 +171,16 @@ def _set_values(text: str) -> List[str]:
 
 
 def _activity_position(text: str) -> str:
-    match = re.search(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)\1", text, flags=re.DOTALL)
-    return match.group(2).strip() if match else ""
+    for line in text.splitlines():
+        if "activity_position(activity)" not in line or "==" not in line:
+            continue
+        rhs = line.split("==", 1)[1].strip()
+        if rhs.endswith(":"):
+            rhs = rhs[:-1].strip()
+        if len(rhs) >= 2 and rhs[0] in {"'", '"'} and rhs[-1] == rhs[0]:
+            rhs = rhs[1:-1]
+        return rhs.strip()
+    return ""
 
 
 def _activity_duration(text: str) -> int:

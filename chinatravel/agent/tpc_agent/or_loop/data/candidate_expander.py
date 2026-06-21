@@ -72,7 +72,7 @@ class CandidateExpander:
         records_by_domain: Dict[str, List[Dict[str, Any]]] = {}
         extra_records = self._fetch_domain(task, domain_key, filters)
         if not extra_records:
-            extra_records = base.filtered(domain_key, filters)
+            extra_records = _apply_filters(base.records_for_domain(domain_key), filters, domain_key)
             logs["source"] = "existing_pool_filter"
         strict_records = _strict_name_records(extra_records, filters.get("required_name"))
         has_strict_match = bool(strict_records) or not filters.get("required_name")
@@ -83,7 +83,7 @@ class CandidateExpander:
             for alternate_domain in _alternate_domains(domain_key):
                 alternate_records = self._fetch_domain(task, alternate_domain, filters)
                 if not alternate_records:
-                    alternate_records = base.filtered(alternate_domain, filters)
+                    alternate_records = _apply_filters(base.records_for_domain(alternate_domain), filters, alternate_domain)
                 alternate_records = _strict_name_records(alternate_records, filters.get("required_name"))
                 if alternate_records:
                     records_by_domain[alternate_domain] = _limit(alternate_records, top_k)
@@ -131,7 +131,7 @@ class CandidateExpander:
             else:
                 records = []
             basic_filters = {key: value for key, value in filters.items() if key not in {"near_poi", "max_distance_km"}}
-            records = _apply_filters(records, basic_filters)
+            records = _apply_filters(records, basic_filters, domain)
             if domain == "hotel":
                 records = self._filter_near_poi(task, records, filters)
             return records
@@ -265,10 +265,63 @@ def _alternate_domains(domain: str) -> List[str]:
     return [item for item in ("restaurant", "attraction", "hotel") if item != domain]
 
 
-def _apply_filters(records: Iterable[Mapping[str, Any]], filters: Mapping[str, Any]) -> List[Dict[str, Any]]:
+def _apply_filters(records: Iterable[Mapping[str, Any]], filters: Mapping[str, Any], domain: str = "") -> List[Dict[str, Any]]:
     temp_pool = CandidatePool()
-    temp_pool.set_domain("hotel", records)
-    return temp_pool.filtered("hotel", filters)
+    domain_key = _domain_key(domain) or "hotel"
+    temp_pool.set_domain(domain_key, records)
+    result: List[Dict[str, Any]] = []
+    for variant in _filter_variants(filters):
+        result.extend(temp_pool.filtered(domain_key, variant))
+    return _dedupe_records(result)
+
+
+def _filter_variants(filters: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    filters = dict(filters or {})
+    variants = [filters]
+    for key in ("type_or_cuisine", "feature"):
+        value = filters.get(key)
+        for alias in _property_aliases(value):
+            if alias == value:
+                continue
+            variant = dict(filters)
+            variant[key] = alias
+            variants.append(variant)
+    return variants
+
+
+def _property_aliases(value: Any) -> List[str]:
+    text = str(value or "").strip()
+    if not text:
+        return []
+    aliases = {
+        "cultural landscape": ["Cultural Landscape", "Cultural Attractions"],
+        "cultural landscapes": ["Cultural Landscape", "Cultural Attractions"],
+        "cultural attractions": ["Cultural Attractions", "Cultural Landscape"],
+        "cafe": ["cafe", "coffee shop"],
+        "cafes": ["cafe", "coffee shop"],
+        "coffee shop": ["coffee shop", "cafe"],
+        "red tourism site": ["Red tourism sites"],
+        "red tourism sites": ["Red tourism sites"],
+    }
+    values = aliases.get(text.casefold(), [text])
+    return [item for index, item in enumerate(values) if item and item not in values[:index]]
+
+
+def _dedupe_records(records: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    seen = set()
+    result: List[Dict[str, Any]] = []
+    for record in records or []:
+        key = (
+            str(record.get("id") or record.get("TrainID") or record.get("FlightID") or ""),
+            _norm_name(_candidate_name(record)),
+            str(record.get("direction") or ""),
+            str(record.get("mode") or record.get("type") or ""),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(dict(record))
+    return result
 
 
 def _domain_key(domain: str) -> str:

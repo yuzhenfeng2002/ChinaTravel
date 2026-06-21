@@ -1025,9 +1025,10 @@ def _safe_float(value: Any, default: Optional[float] = 0.0) -> Optional[float]:
     if value is None or value == "":
         return default
     try:
-        return float(str(value).replace(",", "").strip())
+        parsed = float(str(value).replace(",", "").strip())
     except (TypeError, ValueError):
         return default
+    return parsed if math.isfinite(parsed) else default
 
 
 def _safe_clock(value: Any, default: str = "00:00") -> str:

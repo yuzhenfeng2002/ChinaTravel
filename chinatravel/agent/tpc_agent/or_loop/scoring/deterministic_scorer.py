@@ -15,6 +15,10 @@ from .score_tuple import build_score_tuple
 
 _OFFICIAL_EVAL_CACHE: Dict[str, Dict[str, Any]] = {}
 
+PREFERENCE_TARGET_ATTRACTIONS_PER_DAY = 4.0
+PREFERENCE_TARGET_MEALS_PER_DAY = 3.0
+PREFERENCE_TARGET_ATT_MINUTES = 15.0
+
 
 class DeterministicScorer:
     def __init__(self, lang: str = "en", use_official: bool = True):
@@ -74,6 +78,13 @@ class DeterministicScorer:
             ScoreDimension.DDR_CAPPED.value: metrics["ddr"],
             ScoreDimension.ATT.value: metrics["att"],
             ScoreDimension.TOTAL_COST.value: metrics["total_cost"],
+            "att_score": metrics["att_score"],
+            "preference_total": metrics["preference_total"],
+            "avg_attractions_per_day": metrics["avg_attractions_per_day"],
+            "avg_dining_per_day": metrics["avg_dining_per_day"],
+            "dav_gap": metrics["dav_gap"],
+            "ddr_gap": metrics["ddr_gap"],
+            "att_gap": metrics["att_gap"],
             "neg_hard_failure_count": -float(hard_failure_count),
             "neg_critical_issue_count": -float(critical_issue_count),
             "neg_budget_excess": -float(budget_excess),
@@ -153,12 +164,26 @@ def _heuristic_audit(task: TaskIR, pool: CandidatePool, plan: Mapping[str, Any])
     days = max(1, int(task.days or len(plan.get("itinerary", []) or []) or 1))
     avg_attractions_per_day = attraction_count / float(days)
     avg_dining_per_day = dining_count / float(days)
+    avg_transport_time = _rough_att(activities)
+    att_score = _official_att_score(avg_transport_time)
     metrics = {
         "total_cost": total_cost,
         "dav": min(1.0, min(avg_attractions_per_day, 4.0) / 4.0),
         "ddr": min(1.0, min(avg_dining_per_day, 3.0) / 3.0),
-        "att": _rough_att(activities),
+        "att": avg_transport_time,
+        "att_score": att_score,
+        "avg_attractions_per_day": avg_attractions_per_day,
+        "avg_dining_per_day": avg_dining_per_day,
+        "attraction_count": float(attraction_count),
+        "dining_count": float(dining_count),
+        "preference_total": min(1.0, min(avg_attractions_per_day, 4.0) / 4.0)
+        + min(1.0, min(avg_dining_per_day, 3.0) / 3.0)
+        + att_score,
+        "dav_gap": max(0.0, PREFERENCE_TARGET_ATTRACTIONS_PER_DAY - avg_attractions_per_day),
+        "ddr_gap": max(0.0, PREFERENCE_TARGET_MEALS_PER_DAY - avg_dining_per_day),
+        "att_gap": max(0.0, avg_transport_time - PREFERENCE_TARGET_ATT_MINUTES),
     }
+    _preference_target_audit(metrics, issues)
     return vector, issues, metrics
 
 
@@ -613,6 +638,15 @@ def _required_property_actions(domain: str, pool_has_value: bool) -> List[str]:
 
 
 def _logic_activity_position(code: str) -> str:
+    for line in str(code or "").splitlines():
+        if "activity_position(activity)" not in line or "==" not in line:
+            continue
+        rhs = line.split("==", 1)[1].strip()
+        if rhs.endswith(":"):
+            rhs = rhs[:-1].strip()
+        if len(rhs) >= 2 and rhs[0] in {"'", '"'} and rhs[-1] == rhs[0]:
+            rhs = rhs[1:-1]
+        return rhs.strip()
     block_match = re.search(
         r"activity_position\(activity\)\s*==\s*(['\"])(.*?)\1?\s*:\s*\n\s*if\s+activity_(?:start|end)_time\(activity\)",
         code,
@@ -1280,6 +1314,13 @@ def _activity_innercity_mode(transports: Any) -> str:
     if "bus" in modes:
         return "bus"
     if "walk" in modes:
+        distance = sum(
+            _money(segment.get("distance"))
+            for segment in transports or []
+            if isinstance(segment, Mapping) and _normal_mode(segment.get("mode") or segment.get("type")) == "walk"
+        )
+        if distance <= 2.0:
+            return ""
         return "walk"
     return modes[0]
 
@@ -1555,10 +1596,10 @@ def _constraint_satisfied(
         return activity is not None and _activity_duration_minutes(activity) >= _required_duration_minutes(constraint.value)
     if kind == "innercity_mode":
         innercity_modes = [
-            _normal_mode(segment.get("mode") or segment.get("type"))
+            mode
             for activity in activities
-            for segment in activity.get("transports", []) or []
-            if isinstance(segment, Mapping)
+            for mode in [_activity_innercity_mode(activity.get("transports", []))]
+            if mode
         ]
         modes = [_normal_mode(value) for value in values]
         if "forbid" in operator:
@@ -1766,6 +1807,8 @@ def _canonical_property_value(value: Any) -> str:
         "korean": "korean cuisine",
         "sichuan": "sichuan cuisine",
         "western": "western cuisine",
+        "cultural attractions": "cultural landscape",
+        "coffee shop": "cafe",
         "parking lot": "parking lot",
         "free parking": "free parking",
         "swimming pool": "swimming pool",
@@ -2117,12 +2160,60 @@ def _rough_att(activities: Sequence[Mapping[str, Any]]) -> float:
     transport_count = 0
     total_minutes = 0.0
     for activity in activities:
-        for segment in activity.get("transports", []) or []:
+        transports = [segment for segment in activity.get("transports", []) or [] if isinstance(segment, Mapping)]
+        if not transports:
+            continue
+        transport_count += 1
+        for segment in transports:
             if not isinstance(segment, Mapping):
                 continue
-            transport_count += 1
             total_minutes += max(0, _parse_time(segment.get("end_time")) - _parse_time(segment.get("start_time")))
-    return total_minutes / max(1, transport_count)
+    return total_minutes / float(transport_count) if transport_count else -1.0
+
+
+def _official_att_score(avg_transport_minutes: float) -> float:
+    try:
+        value = float(avg_transport_minutes)
+    except (TypeError, ValueError):
+        value = 120.0
+    score = (-1.0 / 105.0) * value + (8.0 / 7.0)
+    return max(0.0, min(1.0, score))
+
+
+def _preference_target_audit(metrics: Mapping[str, float], issues: List[Issue]) -> None:
+    gaps = {
+        "dav_gap": float(metrics.get("dav_gap", 0.0) or 0.0),
+        "ddr_gap": float(metrics.get("ddr_gap", 0.0) or 0.0),
+        "att_gap": float(metrics.get("att_gap", 0.0) or 0.0),
+    }
+    if not any(value > 1e-6 for value in gaps.values()):
+        return
+    issues.append(
+        _issue(
+            IssueCategory.UNKNOWN.value,
+            "preference_targets_unmet",
+            "Preference targets unmet: aim for 4 attractions/day, 3 meals/day, and average inner-city transport time near 15 minutes.",
+            ["improve_dav_ddr", "use_local_search_for_point_repair"],
+            "global",
+            None,
+            5,
+            metadata={
+                "preference_targets": {
+                    "attractions_per_day": PREFERENCE_TARGET_ATTRACTIONS_PER_DAY,
+                    "meals_per_day": PREFERENCE_TARGET_MEALS_PER_DAY,
+                    "avg_transport_minutes": PREFERENCE_TARGET_ATT_MINUTES,
+                },
+                "preference_gaps": gaps,
+                "preference_metrics": {
+                    "dav": metrics.get("dav"),
+                    "ddr": metrics.get("ddr"),
+                    "att_minutes": metrics.get("att"),
+                    "att_score": metrics.get("att_score"),
+                    "preference_total": metrics.get("preference_total"),
+                },
+            },
+        )
+    )
 
 
 __all__ = ["DeterministicScorer"]

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 import os
+import time
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 from ..core.ir import CandidatePlan, RepairIntent, ToolName, ToolResult
@@ -75,6 +76,7 @@ class MilpOptimizeTool(BaseTool):
             use_gurobi = _env_bool("TPC_V2_USE_GUROBI", False)
             from ...or_bridge.plan_builder import build_plan_json
 
+            legacy_env = getattr(context.env_adapter, "legacy", context.env_adapter)
             missing = _pool_missing_requirements(context.pool, request)
             if missing:
                 return ToolResult(
@@ -88,32 +90,81 @@ class MilpOptimizeTool(BaseTool):
             if use_dp:
                 from ...or_bridge.dp_planner import RouteDpPlanner
 
-                dp_planner = RouteDpPlanner(
-                    time_limit=max(1, int(request.time_limit)),
-                    label_limit=_env_int("TPC_V2_DP_LABEL_LIMIT", 16),
-                    candidates_per_slot=_env_int("TPC_V2_DP_CANDIDATES_PER_SLOT", 6),
-                )
-                dp_drafts = dp_planner.solve_many(
-                    context.task,
-                    context.pool,
-                    request=request.to_dict(),
-                    env_adapter=getattr(context.env_adapter, "legacy", context.env_adapter),
-                    max_solutions=3,
-                )
-                draft_batches.append(("route_dp_optimized", dp_drafts))
-                logs["dp_candidate_count"] = len(dp_drafts)
+                dp_time_limit = _bounded_time_limit(request.time_limit, context.deadline, reserve_seconds=2.0)
+                if dp_time_limit <= 0:
+                    use_dp = False
+                    logs["dp_skipped_reason"] = "too_little_time"
+                else:
+                    dp_planner = RouteDpPlanner(
+                        time_limit=dp_time_limit,
+                        label_limit=_env_int("TPC_V2_DP_LABEL_LIMIT", 16),
+                        candidates_per_slot=_env_int("TPC_V2_DP_CANDIDATES_PER_SLOT", 6),
+                    )
+                    dp_drafts = dp_planner.solve_many(
+                        context.task,
+                        context.pool,
+                        request=request.to_dict(),
+                        env_adapter=legacy_env,
+                        max_solutions=3,
+                        deadline=(context.deadline - 2.0) if context.deadline else None,
+                    )
+                    draft_batches.append(("route_dp_optimized", dp_drafts))
+                    logs["dp_candidate_count"] = len(dp_drafts)
+                    logs["dp_diagnostics"] = dp_planner.diagnostics()
+            if use_gurobi:
+                milp_time_limit = _bounded_time_limit(request.time_limit, context.deadline, reserve_seconds=1.0)
+                if milp_time_limit <= 0:
+                    use_gurobi = False
+                    logs["gurobi_skipped_reason"] = "too_little_time"
             if use_gurobi:
                 from ...or_bridge.milp_planner import HAS_GUROBI, MilpPlanner
 
                 if HAS_GUROBI:
-                    planner = MilpPlanner(time_limit=max(1, int(request.time_limit)))
-                    if hasattr(planner, "solve_many"):
-                        milp_drafts = planner.solve_many(context.task, context.pool, request=request.to_dict(), max_solutions=3)
+                    if _env_bool("TPC_V2_USE_ROUTE_MILP", False) and legacy_env is not None:
+                        from ...or_bridge.route_milp_planner import RouteMilpPlanner
+
+                        seed_plan = _incumbent_plan(context)
+                        logs["route_milp_seed_activity_count"] = _seed_activity_count(seed_plan or {})
+                        logs["route_milp_seed_transport_count"] = _seed_transport_count(seed_plan or {})
+                        default_route_milp_time = max(3, min(int(milp_time_limit), int(max(1, milp_time_limit) // 2 or 1)))
+                        route_milp_time_limit = max(
+                            1,
+                            min(
+                                int(milp_time_limit),
+                                _env_int("TPC_V2_ROUTE_MILP_TIME_LIMIT", default_route_milp_time),
+                            ),
+                        )
+                        route_planner = RouteMilpPlanner(
+                            time_limit=route_milp_time_limit,
+                            candidates_per_slot=_env_int("TPC_V2_ROUTE_MILP_CANDIDATES_PER_SLOT", 4),
+                        )
+                        route_drafts = route_planner.solve_many(
+                            context.task,
+                            context.pool,
+                            request=request.to_dict(),
+                            env_adapter=legacy_env,
+                            seed_plan=seed_plan,
+                            max_solutions=3,
+                            deadline=(context.deadline - 1.0) if context.deadline else None,
+                        )
+                        draft_batches.append(("route_milp_optimized", route_drafts))
+                        logs["route_milp_candidate_count"] = len(route_drafts)
+                        logs["route_milp_diagnostics"] = route_planner.diagnostics()
+                        milp_time_limit = _bounded_time_limit(request.time_limit, context.deadline, reserve_seconds=1.0)
+                    elif legacy_env is None:
+                        logs["route_milp_skipped_reason"] = "no_env_adapter"
+
+                    if milp_time_limit <= 0:
+                        logs["milp_skipped_reason"] = "too_little_time_after_route_milp"
                     else:
-                        draft = planner.solve(context.task, context.pool, request=request.to_dict())
-                        milp_drafts = [draft] if draft is not None else []
-                    draft_batches.append(("milp_optimized", milp_drafts))
-                    logs["milp_candidate_count"] = len(milp_drafts)
+                        planner = MilpPlanner(time_limit=max(1, int(milp_time_limit)))
+                        if hasattr(planner, "solve_many"):
+                            milp_drafts = planner.solve_many(context.task, context.pool, request=request.to_dict(), max_solutions=3)
+                        else:
+                            draft = planner.solve(context.task, context.pool, request=request.to_dict())
+                            milp_drafts = [draft] if draft is not None else []
+                        draft_batches.append(("milp_optimized", milp_drafts))
+                        logs["milp_candidate_count"] = len(milp_drafts)
                 else:
                     logs["gurobi_unavailable"] = True
             drafts = [(label_prefix, draft) for label_prefix, batch in draft_batches for draft in (batch or []) if draft is not None]
@@ -122,7 +173,7 @@ class MilpOptimizeTool(BaseTool):
                 return ToolResult(self.tool_name, status="skipped", logs={**logs, "reason": reason})
             candidates = []
             for index, (label_prefix, draft) in enumerate(drafts):
-                plan = build_plan_json(context.task, draft, env_adapter=getattr(context.env_adapter, "legacy", context.env_adapter))
+                plan = build_plan_json(context.task, draft, env_adapter=legacy_env)
                 label = label_prefix if index == 0 else "{}_{}".format(label_prefix, index + 1)
                 candidates.append(
                     CandidatePlan(
@@ -150,6 +201,41 @@ class MilpOptimizeTool(BaseTool):
 def _pool_has_all(records: List[Dict[str, Any]], names: List[str]) -> bool:
     haystack = " ".join(str(record.get("name") or record.get("position") or "") for record in records).casefold()
     return all(str(name).casefold() in haystack for name in names)
+
+
+def _incumbent_plan(context: ToolContext) -> Optional[Mapping[str, Any]]:
+    state = getattr(context, "state", None)
+    plans: List[Mapping[str, Any]] = []
+    best_plan = getattr(state, "best_plan", None)
+    if best_plan is not None:
+        plan = getattr(best_plan, "plan", None) or getattr(best_plan, "plan_json", None)
+        if isinstance(plan, Mapping):
+            plans.append(plan)
+    for candidate in reversed(list(getattr(state, "candidate_plans", []) or [])[-8:]):
+        plan = getattr(candidate, "plan", None) or getattr(candidate, "plan_json", None)
+        if isinstance(plan, Mapping):
+            plans.append(plan)
+    if not plans:
+        return None
+    return max(plans, key=lambda plan: (_seed_activity_count(plan), _seed_transport_count(plan)))
+
+
+def _seed_activity_count(plan: Mapping[str, Any]) -> int:
+    count = 0
+    for day in plan.get("itinerary", []) or []:
+        for activity in day.get("activities", []) or []:
+            if isinstance(activity, Mapping) and activity.get("type") in {"attraction", "breakfast", "lunch", "dinner"}:
+                count += 1
+    return count
+
+
+def _seed_transport_count(plan: Mapping[str, Any]) -> int:
+    count = 0
+    for day in plan.get("itinerary", []) or []:
+        for activity in day.get("activities", []) or []:
+            if isinstance(activity, Mapping):
+                count += len(activity.get("transports", []) or [])
+    return count
 
 
 def _pool_missing_requirements(pool: Any, request: MilpRequest) -> Dict[str, List[str]]:
@@ -262,6 +348,22 @@ def _env_int(name: str, default: int) -> int:
         return int(os.environ.get(name, default))
     except (TypeError, ValueError):
         return int(default)
+
+
+def _bounded_time_limit(requested: Any, deadline: Optional[float], reserve_seconds: float = 1.0) -> int:
+    try:
+        requested_seconds = max(1.0, float(requested or 1))
+    except (TypeError, ValueError):
+        requested_seconds = 1.0
+    if deadline is None:
+        return int(requested_seconds)
+    try:
+        remaining = float(deadline) - time.time() - float(reserve_seconds or 0.0)
+    except (TypeError, ValueError):
+        remaining = requested_seconds
+    if remaining < 1.0:
+        return 0
+    return max(1, int(min(requested_seconds, remaining)))
 
 
 def _dp_should_run(request: MilpRequest, intent: Optional[RepairIntent]) -> bool:

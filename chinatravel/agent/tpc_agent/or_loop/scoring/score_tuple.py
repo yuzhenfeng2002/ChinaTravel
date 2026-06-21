@@ -14,6 +14,7 @@ DEFAULT_SCORE_ORDER = [
     "neg_budget_excess",
     ScoreDimension.DAV_CAPPED.value,
     ScoreDimension.DDR_CAPPED.value,
+    "att_score",
     "neg_att",
     "neg_total_cost",
 ]

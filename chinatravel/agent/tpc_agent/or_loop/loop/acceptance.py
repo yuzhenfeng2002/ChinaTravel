@@ -33,13 +33,16 @@ def _non_empty(candidate: Optional[CandidatePlan]) -> bool:
 
 def _hard_pass(score) -> bool:
     evaluation = dict(getattr(score, "evaluation", None) or {})
+    official_available = bool(evaluation.get("official_available"))
     if (
-        evaluation.get("official_available")
-        and evaluation.get("schema_ok") is True
-        and evaluation.get("commonsense_ok") is True
-        and evaluation.get("hard_logic_ok") is True
+        official_available
+        and not (
+            evaluation.get("schema_ok") is True
+            and evaluation.get("commonsense_ok") is True
+            and evaluation.get("hard_logic_ok") is True
+        )
     ):
-        return True
+        return False
     dimensions = dict(getattr(score, "dimensions", None) or {})
     if dimensions.get("schema_ok", 0.0) < 1.0:
         return False

@@ -19,6 +19,9 @@ MEAL_SLOTS = (
     ("breakfast", "07:30", "08:15"),
     ("lunch", "12:00", "13:00"),
     ("dinner", "18:00", "19:00"),
+    ("breakfast", "08:30", "09:15"),
+    ("lunch", "13:00", "14:00"),
+    ("dinner", "19:00", "20:00"),
 )
 
 ATTRACTION_SLOTS = (
@@ -27,6 +30,19 @@ ATTRACTION_SLOTS = (
     ("14:00", "15:00"),
     ("15:30", "16:30"),
     ("17:00", "18:00"),
+)
+
+KNOWN_CITY_NAMES = (
+    "Beijing",
+    "Shanghai",
+    "Nanjing",
+    "Suzhou",
+    "Hangzhou",
+    "Shenzhen",
+    "Chengdu",
+    "Wuhan",
+    "Guangzhou",
+    "Chongqing",
 )
 
 
@@ -169,7 +185,7 @@ def _fill_meals(
         if not _slot_available(day, start, end):
             continue
         activity = _hotel_breakfast_activity(day_index, context, start, end) if meal == "breakfast" else None
-        record = None if activity is not None else _pick_record(records, "restaurant", context, used_names, start, end)
+        record = None if activity is not None else _pick_record(records, "restaurant", context, used_names, start, end, day)
         if record is not None:
             activity = make_activity(record, "restaurant", context.task, slot=meal)
         if activity is None:
@@ -240,7 +256,7 @@ def _fill_attractions(
             continue
         if not _slot_available(day, start, end):
             continue
-        record = _pick_record(records, "attraction", context, used_names, start, end)
+        record = _pick_record(records, "attraction", context, used_names, start, end, day)
         if record is None:
             continue
         activity = make_activity(record, "attraction", context.task)
@@ -261,8 +277,10 @@ def _pick_record(
     used_names: set,
     start: str,
     end: str,
+    day: Optional[Mapping[str, Any]] = None,
 ) -> Optional[Mapping[str, Any]]:
-    for record in records:
+    ranked: List[Tuple[Tuple[float, float, float, float, str], Mapping[str, Any]]] = []
+    for record in records[:40]:
         name = candidate_name(record)
         if not name or _norm(name) in used_names:
             continue
@@ -270,11 +288,156 @@ def _pick_record(
             continue
         if not opening_feasible(record, start, end):
             continue
-        return record
-    return None
+        ranked.append((_slot_route_score(day, record, context, start, end), record))
+    if not ranked:
+        return None
+    return sorted(ranked, key=lambda item: item[0])[0][1]
+
+
+def _slot_route_score(
+    day: Optional[Mapping[str, Any]],
+    record: Mapping[str, Any],
+    context: ToolContext,
+    start: str,
+    end: str,
+) -> Tuple[float, float, float, float, str]:
+    name = candidate_name(record)
+    price = candidate_price(record)
+    if not day:
+        return (0.0, price, 0.0, price, name)
+    previous, next_activity = _slot_neighbors(day, start, end)
+    start_min = _minutes(start)
+    end_min = _minutes(end)
+    in_penalty, in_cost, in_time = _route_fit_score(context, _activity_destination(previous), name, _activity_end(previous), start_min)
+    out_penalty, out_cost, out_time = _route_fit_score(context, name, _activity_origin(next_activity), end, _minutes(next_activity.get("start_time")) if next_activity else None)
+    penalty = in_penalty + out_penalty
+    route_cost = in_cost + out_cost
+    route_time = in_time + out_time
+    if _has_budget_pressure(context):
+        return (penalty, route_cost, route_time, price, name)
+    return (penalty, route_time, route_cost, price, name)
+
+
+def _slot_neighbors(day: Mapping[str, Any], start: str, end: str) -> Tuple[Optional[Mapping[str, Any]], Optional[Mapping[str, Any]]]:
+    start_min = _minutes(start)
+    end_min = _minutes(end)
+    previous: Optional[Mapping[str, Any]] = None
+    next_activity: Optional[Mapping[str, Any]] = None
+    for activity in day.get("activities", []) or []:
+        if not isinstance(activity, Mapping):
+            continue
+        if _is_intercity(activity):
+            direction = str(activity.get("direction") or "").strip().casefold()
+            if direction == "outbound":
+                activity_end = _minutes(activity.get("end_time"))
+                if activity_end <= start_min and (previous is None or activity_end > _minutes(previous.get("end_time"))):
+                    previous = activity
+            elif direction == "return":
+                activity_start = _minutes(activity.get("start_time"))
+                if activity_start >= end_min and (next_activity is None or activity_start < _minutes(next_activity.get("start_time"))):
+                    next_activity = activity
+            continue
+        activity_end = _minutes(activity.get("end_time"))
+        activity_start = _minutes(activity.get("start_time"))
+        if activity_end <= start_min and (previous is None or activity_end > _minutes(previous.get("end_time"))):
+            previous = activity
+        if activity_start >= end_min and (next_activity is None or activity_start < _minutes(next_activity.get("start_time"))):
+            next_activity = activity
+    return previous, next_activity
+
+
+def _activity_origin(activity: Optional[Mapping[str, Any]]) -> str:
+    if not isinstance(activity, Mapping):
+        return ""
+    if _is_intercity(activity):
+        return str(activity.get("start") or activity.get("position") or "").strip()
+    return str(activity.get("position") or activity.get("start") or activity.get("name") or "").strip()
+
+
+def _activity_destination(activity: Optional[Mapping[str, Any]]) -> str:
+    if not isinstance(activity, Mapping):
+        return ""
+    if _is_intercity(activity):
+        return str(activity.get("end") or activity.get("position") or "").strip()
+    return str(activity.get("position") or activity.get("end") or activity.get("name") or "").strip()
+
+
+def _activity_end(activity: Optional[Mapping[str, Any]]) -> str:
+    if not isinstance(activity, Mapping):
+        return ""
+    return str(activity.get("end_time") or "")
+
+
+def _route_fit_score(
+    context: ToolContext,
+    start: str,
+    end: str,
+    leave_time: Any,
+    latest_arrival: Optional[int],
+) -> Tuple[float, float, float]:
+    if not start or not end or _norm(start) == _norm(end):
+        return (0.0, 0.0, 0.0)
+    best: Optional[Tuple[float, float, float]] = None
+    for mode in _quality_route_modes(context):
+        try:
+            route = context.env_adapter.goto(context.task.target_city, start, end, str(leave_time or "00:00"), mode)
+        except Exception:
+            route = []
+        if not isinstance(route, list) or not route:
+            continue
+        if mode == "walk" and any(float(segment.get("distance") or 0.0) > 2.0 for segment in route if isinstance(segment, Mapping)):
+            continue
+        cost = sum(float(segment.get("cost") or 0.0) for segment in route if isinstance(segment, Mapping))
+        travel_time = sum(max(0, _minutes(segment.get("end_time")) - _minutes(segment.get("start_time"))) for segment in route if isinstance(segment, Mapping))
+        arrival = _minutes(route[-1].get("end_time")) if isinstance(route[-1], Mapping) else 0
+        late = max(0, arrival - latest_arrival) if latest_arrival is not None else 0
+        score = (float(late * 100), cost, float(travel_time))
+        if best is None or score < best:
+            best = score
+    return best or (100000.0, 100000.0, 100000.0)
+
+
+def _quality_route_modes(context: ToolContext) -> List[str]:
+    base = ["metro", "walk", "taxi"] if _has_budget_pressure(context) else ["taxi", "metro", "walk"]
+    forbidden = set()
+    required = []
+    for constraint in getattr(context.task, "constraints", []) or []:
+        if str(getattr(constraint, "kind", "") or "") != "innercity_mode":
+            continue
+        values = {_norm_mode(value) for value in _as_list(getattr(constraint, "value", None)) if _norm_mode(value)}
+        operator = str(getattr(constraint, "operator", "") or "")
+        if "forbid" in operator:
+            forbidden.update(values)
+        elif values:
+            required.extend(sorted(values))
+    modes = []
+    for mode in required + base:
+        if mode in {"metro", "walk", "taxi"} and mode not in forbidden and mode not in modes:
+            modes.append(mode)
+    return modes or base
+
+
+def _has_budget_pressure(context: ToolContext) -> bool:
+    for constraint in getattr(context.task, "constraints", []) or []:
+        if str(getattr(constraint, "kind", "") or "") in {"innercity_budget", "budget_total"} and str(getattr(constraint, "operator", "") or "") == "leq":
+            return True
+    return False
+
+
+def _norm_mode(value: Any) -> str:
+    text = str(value or "").strip().casefold()
+    if text in {"walking", "on foot"}:
+        return "walk"
+    if text in {"subway", "underground"}:
+        return "metro"
+    if text == "cab":
+        return "taxi"
+    return text
 
 
 def _record_allowed(record: Mapping[str, Any], domain: str, task: Any) -> bool:
+    if not _record_in_target_city(record, task):
+        return False
     name = candidate_name(record)
     if _matches_any(name, _constraint_values(task, _name_kind(domain), forbid=True)):
         return False
@@ -285,6 +448,26 @@ def _record_allowed(record: Mapping[str, Any], domain: str, task: Any) -> bool:
     required_props = _constraint_values(task, prop_kind, forbid=False) if prop_kind else []
     if required_props and not _matches_any(prop, required_props):
         return False
+    return True
+
+
+def _record_in_target_city(record: Mapping[str, Any], task: Any) -> bool:
+    target_city = _norm(getattr(task, "target_city", ""))
+    if not target_city:
+        return True
+    record_city = _norm(
+        _record_get(record, "city")
+        or _record_get(record, "target_city")
+        or _record_get(record, "destination_city")
+        or _record_get(record, "City")
+    )
+    if record_city and record_city != target_city:
+        return False
+    name = _norm(candidate_name(record))
+    for city in KNOWN_CITY_NAMES:
+        city_token = _norm(city)
+        if city_token and city_token != target_city and name.startswith(city_token):
+            return False
     return True
 
 

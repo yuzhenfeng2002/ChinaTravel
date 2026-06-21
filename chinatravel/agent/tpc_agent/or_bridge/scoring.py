@@ -118,18 +118,25 @@ def evaluate_one(query: Any, plan: Any, lang: str = "en") -> Dict[str, Any]:
     return summary
 
 
-def score_proxy(query: Any, plan: Mapping[str, Any]) -> Tuple[int, int, int, float, float, float, float]:
+def score_proxy(query: Any, plan: Mapping[str, Any]) -> Tuple[Any, ...]:
     """Return a lexicographic score tuple for comparing plan variants."""
 
     lang = "en" if _query_mapping(query).get("target_city") in _english_cities() else "zh"
     evaluation = evaluate_one(query, plan, lang=lang)
+    dav = _estimated_dav(plan)
+    ddr = _estimated_ddr(plan)
+    att = _estimated_att(plan)
+    att_score = _att_score(att)
+    preference_total = dav + ddr + att_score
     return (
         _bool_score(evaluation.get("schema_ok")),
         _bool_score(evaluation.get("commonsense_ok")),
         _bool_score(evaluation.get("hard_logic_ok")),
-        _estimated_dav(plan),
-        _estimated_ddr(plan),
-        -_estimated_att(plan),
+        preference_total,
+        dav,
+        ddr,
+        att_score,
+        -att,
         -_plan_cost(plan),
     )
 
@@ -246,37 +253,41 @@ def _bool_score(value: Any) -> int:
 
 
 def _estimated_dav(plan: Mapping[str, Any]) -> float:
-    """Activity diversity and volume proxy."""
+    """Official-style DAV proxy: attractions per day normalized by 4."""
 
-    positions = set()
-    types = set()
-    for activity in _activities(plan):
-        activity_type = str(activity.get("type", ""))
-        types.add(activity_type)
-        position = activity.get("position")
-        if position:
-            positions.add(str(position))
-    return float(len(positions) + 0.25 * len(types))
+    days = _day_count(plan)
+    attraction_count = sum(1 for activity in _activities(plan) if activity.get("type") == "attraction")
+    return max(0.0, min(1.0, attraction_count / float(4 * days)))
 
 
 def _estimated_ddr(plan: Mapping[str, Any]) -> float:
-    """Daily distribution proxy; rewards non-empty days."""
+    """Official-style DDR proxy: meal recommendations per day normalized by 3."""
 
-    itinerary = plan.get("itinerary") if isinstance(plan, Mapping) else []
-    if not isinstance(itinerary, list) or not itinerary:
-        return 0.0
-    non_empty = sum(1 for day in itinerary if isinstance(day, Mapping) and day.get("activities"))
-    return non_empty / max(1.0, float(len(itinerary)))
+    days = _day_count(plan)
+    meal_count = sum(1 for activity in _activities(plan) if activity.get("type") in {"breakfast", "lunch", "dinner"})
+    return max(0.0, min(1.0, meal_count / float(3 * days)))
 
 
 def _estimated_att(plan: Mapping[str, Any]) -> float:
-    """Approximate activity transport time in minutes."""
+    """Official-style average inner-city transport time per routed activity."""
 
     total = 0.0
+    count = 0
     for activity in _activities(plan):
-        for transport in activity.get("transports", []) or []:
+        transports = [transport for transport in activity.get("transports", []) or [] if isinstance(transport, Mapping)]
+        if not transports:
+            continue
+        count += 1
+        for transport in transports:
             total += max(0.0, _minutes(transport.get("end_time")) - _minutes(transport.get("start_time")))
-    return total
+    return total / float(count) if count else -1.0
+
+
+def _att_score(avg_transport_minutes: float) -> float:
+    if avg_transport_minutes < 0:
+        return 1.0
+    score = (-1.0 / 105.0) * float(avg_transport_minutes or 0.0) + (8.0 / 7.0)
+    return max(0.0, min(1.0, score))
 
 
 def _plan_cost(plan: Mapping[str, Any]) -> float:
@@ -299,6 +310,11 @@ def _activities(plan: Mapping[str, Any]) -> Iterable[Mapping[str, Any]]:
             if isinstance(activity, Mapping):
                 result.append(activity)
     return result
+
+
+def _day_count(plan: Mapping[str, Any]) -> int:
+    itinerary = plan.get("itinerary") if isinstance(plan, Mapping) else []
+    return max(1, len(itinerary) if isinstance(itinerary, list) else 1)
 
 
 def _minutes(value: Any) -> float:

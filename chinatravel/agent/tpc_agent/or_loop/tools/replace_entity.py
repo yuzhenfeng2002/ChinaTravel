@@ -17,6 +17,9 @@ from .activity_utils import (
 from .base import BaseTool, ToolContext
 
 
+_TRANSPORTATION_TOOLS = {}
+
+
 class ReplaceEntityTool(BaseTool):
     name = ToolName.REPLACE_ENTITY.value
     tool_name = ToolName.REPLACE_ENTITY.value
@@ -425,9 +428,10 @@ def _goto(context: ToolContext, start: str, end: str, start_time: Any) -> list:
         return []
     best_result = []
     best_cost = None
-    for mode in _preferred_innercity_modes(context):
+    preferred_modes = _preferred_innercity_modes(context)
+    for mode in preferred_modes:
         try:
-            segments = context.env_adapter.goto(context.task.target_city, start, end, str(start_time or "00:00"), mode)
+            segments = _raw_goto(context, start, end, start_time, mode)
         except Exception:
             segments = []
         result = _canonicalize_innercity_segments(context, segments, mode)
@@ -439,10 +443,47 @@ def _goto(context: ToolContext, start: str, end: str, start_time: Any) -> list:
         if best_cost is None or cost < best_cost:
             best_cost = cost
             best_result = result
-        if _has_innercity_budget(context):
+        if _has_transport_cost_pressure(context):
+            continue
+        return result
+    if best_result:
+        return best_result
+    # Some official route data has unavoidable short access legs even when the
+    # textual constraint forbids "walking" as a travel mode. A blank route fails
+    # commonsense outright, so use a physical connectivity fallback only after
+    # all preferred modes fail.
+    for mode in ("metro", "walk", "taxi"):
+        if mode in preferred_modes:
+            continue
+        try:
+            segments = _raw_goto(context, start, end, start_time, mode)
+        except Exception:
+            segments = []
+        result = _canonicalize_innercity_segments(context, segments, mode)
+        if not result:
+            continue
+        if _route_has_unrealistic_walk(result, requested_mode=mode):
             continue
         return result
     return best_result
+
+
+def _raw_goto(context: ToolContext, start: str, end: str, start_time: Any, mode: str) -> list:
+    try:
+        lang = getattr(context.env_adapter, "lang", "en")
+        key = str(lang or "en")
+        if key not in _TRANSPORTATION_TOOLS:
+            from chinatravel.environment.tools.transportation.apis import Transportation
+
+            _TRANSPORTATION_TOOLS[key] = Transportation(lang=lang)
+        result = _TRANSPORTATION_TOOLS[key].goto(context.task.target_city, start, end, str(start_time or "00:00"), mode)
+        return result if isinstance(result, list) else []
+    except Exception:
+        try:
+            result = context.env_adapter.goto(context.task.target_city, start, end, str(start_time or "00:00"), mode)
+            return result if isinstance(result, list) else []
+        except Exception:
+            return []
 
 
 def _canonicalize_innercity_segments(context: ToolContext, segments: Any, mode: str) -> list:
@@ -477,12 +518,11 @@ def _canonicalize_innercity_segments(context: ToolContext, segments: Any, mode: 
 
 
 def _route_has_unrealistic_walk(route: list, requested_mode: str) -> bool:
-    if requested_mode != "walk":
-        return False
+    max_walk_km = 2.0
     return any(
         isinstance(segment, Mapping)
         and str(segment.get("mode") or segment.get("type") or "").casefold() == "walk"
-        and float(segment.get("distance") or 0.0) > 1.5
+        and float(segment.get("distance") or 0.0) > max_walk_km
         for segment in route
     )
 
@@ -500,7 +540,7 @@ def _preferred_innercity_modes(context: ToolContext) -> list[str]:
             forbidden.update(modes)
         elif modes:
             required.extend(sorted(modes))
-    fallback = ["metro", "walk", "taxi"] if _has_innercity_budget(context) else ["taxi", "metro", "walk"]
+    fallback = ["metro", "walk", "taxi"] if _has_transport_cost_pressure(context) else ["taxi", "metro", "walk"]
     result = []
     for mode in required + fallback:
         canonical = "walk" if mode in {"walking"} else mode
@@ -513,6 +553,16 @@ def _preferred_innercity_modes(context: ToolContext) -> list[str]:
 def _has_innercity_budget(context: ToolContext) -> bool:
     for constraint in getattr(context.task, "constraints", []) or []:
         if getattr(constraint, "kind", "") != "innercity_budget":
+            continue
+        if str(getattr(constraint, "operator", "") or "") == "leq":
+            return True
+    return False
+
+
+def _has_transport_cost_pressure(context: ToolContext) -> bool:
+    for constraint in getattr(context.task, "constraints", []) or []:
+        kind = str(getattr(constraint, "kind", "") or "")
+        if kind not in {"innercity_budget", "budget_total"}:
             continue
         if str(getattr(constraint, "operator", "") or "") == "leq":
             return True

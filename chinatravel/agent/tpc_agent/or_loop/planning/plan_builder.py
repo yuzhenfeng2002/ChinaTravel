@@ -173,9 +173,10 @@ def _hotel_activity(record: Mapping[str, Any], task: TaskIR) -> Dict[str, Any]:
 
 def _money(value: Any) -> float:
     try:
-        return float(value or 0.0)
+        parsed = float(value or 0.0)
     except (TypeError, ValueError):
         return 0.0
+    return parsed if math.isfinite(parsed) else 0.0
 
 
 __all__ = ["build_plan_json", "candidate_plan_from_selected", "empty_plan", "normalize_plan", "plan_to_json"]

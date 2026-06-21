@@ -1,5 +1,6 @@
 """High-level LLM director that merges deterministic and LLM intents."""
 
+import os
 from typing import Any, Dict, List, Mapping, Sequence
 
 from ..core.ir import Issue, IssueCategory, LoopState, RepairIntent, ScoreReport
@@ -22,6 +23,8 @@ class LLMDirector:
             "best_candidate_summary": _candidate_summary(state.best_plan),
             "top_candidate_summaries": [_candidate_summary(candidate) for candidate in state.candidate_plans[:4]],
             "deterministic_score_report": score_report.to_dict(),
+            "preference_targets": _preference_targets(),
+            "preference_status": _preference_status(score_report),
             "failure_packet": _failure_packet(state, score_report),
             "candidate_pool_summary": _candidate_pool_summary(state),
         }
@@ -33,7 +36,29 @@ class LLMDirector:
         low_priority = [intent for intent in merged if int(intent.priority or 3) > 1]
         high_priority = [intent for intent in merged if int(intent.priority or 3) <= 1]
         merged = high_priority + _dedupe(llm_intents + low_priority)
-        return _dedupe(merged)[:10]
+        merged = _dedupe(merged)[:10]
+        if _trace_enabled():
+            state.metadata.setdefault("llm_supervision_traces", []).append(
+                {
+                    "round": state.round_index,
+                    "critic": {
+                        "prompt_messages": report.get("prompt_messages"),
+                        "raw_response": report.get("raw_response"),
+                        "parsed_json": report.get("parsed_response"),
+                        "sanitized_intents": report.get("sanitized_intents") or report.get("intents") or [],
+                    },
+                    "director": {
+                        "note": "LLMDirector does not make a separate LLM call; it builds this payload, calls LLMCritic, then merges deterministic and LLM intents.",
+                        "prompt_payload": payload,
+                        "raw_response": report.get("raw_response"),
+                        "parsed_json": report.get("parsed_response"),
+                        "deterministic_intents": [intent.to_dict() for intent in deterministic_intents],
+                        "llm_intents": [intent.to_dict() for intent in llm_intents],
+                        "merged_intents": [intent.to_dict() for intent in merged],
+                    },
+                }
+            )
+        return merged
 
 
 def _dedupe(intents: Sequence[RepairIntent]) -> List[RepairIntent]:
@@ -55,6 +80,8 @@ def _failure_packet(state: LoopState, score_report: ScoreReport) -> Dict[str, An
         "evaluation": score_report.evaluation,
         "failed_hard_logic": _failed_hard_logic(state.task.raw_query, score_report.evaluation),
         "score_dimensions": score_report.dimensions,
+        "preference_targets": _preference_targets(),
+        "preference_status": _preference_status(score_report),
         "failure_vector": score_report.failure_vector.to_dict() if score_report.failure_vector else {},
         "issues": [issue.to_dict() for issue in list(score_report.issues or [])[:8]],
         "timeline": _timeline(plan),
@@ -187,8 +214,59 @@ def _candidate_summary(candidate) -> Dict[str, Any]:
         "source": candidate.source,
         "score_tuple": list(score.score_tuple or []) if score else [],
         "dimensions": dict(score.dimensions or {}) if score else {},
+        "preference_status": _preference_status(score) if score else {},
         "issues": [issue.to_dict() for issue in list(score.issues or [])[:5]] if score else [],
         "timeline": _timeline(candidate.plan_json),
+    }
+
+
+def _preference_targets() -> Dict[str, Any]:
+    return {
+        "dav": {
+            "target_score": 1.0,
+            "target_attractions_per_day": 4.0,
+            "evaluation_weight": 0.05,
+        },
+        "ddr": {
+            "target_score": 1.0,
+            "target_meals_per_day": 3.0,
+            "evaluation_weight": 0.05,
+        },
+        "att": {
+            "target_avg_innercity_transport_minutes": 15.0,
+            "relaxed_minutes_if_needed": 30.0,
+            "target_score": 1.0,
+            "evaluation_weight": 0.05,
+            "note": "Lower average inner-city transport time is better; do not trade away hard constraints.",
+        },
+        "tool_policy": {
+            "registered_tools_only": True,
+            "preserve_hard_constraints": True,
+            "prefer_quality_enrichment_for_DAV_DDR": True,
+            "prefer_local_search_for_ATT_and_route_cleanup": True,
+        },
+    }
+
+
+def _preference_status(score_report: ScoreReport) -> Dict[str, Any]:
+    dimensions = dict(getattr(score_report, "dimensions", None) or {})
+    dav = _float(dimensions.get("dav_capped", getattr(score_report, "dav", 0.0)))
+    ddr = _float(dimensions.get("ddr_capped", getattr(score_report, "ddr", 0.0)))
+    att_minutes = _float(dimensions.get("att", getattr(score_report, "att", 120.0)))
+    att_score = _float(dimensions.get("att_score", _att_score(att_minutes)))
+    return {
+        "dav_score": dav,
+        "ddr_score": ddr,
+        "att_score": att_score,
+        "avg_attractions_per_day": _float(dimensions.get("avg_attractions_per_day", dav * 4.0)),
+        "avg_meals_per_day": _float(dimensions.get("avg_dining_per_day", ddr * 3.0)),
+        "avg_innercity_transport_minutes": att_minutes,
+        "preference_total": _float(dimensions.get("preference_total", dav + ddr + att_score)),
+        "gaps": {
+            "attractions_per_day": _float(dimensions.get("dav_gap", max(0.0, 4.0 - dav * 4.0))),
+            "meals_per_day": _float(dimensions.get("ddr_gap", max(0.0, 3.0 - ddr * 3.0))),
+            "transport_minutes_over_15": _float(dimensions.get("att_gap", max(0.0, att_minutes - 15.0))),
+        },
     }
 
 
@@ -242,6 +320,11 @@ def _float(value: Any) -> float:
         return 0.0
 
 
+def _att_score(avg_transport_minutes: float) -> float:
+    score = (-1.0 / 105.0) * float(avg_transport_minutes or 0.0) + (8.0 / 7.0)
+    return max(0.0, min(1.0, score))
+
+
 def _candidate_pool_summary(state: LoopState) -> dict:
     pool = state.candidate_pool
     return {
@@ -265,6 +348,10 @@ def _names(records) -> List[dict]:
         if name:
             result.append({"name": name})
     return result
+
+
+def _trace_enabled() -> bool:
+    return str(os.environ.get("TPC_V2_TRACE_LLM_SUPERVISION", "")).strip().casefold() in {"1", "true", "yes", "y", "on"}
 
 
 __all__ = ["LLMDirector"]

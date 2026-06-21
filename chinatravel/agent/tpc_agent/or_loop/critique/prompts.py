@@ -45,7 +45,10 @@ def build_critic_messages(payload: Mapping[str, Any]) -> list:
             "content": (
                 "You are a strict travel-plan critic. Do not write an itinerary. "
                 "Do not invent POIs, hotels, restaurants, prices, route IDs, train IDs, "
-                "or flight IDs. Return only JSON."
+                "or flight IDs. Return only JSON. Preserve all hard constraints first. "
+                "After hard constraints pass, guide registered tools toward the preference "
+                "targets: 4 attractions/day for DAV, 3 meals/day for DDR, and about 15 "
+                "minutes average inner-city transport time for ATT when feasible."
             ),
         },
         {
@@ -57,6 +60,8 @@ def build_critic_messages(payload: Mapping[str, Any]) -> list:
                     "best_candidate_summary": payload.get("best_candidate_summary"),
                     "top_candidate_summaries": payload.get("top_candidate_summaries", []),
                     "deterministic_score_report": payload.get("deterministic_score_report"),
+                    "preference_targets": payload.get("preference_targets"),
+                    "preference_status": payload.get("preference_status"),
                     "failure_packet": payload.get("failure_packet"),
                     "candidate_pool_summary": payload.get("candidate_pool_summary"),
                     "allowed_actions": list(ACTION_NAMES),

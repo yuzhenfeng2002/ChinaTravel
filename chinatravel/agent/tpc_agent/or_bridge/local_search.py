@@ -15,6 +15,24 @@ from .scoring import evaluate_one, score_proxy
 from .utils import clean_text, normalize_token
 
 
+LOCAL_MEAL_SLOTS = (
+    ("breakfast", "07:30", "08:15"),
+    ("breakfast", "08:30", "09:15"),
+    ("lunch", "12:00", "13:00"),
+    ("lunch", "13:00", "14:00"),
+    ("dinner", "18:00", "19:00"),
+    ("dinner", "19:00", "20:00"),
+)
+
+LOCAL_ATTRACTION_SLOTS = (
+    ("09:00", "10:00"),
+    ("10:30", "11:30"),
+    ("14:00", "15:00"),
+    ("15:30", "16:30"),
+    ("17:00", "18:00"),
+)
+
+
 @dataclass
 class LocalSearchResult:
     plan: Dict[str, Any]
@@ -79,7 +97,7 @@ class LocalSearchEngine:
             if _expired(deadline):
                 break
             repaired = repairer.repair(plan, task_ir, candidate_pool, max_rounds=2)
-            candidate_plan = dict(repaired.metadata.get("plan_json", plan))
+            candidate_plan = copy.deepcopy(repaired.metadata.get("plan_json", plan))
             score = _safe_score(query, candidate_plan)
             start_scores.append({"label": label, "score": list(score)})
             if best_plan is None or score > best_score:
@@ -88,7 +106,7 @@ class LocalSearchEngine:
                 best_label = label
 
         if best_plan is None:
-            best_plan = dict(starts[0][1])
+            best_plan = copy.deepcopy(starts[0][1])
             best_score = _safe_score(query, best_plan)
             best_label = starts[0][0]
 
@@ -108,7 +126,7 @@ class LocalSearchEngine:
                     break
                 evaluated += 1
                 repaired = repairer.repair(neighbor, task_ir, candidate_pool, max_rounds=2)
-                candidate_plan = dict(repaired.metadata.get("plan_json", neighbor))
+                candidate_plan = copy.deepcopy(repaired.metadata.get("plan_json", neighbor))
                 score = _safe_score(query, candidate_plan)
                 if score > best_score:
                     improvements.append(
@@ -140,7 +158,7 @@ class LocalSearchEngine:
             best_evaluation = evaluate_one(query, best_plan, lang=self.lang)
 
         return LocalSearchResult(
-            plan=best_plan,
+            plan=copy.deepcopy(best_plan),
             score=best_score,
             improvements=improvements,
             evaluated_neighbors=evaluated,
@@ -158,6 +176,8 @@ class LocalSearchEngine:
         pool: CandidatePool,
         query: Mapping[str, Any],
     ) -> Iterable[Tuple[str, Dict[str, Any], Dict[str, Any]]]:
+        yield from self._add_restaurant(plan, task, pool)
+        yield from self._add_attraction(plan, task, pool)
         yield from self._replace_hotel(plan, task, pool)
         yield from self._replace_intercity(plan, task, pool)
         yield from self._replace_restaurant(plan, task, pool)
@@ -166,6 +186,91 @@ class LocalSearchEngine:
         yield from self._drop_soft_attraction(plan, task, query)
         yield from self._transport_mode_change(plan, task)
         yield from self._force_or_branch(plan, task, pool)
+
+    def _add_restaurant(
+        self,
+        plan: Mapping[str, Any],
+        task: TaskIR,
+        pool: CandidatePool,
+    ) -> Iterable[Tuple[str, Dict[str, Any], Dict[str, Any]]]:
+        allowed_cuisines = _constraint_values(task, ConstraintKind.RESTAURANT_CUISINE.value, forbid=False)
+        used = _used_positions(plan)
+        yielded = 0
+        for day_index, day in _days_with_indices(plan):
+            present = {activity.get("type") for activity in day.get("activities", []) or [] if isinstance(activity, Mapping)}
+            if sum(1 for meal in present if meal in {"breakfast", "lunch", "dinner"}) >= 3:
+                continue
+            for meal, start, end in LOCAL_MEAL_SLOTS:
+                if meal in present or not _slot_available(day, start, end):
+                    continue
+                ranked = []
+                adjacent = _slot_adjacent_positions(day, start, end)
+                for candidate in pool.restaurant_options:
+                    name = _candidate_name(candidate)
+                    if not name or normalize_token(name) in used:
+                        continue
+                    if _candidate_forbidden(task, candidate, "restaurant"):
+                        continue
+                    cuisine = normalize_token(_candidate_get(candidate, "cuisine", "type", "restaurant_type"))
+                    if allowed_cuisines and not _matches_any(cuisine, allowed_cuisines):
+                        continue
+                    ranked.append((self._adjacent_distance(name, adjacent, task), _candidate_price(candidate), name, candidate))
+                for _, price, name, candidate in sorted(ranked, key=lambda item: item[:3])[:2]:
+                    neighbor = _copy_plan(plan)
+                    activity = _restaurant_activity(candidate, task, meal)
+                    activity["start_time"] = start
+                    activity["end_time"] = end
+                    neighbor["itinerary"][day_index].setdefault("activities", []).append(activity)
+                    _sort_day(neighbor["itinerary"][day_index])
+                    yield (
+                        "add_restaurant",
+                        neighbor,
+                        {"meal": meal, "name": name, "price": price, "start_time": start},
+                    )
+                    yielded += 1
+                    if yielded >= 24:
+                        return
+
+    def _add_attraction(
+        self,
+        plan: Mapping[str, Any],
+        task: TaskIR,
+        pool: CandidatePool,
+    ) -> Iterable[Tuple[str, Dict[str, Any], Dict[str, Any]]]:
+        allowed_types = _constraint_values(task, ConstraintKind.ATTRACTION_TYPE.value, forbid=False)
+        used = _used_positions(plan)
+        yielded = 0
+        for day_index, day in _days_with_indices(plan):
+            if sum(1 for activity in day.get("activities", []) or [] if isinstance(activity, Mapping) and activity.get("type") == "attraction") >= 4:
+                continue
+            for start, end in LOCAL_ATTRACTION_SLOTS:
+                if not _slot_available(day, start, end):
+                    continue
+                ranked = []
+                adjacent = _slot_adjacent_positions(day, start, end)
+                for candidate in pool.attraction_options:
+                    name = _candidate_name(candidate)
+                    if not name or normalize_token(name) in used:
+                        continue
+                    if _candidate_forbidden(task, candidate, "attraction"):
+                        continue
+                    attraction_type = normalize_token(_candidate_get(candidate, "type", "attraction_type", "category"))
+                    if allowed_types and not _matches_any(attraction_type, allowed_types):
+                        continue
+                    ranked.append((self._adjacent_distance(name, adjacent, task), _candidate_price(candidate), name, candidate))
+                for _, price, name, candidate in sorted(ranked, key=lambda item: item[:3])[:2]:
+                    neighbor = _copy_plan(plan)
+                    activity = _attraction_activity(candidate, task, {"start_time": start, "end_time": end})
+                    neighbor["itinerary"][day_index].setdefault("activities", []).append(activity)
+                    _sort_day(neighbor["itinerary"][day_index])
+                    yield (
+                        "add_attraction",
+                        neighbor,
+                        {"name": name, "price": price, "start_time": start},
+                    )
+                    yielded += 1
+                    if yielded >= 24:
+                        return
 
     def _replace_hotel(
         self,
@@ -176,11 +281,11 @@ class LocalSearchEngine:
         current = _first_activity(plan, {"accommodation"})
         current_price = _activity_price(current)
         current_candidate = _candidate_by_name(pool.hotel_options, current.get("position"))
-        current_distance = _candidate_distance(current_candidate or {})
+        current_distance = _hotel_plan_distance(current_candidate or current, plan, task, self.env_adapter)
         required_room = _required_room_type(task)
         required_features = _constraint_values(task, ConstraintKind.HOTEL_FEATURE.value, forbid=False)
 
-        options = sorted(pool.hotel_options, key=lambda item: (_candidate_distance(item), _candidate_price(item)))
+        options = sorted(pool.hotel_options, key=lambda item: (_hotel_plan_distance(item, plan, task, self.env_adapter), _candidate_price(item)))
         for candidate in options[:12]:
             if _candidate_forbidden(task, candidate, "hotel"):
                 continue
@@ -189,7 +294,7 @@ class LocalSearchEngine:
             if required_features and not _matches_any(_candidate_get(candidate, "feature", "featurehoteltype", "featureHotelType"), required_features):
                 continue
             candidate_price = _candidate_price(candidate)
-            candidate_distance = _candidate_distance(candidate)
+            candidate_distance = _hotel_plan_distance(candidate, plan, task, self.env_adapter)
             if candidate_price >= current_price and candidate_distance >= current_distance:
                 continue
             neighbor = _copy_plan(plan)
@@ -442,7 +547,7 @@ def _normalize_starts(initial_plans: Sequence[Any]) -> List[Tuple[str, Dict[str,
         else:
             label, plan = "start_{}".format(index), item
         if isinstance(plan, Mapping):
-            result.append((str(label), dict(plan)))
+            result.append((str(label), copy.deepcopy(dict(plan))))
     return result
 
 
@@ -450,7 +555,7 @@ def _safe_score(query: Mapping[str, Any], plan: Mapping[str, Any]) -> Tuple[Any,
     try:
         return tuple(score_proxy(query, plan))
     except Exception:
-        return (0, 0, 0, 0.0, 0.0, -10_000_000.0, -10_000_000.0)
+        return (0, 0, 0, -10_000_000.0, 0.0, 0.0, 0.0, -10_000_000.0, -10_000_000.0)
 
 
 def _deadline(deadline: Optional[float], time_budget_sec: Optional[float]) -> Optional[float]:
@@ -480,6 +585,62 @@ def _activities_with_indices(plan: Mapping[str, Any]) -> Iterable[Tuple[int, int
         for activity_index, activity in enumerate(day.get("activities", []) or []):
             if isinstance(activity, dict):
                 yield day_index, activity_index, activity
+
+
+def _days_with_indices(plan: Mapping[str, Any]) -> Iterable[Tuple[int, Dict[str, Any]]]:
+    for day_index, day in enumerate(plan.get("itinerary", []) or []):
+        if isinstance(day, dict):
+            yield day_index, day
+
+
+def _used_positions(plan: Mapping[str, Any]) -> set:
+    result = set()
+    for _, _, activity in _activities_with_indices(plan):
+        position = activity.get("position") or activity.get("end") or activity.get("start")
+        token = normalize_token(position)
+        if token:
+            result.add(token)
+    return result
+
+
+def _slot_available(day: Mapping[str, Any], start: str, end: str) -> bool:
+    start_min = parse_time(start)
+    end_min = parse_time(end)
+    if end_min <= start_min:
+        return False
+    for activity in day.get("activities", []) or []:
+        if not isinstance(activity, Mapping):
+            continue
+        activity_start = parse_time(activity.get("start_time"))
+        activity_end = parse_time(activity.get("end_time"))
+        if activity_end <= activity_start:
+            continue
+        if start_min < activity_end and end_min > activity_start:
+            return False
+    return True
+
+
+def _slot_adjacent_positions(day: Mapping[str, Any], start: str, end: str) -> Tuple[str, str]:
+    start_min = parse_time(start)
+    end_min = parse_time(end)
+    previous: Optional[Mapping[str, Any]] = None
+    next_activity: Optional[Mapping[str, Any]] = None
+    for activity in day.get("activities", []) or []:
+        if not isinstance(activity, Mapping):
+            continue
+        activity_start = parse_time(activity.get("start_time"))
+        activity_end = parse_time(activity.get("end_time"))
+        if activity_end <= start_min and (previous is None or activity_end > parse_time(previous.get("end_time"))):
+            previous = activity
+        if activity_start >= end_min and (next_activity is None or activity_start < parse_time(next_activity.get("start_time"))):
+            next_activity = activity
+    return (_activity_position(previous or {}), _activity_position(next_activity or {}))
+
+
+def _sort_day(day: Dict[str, Any]) -> None:
+    activities = day.get("activities")
+    if isinstance(activities, list):
+        activities.sort(key=lambda item: parse_time(item.get("start_time")) if isinstance(item, Mapping) else 0)
 
 
 def _first_activity(plan: Mapping[str, Any], types: set) -> Dict[str, Any]:
@@ -874,6 +1035,37 @@ def _candidate_price(candidate: Mapping[str, Any]) -> float:
 def _candidate_distance(candidate: Mapping[str, Any]) -> float:
     value = _safe_float(candidate.get("distance_to_poi"), None)
     return value if value is not None else math.inf
+
+
+def _hotel_plan_distance(candidate: Mapping[str, Any], plan: Mapping[str, Any], task: TaskIR, env_adapter: Optional[Any]) -> float:
+    metadata_distance = _candidate_distance(candidate)
+    name = _candidate_name(candidate) or clean_text(candidate.get("position"))
+    if not name:
+        return metadata_distance
+    anchors = []
+    for _, _, activity in _activities_with_indices(plan):
+        if activity.get("type") in {"attraction", "breakfast", "lunch", "dinner"}:
+            position = clean_text(activity.get("position"))
+            if position and normalize_token(position) != normalize_token(name):
+                anchors.append(position)
+        if len(anchors) >= 8:
+            break
+    if not anchors or env_adapter is None:
+        return metadata_distance
+    distances = []
+    for position in anchors:
+        try:
+            distance = env_adapter.poi_distance(task.target_city, name, position, mode="taxi")
+        except Exception:
+            distance = None
+        if distance is not None:
+            distances.append(float(distance))
+    if not distances:
+        return metadata_distance
+    route_distance = sum(distances) / float(len(distances))
+    if math.isfinite(metadata_distance):
+        return min(metadata_distance, route_distance)
+    return route_distance
 
 
 def _direction(candidate: Mapping[str, Any]) -> str:

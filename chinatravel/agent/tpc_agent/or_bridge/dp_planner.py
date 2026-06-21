@@ -10,6 +10,8 @@ the selection before final plan rendering.
 from __future__ import annotations
 
 import math
+import os
+import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -161,6 +163,14 @@ class RouteDpPlanner:
         self.label_limit = max(4, int(label_limit or 32))
         self.candidates_per_slot = max(3, int(candidates_per_slot or 10))
         self._route_cache: Dict[Tuple[str, str, str, str, Tuple[str, ...], int], _Route] = {}
+        self._slot_feasible_cache: Dict[Tuple[int, str, str, str, str, str], bool] = {}
+        self._slot_options_cache: Dict[Tuple[int, str, str, str, str, str], List[Mapping[str, Any]]] = {}
+        self._started_at = time.time()
+        self._deadline = self._started_at + self.time_limit
+        self._route_call_count = 0
+        self._route_call_limit = max(10, _env_int("TPC_V2_DP_ROUTE_CALL_LIMIT", 120))
+        self._combo_limit = max(1, _env_int("TPC_V2_DP_COMBO_LIMIT", 24))
+        self._stopped_reason = ""
 
     def solve(self, task_ir: TaskIR, candidate_pool: Any, template_set: Optional[Sequence[Mapping[str, Any]]] = None, request: Optional[Any] = None, env_adapter: Any = None) -> Optional[PlanDraft]:
         drafts = self.solve_many(task_ir, candidate_pool, template_set=template_set, request=request, env_adapter=env_adapter, max_solutions=1)
@@ -174,19 +184,27 @@ class RouteDpPlanner:
         request: Optional[Any] = None,
         env_adapter: Any = None,
         max_solutions: int = 3,
+        deadline: Optional[float] = None,
     ) -> List[PlanDraft]:
         if env_adapter is None:
             return []
+        self._reset_runtime(deadline)
         request_obj = MilpRequest.from_any(request)
         templates = _template_portfolio(task_ir, template_set, request_obj)
         request_constraints = _request_constraints(request_obj)
         drafts: List[Tuple[float, PlanDraft]] = []
         branches = _or_branches(task_ir)
         for profile_name in _objective_profile_names(max_solutions):
+            if self._timed_out():
+                break
             profile = _objective_profile(profile_name)
             for branch_index, branch_constraints in enumerate(branches):
+                if self._timed_out():
+                    break
                 constraints = _constraints_for_branch(task_ir, branch_constraints) + request_constraints
                 for template in templates:
+                    if self._timed_out():
+                        break
                     data = _CandidateData(task_ir, candidate_pool, template, constraints, request_obj, env_adapter)
                     for objective, draft in self._solve_data(data, profile, profile_name)[: max(1, max_solutions)]:
                         draft.metadata["planner"] = "route_dp"
@@ -194,6 +212,7 @@ class RouteDpPlanner:
                         draft.metadata["or_branch_constraints"] = [constraint.to_dict() if hasattr(constraint, "to_dict") else dict(getattr(constraint, "__dict__", {})) for constraint in branch_constraints]
                         draft.metadata["portfolio_label"] = profile_name
                         draft.metadata["milp_request"] = request_obj.to_dict()
+                        draft.metadata["dp_diagnostics"] = self.diagnostics()
                         drafts.append((objective, draft))
         return _dedupe_drafts(drafts, max_solutions=max(1, int(max_solutions or 1)))
 
@@ -201,11 +220,22 @@ class RouteDpPlanner:
         if not data.outbounds or not data.returns or not data.hotels:
             return []
         results: List[Tuple[float, PlanDraft]] = []
+        combos = 0
         for outbound in data.outbounds[:4]:
+            if self._timed_out():
+                break
             for returned in data.returns[:4]:
+                if self._timed_out():
+                    break
                 if not _intercity_pair_chronology_ok(outbound, returned):
                     continue
                 for hotel in self._rank_hotels(data)[:8]:
+                    if self._timed_out():
+                        break
+                    combos += 1
+                    if combos > self._combo_limit:
+                        self._stopped_reason = "combo_limit"
+                        return sorted(results, key=lambda item: item[0])
                     labels = self._run_labeling(data, outbound, returned, hotel, profile)
                     for label in labels[:4]:
                         objective = self._final_objective(data, label, outbound, returned, hotel, profile)
@@ -220,7 +250,7 @@ class RouteDpPlanner:
         returned: Mapping[str, Any],
         hotel: Mapping[str, Any],
         profile: Mapping[str, float],
-    ) -> List[_Label]:
+        ) -> List[_Label]:
         labels = [
             _Label(
                 day_index=1,
@@ -233,6 +263,8 @@ class RouteDpPlanner:
         ]
         current_day = 1
         for slot in data.slots:
+            if self._timed_out():
+                return []
             day = min(max(1, int(_safe_float(slot.get("day"), 1) or 1)), data.days)
             if day != current_day:
                 labels = self._close_until_day(data, labels, hotel, returned, current_day, day, profile)
@@ -261,8 +293,12 @@ class RouteDpPlanner:
     ) -> List[_Label]:
         result = list(labels)
         for day in range(from_day, min(to_day, data.days + 1)):
+            if self._timed_out():
+                return []
             closed: List[_Label] = []
             for label in result:
+                if self._timed_out():
+                    return []
                 item = label.clone()
                 if day < data.days:
                     route = self._route(data, item.position, _location_name(data, hotel), format_time(item.time_min), self._allowed_modes(data))
@@ -293,6 +329,8 @@ class RouteDpPlanner:
         return result
 
     def _extend_slot(self, data: _CandidateData, label: _Label, slot: Mapping[str, Any], profile: Mapping[str, float]) -> List[_Label]:
+        if self._timed_out():
+            return []
         options = self._slot_options(data, slot)
         result = []
         skip = label.clone()
@@ -306,6 +344,8 @@ class RouteDpPlanner:
         return self._prune_labels(result, data, profile)
 
     def _extend_candidate(self, data: _CandidateData, label: _Label, slot: Mapping[str, Any], candidate: Mapping[str, Any]) -> Optional[_Label]:
+        if self._timed_out():
+            return None
         kind = str(slot.get("kind") or "")
         name = _location_name(data, candidate)
         key = _norm_name(name)
@@ -331,7 +371,7 @@ class RouteDpPlanner:
                 return None
         if end_bound > start_target and end > end_bound + 30:
             return None
-        if not _candidate_slot_feasible(candidate, {**dict(slot), "start": format_time(start), "end": format_time(end)}):
+        if not self._slot_feasible(candidate, {**dict(slot), "start": format_time(start), "end": format_time(end)}):
             return None
         next_label = label.clone()
         record = dict(candidate)
@@ -358,9 +398,19 @@ class RouteDpPlanner:
         return next_label
 
     def _slot_options(self, data: _CandidateData, slot: Mapping[str, Any]) -> List[Mapping[str, Any]]:
+        cache_key = (
+            id(data),
+            str(slot.get("kind") or ""),
+            str(slot.get("id") or ""),
+            str(slot.get("start") or ""),
+            str(slot.get("end") or ""),
+            str(slot.get("target_name") or slot.get("name") or ""),
+        )
+        if cache_key in self._slot_options_cache:
+            return list(self._slot_options_cache[cache_key])
         kind = str(slot.get("kind") or "")
         records = data.attractions if kind == "attraction" else data.restaurants
-        records = [record for record in records if _candidate_slot_feasible(record, slot)]
+        records = [record for record in records if self._slot_feasible(record, slot)]
         target_name = str(slot.get("target_name") or slot.get("name") or "").strip()
         label = "attraction_name" if kind == "attraction" else "restaurant_name"
         ranked = sorted(
@@ -376,7 +426,9 @@ class RouteDpPlanner:
             exact = [record for record in ranked if _matches_name(record, target_name)]
             if exact:
                 ranked = exact + [record for record in ranked if record not in exact]
-        return ranked[: self.candidates_per_slot]
+        result = ranked[: self.candidates_per_slot]
+        self._slot_options_cache[cache_key] = list(result)
+        return result
 
     def _rank_hotels(self, data: _CandidateData) -> List[Mapping[str, Any]]:
         return sorted(
@@ -389,17 +441,26 @@ class RouteDpPlanner:
         )
 
     def _route(self, data: _CandidateData, start: Any, end: Any, start_time: str, modes: Sequence[str]) -> _Route:
+        if self._timed_out():
+            return _Route(feasible=False)
         start_text = str(start or "").strip()
         end_text = str(end or "").strip()
         if not start_text or not end_text or _norm_name(start_text) == _norm_name(end_text):
             return _Route()
-        key = (str(getattr(data.task, "target_city", "")), start_text, end_text, start_time, tuple(modes), data.people)
+        bucketed_start_time = _bucket_time(start_time)
+        key = (str(getattr(data.task, "target_city", "")), start_text, end_text, bucketed_start_time, tuple(modes), data.people)
         if key in self._route_cache:
             return self._route_cache[key]
+        if self._route_call_count >= self._route_call_limit:
+            self._stopped_reason = "route_call_limit"
+            return _Route(feasible=False)
         best: Optional[_Route] = None
         for mode in modes:
+            if self._timed_out():
+                return _Route(feasible=False)
             try:
-                raw = data.env_adapter.goto(data.task.target_city, start_text, end_text, start_time, mode)
+                self._route_call_count += 1
+                raw = data.env_adapter.goto(data.task.target_city, start_text, end_text, bucketed_start_time, mode)
             except Exception:
                 raw = []
             route = canonicalize_transport_route(raw, data.people)
@@ -419,6 +480,51 @@ class RouteDpPlanner:
             best = _Route(feasible=False)
         self._route_cache[key] = best
         return best
+
+    def _slot_feasible(self, candidate: Mapping[str, Any], slot: Mapping[str, Any]) -> bool:
+        key = (
+            id(candidate),
+            str(slot.get("kind") or ""),
+            str(slot.get("start") or ""),
+            str(slot.get("end") or ""),
+            str(slot.get("meal") or ""),
+            str(slot.get("target_name") or slot.get("name") or ""),
+        )
+        if key not in self._slot_feasible_cache:
+            self._slot_feasible_cache[key] = bool(_candidate_slot_feasible(candidate, slot))
+        return self._slot_feasible_cache[key]
+
+    def _reset_runtime(self, deadline: Optional[float]) -> None:
+        self._started_at = time.time()
+        self._deadline = self._started_at + self.time_limit
+        if deadline is not None:
+            try:
+                self._deadline = min(self._deadline, float(deadline))
+            except (TypeError, ValueError):
+                pass
+        self._route_call_count = 0
+        self._stopped_reason = ""
+        self._slot_feasible_cache.clear()
+        self._slot_options_cache.clear()
+
+    def _timed_out(self) -> bool:
+        if time.time() >= self._deadline:
+            if not self._stopped_reason:
+                self._stopped_reason = "time_limit"
+            return True
+        return False
+
+    def diagnostics(self) -> Dict[str, Any]:
+        return {
+            "time_limit": self.time_limit,
+            "time_left": max(0.0, self._deadline - time.time()),
+            "route_call_count": self._route_call_count,
+            "route_call_limit": self._route_call_limit,
+            "route_cache_size": len(self._route_cache),
+            "slot_feasible_cache_size": len(self._slot_feasible_cache),
+            "slot_options_cache_size": len(self._slot_options_cache),
+            "stopped_reason": self._stopped_reason,
+        }
 
     def _allowed_modes(self, data: _CandidateData) -> List[str]:
         allowed = {"taxi", "metro", "walk"}
@@ -696,6 +802,22 @@ def _unrealistic_walk(route: Sequence[Mapping[str, Any]], requested_mode: str) -
         for segment in route
         if isinstance(segment, Mapping)
     )
+
+
+def _bucket_time(value: Any, minutes: int = 30) -> str:
+    step = max(1, int(minutes or 30))
+    minute = parse_time(value)
+    return format_time((minute // step) * step)
+
+
+def _env_int(name: str, default: int) -> int:
+    value = os.environ.get(name)
+    if value is None:
+        return int(default)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return int(default)
 
 
 def _dominates(left: _Label, right: _Label) -> bool:

@@ -9,7 +9,7 @@ from ..core.ir import CandidatePlan, RepairIntent, ToolName, ToolResult
 from ..planning.plan_builder import normalize_plan
 from .activity_utils import make_activity
 from .base import BaseTool, ToolContext
-from .replace_entity import _goto, _minutes, _norm_name, _repair_day_transports, _required_names, _sort_day
+from .replace_entity import _canonicalize_innercity_segments, _goto, _minutes, _norm_name, _raw_goto, _repair_day_transports, _required_names, _route_has_unrealistic_walk, _sort_day
 
 
 class FinalRepairTool(BaseTool):
@@ -113,6 +113,15 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
     pruned = _prune_unreachable_optional_attractions(plan, context)
     cleanup["removed"].extend(pruned["removed"])
     cleanup["normalized_accommodations"].extend(_normalize_late_accommodations(plan))
+    early_shifted = _shift_late_arrivals_after_transport(plan, context)
+    if early_shifted:
+        cleanup["normalized_chronology"].extend(early_shifted)
+        for day in plan.get("itinerary", []) or []:
+            _sort_day(day)
+            _repair_day_transports(context, day)
+        cleanup["normalized_transports"] += _repair_cross_day_start_transports(plan, context)
+        cleanup["normalized_transports"] += _repair_space_chain_transports(plan, context)
+        cleanup["normalized_transports"] += _normalize_innercity_transport_costs(plan, context)
     cleanup["removed"].extend(_prune_accommodation_arrival_conflicts(plan, context)["removed"])
     cleanup["removed"].extend(_prune_backward_optional_attractions(plan, context)["removed"])
     budget_pruned = _prune_optional_for_innercity_budget(plan, context)
@@ -131,6 +140,15 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
             for day in plan.get("itinerary", []) or []:
                 _sort_day(day)
                 _repair_day_transports(context, day)
+            cleanup["normalized_transports"] += _normalize_innercity_transport_costs(plan, context)
+        late_arrivals = _shift_late_arrivals_after_transport(plan, context)
+        if late_arrivals:
+            cleanup["normalized_chronology"].extend(late_arrivals)
+            for day in plan.get("itinerary", []) or []:
+                _sort_day(day)
+                _repair_day_transports(context, day)
+            cleanup["normalized_transports"] += _repair_cross_day_start_transports(plan, context)
+            cleanup["normalized_transports"] += _repair_space_chain_transports(plan, context)
             cleanup["normalized_transports"] += _normalize_innercity_transport_costs(plan, context)
         post_route_pruned = _prune_accommodation_arrival_conflicts(plan, context)
         if post_route_pruned["removed"]:
@@ -173,7 +191,65 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
         if budget_pruned["removed"]:
             cleanup["removed"].extend(budget_pruned["removed"])
             cleanup["normalized_transports"] += budget_pruned["normalized_transports"]
+    hotel_budget_fixed = _replace_hotel_for_innercity_budget(plan, context)
+    if hotel_budget_fixed:
+        cleanup["normalized_accommodations"].extend(hotel_budget_fixed)
+    _repair_route_timing_closure(plan, context, cleanup)
     return cleanup
+
+
+def _repair_route_timing_closure(plan: dict, context: ToolContext, cleanup: dict, passes: int = 3) -> None:
+    for _ in range(max(1, passes)):
+        changed = 0
+        for day in plan.get("itinerary", []) or []:
+            _sort_day(day)
+            _repair_day_transports(context, day)
+        changed += _repair_cross_day_start_transports(plan, context)
+        changed += _repair_space_chain_transports(plan, context)
+        changed += _normalize_innercity_transport_costs(plan, context)
+
+        shifted_accommodations = _shift_accommodations_after_arrival(plan)
+        if shifted_accommodations:
+            cleanup["normalized_accommodations"].extend(shifted_accommodations)
+            changed += len(shifted_accommodations)
+
+        shifted = _shift_late_arrivals_after_transport(plan, context)
+        if shifted:
+            cleanup["normalized_chronology"].extend(shifted)
+            changed += len(shifted)
+            for day in plan.get("itinerary", []) or []:
+                _sort_day(day)
+                _repair_day_transports(context, day)
+            changed += _repair_cross_day_start_transports(plan, context)
+            changed += _repair_space_chain_transports(plan, context)
+            changed += _normalize_innercity_transport_costs(plan, context)
+
+        return_route_fixed = _repair_return_transport_arrival_conflicts(plan, context)
+        if return_route_fixed:
+            cleanup["normalized_chronology"].extend(return_route_fixed)
+            changed += len(return_route_fixed)
+            for day in plan.get("itinerary", []) or []:
+                _sort_day(day)
+                _repair_day_transports(context, day)
+            changed += _repair_cross_day_start_transports(plan, context)
+            changed += _repair_space_chain_transports(plan, context)
+            changed += _normalize_innercity_transport_costs(plan, context)
+
+        for pruner in (_prune_return_departure_conflicts, _prune_missing_transport_optionals, _prune_chronology_blockers):
+            pruned = pruner(plan, context)
+            if pruned.get("removed"):
+                cleanup["removed"].extend(pruned["removed"])
+                changed += len(pruned["removed"])
+                for day in plan.get("itinerary", []) or []:
+                    _sort_day(day)
+                    _repair_day_transports(context, day)
+                changed += _repair_cross_day_start_transports(plan, context)
+                changed += _repair_space_chain_transports(plan, context)
+                changed += _normalize_innercity_transport_costs(plan, context)
+
+        cleanup["normalized_transports"] += changed
+        if not changed:
+            break
 
 
 def _canonicalize_activity_names(plan: dict, context: ToolContext) -> List[dict]:
@@ -622,12 +698,36 @@ def _plan_innercity_modes(plan: Mapping[str, Any]) -> set[str]:
         for activity in day.get("activities", []) or []:
             if not isinstance(activity, Mapping):
                 continue
-            for transport in activity.get("transports", []) or []:
-                if isinstance(transport, Mapping):
-                    mode = _canonical_innercity_mode(transport.get("mode") or transport.get("type") or transport.get("position"))
-                    if mode:
-                        modes.add(mode)
+            mode = _activity_innercity_mode(activity.get("transports", []))
+            if mode:
+                modes.add(mode)
     return modes
+
+
+def _activity_innercity_mode(transports: Any) -> str:
+    modes = [
+        _canonical_innercity_mode(transport.get("mode") or transport.get("type") or transport.get("position"))
+        for transport in transports or []
+        if isinstance(transport, Mapping)
+    ]
+    if not modes:
+        return ""
+    if "taxi" in modes:
+        return "taxi"
+    if "metro" in modes:
+        return "metro"
+    if "bus" in modes:
+        return "bus"
+    if "walk" in modes:
+        distance = sum(
+            _float_value(transport.get("distance"), 0.0)
+            for transport in transports or []
+            if isinstance(transport, Mapping) and _canonical_innercity_mode(transport.get("mode") or transport.get("type") or transport.get("position")) == "walk"
+        )
+        if distance <= 2.0:
+            return ""
+        return "walk"
+    return modes[0]
 
 
 def _canonical_innercity_mode(value: Any) -> str:
@@ -695,7 +795,7 @@ def _dedupe_restaurants(plan: dict) -> dict:
 
 
 def _dedupe_attractions(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     seen: set[str] = set()
     removed: List[dict] = []
     for day in plan.get("itinerary", []) or []:
@@ -831,7 +931,7 @@ def _ensure_required_property_entities(plan: dict, context: ToolContext) -> List
 
 
 def _reschedule_required_attractions(plan: dict, context: ToolContext) -> List[dict]:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     changes: List[dict] = []
     for day in list(plan.get("itinerary", []) or []):
         for activity in list(day.get("activities", []) or []):
@@ -920,7 +1020,7 @@ def _ensure_required_visit_order(plan: dict, context: ToolContext) -> List[dict]
         if not before or not after:
             continue
         for name in (before, after):
-            change = _ensure_named_entity(plan, context, "attraction", name)
+            change = _ensure_named_entity(plan, context, _domain_for_order_name(context, name), name)
             if change:
                 change["constraint_kind"] = "visit_order"
                 changes.append(change)
@@ -965,6 +1065,20 @@ def _ensure_named_entity(plan: dict, context: ToolContext, domain: str, name: st
     if not record:
         return {"domain": domain, "name": name, "missing_candidate": True}
     return _insert_record_entity(plan, context, domain, record, requested_name=name)
+
+
+def _domain_for_order_name(context: ToolContext, name: str) -> str:
+    for domain in ("restaurant", "attraction", "hotel"):
+        if _find_exact_named_record(context, domain, name):
+            return domain
+    for domain, finder in (
+        ("restaurant", _find_restaurant_record),
+        ("attraction", _find_attraction_record),
+        ("hotel", _find_hotel_record),
+    ):
+        if finder(context, name):
+            return domain
+    return "attraction"
 
 
 def _remove_named_entities(plan: dict, domain: str, name: str) -> List[dict]:
@@ -1130,6 +1244,19 @@ def _find_hotel_record(context: ToolContext, name: str) -> Optional[Mapping[str,
     return _find_named_record(context, "hotel", name)
 
 
+def _find_exact_named_record(context: ToolContext, domain: str, name: str) -> Optional[Mapping[str, Any]]:
+    activity_type = {"restaurant": "lunch", "hotel": "accommodation", "attraction": "attraction"}.get(domain, domain)
+    records = list(context.pool.records_for_domain(domain))
+    records.extend(_environment_records_for_activity_type(context, activity_type, {}))
+    needle = _norm_name(name)
+    if not needle:
+        return None
+    for record in records:
+        if _norm_name(_candidate_name(record)) == needle:
+            return record
+    return None
+
+
 def _find_hotel_room_type_record(context: ToolContext, wanted: set[str]) -> Optional[Mapping[str, Any]]:
     records = list(context.pool.records_for_domain("hotel"))
     records.extend(_environment_records_for_activity_type(context, "accommodation", {}))
@@ -1239,6 +1366,8 @@ def _canonical_property_value(value: Any) -> str:
         "korean": "korean cuisine",
         "sichuan": "sichuan cuisine",
         "western": "western cuisine",
+        "cultural attractions": "cultural landscape",
+        "coffee shop": "cafe",
         "parking lot": "parking lot",
         "free parking": "free parking",
         "swimming pool": "swimming pool",
@@ -1275,6 +1404,46 @@ def _all_constraints(task: Any, include_or_groups: bool = True) -> List[Any]:
         for group in getattr(task, "or_groups", []) or []:
             constraints.extend(list(getattr(group, "constraints", []) or []))
     return constraints
+
+
+def _required_activity_names(plan: Mapping[str, Any], context: ToolContext) -> set[str]:
+    required = set(_required_names(context.task))
+    cache: Dict[str, List[Mapping[str, Any]]] = {}
+    domain_types = {
+        "attraction": {"attraction"},
+        "restaurant": {"breakfast", "lunch", "dinner"},
+        "hotel": {"accommodation"},
+    }
+    property_keys = {
+        "attraction": ("type", "attraction_type", "category"),
+        "restaurant": ("cuisine", "type", "restaurant_type"),
+        "hotel": ("feature", "featurehoteltype", "featureHotelType"),
+    }
+    for constraint in _all_constraints(context.task, include_or_groups=False):
+        if "forbid" in str(getattr(constraint, "operator", "") or ""):
+            continue
+        kind = str(getattr(constraint, "kind", "") or "")
+        domain = {"restaurant_cuisine": "restaurant", "attraction_type": "attraction", "hotel_feature": "hotel"}.get(kind)
+        if not domain:
+            continue
+        values = [str(value).strip() for value in _as_list(getattr(constraint, "value", None)) if str(value).strip()]
+        for value in values:
+            found = False
+            for day in plan.get("itinerary", []) or []:
+                for activity in day.get("activities", []) or []:
+                    if not isinstance(activity, Mapping) or activity.get("type") not in domain_types[domain]:
+                        continue
+                    record = _record_for_activity(context, activity, cache)
+                    if not record or not _record_property_matches(record, value, property_keys[domain]):
+                        continue
+                    name = _norm_name(activity.get("position") or activity.get("name"))
+                    if name:
+                        required.add(name)
+                    found = True
+                    break
+                if found:
+                    break
+    return required
 
 
 def _global_activity_index(plan: Mapping[str, Any], name: str) -> int:
@@ -1432,7 +1601,7 @@ def _prune_optional_for_innercity_budget(plan: dict, context: ToolContext) -> di
         return {"removed": [], "normalized_transports": 0}
     removed: List[dict] = []
     normalized_transports = 0
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     while _innercity_transport_cost(plan) > limit + 1e-6:
         candidate = _largest_optional_transport_activity(plan, required)
         if candidate is None:
@@ -1454,6 +1623,99 @@ def _prune_optional_for_innercity_budget(plan: dict, context: ToolContext) -> di
         normalized_transports += _repair_cross_day_start_transports(plan, context)
         normalized_transports += _normalize_innercity_transport_costs(plan, context)
     return {"removed": removed, "normalized_transports": normalized_transports}
+
+
+def _replace_hotel_for_innercity_budget(plan: dict, context: ToolContext) -> List[dict]:
+    limit = _innercity_budget_limit(context)
+    if limit is None or _innercity_transport_cost(plan) <= limit + 1e-6:
+        return []
+    if _required_hotel_names(context.task):
+        return []
+    accommodations = [
+        activity
+        for day in plan.get("itinerary", []) or []
+        for activity in day.get("activities", []) or []
+        if isinstance(activity, Mapping) and activity.get("type") == "accommodation"
+    ]
+    if not accommodations:
+        return []
+    records = _hotel_budget_candidates(context)
+    if not records:
+        return []
+    best: Optional[tuple[tuple[float, float, float], dict, Mapping[str, Any]]] = None
+    current_names = {_norm_name(activity.get("position")) for activity in accommodations}
+    for record in records[:80]:
+        name = _candidate_name(record)
+        if not name or _norm_name(name) in current_names:
+            continue
+        trial = copy.deepcopy(plan)
+        _replace_hotels_with_record(trial, context, record)
+        for day in trial.get("itinerary", []) or []:
+            _sort_day(day)
+            _repair_day_transports(context, day)
+        _repair_cross_day_start_transports(trial, context)
+        _repair_space_chain_transports(trial, context)
+        _normalize_innercity_transport_costs(trial, context)
+        route_cost = _innercity_transport_cost(trial)
+        if route_cost > limit + 1e-6:
+            continue
+        score = (route_cost, _total_plan_cost(trial), _hotel_record_price(record))
+        if best is None or score < best[0]:
+            best = (score, trial, record)
+    if best is None:
+        return []
+    _, selected, record = best
+    old = [activity.get("position") for activity in accommodations]
+    plan.clear()
+    plan.update(selected)
+    return [
+        {
+            "old": old,
+            "new": _candidate_name(record),
+            "reason": "innercity_budget_hotel_replacement",
+            "innercity_cost": _innercity_transport_cost(plan),
+            "limit": limit,
+        }
+    ]
+
+
+def _hotel_budget_candidates(context: ToolContext) -> List[Mapping[str, Any]]:
+    records = list(context.pool.records_for_domain("hotel"))
+    records.extend(_environment_records_for_activity_type(context, "accommodation", {}))
+    deduped: List[Mapping[str, Any]] = []
+    seen: set[str] = set()
+    for record in records:
+        name = _candidate_name(record)
+        key = _norm_name(name)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        deduped.append(record)
+    return sorted(deduped, key=lambda record: (_hotel_record_price(record), _candidate_name(record)))
+
+
+def _hotel_record_price(record: Mapping[str, Any]) -> float:
+    for key in ("cost", "price", "rate", "lowestprice", "hotelPrice"):
+        value = _record_value(record, (key,))
+        price = _float_value(value, math.inf)
+        if math.isfinite(price):
+            return price
+    return 0.0
+
+
+def _required_hotel_names(task: Any) -> set[str]:
+    required: set[str] = set()
+    for constraint in _all_constraints(task, include_or_groups=True):
+        if str(getattr(constraint, "kind", "") or "") != "hotel_name":
+            continue
+        operator = str(getattr(constraint, "operator", "") or "")
+        if "forbid" in operator:
+            continue
+        for value in _as_list(getattr(constraint, "value", None)):
+            name = str(value or "").strip()
+            if name:
+                required.add(_norm_name(name))
+    return required
 
 
 def _largest_optional_transport_activity(plan: Mapping[str, Any], required: set[str]) -> Optional[tuple[dict, int, Mapping[str, Any], float]]:
@@ -1764,7 +2026,7 @@ def _reschedule_closed_local_activities(plan: dict, context: ToolContext) -> Lis
 
 
 def _prune_closed_optional_activities(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed: List[dict] = []
     cache: Dict[str, List[Mapping[str, Any]]] = {}
     for day in plan.get("itinerary", []) or []:
@@ -1876,7 +2138,7 @@ def _best_open_slot(activity: Mapping[str, Any], open_time: str, close_time: str
 
 
 def _prune_chronology_blockers(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed = []
     for day in plan.get("itinerary", []) or []:
         activities = list(day.get("activities", []) or [])
@@ -1916,7 +2178,7 @@ def _prune_chronology_blockers(plan: dict, context: ToolContext) -> dict:
 
 
 def _shift_required_late_arrivals(plan: dict, context: ToolContext) -> List[dict]:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     time_window_targets = _time_window_target_names(context.task)
     changes: List[dict] = []
     for day in plan.get("itinerary", []) or []:
@@ -1925,6 +2187,8 @@ def _shift_required_late_arrivals(plan: dict, context: ToolContext) -> List[dict
                 continue
             activity_key = _norm_name(activity.get("position"))
             if activity_key not in required:
+                continue
+            if activity_key in time_window_targets:
                 continue
             start = _minutes(activity.get("start_time"))
             end = _minutes(activity.get("end_time"))
@@ -1942,8 +2206,38 @@ def _shift_required_late_arrivals(plan: dict, context: ToolContext) -> List[dict
     return changes
 
 
+def _shift_late_arrivals_after_transport(plan: dict, context: ToolContext) -> List[dict]:
+    time_window_targets = _time_window_target_names(context.task)
+    changes: List[dict] = []
+    for day in plan.get("itinerary", []) or []:
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, dict) or _is_intercity(activity):
+                continue
+            if _norm_name(activity.get("position")) in time_window_targets:
+                continue
+            start = _minutes(activity.get("start_time"))
+            end = _minutes(activity.get("end_time"))
+            incoming_end = _incoming_transport_end(activity)
+            if incoming_end < 0 or incoming_end <= start:
+                continue
+            duration = max(30, end - start)
+            old = {"start_time": activity.get("start_time"), "end_time": activity.get("end_time")}
+            activity["start_time"] = _format_minutes(min(incoming_end, 23 * 60 + 30))
+            activity["end_time"] = _format_minutes(min(23 * 60 + 59, _minutes(activity["start_time"]) + duration))
+            changes.append(
+                {
+                    "day": day.get("day"),
+                    "position": activity.get("position"),
+                    "old": old,
+                    "new": {"start_time": activity.get("start_time"), "end_time": activity.get("end_time")},
+                    "reason": "late_transport_arrival",
+                }
+            )
+    return changes
+
+
 def _prune_return_departure_conflicts(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed = []
     for day in plan.get("itinerary", []) or []:
         returned = _first_intercity(day, "return")
@@ -1973,7 +2267,7 @@ def _prune_return_departure_conflicts(plan: dict, context: ToolContext) -> dict:
 
 def _repair_return_transport_arrival_conflicts(plan: dict, context: ToolContext) -> List[dict]:
     changes: List[dict] = []
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     for day in plan.get("itinerary", []) or []:
         activities = list(day.get("activities", []) or [])
         for index, activity in enumerate(list(activities)):
@@ -2042,7 +2336,7 @@ def _intercity_id(activity: Mapping[str, Any]) -> str:
 
 
 def _prune_missing_transport_optionals(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed = []
     for day in plan.get("itinerary", []) or []:
         activities = list(day.get("activities", []) or [])
@@ -2096,13 +2390,84 @@ def _repair_cross_day_start_transports(plan: Mapping[str, Any], context: ToolCon
         current_location = _transport_origin(first)
         if previous_location and current_location and not _same_place(previous_location, current_location):
             transports = first.get("transports") or []
-            valid = bool(transports) and transports[0].get("start") == previous_location and transports[-1].get("end") == current_location
+            valid = (
+                bool(transports)
+                and transports[0].get("start") == previous_location
+                and transports[-1].get("end") == current_location
+                and not _route_has_unrealistic_walk(transports, requested_mode="")
+                and _route_matches_current_goto(context, transports)
+            )
             if not valid:
                 departure = _format_minutes(max(0, _minutes(first.get("start_time")) - 90))
                 first["transports"] = _goto(context, previous_location, current_location, departure)
                 changed += 1
         previous_location = _transport_destination(activities[-1]) or previous_location
     return changed
+
+
+def _repair_space_chain_transports(plan: Mapping[str, Any], context: ToolContext) -> int:
+    changed = 0
+    previous_location = ""
+    previous_end_time = ""
+    for day in plan.get("itinerary", []) or []:
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, dict):
+                continue
+            current_location = _transport_origin(activity)
+            if previous_location and current_location and not _same_place(previous_location, current_location):
+                transports = activity.get("transports") or []
+                valid = (
+                    bool(transports)
+                    and transports[0].get("start") == previous_location
+                    and transports[-1].get("end") == current_location
+                    and not _route_has_unrealistic_walk(transports, requested_mode="")
+                    and _route_matches_current_goto(context, transports)
+                )
+                if not valid:
+                    activity["transports"] = _goto(context, previous_location, current_location, previous_end_time or activity.get("start_time"))
+                    changed += 1
+            previous_location = _transport_destination(activity) or current_location or previous_location
+            previous_end_time = str(activity.get("end_time") or previous_end_time or "")
+    return changed
+
+
+def _route_matches_current_goto(context: ToolContext, transports: Any) -> bool:
+    if not isinstance(transports, list) or not transports:
+        return False
+    first = transports[0] if isinstance(transports[0], Mapping) else {}
+    last = transports[-1] if isinstance(transports[-1], Mapping) else {}
+    start = str(first.get("start") or "").strip()
+    end = str(last.get("end") or "").strip()
+    start_time = str(first.get("start_time") or "00:00")
+    if not start or not end:
+        return False
+    mode = ""
+    if len(transports) == 3:
+        mode = "metro"
+    elif len(transports) == 1:
+        mode = str(first.get("mode") or first.get("type") or "").strip().casefold()
+        if mode not in {"walk", "taxi"}:
+            return False
+    else:
+        return False
+    try:
+        expected = _raw_goto(context, start, end, start_time, mode)
+    except Exception:
+        return False
+    expected = _canonicalize_innercity_segments(context, expected, mode)
+    if len(expected) != len(transports):
+        return False
+    for actual, wanted in zip(transports, expected):
+        if not isinstance(actual, Mapping) or not isinstance(wanted, Mapping):
+            return False
+        for key in ("start", "end", "start_time", "end_time", "mode"):
+            if str(actual.get(key) or "") != str(wanted.get(key) or ""):
+                return False
+        if abs(_float_value(actual.get("price"), 0.0) - _float_value(wanted.get("price"), _float_value(wanted.get("cost"), 0.0))) > 0.1:
+            return False
+        if abs(_float_value(actual.get("distance"), 0.0) - _float_value(wanted.get("distance"), 0.0)) > 0.1:
+            return False
+    return True
 
 
 def _transport_destination(activity: Mapping[str, Any]) -> str:
@@ -2351,12 +2716,22 @@ def _duration_minutes(value: Mapping[str, Any]) -> int:
 
 def _find_activity_day(plan: Mapping[str, Any], target: str) -> Optional[tuple]:
     needle = _norm_name(target)
+    if not needle:
+        return None
     for day in plan.get("itinerary", []) or []:
         for activity in day.get("activities", []) or []:
             if not isinstance(activity, dict):
                 continue
             if _norm_name(activity.get("position") or activity.get("name")) == needle:
                 return day, activity
+    if len(needle) >= 6:
+        for day in plan.get("itinerary", []) or []:
+            for activity in day.get("activities", []) or []:
+                if not isinstance(activity, dict):
+                    continue
+                name = _norm_name(activity.get("position") or activity.get("name"))
+                if name and (needle in name or name in needle):
+                    return day, activity
     return None
 
 
@@ -2487,23 +2862,89 @@ def _best_intercity_record(
 ) -> Optional[Mapping[str, Any]]:
     records = []
     allowed_modes = allowed_modes or {"train", "airplane"}
-    for record in context.pool.intercity or []:
+    intercity_records = list(context.pool.intercity or [])
+    intercity_records.extend(_fetch_intercity_records(context, direction, allowed_modes, earliest_begin))
+    seen: set[tuple[str, str, str]] = set()
+    for record in intercity_records:
         if str(record.get("direction") or "").casefold() != direction:
             continue
         mode = _canonical_intercity_mode(record.get("mode") or record.get("type") or "")
         if mode and mode not in allowed_modes:
             continue
-        begin = _minutes(record.get("begin_time") or record.get("start_time") or _record_raw(record, "BeginTime"))
-        end = _minutes(record.get("end_time") or _record_raw(record, "EndTime"))
+        cost = _intercity_record_cost(record)
+        if not math.isfinite(cost):
+            continue
+        begin = _minutes(record.get("begin_time") or record.get("start_time") or record.get("BeginTime") or _record_raw(record, "BeginTime"))
+        end = _minutes(record.get("end_time") or record.get("EndTime") or _record_raw(record, "EndTime"))
         if latest_end is not None and end > latest_end:
             continue
         if earliest_begin is not None and begin < earliest_begin:
             continue
+        record_id = str(record.get("id") or record.get("TrainID") or record.get("FlightID") or "")
+        key = (direction, mode, record_id or "{}-{}".format(begin, end))
+        if key in seen:
+            continue
+        seen.add(key)
         effective_end = end if end >= begin else end + 24 * 60
-        records.append((float(record.get("cost") or 0.0), begin, effective_end, record))
+        records.append((cost, begin, effective_end, record))
     if not records:
         return None
     return sorted(records, key=lambda item: (item[0], item[1]))[0][3]
+
+
+def _fetch_intercity_records(
+    context: ToolContext,
+    direction: str,
+    allowed_modes: set[str],
+    earliest_begin: Optional[int],
+) -> List[Mapping[str, Any]]:
+    adapter = getattr(context, "env_adapter", None)
+    if adapter is None:
+        return []
+    if direction == "return":
+        start_city = getattr(context.task, "target_city", "")
+        end_city = getattr(context.task, "start_city", "")
+    else:
+        start_city = getattr(context.task, "start_city", "")
+        end_city = getattr(context.task, "target_city", "")
+    if not start_city or not end_city:
+        return []
+    earliest = _format_minutes(max(0, min(23 * 60 + 59, int(earliest_begin)))) if earliest_begin is not None else "00:00"
+    records: List[Mapping[str, Any]] = []
+    for mode in sorted(allowed_modes or {"train", "airplane"}):
+        try:
+            raw = adapter.intercity(start_city, end_city, mode, earliest_leave_time=earliest)
+        except Exception:
+            raw = []
+        for item in _records_from_table(raw):
+            item = dict(item)
+            item.setdefault("direction", direction)
+            item.setdefault("mode", mode)
+            records.append(item)
+    return records
+
+
+def _records_from_table(value: Any) -> List[dict]:
+    if value is None:
+        return []
+    if hasattr(value, "to_dict"):
+        try:
+            return [dict(item) for item in value.to_dict("records")]
+        except TypeError:
+            return []
+    if isinstance(value, list):
+        return [dict(item) for item in value if isinstance(item, Mapping)]
+    if isinstance(value, Mapping):
+        return [dict(value)]
+    return []
+
+
+def _intercity_record_cost(record: Mapping[str, Any]) -> float:
+    for value in (record.get("cost"), record.get("price"), record.get("Cost"), record.get("Price"), _record_raw(record, "Cost")):
+        cost = _float_value(value, math.inf)
+        if math.isfinite(cost):
+            return cost
+    return math.inf
 
 
 def _intercity_activity(record: Mapping[str, Any], context: ToolContext, direction: str) -> dict:
@@ -2549,7 +2990,7 @@ def _normalize_innercity_transport_costs(plan: dict, context: ToolContext) -> in
 
 
 def _prune_unreachable_optional_attractions(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed = []
     for day in plan.get("itinerary", []) or []:
         activities = day.get("activities", []) or []
@@ -2601,6 +3042,45 @@ def _normalize_late_accommodations(plan: dict) -> list:
     return normalized
 
 
+def _shift_accommodations_after_arrival(plan: dict) -> list:
+    shifted = []
+    for day in plan.get("itinerary", []) or []:
+        activities = day.get("activities", []) or []
+        previous_end = -1
+        for activity in activities:
+            if not isinstance(activity, dict):
+                continue
+            start = _minutes(activity.get("start_time"))
+            end = _minutes(activity.get("end_time"))
+            if activity.get("type") == "accommodation":
+                incoming_end = _incoming_transport_end(activity)
+                required_start = max(start, previous_end, incoming_end)
+                if required_start > start:
+                    duration = max(30, end - start if end > start else 150)
+                    old = {
+                        "day": day.get("day"),
+                        "position": activity.get("position"),
+                        "start_time": activity.get("start_time"),
+                        "end_time": activity.get("end_time"),
+                        "incoming_end": _format_minutes(incoming_end) if incoming_end >= 0 else None,
+                        "previous_end": _format_minutes(previous_end) if previous_end >= 0 else None,
+                    }
+                    activity["start_time"] = _format_minutes(required_start)
+                    activity["end_time"] = _format_minutes(required_start + duration)
+                    shifted.append(
+                        {
+                            **old,
+                            "new_start_time": activity["start_time"],
+                            "new_end_time": activity["end_time"],
+                            "reason": "accommodation_after_arrival",
+                        }
+                    )
+                    start = required_start
+                    end = required_start + duration
+            previous_end = max(previous_end, end)
+    return shifted
+
+
 def _incoming_transport_end(activity: dict) -> int:
     transports = activity.get("transports") or []
     if not transports:
@@ -2612,7 +3092,7 @@ def _incoming_transport_end(activity: dict) -> int:
 
 
 def _prune_accommodation_arrival_conflicts(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed = []
     for day in plan.get("itinerary", []) or []:
         activities = list(day.get("activities", []) or [])
@@ -2668,9 +3148,10 @@ def _drop_before_accommodation_index(activities: list, accommodation_index: int,
 
 def _float_value(value, default):
     try:
-        return float(value)
+        parsed = float(value)
     except (TypeError, ValueError):
         return default
+    return parsed if math.isfinite(parsed) else default
 
 
 def _int_value(value, default):
@@ -2685,7 +3166,7 @@ def _format_minutes(value: int) -> str:
 
 
 def _prune_backward_optional_attractions(plan: dict, context: ToolContext) -> dict:
-    required = _required_names(context.task)
+    required = _required_activity_names(plan, context)
     removed = []
     for day in plan.get("itinerary", []) or []:
         activities = day.get("activities", []) or []

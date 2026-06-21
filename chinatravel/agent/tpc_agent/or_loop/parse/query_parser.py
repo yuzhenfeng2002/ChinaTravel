@@ -393,6 +393,13 @@ def _split_embedded_entity_names(constraint: ConstraintIR, changes: List[Dict[st
     raw_values = [str(value).strip() for value in _as_list(constraint.value) if str(value).strip()]
     if not raw_values:
         return
+    if str(constraint.source or "") == "hard_logic_py":
+        values = [_clean_name(value) for value in raw_values]
+        values = [value for value in values if value]
+        if values != raw_values:
+            constraint.value = values
+            changes.append({"action": "clean_hard_logic_entity_names", "kind": kind, "value": values[:4]})
+        return
     values: List[str] = []
     changed = False
     for value in raw_values:
@@ -586,14 +593,14 @@ def _drop_redundant_partial_name_constraints(items: List[ConstraintIR]) -> int:
 
 
 def _covered_by_hard_logic_name(value: str, hard_values: List[str]) -> bool:
-    key = _compact_name(value)
+    key = _compact_name(_strip_leading_article(value))
     if not key:
         return False
     for hard_value in hard_values:
-        hard_key = _compact_name(hard_value)
+        hard_key = _compact_name(_strip_leading_article(hard_value))
         if key == hard_key:
             return True
-        if len(key) >= 6 and hard_key.startswith(key):
+        if len(key) >= 6 and (hard_key.startswith(key) or key in hard_key):
             return True
     return False
 
@@ -861,6 +868,8 @@ def _infer_attraction_name_constraints(text: str) -> List[ConstraintIR]:
             if operator.startswith("require") and _is_negative_context(_sentence_for_match(text, match)):
                 continue
             raw = _strip_trailing_connectors(match.group(1))
+            if _looks_like_visit_order_phrase(raw):
+                continue
             if _looks_like_generic_attraction_types(raw):
                 continue
             names = _split_entity_names(raw)
@@ -1231,6 +1240,11 @@ def _looks_like_generic_attraction_types(raw: str) -> bool:
     return len(_extract_known_attraction_types(raw)) >= 2
 
 
+def _looks_like_visit_order_phrase(raw: str) -> bool:
+    lowered = str(raw or "").casefold()
+    return bool(re.search(r"\bfirst\b.*\bthen\b|\bfirst\s+(?:go\s+to|visit|try)\b|\bthen\s+(?:go\s+to|visit|try)\b", lowered))
+
+
 def _looks_like_entity_name(value: str) -> bool:
     text = str(value or "").strip()
     if not text:
@@ -1265,6 +1279,8 @@ def _extract_known_attraction_types(raw: str) -> List[str]:
             values.append(label)
     if "Amusement Park/Sports Entertainment" in values:
         values = [value for value in values if value not in {"amusement park", "sports entertainment", "park"}]
+    if any(value in values for value in {"Art Museum", "Museum/Memorial Hall"}):
+        values = [value for value in values if value != "museum"]
     return values
 
 
@@ -1300,7 +1316,7 @@ _GENERIC_ATTRACTION_TYPES = {
 _ATTRACTION_TYPE_PATTERNS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("Amusement Park/Sports Entertainment", (r"\bamusement\s+parks?\s*/\s*sports?\s+entertainment\b",)),
     ("Museum/Memorial Hall", (r"\bmuseum\s*/\s*memorial\s+hall\b", r"\bmuseum\s+memorial\s+hall\b", r"\bmemorial\s+halls?\b")),
-    ("Art museum", (r"\bart\s+museums?\b",)),
+    ("Art Museum", (r"\bart\s+museums?\b",)),
     ("Red tourism sites", (r"\bred\s+tourism\s+sites?\b",)),
     ("Cultural Landscape", (r"\bcultural\s+landscapes?\b",)),
     ("Cultural Tourism Area", (r"\bcultural\s+tourism\s+areas?\b",)),
@@ -1572,6 +1588,9 @@ def _strip_entity_list_prefix(value: str) -> str:
 def _clean_name(value: str) -> str:
     text = re.sub(r"\s+", " ", str(value or "").strip(" .,:;"))
     text = re.split(r"\s+-\s+(?:we|i|do|don't|dont|requirements?)\b", text, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+    text = re.sub(r"^(?:first|then|next|afterwards)\s+(?:(?:go\s+)?to|visit|try|arrive\s+at)\s+", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"^(?:first|then|next|afterwards)\s+", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+\bfirst\b$", "", text, flags=re.IGNORECASE).strip()
     text = re.sub(
         r"^(?:one\s+of\s+)?(?:these|the\s+following|following)\s+(?:hotels?|restaurants?|attractions?)\s*[:：]\s*",
         "",
@@ -1586,6 +1605,10 @@ def _clean_name(value: str) -> str:
     )
     text = re.sub(r"\s+\d+\s*$", "", text)
     return re.sub(r"^(?:and|or)\s+", "", text, flags=re.IGNORECASE).strip()
+
+
+def _strip_leading_article(value: str) -> str:
+    return re.sub(r"^(?:the|a|an)\s+", "", str(value or "").strip(), flags=re.IGNORECASE)
 
 
 def _clean_cuisine_value(value: str) -> str:

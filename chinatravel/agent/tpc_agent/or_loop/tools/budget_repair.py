@@ -161,7 +161,6 @@ def _cheaper_innercity_variants(context: ToolContext, intent: Optional[RepairInt
         if changed:
             _normalize_accommodation_facts_for_budget_candidate(plan, context)
             candidate = _candidate("budget_innercity_{}".format(mode), plan, intent, {"mode": mode, "changed": changed}, "innercity")
-            candidate.metadata["skip_engine_final_repair"] = True
             variants.append(candidate)
     return variants
 

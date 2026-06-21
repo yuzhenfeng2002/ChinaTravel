@@ -1,6 +1,7 @@
 """Shared helpers for candidate-aware plan edits."""
 
 import copy
+import math
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
 
 from ..core.ir import CandidatePlan, CandidatePool, RepairIntent, ToolName, ToolResult
@@ -101,12 +102,14 @@ def candidate_name(record: Mapping[str, Any]) -> str:
 
 
 def candidate_price(record: Mapping[str, Any]) -> float:
-    for key in ("price", "cost", "avg_price", "Price"):
+    for key in ("price", "cost", "avg_price", "Price", "Cost"):
         value = _record_get(record, key)
         try:
-            return float(value)
+            price = float(value)
         except (TypeError, ValueError):
             continue
+        if math.isfinite(price):
+            return price
     return 0.0
 
 
@@ -148,8 +151,8 @@ def make_activity(record: Mapping[str, Any], domain: str, task: Any, slot: Optio
             "type": activity_type,
             "start_time": _clock(_first_record(record, ("begin_time", "start_time", "BeginTime")), "08:00"),
             "end_time": _clock(_first_record(record, ("end_time", "EndTime")), "10:00"),
-            "start": str(_first_record(record, ("from_station", "start", "from")) or getattr(task, "start_city", "")),
-            "end": str(_first_record(record, ("to_station", "end", "to")) or getattr(task, "target_city", "")),
+            "start": str(_first_record(record, ("from_station", "start", "from", "From")) or getattr(task, "start_city", "")),
+            "end": str(_first_record(record, ("to_station", "end", "to", "To")) or getattr(task, "target_city", "")),
             "price": price,
             "cost": price * people,
             "tickets": people,

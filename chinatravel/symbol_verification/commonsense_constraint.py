@@ -7,6 +7,7 @@ from chinatravel.environment.tools.attractions.apis import Attractions
 from chinatravel.environment.tools.intercity_transport.apis import IntercityTransport
 from chinatravel.environment.tools.transportation.apis import Transportation
 from chinatravel.environment.language import CITY_NAMES, normalize_lang
+from chinatravel.symbol_verification.concept_func import normalize_poi_name
 
 # from env.tools.transportation.apis import GoTo
 # from envs import goto
@@ -77,6 +78,10 @@ Available
 7. space
 '''
 
+_INTERCITY_ACTIVITY_TYPES = {"airplane", "train"}
+_POSITION_ACTIVITY_TYPES = {"attraction", "breakfast", "lunch", "dinner", "accommodation"}
+
+
 def return_info_debug(flag, info):
     return flag, info
 
@@ -85,11 +90,100 @@ def return_info_test(flag, info):
     return flag
 
 
+def Is_activity_grounded(symbolic_input, plan_json, verbose=False):
+
+    table_statistics = pd.DataFrame(columns=['Invalid or ungrounded activity entity'])
+
+    error_info = []
+
+    if not isinstance(plan_json, dict):
+        table_statistics.loc[0] = [1]
+        error_info = ["Error plan type, must be python dict"]
+        return table_statistics, error_info
+    try:
+        plan = plan_json["itinerary"]
+    except:
+        table_statistics.loc[0] = [1]
+        error_info = ["Error plan type, must provide itinerary"]
+        return table_statistics, error_info
+
+    table_statistics.loc[0] = [0]
+
+    if not isinstance(plan, list) or len(plan) == 0:
+        table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+        error_info.append("Itinerary must be a non-empty list.")
+        return table_statistics, error_info
+
+    last_day_idx = len(plan) - 1
+    for day_idx, day_plan_i in enumerate(plan):
+        activities = day_plan_i.get("activities", []) if isinstance(day_plan_i, dict) else []
+        if not isinstance(activities, list):
+            table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+            error_info.append("Each itinerary day must provide an activities list.")
+            continue
+
+        last_activity_idx = len(activities) - 1
+        for activity_idx, activity_i in enumerate(activities):
+            if not isinstance(activity_i, dict):
+                table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                error_info.append("Each activity must be a dict.")
+                continue
+
+            activity_type = activity_i.get("type")
+            is_first_activity = day_idx == 0 and activity_idx == 0
+            is_last_activity = day_idx == last_day_idx and activity_idx == last_activity_idx
+
+            if activity_type in _INTERCITY_ACTIVITY_TYPES:
+                if not (is_first_activity or is_last_activity):
+                    table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                    error_info.append("Intercity transport can only appear as the first or last activity: " + str(activity_i))
+
+                if activity_i.get("position"):
+                    table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                    error_info.append("Intercity transport must not provide a POI position: " + str(activity_i))
+
+                required_id = "FlightID" if activity_type == "airplane" else "TrainID"
+                forbidden_id = "TrainID" if activity_type == "airplane" else "FlightID"
+                if required_id not in activity_i:
+                    table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                    error_info.append("Intercity transport misses {}: ".format(required_id) + str(activity_i))
+                if forbidden_id in activity_i:
+                    table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                    error_info.append("Intercity transport has mismatched id field {}: ".format(forbidden_id) + str(activity_i))
+                if "start" not in activity_i or "end" not in activity_i:
+                    table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                    error_info.append("Intercity transport must provide start and end: " + str(activity_i))
+                continue
+
+            if activity_type not in _POSITION_ACTIVITY_TYPES:
+                table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                error_info.append("Unknown activity type: " + str(activity_i))
+                continue
+
+            if not activity_i.get("position"):
+                table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                error_info.append("POI activity must provide a position: " + str(activity_i))
+
+            forbidden_keys = [key for key in ("start", "end", "TrainID", "FlightID") if key in activity_i]
+            if forbidden_keys:
+                table_statistics.loc[0, 'Invalid or ungrounded activity entity'] = 1
+                error_info.append("POI activity must not provide intercity fields {}: ".format(forbidden_keys) + str(activity_i))
+
+    if verbose:
+        if table_statistics.loc[0].sum() == 0:
+            print("Activity grounding passed!")
+        else:
+            print(error_info)
+            print(table_statistics)
+    return table_statistics, error_info
+
+
+
 def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
-    
+
     # print("input: ", symbolic_input)
     # print("plan: ", plan_json)
-    
+
     table_statistics = pd.DataFrame(columns=['Intercity transportation events must occur', 'Invalid Trains or Airplanes, given TrainID/FlightID, origin and destination', 'Incorrect Information of Intercity Transport on price or duration', 'Incorrect Cost on Intercity Transportation'])
 
     error_info = []
@@ -103,7 +197,7 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
         table_statistics.loc[0] = [1, 1, 1, 1]
         error_info = ["Error plan type, must provide itinerary"]
         return table_statistics, error_info
-    
+
     first_day_plan=plan_json["itinerary"][0]
     last_day_plan=plan_json["itinerary"][-1]
 
@@ -111,21 +205,21 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
     start_pos=symbolic_input['start_city']
 
     # must contain intecity transport
-    if len(first_day_plan["activities"])==0 or len(last_day_plan["activities"])==0: 
+    if len(first_day_plan["activities"])==0 or len(last_day_plan["activities"])==0:
         table_statistics.loc[0] = [1, 1, 1, 1]
         error_info = ["It must contain intecity transport"]
         return table_statistics, error_info
-    
+
 
     go_intercity_transport_plan=first_day_plan["activities"][0]
     back_intercity_transport_plan=last_day_plan["activities"][-1]
-    if("FlightID" not in go_intercity_transport_plan.keys()) and ("TrainID" not in go_intercity_transport_plan.keys()): 
+    if("FlightID" not in go_intercity_transport_plan.keys()) and ("TrainID" not in go_intercity_transport_plan.keys()):
         # return return_info(False, "The first activity should be a transport.") # "The first transport should be from origin to destination.")
         table_statistics.loc[0] = [1, 1, 1, 1]
         error_info = ["The first activity should be an intercity transport."]
         return table_statistics, error_info
-    
-    if("FlightID" not in back_intercity_transport_plan.keys()) and ("TrainID" not in back_intercity_transport_plan.keys()): 
+
+    if("FlightID" not in back_intercity_transport_plan.keys()) and ("TrainID" not in back_intercity_transport_plan.keys()):
         # return return_info(False, "The last activity should be a transport.") # "The last transport should be from destination to origin.")
         table_statistics.loc[0] = [1, 1, 1, 1]
         error_info = ["The last activity should be an intercity transport."]
@@ -138,14 +232,14 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
         table_statistics.loc[0] = [0, 1, 1, 1]
         error_info = ["Intercity transport type should be airplane or train in the sandbox."]
         return table_statistics, error_info
-    
+
     back_type=back_intercity_transport_plan['type']
     if back_type!='airplane' and back_type!='train':
         # return return_info(False, "Intercity transport type should be airplane or train")
         table_statistics.loc[0] = [0, 1, 1, 1]
         error_info = ["Intercity transport type should be airplane or train in the sandbox."]
         return table_statistics, error_info
-    
+
 
     table_statistics.loc[0] = [0, 0, 0, 0]
 
@@ -156,27 +250,27 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
         table_statistics.loc[0] = [0, 1, 1, 1]
         error_info.append("Intercity-transport Go should provide start and end position.")
         return table_statistics, error_info
-    
+
     if not ("start" in back_intercity_transport_plan and "end" in back_intercity_transport_plan):
         # return return_info(False, "intercity-transport should provide start and end position.")
         table_statistics.loc[0] = [0, 1, 1, 1]
         error_info.append("Intercity-transport Back should provide start and end position.")
         return table_statistics, error_info
-    
+
 
     go_flag=0
     for _, row in go_df.iterrows():
         if go_type=='airplane':
-            try: 
+            try:
                 go_intercity_transport_plan['FlightID']
-            except: 
+            except:
                 table_statistics.loc[0] = [0, 1, 1, 1]
                 error_info.append("Iintercity airplane (Go) should provide the valid FlightID.")
                 break
 
             if go_intercity_transport_plan['FlightID']==row['FlightID'] and go_intercity_transport_plan['start']==row['From'] and go_intercity_transport_plan['end']==row['To']:
                 go_flag=1
-                try: 
+                try:
                     go_intercity_transport_plan['start_time']
                     go_intercity_transport_plan['end_time']
                     if row['BeginTime'] == go_intercity_transport_plan['start_time'] and row['EndTime'] == go_intercity_transport_plan['end_time']:
@@ -184,21 +278,21 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect duration information of given intercity airplane (Go) [start_time -> end_time].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity airplane (Go) should provide the duration information.")
-                
-                try: 
+
+                try:
                     go_intercity_transport_plan['price']
                     if row['Cost']==go_intercity_transport_plan['price']:
-                        pass                    
+                        pass
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect price information of given intercity airplane [origin -> destination].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity airplane (Go) should provide the price information.")
-                
+
 
                 try:
                     go_intercity_transport_plan['tickets']
@@ -206,22 +300,22 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     if abs(go_intercity_transport_plan['price'] * go_intercity_transport_plan['tickets'] - go_intercity_transport_plan['cost']) > .1:
                         table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                         error_info.append("Incorrect cost information of given intercity airplane (Go) [cost = price * tickets].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                     error_info.append("Iintercity airplane (Go) should provide the tickets and cost information.")
 
                 break
         if go_type=='train':
-            try: 
+            try:
                 go_intercity_transport_plan['TrainID']
-            except: 
+            except:
                 table_statistics.loc[0] = [0, 1, 1, 1]
                 error_info.append("Iintercity train (Go) should provide the valid TrainID.")
                 break
 
             if go_intercity_transport_plan['TrainID']==row['TrainID']  and go_intercity_transport_plan['start']==row['From'] and go_intercity_transport_plan['end']==row['To']:
                 go_flag=1
-                try: 
+                try:
                     go_intercity_transport_plan['start_time']
                     go_intercity_transport_plan['end_time']
                     if row['BeginTime'] == go_intercity_transport_plan['start_time'] and row['EndTime'] == go_intercity_transport_plan['end_time']:
@@ -229,21 +323,21 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect duration information of given intercity train (Go) [start_time -> end_time].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity train (Go) should provide the duration information.")
-                
-                try: 
+
+                try:
                     go_intercity_transport_plan['price']
                     if row['Cost']==go_intercity_transport_plan['price']:
-                        pass                    
+                        pass
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect price information of given intercity train [origin -> destination].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity train (Go) should provide the price information.")
-                
+
 
 
                 try:
@@ -252,7 +346,7 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     if abs(go_intercity_transport_plan['price'] * go_intercity_transport_plan['tickets'] - go_intercity_transport_plan['cost']) > .1:
                         table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                         error_info.append("Incorrect cost information of given intercity train (Go) [cost = price * tickets].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                     error_info.append("Iintercity train (Go) should provide the tickets and cost information.")
 
@@ -262,22 +356,22 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
         table_statistics.loc[0] = [0, 1, 1, 1]
         error_info.append("No information found given transport ID.")
 
-    
+
     back_df=intercity_transport.select(target_city,start_pos,back_type)
 
     back_flag=0
-    
+
     for _, row in back_df.iterrows():
         if back_type=='airplane':
-            try: 
+            try:
                 back_intercity_transport_plan['FlightID']
-            except: 
+            except:
                 table_statistics.loc[0] = [0, 1, 1, 1]
                 error_info.append("Iintercity airplane (Back) should provide the valid FlightID.")
                 break
             if back_intercity_transport_plan['FlightID']==row['FlightID'] and back_intercity_transport_plan['start']==row['From'] and back_intercity_transport_plan['end']==row['To']:
                 back_flag=1
-                try: 
+                try:
                     back_intercity_transport_plan['start_time']
                     back_intercity_transport_plan['end_time']
                     if row['BeginTime'] == back_intercity_transport_plan['start_time'] and row['EndTime'] == back_intercity_transport_plan['end_time']:
@@ -285,45 +379,45 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect duration information of given intercity airplane (Back) [start_time -> end_time].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity airplane (Back) should provide the duration information.")
-                
-                try: 
+
+                try:
                     back_intercity_transport_plan['price']
                     if row['Cost']==back_intercity_transport_plan['price']:
-                        pass                    
+                        pass
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect price information of given intercity airplane [destination -> origin].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity airplane (Back) should provide the price information.")
 
-                
+
                 try:
                     back_intercity_transport_plan['tickets']
                     back_intercity_transport_plan['cost']
                     if abs(back_intercity_transport_plan['price'] * back_intercity_transport_plan['tickets'] - back_intercity_transport_plan['cost']) > .1:
                         table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                         error_info.append("Incorrect cost information of given intercity airplane (Back) [cost = price * tickets].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                     error_info.append("Iintercity airplane (Back) should provide the tickets and cost information.")
                 break
 
         if back_type=='train':
-            try: 
+            try:
                 back_intercity_transport_plan['TrainID']
-            except: 
+            except:
                 table_statistics.loc[0] = [1, 1, 1, 1]
                 error_info.append("Iintercity train (Back) should provide the valid TrainID.")
                 break
-                
-            
+
+
             if back_intercity_transport_plan['TrainID']==row['TrainID'] and back_intercity_transport_plan['start']==row['From'] and back_intercity_transport_plan['end']==row['To']:
                 back_flag=1
-                try: 
+                try:
                     back_intercity_transport_plan['start_time']
                     back_intercity_transport_plan['end_time']
                     if row['BeginTime'] == back_intercity_transport_plan['start_time'] and row['EndTime'] == back_intercity_transport_plan['end_time']:
@@ -331,18 +425,18 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect time information of given intercity train [destination -> origin].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity train (Back) should provide the duration information.")
 
-                try: 
+                try:
                     back_intercity_transport_plan['price']
                     if row['Cost']==back_intercity_transport_plan['price']:
-                        pass                    
+                        pass
                     else:
                         table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                         error_info.append("Incorrect price information of given intercity train [origin -> destination].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Information of Intercity Transport on price or duration"] = 1
                     error_info.append("Iintercity train (Back) should provide the price information.")
 
@@ -352,12 +446,12 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
                     if abs(back_intercity_transport_plan['price'] * back_intercity_transport_plan['tickets'] - back_intercity_transport_plan['cost']) > .1:
                         table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                         error_info.append("Incorrect cost information of given intercity train (Back) [cost = price * tickets].")
-                except: 
+                except:
                     table_statistics.loc[0,  "Incorrect Cost on Intercity Transportation"] = 1
                     error_info.append("Iintercity train (Back) should provide the tickets and cost information.")
 
                 break
-    
+
     if back_flag==0:
         table_statistics.loc[0] = [0, 1, 1, 1]
         error_info.append("No information found given transport ID.")
@@ -372,44 +466,45 @@ def Is_intercity_transport_correct(symbolic_input, plan_json, verbose=False):
 
 
 def Is_attractions_correct(symbolic_input, plan_json, verbose=False):
-    
-    
+
+
     target_city = symbolic_input["target_city"]
 
 
     table_statistics = pd.DataFrame(columns=['Unavailable attractions', 'Visiting attraction in their closed time', 'Repeated attraction Choices', 'Incorrect price Information of attraction', 'Incorrect cost Information of attraction'])
 
-    error_info = []    
-    try: 
+    error_info = []
+    try:
         plan_json["itinerary"]
-    except: 
+    except:
         table_statistics.loc[0] = [1, 1, 1, 1, 1]
         error_info = ["Error plan type, must be python dict"]
         return table_statistics, error_info
 
     plan = plan_json["itinerary"]
-    
+
     table_statistics.loc[0] = [0, 0, 0, 0, 0]
     attraction_list = []
 
     for day_plan_i in plan:
         for activity_i in day_plan_i["activities"]:
 
-            try: 
+            try:
                 activity_i["type"]
-            except: 
+            except:
                 continue
             if activity_i["type"] != "attraction":
                 continue
-            
+
             # print(activity_i)
             try: activity_i["position"]
-            except: 
+            except:
                 table_statistics.loc[0] = [1, 1, 1, 1, 1]
                 error_info.append("No position information!")
                 return table_statistics, error_info
-            
-            select_attraction=attractions.select(target_city,key='name',func=lambda x:x==activity_i["position"])
+
+            position = normalize_poi_name(activity_i["position"])
+            select_attraction=attractions.select(target_city,key='name',func=lambda x:x==position)
 
             # print(select_attraction)
 
@@ -419,17 +514,17 @@ def Is_attractions_correct(symbolic_input, plan_json, verbose=False):
                 return table_statistics, error_info
 
             else:
-                attraction_list.append(activity_i["position"])
-            
+                attraction_list.append(position)
+
             # 开放时间
             opentime, endtime = select_attraction["opentime"].values[0],  select_attraction["endtime"].values[0]
             if time_compare_if_earlier_equal(endtime, opentime):
                 endtime = str(int(endtime.split(":")[0]) + 24) + ":" + endtime.split(":")[1]
-            try: 
+            try:
                 activity_i["start_time"]
                 activity_i["end_time"]
 
-                # if time_compare_if_earlier_equal(endtime, activity_i["start_time"]) or time_compare_if_earlier_equal(activity_i["end_time"], opentime): 
+                # if time_compare_if_earlier_equal(endtime, activity_i["start_time"]) or time_compare_if_earlier_equal(activity_i["end_time"], opentime):
                 if not (time_compare_if_earlier_equal(opentime, activity_i["start_time"]) and time_compare_if_earlier_equal(activity_i["end_time"], endtime)):
                     # return return_info(False, "The attraction is closed now. {}, open time: [{} -- {}]".format(activity_i["position"], opentime, endtime))
                     table_statistics.loc[0,  'Visiting attraction in their closed time'] = 1
@@ -439,26 +534,26 @@ def Is_attractions_correct(symbolic_input, plan_json, verbose=False):
                 error_info.append("The activity in attraction shoud provide the visiting time.")
 
             # 返回信息保证一致: price
-            try: 
+            try:
                 activity_i["price"]
                 if int(activity_i["price"]) != int(select_attraction["price"].values[0]):
                     # return return_info(False, "Incorrect cost infomation of attraction [{}], cost: {} ".format(activity_i["position"], activity_i["cost"]))
                     table_statistics.loc[0,  'Incorrect price Information of attraction'] = 1
                     error_info.append("Incorrect price infomation of attraction [{}], price: {} ".format(activity_i["position"], activity_i["price"]))
-                        
-            except: 
+
+            except:
                 table_statistics.loc[0,  'Incorrect price Information of attraction'] = 1
                 error_info.append("Attraction price should be provided")
 
-            
-            try: 
+
+            try:
                 activity_i["tickets"]
                 activity_i["cost"]
                 if abs(activity_i["price"] * activity_i["tickets"] - activity_i["cost"]) > .1:
                     table_statistics.loc[0,  'Incorrect cost Information of attraction'] = 1
                     error_info.append("Incorrect cost information of attraction [cost = price * tickets].")
-                        
-            except: 
+
+            except:
                 table_statistics.loc[0,  'Incorrect cost Information of attraction'] = 1
                 error_info.append("Incorrect cost Information of attraction")
 
@@ -479,15 +574,15 @@ def Is_attractions_correct(symbolic_input, plan_json, verbose=False):
     return table_statistics, error_info
 
 
-def Is_hotels_correct(symbolic_input, plan_json, verbose=False): 
+def Is_hotels_correct(symbolic_input, plan_json, verbose=False):
 
     target_city = symbolic_input["target_city"]
     table_statistics = pd.DataFrame(columns=['Unavailable Accommodation', 'Incorrect Information of Accommodation on price or room type', 'Incorrect cost Information of Accommodation', 'Accomondation is necessary for trips longer than one day'])
 
-    error_info = []    
-    try: 
+    error_info = []
+    try:
         plan_json["itinerary"]
-    except: 
+    except:
         table_statistics.loc[0] = [1, 1, 1, 1]
         error_info = ["Error plan type, must be python dict"]
         return table_statistics, error_info
@@ -495,27 +590,28 @@ def Is_hotels_correct(symbolic_input, plan_json, verbose=False):
     table_statistics.loc[0] = [0, 0, 0, 0]
 
     plan = plan_json["itinerary"]
-    
+
     hotel_list = []
- 
+
     for day_plan_i in plan:
         for activity_i in day_plan_i["activities"]:
 
             try: activity_i["type"]
-            except: 
+            except:
                 continue
             if activity_i["type"] != "accommodation":
                 continue
 
             # print(activity_i)
-            
+
             try: activity_i["position"]
-            except: 
+            except:
                 table_statistics.loc[0] = [1, 1, 1, 1]
                 error_info.append("No position information!")
                 return table_statistics, error_info
-            
-            select_hotel=accommodation.select(target_city,key='name',func=lambda x:x==activity_i["position"])
+
+            position = normalize_poi_name(activity_i["position"])
+            select_hotel=accommodation.select(target_city,key='name',func=lambda x:x==position)
             # print(select_hotel)
 
             if select_hotel.empty:
@@ -524,36 +620,36 @@ def Is_hotels_correct(symbolic_input, plan_json, verbose=False):
                 return table_statistics, error_info
 
             else:
-                hotel_list.append(activity_i["position"])
+                hotel_list.append(position)
 
             # 返回信息保证一致: price
-            try: 
+            try:
                 activity_i["price"]
                 if activity_i["price"] != select_hotel["price"].values[0]:
                     table_statistics.loc[0,  'Incorrect Information of Accommodation on price or room type'] = 1
                     error_info.append("Incorrect price infomation of accommodation [{}], price: {} ".format(activity_i["position"], select_hotel["price"].values[0]))
-            
-            except: 
+
+            except:
                 table_statistics.loc[0,  'Incorrect Information of Accommodation on price or room type'] = 1
                 error_info.append("Hotel price should be provided")
-                
 
-                    
-            try: 
-                activity_i["room_type"]    
+
+
+            try:
+                activity_i["room_type"]
                 if activity_i["room_type"] != select_hotel["numbed"].values[0]:
                     table_statistics.loc[0,  'Incorrect Information of Accommodation on price or room type'] = 1
                     error_info.append("Incorrect room infomation of accommodation [{}], numbed: {} ".format(activity_i["position"], select_hotel["numbed"].values[0]))
-            except: 
+            except:
                 table_statistics.loc[0,  'Incorrect Information of Accommodation on price or room type'] = 1
                 error_info.append("Room information should be provided")
-            
+
             try:
                 activity_i["rooms"]
                 if abs(activity_i["rooms"] * activity_i["price"] - activity_i["cost"]) > .1:
                     table_statistics.loc[0,  'Incorrect cost Information of Accommodation'] = 1
                     error_info.append("Incorrect cost information of accommodation [cost = price * rooms].")
-            except: 
+            except:
                 table_statistics.loc[0,  'Incorrect cost Information of Accommodation'] = 1
                 error_info.append("Cost and rooms information should be provided")
 
@@ -562,11 +658,11 @@ def Is_hotels_correct(symbolic_input, plan_json, verbose=False):
     #     # return return_info(False, "Hotel should be unique during the trip.")
     #     table_statistics.loc[0] = [1, 1, 1]
     #     error_info.append("Hotel should be unique during the trip.")
-    
+
     if len(plan_json["itinerary"]) > 1 and len(hotel_list) == 0:
         table_statistics.loc[0, 'Accomondation is necessary for trips longer than one day'] = 1
         error_info.append("We need a hotel for a trip more than one day.")
-        
+
     if verbose:
         if table_statistics.loc[0].sum() == 0:
             print("Hotels passed!")
@@ -575,58 +671,68 @@ def Is_hotels_correct(symbolic_input, plan_json, verbose=False):
             print(table_statistics)
     return table_statistics, error_info
 
-def Is_restaurants_correct(symbolic_input, plan_json, verbose=False): 
-    
-    target_city = symbolic_input["target_city"]
-    table_statistics = pd.DataFrame(columns=['Unavailable Restruants', 'Visiting Restruants in their closed time', 'Repeated Restruants Choices', 'Incorrect price Information of Restruants', 'Incorrect cost Information of Restruants', 'Inappropriate Meal Times'])
+def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
 
-    error_info = []    
-    try: 
+    target_city = symbolic_input["target_city"]
+    table_statistics = pd.DataFrame(columns=['Unavailable Restruants', 'Visiting Restruants in their closed time', 'Repeated Restruants Choices', 'Incorrect price Information of Restruants', 'Incorrect cost Information of Restruants', 'Inappropriate Meal Times', 'Repeated Meal Types in One Day'])
+
+    error_info = []
+    try:
         plan_json["itinerary"]
-    except: 
-        table_statistics.loc[0] = [1, 1, 1, 1, 1, 1]
+    except:
+        table_statistics.loc[0] = 1
         error_info = ["Error plan type, must be python dict"]
         return table_statistics, error_info
 
-    table_statistics.loc[0] = [0, 0, 0, 0, 0, 0]
+    table_statistics.loc[0] = 0
 
     plan = plan_json["itinerary"]
-    
+
     restaurants_list = []
     restaurants_time_list = []
 
-    for day_plan_i in plan:
+    for day_idx, day_plan_i in enumerate(plan):
+        meal_counts = {"breakfast": 0, "lunch": 0, "dinner": 0}
         for activity_i in day_plan_i["activities"]:
             try: activity_i["type"]
             except: continue
             if not activity_i["type"] in ["breakfast", "lunch", "dinner"]:
                 continue
-            
+
+            meal_type = activity_i["type"]
+            meal_counts[meal_type] += 1
+            if meal_counts[meal_type] > 1:
+                table_statistics.loc[0, 'Repeated Meal Types in One Day'] = 1
+                error_info.append(
+                    "Only one {} is allowed on day {}.".format(meal_type, day_idx + 1)
+                )
+
             # print(activity_i)
             try: activity_i["position"]
-            except: 
-                table_statistics.loc[0] = [1, 1, 1, 1, 1, 1]
+            except:
+                table_statistics.loc[0] = 1
                 error_info.append("No position information!")
                 return table_statistics, error_info
-            
 
-            select_restaurant=restaurants.select(target_city,key='name',func=lambda x:x==activity_i["position"])
+
+            position = normalize_poi_name(activity_i["position"])
+            select_restaurant=restaurants.select(target_city,key='name',func=lambda x:x==position)
 
             # print(select_restaurant)
 
             if activity_i["type"] == "breakfast" and select_restaurant.empty:
 
-                select_hotel=accommodation.select(target_city,key='name',func=lambda x:x==activity_i["position"])
-    
+                select_hotel=accommodation.select(target_city,key='name',func=lambda x:x==position)
+
                 if select_hotel.empty:
-                    table_statistics.loc[0] = [1, 1, 1, 1, 1, 1]
+                    table_statistics.loc[0] = 1
                     error_info.append("No information found given restaurant [{}]".format(activity_i["position"]))
                 try:
                     activity_i["price"]
                     if activity_i["price"] != 0:
                         table_statistics.loc[0,  'Incorrect price Information of Restruants'] = 1
                         error_info.append("Have breakfast at hotel, price 0")
-                except: 
+                except:
                     table_statistics.loc[0,  'Incorrect price Information of Restruants'] = 1
                     error_info.append("price of breakfast should be provided")
 
@@ -635,7 +741,7 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
                     activity_i["end_time"]
 
                     if time_compare_if_earlier_equal("09:00", activity_i["start_time"]) or time_compare_if_earlier_equal(activity_i["end_time"], "06:00"):
-                    
+
                         table_statistics.loc[0,  'Inappropriate Meal Times'] = 1
                         error_info.append("The time of breakfast should be in [06:00 -- 09:00]")
                 except:
@@ -652,13 +758,13 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
                     error_info.append("The Restruants Events should provide cost information")
 
                 continue
-            
+
             if select_restaurant.empty:
                 # return return_info(False, "No information found given restaurant [{}]".format(activity_i["position"]))
-                table_statistics.loc[0] = [1, 1, 1, 1, 1, 1]
+                table_statistics.loc[0] = 1
                 error_info.append("No information found given restaurant [{}]".format(activity_i["position"]))
                 continue
-            
+
             try:
                 activity_i["price"]
                 if activity_i["price"] != select_restaurant["price"].values[0]:
@@ -667,7 +773,7 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
             except:
                 table_statistics.loc[0,  'Incorrect price Information of Restruants'] = 1
                 error_info.append("price of Restruants should be provided")
-            
+
             try:
                 activity_i["start_time"]
                 activity_i["end_time"]
@@ -680,7 +786,7 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
             except:
                 table_statistics.loc[0,  'Inappropriate Meal Times'] = 1
                 error_info.append("Schedule of Restruants should be provided")
-        
+
 
             try:
                 activity_i["cost"]
@@ -690,7 +796,7 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
             except:
                 table_statistics.loc[0,  'Incorrect cost Information of Restruants'] = 1
                 error_info.append("The Restruants Events should provide cost information")
-            
+
             # 开放时间
             opentime, endtime = select_restaurant["opentime"].values[0],  select_restaurant["endtime"].values[0]
             if time_compare_if_earlier_equal(endtime, opentime):
@@ -698,14 +804,14 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
             try:
                 activity_i["start_time"]
                 activity_i["end_time"]
-                # if time_compare_if_earlier_equal(endtime, activity_i["start_time"]) or time_compare_if_earlier_equal(activity_i["end_time"], opentime): 
+                # if time_compare_if_earlier_equal(endtime, activity_i["start_time"]) or time_compare_if_earlier_equal(activity_i["end_time"], opentime):
                 if not (time_compare_if_earlier_equal(opentime, activity_i["start_time"]) and time_compare_if_earlier_equal(activity_i["end_time"], endtime)):
                     table_statistics.loc[0,  'Visiting Restruants in their closed time'] = 1
                     error_info.append("The attraction is closed now. open time: [{} -- {}]".format(opentime, endtime))
             except:
                 table_statistics.loc[0,  'Visiting Restruants in their closed time'] = 1
                 error_info.append("Schedule of Restruants should be provided")
-            restaurants_list.append(activity_i["position"])
+            restaurants_list.append(position)
             # restaurants_time_list.append(activity_i["start_time"])
 
     if len(set(restaurants_list)) != len(restaurants_list):
@@ -725,16 +831,16 @@ def Is_restaurants_correct(symbolic_input, plan_json, verbose=False):
     return table_statistics, error_info
 
 
-def Is_transport_correct(symbolic_input, plan_json, verbose=False): 
-    
+def Is_transport_correct(symbolic_input, plan_json, verbose=False):
+
 
     target_city = symbolic_input["target_city"]
     table_statistics = pd.DataFrame(columns=['Unavailable Inner-City Transport', 'Incorrect Information of Inner-City Transporton on price, distance, and duration', 'Inccorrect cost information of Inner-City Transport'])
 
-    error_info = []    
-    try: 
+    error_info = []
+    try:
         plan_json["itinerary"]
-    except: 
+    except:
         table_statistics.loc[0] = [1, 1, 1]
         error_info = ["Error plan type, must be python dict"]
         return table_statistics, error_info
@@ -746,7 +852,7 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
         for activity_i in day_plan_i["activities"]:
 
             if "transports" in activity_i:
-                
+
                 transport_i = activity_i["transports"]
 
                 if (len(transport_i)) == 0:
@@ -761,9 +867,9 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
                 except:
                     table_statistics.loc[0] = [1, 1, 1]
                     error_info.append("Key Error: [start, end, start_time, end_time]")
-                
-                source_poi = transport_i[0]["start"]
-                target_poi = transport_i[-1]["end"]
+
+                source_poi = normalize_poi_name(transport_i[0]["start"])
+                target_poi = normalize_poi_name(transport_i[-1]["end"])
                 start_time = transport_i[0]["start_time"]
 
                 # print(transport_i)
@@ -772,7 +878,7 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
 
                 # print(GoTo(city=target_city, locationA=source_poi, locationB=target_poi, start_time=start_time, transport_type="metro", verbose=False))
                 # print(GoTo(city=target_city, locationA=source_poi, locationB=target_poi, start_time=start_time, transport_type="taxi", verbose=False))
-                
+
                 if (len(transport_i)==3):
                     try:
                         tools_return = innercity_transport.goto(city=target_city, start=source_poi, end=target_poi, start_time=start_time, transport_type="metro", verbose=False)
@@ -783,13 +889,13 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
 
 
                     for idx, trans_ii in enumerate(transport_i):
-                        
+
                         try:
-                            if trans_ii["start"] != tools_return[idx]["start"]:
+                            if normalize_poi_name(trans_ii["start"]) != normalize_poi_name(tools_return[idx]["start"]):
                                 table_statistics.loc[0,  'Unavailable Inner-City Transport'] = 1
                                 error_info.append("Incorrect infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
-                        
-                            if trans_ii["end"] != tools_return[idx]["end"]:
+
+                            if normalize_poi_name(trans_ii["end"]) != normalize_poi_name(tools_return[idx]["end"]):
                                 table_statistics.loc[0,  'Unavailable Inner-City Transport'] = 1
                                 error_info.append("Incorrect infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
                         except:
@@ -801,7 +907,7 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
                             if trans_ii["start_time"] != tools_return[idx]["start_time"] or trans_ii["end_time"] != tools_return[idx]["end_time"]:
                                 table_statistics.loc[0,  'Incorrect Information of Inner-City Transporton on price, distance, and duration'] = 1
                                 error_info.append("Incorrect duration infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
-                            
+
                         except:
                             table_statistics.loc[0,  'Incorrect Information of Inner-City Transporton on price, distance, and duration'] = 1
                             error_info.append("Incorrect duration infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
@@ -824,7 +930,7 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
                         except:
                             table_statistics.loc[0,  'Incorrect Information of Inner-City Transporton on price, distance, and duration'] = 1
                             error_info.append("Incorrect distance infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
-                        
+
                         if trans_ii['mode'] == 'metro':
                             try:
                                 trans_ii['tickets']
@@ -866,11 +972,11 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
                         continue
                     for idx, trans_ii in enumerate(transport_i):
                         try:
-                            if trans_ii["start"] != tools_return[idx]["start"]:
+                            if normalize_poi_name(trans_ii["start"]) != normalize_poi_name(tools_return[idx]["start"]):
                                 table_statistics.loc[0,  'Unavailable Inner-City Transport'] = 1
                                 error_info.append("Incorrect infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
-                        
-                            if trans_ii["end"] != tools_return[idx]["end"]:
+
+                            if normalize_poi_name(trans_ii["end"]) != normalize_poi_name(tools_return[idx]["end"]):
                                 table_statistics.loc[0,  'Unavailable Inner-City Transport'] = 1
                                 error_info.append("Incorrect infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
                         except:
@@ -882,7 +988,7 @@ def Is_transport_correct(symbolic_input, plan_json, verbose=False):
                             if trans_ii["start_time"] != tools_return[idx]["start_time"] or trans_ii["end_time"] != tools_return[idx]["end_time"]:
                                 table_statistics.loc[0,  'Incorrect Information of Inner-City Transporton on price, distance, and duration'] = 1
                                 error_info.append("Incorrect duration infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
-                            
+
                         except:
                             table_statistics.loc[0,  'Incorrect Duration Information of Inner-City Transport'] = 1
                             error_info.append("Incorrect duration infomation of transport {} -> {}".format(source_poi, target_poi) + "  [{}], Tool: [{}]".format(trans_ii, tools_return[idx]))
@@ -942,27 +1048,27 @@ def time_compare_if_earlier_equal(time_1, time_2):
 
     time1 = float(time_1.split(":")[0])*60 + float(time_1.split(":")[1])
     time2 = float(time_2.split(":")[0])*60 + float(time_2.split(":")[1])
-    
-    
+
+
     return time1 <= time2
 
 def time2real(time_str):
     time_str = time_str.split("次日")[-1]
     return float(time_str.split(":")[0])*60 + float(time_str.split(":")[1])
 
-def Is_time_correct(symbolic_input, plan_json, verbose=False): 
-    
+def Is_time_correct(symbolic_input, plan_json, verbose=False):
 
-        
+
+
     target_city = symbolic_input["target_city"]
 
 
     table_statistics = pd.DataFrame(columns=['Invalid duration information of each activity', 'Does not follow Chronological Order'])
 
-    error_info = []    
-    try: 
+    error_info = []
+    try:
         plan_json["itinerary"]
-    except: 
+    except:
         table_statistics.loc[0] = [1, 1]
         error_info = ["Error plan type, must be python dict"]
         return table_statistics, error_info
@@ -970,37 +1076,53 @@ def Is_time_correct(symbolic_input, plan_json, verbose=False):
     table_statistics.loc[0] = [0, 0]
 
     plan = plan_json["itinerary"]
-    for day_plan_i in plan:
-        for activity_i in day_plan_i["activities"]:
-            
+    for day_idx, day_plan_i in enumerate(plan):
+        previous_activity_end = None
+        for activity_idx, activity_i in enumerate(day_plan_i["activities"]):
+
             # print(activity_i)
             try: activity_i["start_time"] and activity_i["end_time"]
-            except: 
+            except:
                 table_statistics.loc[0, 'Invalid duration information of each activity'] = 1
                 error_info = ["Activity should provide start_time and end_time"]
                 return table_statistics, error_info
-    
+
             activity_st_time = activity_i["start_time"]
             activity_ed_time = activity_i["end_time"]
+            activity_st_real = time2real(activity_st_time)
+            activity_ed_real = time2real(activity_ed_time)
 
-            if time2real(activity_st_time) >= time2real(activity_ed_time) and (not activity_i["type"] in ["train", "airplane"]): # 可能出现次日到达
+            if activity_st_real >= activity_ed_real and (not activity_i["type"] in ["train", "airplane"]): # 可能出现次日到达
                 table_statistics.loc[0, 'Does not follow Chronological Order'] = 1
                 error_info.append("Activities must cost time: " + str(activity_i))
-            
 
-            if not "transports" in activity_i:
-                continue
+            if previous_activity_end is not None and activity_st_real < previous_activity_end:
+                table_statistics.loc[0, 'Does not follow Chronological Order'] = 1
+                error_info.append(
+                    "Activities must not overlap on day {}, activity {}: {}".format(
+                        day_idx + 1, activity_idx + 1, activity_i
+                    )
+                )
 
-            if len(activity_i["transports"]) > 0:
+            if len(activity_i.get("transports", [])) > 0:
                 transport_st_time = activity_i["transports"][0]["start_time"]
                 transport_ed_time = activity_i["transports"][-1]["end_time"]
-            
-                if time2real(activity_st_time) < time2real(transport_ed_time):
+                transport_st_real = time2real(transport_st_time)
+                transport_ed_real = time2real(transport_ed_time)
 
+                if previous_activity_end is not None and transport_st_real < previous_activity_end:
+                    table_statistics.loc[0, 'Does not follow Chronological Order'] = 1
+                    error_info.append(
+                        "Transport must depart after the previous activity ends on day {}, activity {}: {}".format(
+                            day_idx + 1, activity_idx + 1, activity_i
+                        )
+                    )
+
+                if activity_st_real < transport_ed_real:
                     table_statistics.loc[0, 'Does not follow Chronological Order'] = 1
                     error_info.append("Must arrive at the location before starting the activity: " + str(activity_i))
 
-            
+            previous_activity_end = activity_ed_real
 
     if verbose:
         if table_statistics.loc[0].sum() == 0:
@@ -1011,16 +1133,16 @@ def Is_time_correct(symbolic_input, plan_json, verbose=False):
     return table_statistics, error_info
 
 
-def Is_space_correct(symbolic_input, plan_json, verbose=False): 
+def Is_space_correct(symbolic_input, plan_json, verbose=False):
 
     target_city = symbolic_input["target_city"]
 
     table_statistics = pd.DataFrame(columns=['Invalid Transport information across positions'])
 
-    error_info = []    
-    try: 
+    error_info = []
+    try:
         plan_json["itinerary"]
-    except: 
+    except:
         table_statistics.loc[0] = [1]
         error_info = ["Error plan type, must be python dict"]
         return table_statistics, error_info
@@ -1030,20 +1152,34 @@ def Is_space_correct(symbolic_input, plan_json, verbose=False):
     plan = plan_json["itinerary"]
 
     position_list = []
+    last_day_idx = len(plan) - 1
 
-    for day_plan_i in plan:
-        for activity_i in day_plan_i["activities"]:
+    for day_idx, day_plan_i in enumerate(plan):
+        activities = day_plan_i["activities"]
+        last_activity_idx = len(activities) - 1
+        for activity_idx, activity_i in enumerate(activities):
+
+            activity_type = activity_i.get("type")
+            is_first_activity = day_idx == 0 and activity_idx == 0
+            is_last_activity = day_idx == last_day_idx and activity_idx == last_activity_idx
+            if activity_type in _INTERCITY_ACTIVITY_TYPES and not (is_first_activity or is_last_activity):
+                table_statistics.loc[0, 'Invalid Transport information across positions'] = 1
+                error_info.append("Intercity transport can only appear as the first or last activity: " + str(activity_i))
 
             if not "position" in activity_i:
-                if "start" in activity_i:
-                    current_position = activity_i["start"]
+                if activity_type not in _INTERCITY_ACTIVITY_TYPES:
+                    table_statistics.loc[0, 'Invalid Transport information across positions'] = 1
+                    error_info.append("Only intercity transport may omit position: " + str(activity_i))
+                    continue
+                if "start" in activity_i and "end" in activity_i:
+                    current_position = normalize_poi_name(activity_i["start"])
                 else:
                     table_statistics.loc[0, 'Invalid Transport information across positions'] = 1
-                    error_info.append("Every activity need a position key: ".format(activity_i))
+                    error_info.append("Every activity need a position or start/end keys: " + str(activity_i))
                     continue
 
             else:
-                current_position = activity_i["position"]
+                current_position = normalize_poi_name(activity_i["position"])
 
             if not "transports" in activity_i:
                 # print(activity_i)
@@ -1069,22 +1205,28 @@ def Is_space_correct(symbolic_input, plan_json, verbose=False):
                     # continue
 
                 else:
-                    if activity_i["transports"][0]["start"] != position_list[-1]:
+                    if normalize_poi_name(activity_i["transports"][0]["start"]) != position_list[-1]:
 
                         table_statistics.loc[0, 'Invalid Transport information across positions'] = 1
                         error_info.append("The origin of the transport must be equal to the position of the previous activity.: " + str(activity_i))
                         # continue
 
-                    if activity_i["transports"][-1]["end"] != position_i:
+                    if normalize_poi_name(activity_i["transports"][-1]["end"]) != position_i:
 
                         table_statistics.loc[0, 'Invalid Transport information across positions'] = 1
                         error_info.append("The destination of the transport must be equal to the position of the current activity.: " + str(activity_i))
                         # continue
+            elif (len(position_list) > 0) and activity_i.get("transports"):
+                table_statistics.loc[0, 'Invalid Transport information across positions'] = 1
+                error_info.append(
+                    "Transport must be empty between activities at the same position: "
+                    + str(activity_i)
+                )
 
             if "position" in activity_i:
-                position_list.append(activity_i["position"])
+                position_list.append(normalize_poi_name(activity_i["position"]))
             else:
-                position_list.append(activity_i["end"])
+                position_list.append(normalize_poi_name(activity_i["end"]))
 
     # print("position_list: ", position_list)
 
@@ -1100,7 +1242,7 @@ def Is_space_correct(symbolic_input, plan_json, verbose=False):
 def func_commonsense_constraints(symbolic_input, plan_json, verbose=False, lang=None):
     _set_tool_lang(lang or _infer_lang(symbolic_input))
 
-    func_list = [Is_intercity_transport_correct, Is_attractions_correct, Is_hotels_correct, Is_restaurants_correct, Is_transport_correct, Is_time_correct, Is_space_correct]
+    func_list = [Is_activity_grounded, Is_intercity_transport_correct, Is_attractions_correct, Is_hotels_correct, Is_restaurants_correct, Is_transport_correct, Is_time_correct, Is_space_correct]
     succ_flag = True
     error_list = []
     for func in func_list:
@@ -1119,13 +1261,13 @@ def func_commonsense_constraints(symbolic_input, plan_json, verbose=False, lang=
         for err_info in error_list:
             print(err_info)
 
-    return succ_flag            
+    return succ_flag
 
 
 def evaluate_commonsense_constraints(data_index, symbolic_input_dict, plan_json_dict, verbose=False):
     # assert len(symbolic_input_list)==len(plan_json_list)
 
-    func_list = [Is_intercity_transport_correct, Is_attractions_correct, Is_hotels_correct, Is_restaurants_correct, Is_transport_correct, Is_time_correct, Is_space_correct]
+    func_list = [Is_activity_grounded, Is_intercity_transport_correct, Is_attractions_correct, Is_hotels_correct, Is_restaurants_correct, Is_transport_correct, Is_time_correct, Is_space_correct]
     total_correct = 0
 
     individual_results = []
@@ -1139,15 +1281,15 @@ def evaluate_commonsense_constraints(data_index, symbolic_input_dict, plan_json_
 
     for ii, idx in tqdm(enumerate(data_index), total=len(data_index)):
     # for i,(symbolic_input,plan_json) in enumerate(zip(symbolic_input_list,plan_json_list)):
-        
 
 
-        symbolic_input, plan_json = symbolic_input_dict[idx], plan_json_dict[idx]  
-        
+
+        symbolic_input, plan_json = symbolic_input_dict[idx], plan_json_dict[idx]
+
         if verbose:
             print(symbolic_input)
             print(plan_json)
-        
+
         for func in func_list:
 
             table_res, error_info = func(symbolic_input, plan_json, verbose=verbose)
@@ -1160,25 +1302,25 @@ def evaluate_commonsense_constraints(data_index, symbolic_input_dict, plan_json_
             # print(info)
         if result_agg.loc[ii][1:].sum() == 0:
             individual_succ += 1
-                            
+
 
     total_count=len(data_index)
     micro_accuracy = 1. - result_agg.drop("data_id", axis=1).sum().sum() / (total_count * (result_agg.shape[1] - 1))
-    
+
     macro_accuracy = individual_succ / total_count
 
     return macro_accuracy*100, micro_accuracy*100, result_agg
 
 if __name__ == "__main__":
-    
-    
-    
+
+
+
     # test_example=load_json_file("./example/query_53.json")
     # test_plan=load_json_file("./example/plan_53.json")
     # evaluate_commonsense_constraints([test_example], [test_plan])
-    
+
     # exit(0)
-    
+
     symbolic_input_list=[]
     plan_json_list=[]
 
@@ -1205,10 +1347,10 @@ if __name__ == "__main__":
     # print(Is_time_correct(test_example,test_plan))
     # print(Is_space_correct(test_example,test_plan))
 
-    
+
     # pass_flag = True
 
-    
+
 
     # info_list = []
     # for func_i in func_list:
@@ -1220,7 +1362,7 @@ if __name__ == "__main__":
     #     info_list.append(info)
 
     # print("final result: ", pass_flag)
-    
+
     # for item in info_list:
     #     print(item)
     # print(info_list)

@@ -23,7 +23,8 @@ class ExpandCandidatesTool(BaseTool):
             domain = filter_domain or "attraction"
         else:
             domain = target_type or filter_domain or "attraction"
-        top_k = int(filters.pop("top_k", 10) if "top_k" in filters else 10)
+        raw_top_k = filters.pop("top_k", 10) if "top_k" in filters else 10
+        top_k = None if raw_top_k in {None, "", 0, "0", "full", "all"} else int(raw_top_k)
         expanded = CandidateExpander(context.env_adapter).expand(
             context.pool,
             context.task,

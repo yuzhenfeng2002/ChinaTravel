@@ -16,12 +16,20 @@ from .base import BaseTool, ToolContext
 
 
 MEAL_SLOTS = (
+    ("breakfast", "07:00", "07:45"),
     ("breakfast", "07:30", "08:15"),
-    ("lunch", "12:00", "13:00"),
-    ("dinner", "18:00", "19:00"),
     ("breakfast", "08:30", "09:15"),
+    ("breakfast", "09:15", "10:00"),
+    ("lunch", "11:30", "12:15"),
+    ("lunch", "12:00", "13:00"),
+    ("lunch", "12:30", "13:15"),
     ("lunch", "13:00", "14:00"),
+    ("lunch", "13:30", "14:15"),
+    ("dinner", "17:30", "18:15"),
+    ("dinner", "18:00", "19:00"),
+    ("dinner", "18:30", "19:15"),
     ("dinner", "19:00", "20:00"),
+    ("dinner", "20:00", "20:45"),
 )
 
 ATTRACTION_SLOTS = (
@@ -280,7 +288,8 @@ def _pick_record(
     day: Optional[Mapping[str, Any]] = None,
 ) -> Optional[Mapping[str, Any]]:
     ranked: List[Tuple[Tuple[float, float, float, float, str], Mapping[str, Any]]] = []
-    for record in records[:40]:
+    scan_limit = 90 if domain == "restaurant" else 50
+    for record in records[:scan_limit]:
         name = candidate_name(record)
         if not name or _norm(name) in used_names:
             continue

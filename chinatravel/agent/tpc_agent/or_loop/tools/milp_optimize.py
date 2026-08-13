@@ -70,6 +70,16 @@ class MilpOptimizeTool(BaseTool):
     tool_name = ToolName.MILP_OPTIMIZE.value
 
     def run(self, context: ToolContext, intent: Optional[RepairIntent] = None) -> ToolResult:
+        if not _env_bool("TPC_V2_ENABLE_MILP_TOOL", True):
+            return ToolResult(
+                self.tool_name,
+                status="skipped",
+                logs={
+                    "reason": "MILP/global-reselection tool disabled by formal profile",
+                    "dp_enabled": False,
+                    "gurobi_enabled": False,
+                },
+            )
         request = MilpRequest.from_intent(intent)
         try:
             use_dp = _env_bool("TPC_V2_USE_DP", True) and _dp_should_run(request, intent)

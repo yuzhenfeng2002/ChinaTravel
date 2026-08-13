@@ -52,7 +52,7 @@ class CandidateExpander:
         task: TaskIR,
         domain: str,
         filters: Optional[Mapping[str, Any]] = None,
-        top_k: int = 10,
+        top_k: Optional[int] = 10,
         reason: str = "",
     ) -> CandidatePool:
         base = normalize_candidate_pool(pool)

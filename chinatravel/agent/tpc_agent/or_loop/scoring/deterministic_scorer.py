@@ -4,6 +4,7 @@ import ast
 import copy
 import hashlib
 import json
+import os
 import re
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -15,9 +16,20 @@ from .score_tuple import build_score_tuple
 
 _OFFICIAL_EVAL_CACHE: Dict[str, Dict[str, Any]] = {}
 
+
+def _env_float(name: str, default: float) -> float:
+    try:
+        return float(os.environ.get(name, default))
+    except (TypeError, ValueError):
+        return float(default)
+
+
 PREFERENCE_TARGET_ATTRACTIONS_PER_DAY = 4.0
 PREFERENCE_TARGET_MEALS_PER_DAY = 3.0
 PREFERENCE_TARGET_ATT_MINUTES = 15.0
+PREFERENCE_WEIGHT_DDR = _env_float("TPC_V2_SCORE_WEIGHT_DDR", 2.2)
+PREFERENCE_WEIGHT_DAV = _env_float("TPC_V2_SCORE_WEIGHT_DAV", 1.25)
+PREFERENCE_WEIGHT_ATT = _env_float("TPC_V2_SCORE_WEIGHT_ATT", 1.0)
 
 
 class DeterministicScorer:
@@ -35,6 +47,8 @@ class DeterministicScorer:
         plan = candidate_plan.plan_json if isinstance(candidate_plan, CandidatePlan) else dict(candidate_plan or {})
         official_query = hydrate_official_query(dict(query or {}), self.lang) if self.use_official else query
         evaluation = _evaluate_official_memoized(official_query, plan, self.lang) if self.use_official else {"official_available": False}
+        internal_hard_logic = _evaluate_internal_hard_logic(official_query, plan, self.lang)
+        evaluation.update(internal_hard_logic)
         official_vector = failure_vector_from_evaluation(evaluation)
         heuristic_vector, heuristic_issues, metrics = _heuristic_audit(task, pool, plan)
         supervisor_vector, supervisor_issues = _hard_logic_supervisor(official_query, task, pool, plan, evaluation)
@@ -46,7 +60,9 @@ class DeterministicScorer:
         schema_ok = _bool_score(evaluation.get("schema_ok"), default=1 if _schema_like(plan) else 0)
         commonsense_ok = _bool_score(evaluation.get("commonsense_ok"), default=1 if vector.commonsense_failures == 0 else 0)
         heuristic_logic_failures = _heuristic_logic_failure_count(vector)
-        if evaluation.get("hard_logic_ok") is False:
+        if evaluation.get("internal_hard_logic_ok") is False:
+            hard_logic_ok = 0
+        elif evaluation.get("hard_logic_ok") is False:
             hard_logic_ok = 0
         elif evaluation.get("hard_logic_ok") is True:
             hard_logic_ok = 1
@@ -107,6 +123,7 @@ class DeterministicScorer:
                 "candidate_label": getattr(candidate_plan, "label", ""),
                 "official_eval_cache_key": _stable_eval_key(official_query, plan, self.lang) if self.use_official else None,
                 "official_query_hydrated": bool(isinstance(official_query, Mapping) and official_query.get("hard_logic_py") and not (query or {}).get("hard_logic_py")),
+                "internal_hard_logic_available": bool(internal_hard_logic.get("internal_hard_logic_available")),
             },
         )
         candidate_plan.score = report
@@ -141,8 +158,10 @@ def _heuristic_audit(task: TaskIR, pool: CandidatePool, plan: Mapping[str, Any])
     _forbidden_used(task, "restaurant_name", restaurant_names, "restaurant", vector, issues)
     _forbidden_used(task, "hotel_name", hotel_names, "hotel", vector, issues)
     _property_constraint_audit(task, pool, attraction_names, restaurant_names, hotel_names, vector, issues)
+    _room_count_constraint_audit(task, activities, vector, issues)
     _time_window_constraint_audit(task, pool, activities, vector, issues)
     _duration_constraint_audit(task, pool, activities, vector, issues)
+    _visit_order_constraint_audit(task, activities, vector, issues)
     _opening_hours_audit(task, pool, activities, vector, issues)
     _mode_constraint_audit(task, activities, vector, issues)
     _or_group_audit(task, pool, activities, attraction_names, restaurant_names, hotel_names, vector, issues)
@@ -158,6 +177,7 @@ def _heuristic_audit(task: TaskIR, pool: CandidatePool, plan: Mapping[str, Any])
         issues.append(_issue(IssueCategory.COMMONSENSE.value, "meal_time_violation", "Meal activity outside rough meal window.", ["enforce_time_window"], "restaurant", None, 2))
 
     _budget_audit(task, total_cost, activities, vector, issues)
+    _parser_audit_uncertainty(task, vector, issues)
 
     attraction_count = sum(1 for activity in activities if activity.get("type") == "attraction")
     dining_count = sum(1 for activity in activities if activity.get("type") in {"breakfast", "lunch", "dinner"})
@@ -176,15 +196,41 @@ def _heuristic_audit(task: TaskIR, pool: CandidatePool, plan: Mapping[str, Any])
         "avg_dining_per_day": avg_dining_per_day,
         "attraction_count": float(attraction_count),
         "dining_count": float(dining_count),
-        "preference_total": min(1.0, min(avg_attractions_per_day, 4.0) / 4.0)
-        + min(1.0, min(avg_dining_per_day, 3.0) / 3.0)
-        + att_score,
+        "preference_total": _preference_quality(
+            dav=min(1.0, min(avg_attractions_per_day, 4.0) / 4.0),
+            ddr=min(1.0, min(avg_dining_per_day, 3.0) / 3.0),
+            att_score=att_score,
+        ),
         "dav_gap": max(0.0, PREFERENCE_TARGET_ATTRACTIONS_PER_DAY - avg_attractions_per_day),
         "ddr_gap": max(0.0, PREFERENCE_TARGET_MEALS_PER_DAY - avg_dining_per_day),
         "att_gap": max(0.0, avg_transport_time - PREFERENCE_TARGET_ATT_MINUTES),
     }
     _preference_target_audit(metrics, issues)
     return vector, issues, metrics
+
+
+def _parser_audit_uncertainty(task: TaskIR, vector: FailureVector, issues: List[Issue]) -> None:
+    audit = dict((getattr(task, "metadata", {}) or {}).get("llm_parser_audit") or {})
+    if not audit or not audit.get("blocking_uncertainty"):
+        return
+    vector.metadata["llm_failures"] = int(vector.metadata.get("llm_failures") or 0) + 1
+    issues.append(
+        _issue(
+            IssueCategory.LLM.value,
+            "llm_parser_audit_uncertain",
+            "LLM parser audit found plausible missing or suspect constraints that were not safely merged.",
+            ["expand_candidates", "use_local_search_for_point_repair"],
+            "global",
+            None,
+            1,
+            metadata={
+                "missing_constraints": list(audit.get("uncertain_missing_constraints") or [])[:5],
+                "suspect_constraints": list(audit.get("blocking_suspect_constraints") or [])[:5],
+                "tool_gap": dict(audit.get("tool_gap") or {}),
+                "summary": audit.get("summary"),
+            },
+        )
+    )
 
 
 def _evaluate_official_memoized(query: Mapping[str, Any], plan: Mapping[str, Any], lang: str) -> Dict[str, Any]:
@@ -202,6 +248,30 @@ def _stable_eval_key(query: Mapping[str, Any], plan: Mapping[str, Any], lang: st
     }
     text = json.dumps(payload, sort_keys=True, ensure_ascii=True, default=str, separators=(",", ":"))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _evaluate_internal_hard_logic(query: Mapping[str, Any], plan: Mapping[str, Any], lang: str) -> Dict[str, Any]:
+    hard_logic = _hard_logic_list(query)
+    if not hard_logic:
+        return {"internal_hard_logic_available": False}
+    try:
+        from chinatravel.symbol_verification.hard_constraint import _set_tool_lang, evaluate_constraints_py
+
+        _set_tool_lang(lang)
+        results = list(evaluate_constraints_py(list(hard_logic), dict(plan or {}), verbose=False))
+        table = {"logic_py_{}".format(index): int(bool(value)) for index, value in enumerate(results)}
+        return {
+            "internal_hard_logic_available": True,
+            "internal_hard_logic_ok": bool(results) and all(bool(value) for value in results),
+            "internal_hard_logic_table": table,
+        }
+    except Exception as exc:
+        return {
+            "internal_hard_logic_available": True,
+            "internal_hard_logic_ok": False,
+            "internal_hard_logic_table": {},
+            "internal_hard_logic_error": "{}: {}".format(type(exc).__name__, exc),
+        }
 
 
 def _heuristic_logic_failure_count(vector: FailureVector) -> int:
@@ -249,8 +319,30 @@ def _hard_logic_supervisor(
         if syntax_issue is not None:
             _apply_issue_to_vector(vector, syntax_issue, pool)
             issues.append(syntax_issue)
+            semantic_issues = _issues_from_hard_logic_code(code, task, pool, activities, attraction_names, restaurant_names, hotel_names)
+            for issue in semantic_issues:
+                issue.metadata.setdefault("official_syntax_blocked", True)
+                _apply_issue_to_vector(vector, issue, pool)
+                issues.append(issue)
             continue
         extracted = _issues_from_hard_logic_code(code, task, pool, activities, attraction_names, restaurant_names, hotel_names)
+        if not extracted:
+            extracted = [
+                _issue(
+                    IssueCategory.HARD_LOGIC.value,
+                    "internal_hard_logic_failed",
+                    "Executable hard-logic constraint failed but no dedicated repair issue matched it.",
+                    ["use_local_search_for_point_repair", "use_milp_for_global_reselection"],
+                    "global",
+                    None,
+                    1,
+                    metadata={
+                        "hard_logic_index": index,
+                        "source_logic": code[:400],
+                        "tool_gap": "add deterministic parser/scorer coverage for this hard-logic pattern",
+                    },
+                )
+            ]
         for issue in extracted:
             _apply_issue_to_vector(vector, issue, pool)
             issues.append(issue)
@@ -258,19 +350,23 @@ def _hard_logic_supervisor(
 
 
 def _failed_hard_logic_indexes(evaluation: Mapping[str, Any]) -> List[int]:
-    table = dict((evaluation or {}).get("hard_logic_table") or {})
+    tables = [
+        dict((evaluation or {}).get("hard_logic_table") or {}),
+        dict((evaluation or {}).get("internal_hard_logic_table") or {}),
+    ]
     indexes: List[int] = []
-    for key, value in table.items():
-        if not str(key).startswith("logic_py_"):
-            continue
-        try:
-            failed = int(float(value)) <= 0
-            index = int(str(key).rsplit("_", 1)[-1])
-        except (TypeError, ValueError):
-            continue
-        if failed:
-            indexes.append(index)
-    return sorted(indexes)
+    for table in tables:
+        for key, value in table.items():
+            if not str(key).startswith("logic_py_"):
+                continue
+            try:
+                failed = int(float(value)) <= 0
+                index = int(str(key).rsplit("_", 1)[-1])
+            except (TypeError, ValueError):
+                continue
+            if failed:
+                indexes.append(index)
+    return sorted(set(indexes))
 
 
 def _hard_logic_list(query: Mapping[str, Any]) -> List[str]:
@@ -326,6 +422,11 @@ def _issues_from_hard_logic_code(
     branch_issues = _issues_from_result_list_logic(code, pool, activities, attraction_names, restaurant_names, hotel_names)
     if branch_issues:
         return _dedupe_issues(branch_issues)
+    order = _logic_visit_order(code)
+    if order:
+        order_issues = _visit_order_issues_from_value(order, activities, source_logic=code)
+        if order_issues:
+            return _dedupe_issues(order_issues)
     position = _logic_activity_position(code)
     duration = _logic_activity_duration(code, position)
     if position and duration:
@@ -729,11 +830,52 @@ def _logic_activity_duration(code: str, position: str) -> Dict[str, Any]:
 
 
 def _logic_hotel_near_poi(code: str) -> Dict[str, Any]:
-    pattern = r"poi_distance\(\s*target_city\(plan\)\s*,\s*(['\"])(.*?)\1\s*,\s*accommodation_position\s*\)\s*<=\s*([0-9]+(?:\.[0-9]+)?)"
+    pattern = r"poi_distance\(\s*target_city\(plan\)\s*,\s*(.*?)\s*,\s*accommodation_position\s*\)\s*<=\s*([0-9]+(?:\.[0-9]+)?)"
     match = re.search(pattern, code, flags=re.DOTALL)
     if not match:
         return {}
-    return {"poi": match.group(2).strip(), "distance": float(match.group(3)), "unit": "km"}
+    poi = _strip_logic_string(match.group(1))
+    if not poi:
+        return {}
+    return {"poi": poi, "distance": float(match.group(2)), "unit": "km"}
+
+
+def _logic_visit_order(code: str) -> Dict[str, str]:
+    if "idx_activity0<idx_activity1" not in re.sub(r"\s+", "", str(code or "")):
+        return {}
+    values: Dict[str, str] = {}
+    lines = str(code or "").splitlines()
+    for index, line in enumerate(lines):
+        name = _logic_activity_position_from_line(line)
+        if not name:
+            continue
+        for follow in lines[index + 1 : index + 4]:
+            match = re.search(r"idx_activity([01])\s*=\s*i", follow)
+            if match:
+                values[match.group(1)] = name
+                break
+    before = values.get("0")
+    after = values.get("1")
+    return {"before": before, "after": after} if before and after else {}
+
+
+def _logic_activity_position_from_line(line: str) -> str:
+    if "activity_position(activity)" not in line or "==" not in line:
+        return ""
+    match = re.search(r"activity_position\(activity\)\s*==\s*(['\"])(.*?)(?<!\\)\1\s*:", line)
+    if match:
+        return match.group(2).strip()
+    rhs = line.split("==", 1)[1].strip()
+    if rhs.endswith(":"):
+        rhs = rhs[:-1].strip()
+    return _strip_logic_string(rhs)
+
+
+def _strip_logic_string(value: Any) -> str:
+    text = str(value or "").strip()
+    if len(text) >= 2 and text[0] in {"'", '"'} and text[-1] == text[0]:
+        return text[1:-1].strip()
+    return text
 
 
 def _logic_set_values(code: str) -> List[str]:
@@ -842,9 +984,6 @@ def _missing_required(task: TaskIR, pool: CandidatePool, kind: str, present: Seq
     time_window_targets = _time_window_target_names(task)
     for name in required:
         if _norm(name) in time_window_targets:
-            continue
-        resolved_type = _best_domain_for_name(pool, entity_type, name)
-        if resolved_type != entity_type:
             continue
         if _contains_name(present, name):
             continue
@@ -1151,8 +1290,12 @@ def _time_window_constraint_audit(task: TaskIR, pool: CandidatePool, activities:
         poi = str(value.get("poi") or value.get("target") or value.get("name") or "").strip()
         if not poi:
             continue
-        domain = _infer_domain_from_activity_or_pool(pool, activities, poi)
-        activity = _find_activity(activities, poi)
+        domain = str(
+            value.get("activity_domain")
+            or (getattr(constraint, "metadata", {}) or {}).get("activity_domain")
+            or _infer_domain_from_activity_or_pool(pool, activities, poi)
+        )
+        activity = _find_activity_for_domain(activities, poi, domain)
         if activity is not None:
             domain = _domain_for_activity(activity) or domain
         if activity is None:
@@ -1232,6 +1375,17 @@ def _duration_constraint_audit(task: TaskIR, pool: CandidatePool, activities: Se
                 metadata={"constraint_kind": constraint.kind, "constraint_value": value, "actual_minutes": actual},
             )
         )
+
+
+def _visit_order_constraint_audit(task: TaskIR, activities: Sequence[Mapping[str, Any]], vector: FailureVector, issues: List[Issue]) -> None:
+    for constraint in task.constraints or []:
+        if str(constraint.kind or "") != "visit_order" or not isinstance(constraint.value, Mapping):
+            continue
+        order_issues = _visit_order_issues_from_value(dict(constraint.value), activities, source_logic=constraint.raw_text or constraint.text or "")
+        if not order_issues:
+            continue
+        vector.hard_logic_failures += 1
+        issues.extend(order_issues)
 
 
 def _opening_hours_audit(task: TaskIR, pool: CandidatePool, activities: Sequence[Mapping[str, Any]], vector: FailureVector, issues: List[Issue]) -> None:
@@ -1334,6 +1488,37 @@ def _mode_constraint_audit(task: TaskIR, activities: Sequence[Mapping[str, Any]]
                         metadata={"constraint_kind": constraint.kind, "constraint_value": constraint.value, "operator": operator},
                     )
                 )
+
+
+def _room_count_constraint_audit(
+    task: TaskIR,
+    activities: Sequence[Mapping[str, Any]],
+    vector: FailureVector,
+    issues: List[Issue],
+) -> None:
+    accommodations = [activity for activity in activities if activity.get("type") == "accommodation"]
+    for constraint in task.constraints or []:
+        if str(constraint.kind or "") != "room_count":
+            continue
+        try:
+            expected = int(constraint.value)
+        except (TypeError, ValueError):
+            continue
+        bad = [activity for activity in accommodations if int(activity.get("rooms") or 0) != expected]
+        if not accommodations or bad:
+            vector.hard_logic_failures += 1
+            issues.append(
+                _issue(
+                    IssueCategory.HARD_LOGIC.value,
+                    "room_count_violation",
+                    "Accommodation room count must equal {}.".format(expected),
+                    ["use_local_search_for_point_repair"],
+                    "hotel",
+                    None,
+                    1,
+                    metadata={"constraint_kind": "room_count", "constraint_value": expected},
+                )
+            )
 
 
 def _activity_innercity_mode(transports: Any) -> str:
@@ -1625,12 +1810,19 @@ def _constraint_satisfied(
             return all(_property_present(pool, domain, present, value) for value in values)
     if kind == "visit_time_window" and isinstance(constraint.value, Mapping):
         poi = str(constraint.value.get("poi") or constraint.value.get("target") or constraint.value.get("name") or "")
-        activity = _find_activity(activities, poi)
+        domain = str(
+            constraint.value.get("activity_domain")
+            or (getattr(constraint, "metadata", {}) or {}).get("activity_domain")
+            or ""
+        )
+        activity = _find_activity_for_domain(activities, poi, domain)
         return activity is not None and _activity_satisfies_time_window(activity, constraint.value)
     if kind == "visit_duration" and isinstance(constraint.value, Mapping):
         poi = str(constraint.value.get("poi") or constraint.value.get("target") or constraint.value.get("name") or "")
         activity = _find_activity(activities, poi)
         return activity is not None and _activity_duration_minutes(activity) >= _required_duration_minutes(constraint.value)
+    if kind == "visit_order" and isinstance(constraint.value, Mapping):
+        return not _visit_order_issues_from_value(dict(constraint.value), activities, source_logic=constraint.raw_text or constraint.text or "")
     if kind == "innercity_mode":
         innercity_modes = [
             mode
@@ -1645,6 +1837,13 @@ def _constraint_satisfied(
     if kind == "intercity_mode":
         records = [_intercity_record(activity) for activity in activities if activity.get("type") in {"train", "airplane", "flight"}]
         return not _intercity_mode_failures(records, constraint.value, operator)
+    if kind == "room_count":
+        try:
+            expected = int(constraint.value)
+        except (TypeError, ValueError):
+            return False
+        accommodations = [activity for activity in activities if activity.get("type") == "accommodation"]
+        return bool(accommodations) and all(int(activity.get("rooms") or 0) == expected for activity in accommodations)
     if kind in {"budget_total", "budget_intercity", "innercity_budget", "budget_hotel", "budget_restaurant", "budget_attraction"}:
         if operator != "leq":
             return False
@@ -1718,7 +1917,7 @@ def _entity_type_for_kind(kind: str) -> Optional[str]:
         return "hotel"
     if kind in {"innercity_mode", "intercity_mode"}:
         return "transport"
-    if kind in {"visit_time_window", "visit_duration"}:
+    if kind in {"visit_time_window", "visit_duration", "visit_order"}:
         return "time"
     return None
 
@@ -1888,6 +2087,24 @@ def _find_activity(activities: Sequence[Mapping[str, Any]], name: str) -> Option
     return None
 
 
+def _find_activity_for_domain(
+    activities: Sequence[Mapping[str, Any]],
+    name: str,
+    domain: str,
+) -> Optional[Mapping[str, Any]]:
+    allowed_types = {
+        "attraction": {"attraction"},
+        "restaurant": {"breakfast", "lunch", "dinner"},
+        "hotel": {"accommodation"},
+    }.get(str(domain or "").casefold())
+    if not allowed_types:
+        return _find_activity(activities, name)
+    return _find_activity(
+        [activity for activity in activities if activity.get("type") in allowed_types],
+        name,
+    )
+
+
 def _find_activity_exact(activities: Sequence[Mapping[str, Any]], name: str) -> Optional[Mapping[str, Any]]:
     target = _norm(name)
     if not target:
@@ -1896,6 +2113,66 @@ def _find_activity_exact(activities: Sequence[Mapping[str, Any]], name: str) -> 
         if _norm(_name(activity)) == target:
             return activity
     return None
+
+
+def _activity_index_by_name(activities: Sequence[Mapping[str, Any]], name: str) -> Optional[int]:
+    for index, activity in enumerate(activities):
+        if _contains_name([_name(activity)], name):
+            return index
+    return None
+
+
+def _visit_order_issues_from_value(value: Mapping[str, Any], activities: Sequence[Mapping[str, Any]], source_logic: str = "") -> List[Issue]:
+    before = str(value.get("before") or "").strip()
+    after = str(value.get("after") or "").strip()
+    if not before or not after:
+        return []
+    before_index = _activity_index_by_name(activities, before)
+    after_index = _activity_index_by_name(activities, after)
+    issues: List[Issue] = []
+    metadata = {"constraint_kind": "visit_order", "constraint_value": {"before": before, "after": after}, "source_logic": source_logic[:400]}
+    if before_index is None:
+        issues.append(
+            _issue(
+                IssueCategory.HARD_LOGIC.value,
+                "visit_order_before_missing",
+                "Visit-order source is missing from the plan: {}".format(before),
+                ["expand_candidates", "use_local_search_for_point_repair", "use_milp_for_global_reselection"],
+                "entity",
+                before,
+                1,
+                metadata=metadata,
+            )
+        )
+    if after_index is None:
+        issues.append(
+            _issue(
+                IssueCategory.HARD_LOGIC.value,
+                "visit_order_after_missing",
+                "Visit-order target is missing from the plan: {}".format(after),
+                ["expand_candidates", "use_local_search_for_point_repair", "use_milp_for_global_reselection"],
+                "entity",
+                after,
+                1,
+                metadata=metadata,
+            )
+        )
+    if issues:
+        return issues
+    if before_index >= after_index:
+        return [
+            _issue(
+                IssueCategory.HARD_LOGIC.value,
+                "visit_order_violation",
+                "Required visit order is violated: {} must be before {}.".format(before, after),
+                ["use_local_search_for_point_repair", "use_milp_for_global_reselection"],
+                "entity",
+                before,
+                1,
+                metadata=metadata,
+            )
+        ]
+    return []
 
 
 def _infer_domain_from_activity_or_pool(pool: Optional[CandidatePool], activities: Sequence[Mapping[str, Any]], name: str) -> str:
@@ -1977,7 +2254,9 @@ def _activity_satisfies_time_window(activity: Mapping[str, Any], value: Mapping[
     start = _parse_time(activity.get("start_time"))
     end = _parse_time(activity.get("end_time"))
     if value.get("start") and value.get("end"):
-        return start <= _parse_time(value.get("start")) and end >= _parse_time(value.get("end"))
+        if value.get("window_semantics") == "activity_covers":
+            return start <= _parse_time(value.get("start")) and end >= _parse_time(value.get("end"))
+        return start >= _parse_time(value.get("start")) and end <= _parse_time(value.get("end"))
     for event in ("arrive", "leave"):
         rule = value.get(event)
         if not isinstance(rule, Mapping):
@@ -2270,6 +2549,14 @@ def _preference_target_audit(metrics: Mapping[str, float], issues: List[Issue]) 
                 },
             },
         )
+    )
+
+
+def _preference_quality(dav: float, ddr: float, att_score: float) -> float:
+    return (
+        PREFERENCE_WEIGHT_DDR * float(ddr or 0.0)
+        + PREFERENCE_WEIGHT_DAV * float(dav or 0.0)
+        + PREFERENCE_WEIGHT_ATT * float(att_score or 0.0)
     )
 
 

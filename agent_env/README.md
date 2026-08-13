@@ -1,5 +1,11 @@
 # ChinaTravel Agent Environment
 
+> Phase 2 submission note: Team LLM4OR4TPC uses
+> `agent_env/scripts/solve_script_with_harness.py` as a direct TPCAgent/SGLang
+> entry point. The package configuration is in `agent_env/config.toml`, and the
+> formal command supplies `--method <method> --split <split>`. See
+> `PHASE2_SUBMISSION_README.md`.
+
 This directory wraps the existing ChinaTravel environment for agent runtimes without
 modifying the benchmark package. Official running and evaluation scripts such as
 `run_exp.py`, `eval_exp.py`, and `eval_tpc.py` remain the source of truth.
@@ -15,8 +21,9 @@ modifying the benchmark package. Official running and evaluation scripts such as
   scripts.
 - `agent_env/SKILL.md`: agent instructions for using the CLI to solve benchmark
   queries.
-- `agent_env/scripts/solve_script_with_harness.py`: split harness that loads queries,
-  calls OpenCode or Codex, saves plans, and evaluates them.
+- `agent_env/scripts/solve_script_with_harness.py`: supervised Phase 2 launcher that
+  loads the requested split, runs TPCAgent with the local SGLang model, and writes
+  one atomic result per UID.
 
 ## Prerequisites
 
@@ -96,52 +103,50 @@ Create a local config from the tracked example:
 cp agent_env/config.toml.example agent_env/config.toml
 ```
 
-Edit `agent_env/config.toml` to set the split, harness, smoke-test limit,
-models, providers, and API key or API key env var. The local config is ignored
-by git because it may contain a secret.
+The example is the canonical Phase 2 profile: every contained LLM stage is
+enabled, all Gurobi/MILP paths are disabled, and the route-aware dynamic
+program remains active. The copied local config is ignored by git so local
+endpoint or model overrides are not committed accidentally.
 
-Run the configured harness non-interactively over the configured split and
-evaluate each output:
-
-```bash
-python agent_env/scripts/solve_script_with_harness.py
-```
-
-Smoke test the configured split with the config's `limit` value:
+The organizer invokes the harness from the package root:
 
 ```bash
-python agent_env/scripts/solve_script_with_harness.py
+python agent_env/scripts/solve_script_with_harness.py \
+  --method <method> --split <split>
 ```
 
-Use a specific query or override the configured model from the CLI:
+The command-line method and split are authoritative. The split determines the
+complete UID list and query count; the launcher writes each result to
+`results/<method>/<uid>.json` without using verifier-only fields.
+
+For a local no-model smoke test, provide a query directory and small limit:
 
 ```bash
-python agent_env/scripts/solve_script_with_harness.py --uid <uid>
-python agent_env/scripts/solve_script_with_harness.py --harness opencode --model dashscope/qwen3.6-27b
-python agent_env/scripts/solve_script_with_harness.py --harness codex --model gpt-5.5
-python agent_env/scripts/solve_script_with_harness.py --resume
+python agent_env/scripts/solve_script_with_harness.py \
+  --query-dir /path/to/query-jsons --limit 1 --no-llm \
+  --per-query-timeout 30 --results-root /tmp/chinatravel-smoke
 ```
 
-Unless `--method` or `[run].method` is set, result directories use
-`<model>-<split>-<harness>`, for example
-`qwen3.6-27b-generated_5000-opencode`.
+Supported operational overrides include:
 
-Set `resume = true` under `[run]` in `agent_env/config.toml` to skip queries
-that already have `results/<method>/<uid>.json`. Parse failures are saved as
-all-false one-query evaluations, and the run reports the parse failure count at
-the end.
+```bash
+python agent_env/scripts/solve_script_with_harness.py --help
+python agent_env/scripts/solve_script_with_harness.py --resume --method <method> --split <split>
+python agent_env/scripts/solve_script_with_harness.py --no-llm --limit 1 --split <split>
+```
+
+`resume = true` skips only existing files that parse and satisfy the packaged
+output schema. Timeouts, exceptions, and invalid candidates produce a minimal
+schema-valid fallback, so every selected UID receives a result.
 
 The harness writes:
 
-- prompt and raw harness logs under `agent_env/runs/<method>/<split>_<uid>/`
 - the itinerary under `results/<method>/<uid>.json`
-- the one-query evaluation under `agent_env/runs/<method>/<split>_<uid>/evaluation.json`
-- the split summary under `agent_env/runs/<method>/<split>_summary.json`
+- diagnostic traces under `agent_env/phase2_logs/<method>/`
+- the incremental summary under `agent_env/phase2_logs/<method>/run_summary.json`
 
-It loads oracle fields internally for judging, but removes them from the query shown to
-the selected harness. OpenCode runs write a per-run `opencode.json`, capture
-JSONL events, and extract final text into `output.txt`; Codex runs use
-`--output-last-message` to write `output.txt` directly.
+The formal profile calls only the organizer's local OpenAI-compatible SGLang
+endpoint. It requires no external credential, Codex, or OpenCode runtime.
 
 ## HTTP Usage
 

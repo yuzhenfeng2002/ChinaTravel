@@ -2,7 +2,10 @@
 
 import json
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Mapping
+
+
+ORACLE_KEYS = {"hard_logic", "hard_logic.py", "hard_logic_py", "hard_logic_nl"}
 
 
 def evaluate_official(query: Any, plan: Any, lang: str = "en") -> Dict[str, Any]:
@@ -34,6 +37,44 @@ def evaluate_official(query: Any, plan: Any, lang: str = "en") -> Dict[str, Any]
         }
 
 
+def evaluate_visible_environment(query: Any, plan: Any, lang: str = "en") -> Dict[str, Any]:
+    """Run only schema and commonsense checks using public query fields.
+
+    Unlike :func:`evaluate_official`, this check never hydrates or evaluates
+    hard-logic/oracle data.  It is therefore safe to use as a final Phase 2
+    output gate on held-out queries.
+    """
+
+    public_query = (
+        {key: value for key, value in query.items() if key not in ORACLE_KEYS}
+        if isinstance(query, Mapping)
+        else query
+    )
+    try:
+        from ...or_bridge.scoring import evaluate_one
+
+        result = evaluate_one(public_query, plan, lang=lang)
+        # Defensive normalization: this gate must never report or depend on a
+        # hard-logic result, even if a future evaluator infers one elsewhere.
+        result["hard_logic_ok"] = None
+        result["visible_environment_available"] = True
+        return result
+    except Exception as exc:
+        return {
+            "schema_ok": None,
+            "commonsense_ok": None,
+            "hard_logic_ok": None,
+            "visible_environment_available": False,
+            "error_summary": [
+                {
+                    "stage": "visible_environment_wrapper",
+                    "type": type(exc).__name__,
+                    "message": str(exc),
+                }
+            ],
+        }
+
+
 def hydrate_official_query(query: Any, lang: str = "en") -> Any:
     if not isinstance(query, dict):
         return query
@@ -46,7 +87,7 @@ def hydrate_official_query(query: Any, lang: str = "en") -> Any:
     if not oracle:
         return query
     hydrated = dict(query)
-    for key in ("hard_logic", "hard_logic_py", "hard_logic_nl"):
+    for key in ("hard_logic", "hard_logic.py", "hard_logic_py", "hard_logic_nl"):
         if key in oracle and key not in hydrated:
             hydrated[key] = oracle[key]
     return hydrated
@@ -76,4 +117,9 @@ class OfficialEvaluator:
         return evaluate_official(query, plan, self.lang)
 
 
-__all__ = ["OfficialEvaluator", "evaluate_official", "hydrate_official_query"]
+__all__ = [
+    "OfficialEvaluator",
+    "evaluate_official",
+    "evaluate_visible_environment",
+    "hydrate_official_query",
+]

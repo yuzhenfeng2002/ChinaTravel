@@ -1,53 +1,52 @@
 [run]
-split = "easy"
-harness = "opencode"
-method = ""
-work_dir = ""
-tool_python = "UV_CACHE_DIR=/tmp/uv_cache uv run python"
-uid = ""
-limit = 1
-no_run_harness = false
+split = "auto"
+query_dir = ""
+lang = "en"
+method = "LLM4OR4TPC"
+results_root = "results"
+log_dir = "agent_env/phase2_logs"
+per_query_timeout_seconds = 150
+global_timeout_seconds = 17400
+shutdown_buffer_seconds = 120
 resume = false
-plan_file = ""
 
-[opencode]
-model = "dashscope/qwen3.6-27b"
-timeout = 900
-require_output_tags = true
-dangerously_skip_permissions = true
+[model]
+base_url = "http://127.0.0.1:30000/v1"
+model = "auto"
+api_key = "EMPTY"
+timeout_seconds = 15
+max_retries = 0
+max_tokens = 768
 
-# Keep the real config.toml untracked because this may contain a secret.
-# Either set api_key here in your local config.toml, or leave it empty and
-# export the env var named by api_key_env before running the script.
-api_key = ""
-api_key_env = "DASHSCOPE_API_KEY"
-
-[opencode.provider]
-id = "dashscope"
-name = "DashScope"
-npm = "@ai-sdk/openai-compatible"
-base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
-tool_call = true
-
-[opencode.provider.model_options]
-enable_thinking = false
-
-[codex]
-model = "qwen3.6-35b-a3b"
-timeout = 900
-sandbox = "workspace-write"
-output_schema = false
-require_output_tags = true
-api_key = ""
-api_key_env = "OPENAI_API_KEY"
-
-[codex.provider]
-id = "openai_api"
-name = "OpenAI API"
-base_url = "https://api.openai.com/v1"
-env_key = "OPENAI_API_KEY"
-wire_api = "responses"
-
-[codex.extra_config]
-model_reasoning_effort = "low"
-model_verbosity = "low"
+[planner]
+TPC_V2_ENABLE = true
+TPC_V2_USE_OFFICIAL_EVAL = false
+TPC_ENABLE_REFINEMENT = true
+TPC_ENABLE_LLM_CRITIC = true
+TPC_USE_GUROBI = false
+TPC_V2_USE_GUROBI = false
+TPC_V2_USE_ROUTE_MILP = false
+TPC_V2_ENABLE_MILP_TOOL = false
+TPC_V2_USE_DP = true
+TPC_V2_ENABLE_LLM_CRITIC = true
+TPC_V2_ENABLE_LLM_DIRECTOR = true
+TPC_V2_ENABLE_LLM_PARSER_AUDIT = true
+TPC_V2_MAX_ROUNDS = 2
+TPC_V2_PATIENCE = 2
+TPC_V2_TOP_K = 4
+TPC_V2_ENABLE_QUALITY_ENRICHMENT = true
+TPC_V2_QUALITY_TARGET_DAV = 4.0
+TPC_V2_QUALITY_TARGET_DDR = 3.0
+TPC_V2_QUALITY_TARGET_ATT_MINUTES = 15.0
+TPC_V2_QUALITY_PASSES = 2
+TPC_V2_QUALITY_USE_LLM_DIRECTOR = true
+TPC_V2_QUALITY_USE_LOCAL_SEARCH = true
+TPC_V2_QUALITY_LOCAL_SEARCH_MAX_NEIGHBORS = 64
+TPC_V2_QUALITY_LOCAL_SEARCH_MAX_STARTS = 8
+TPC_V2_QUALITY_LOCAL_SEARCH_SUBROUNDS = 1
+TPC_V2_QUALITY_USE_MILP = false
+TPC_V2_QUALITY_EXPAND_POOL = true
+TPC_V2_QUALITY_EXPAND_TOP_K = 24
+TPC_V2_ENABLE_VISIBLE_ENV_GATE = true
+TPC_V2_VISIBLE_ENV_GATE_MAX_CANDIDATES = 24
+TPC_V2_TRACE_LLM_SUPERVISION = false

@@ -21,7 +21,7 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 from .day_scheduler import DayScheduleRepair
 from .entity_resolver import EntityResolver, ResolvedEntity
 from .ir import CandidatePool, ConstraintKind, Operator, TaskIR
-from .local_search import LocalSearchEngine
+from .local_search import LocalSearchEngine, ParsedConstraintGuard
 from .plan_builder import build_plan_json, parse_time
 from .reachability import ReachabilityRepair
 from .repair import RepairEngine
@@ -556,9 +556,12 @@ def category_aware_score(
         evaluation = evaluate_one(query, plan, lang="en")
     vector = compute_failure_vector(query, plan, task, evaluation, pool=pool)
     coarse = _score(query, plan)
-    dav = coarse[3] if len(coarse) > 3 else 0.0
+    preference_quality = coarse[3] if len(coarse) > 3 else 0.0
     ddr = coarse[4] if len(coarse) > 4 else 0.0
-    att = coarse[5] if len(coarse) > 5 else 0.0
+    dav = coarse[5] if len(coarse) > 5 else 0.0
+    att = coarse[6] if len(coarse) > 6 else 0.0
+    avg_meals_per_day = coarse[7] if len(coarse) > 7 else 0.0
+    avg_attractions_per_day = coarse[8] if len(coarse) > 8 else 0.0
     total_cost = _plan_cost(plan)
     return (
         _bool_value(evaluation.get("schema_ok")),
@@ -585,9 +588,12 @@ def category_aware_score(
         -vector.intercity_mode_failures,
         -round(vector.intercity_budget_excess, 4),
         -round(vector.total_budget_excess, 4),
-        dav,
         ddr,
+        dav,
         att,
+        avg_meals_per_day,
+        avg_attractions_per_day,
+        preference_quality,
         -total_cost,
     )
 
@@ -802,6 +808,7 @@ class StochasticPerturbationEngine:
     ) -> List[CandidatePlan]:
         rng = random.Random(stable_seed(task.uid or query.get("uid"), self.seed, round_index))
         repairer = RepairEngine(env_adapter=self.env_adapter, lang=self.lang)
+        guard = ParsedConstraintGuard(task, pool, self.env_adapter)
         results: List[CandidatePlan] = []
         seen = set()
 
@@ -809,6 +816,7 @@ class StochasticPerturbationEngine:
             if _expired(deadline) or len(results) >= max_new_candidates:
                 break
             base_vector = _candidate_failure_vector(query, base.plan, task, base.evaluation, pool)
+            base_guard_issues = guard.issues(base.plan)
             operators = self._neighbors(base.plan, task, pool, query)
             operators.extend(_targeted_neighbor_plans(base.plan, task, pool, base_vector))
             operators = _weighted_shuffle(operators, base_vector, rng)
@@ -823,6 +831,9 @@ class StochasticPerturbationEngine:
                 repaired = repairer.repair(neighbor, task, pool, max_rounds=2)
                 candidate_plan = dict(repaired.metadata.get("plan_json", neighbor))
                 if not _non_empty(candidate_plan):
+                    continue
+                guard_issues = guard.issues(candidate_plan)
+                if not guard.allows_transition(base_guard_issues, guard_issues):
                     continue
                 evaluation = evaluate_one(query, candidate_plan, lang=self.lang)
                 if evaluation.get("schema_ok") is False:
@@ -847,6 +858,7 @@ class StochasticPerturbationEngine:
                             "category_aware_score": list(score),
                             "failure_vector": failure_vector.to_dict(),
                             "repair_changes": repaired.changes,
+                            "constraint_guard_issues": guard_issues[:12],
                         },
                     )
                 )
@@ -943,6 +955,8 @@ def apply_intents_with_local_search(
     generated: List[CandidatePlan] = []
     logs: List[dict] = []
     repairer = RepairEngine(env_adapter=env_adapter, lang=lang)
+    guard = ParsedConstraintGuard(task, pool, env_adapter)
+    baseline_issue_sets = [guard.issues(candidate.plan) for candidate in current_candidates]
     starts = [{"label": candidate.label, "plan": candidate.plan} for candidate in current_candidates]
     for intent in intents:
         if _expired(deadline) or len(generated) >= max_new_candidates:
@@ -991,6 +1005,19 @@ def apply_intents_with_local_search(
             )
             repaired = repairer.repair(result.plan, task, pool, max_rounds=2)
             candidate_plan = dict(repaired.metadata.get("plan_json", result.plan))
+            guard_issues = guard.issues(candidate_plan)
+            if baseline_issue_sets and not any(
+                guard.allows_transition(baseline_issues, guard_issues)
+                for baseline_issues in baseline_issue_sets
+            ):
+                logs.append(
+                    {
+                        "intent": intent.to_dict(),
+                        "status": "constraint_guard_rejected",
+                        "issues": guard_issues[:12],
+                    }
+                )
+                continue
             evaluation = evaluate_one(query, candidate_plan, lang=lang)
             score = category_aware_score(query, candidate_plan, task, evaluation, pool=pool)
             proxy = _score(query, candidate_plan)
@@ -1009,6 +1036,7 @@ def apply_intents_with_local_search(
                         "category_aware_score": list(score),
                         "failure_vector": failure_vector.to_dict(),
                         "repair_changes": repaired.changes,
+                        "constraint_guard_issues": guard_issues[:12],
                     },
                 )
             )
@@ -1451,11 +1479,18 @@ def _repair_evaluate_candidate(
     label: str,
     source: str,
     metadata: Optional[Mapping[str, Any]] = None,
+    constraint_guard: Optional[ParsedConstraintGuard] = None,
+    baseline_issues: Optional[Sequence[str]] = None,
 ) -> Optional[CandidatePlan]:
     repair = RepairEngine(env_adapter=env_adapter, lang=lang).repair(plan, task, pool, max_rounds=3)
     candidate_plan = dict(repair.metadata.get("plan_json", plan))
     if not _non_empty(candidate_plan):
         return None
+    guard_issues: List[str] = []
+    if constraint_guard is not None:
+        guard_issues = constraint_guard.issues(candidate_plan)
+        if baseline_issues is not None and not constraint_guard.allows_transition(baseline_issues, guard_issues):
+            return None
     evaluation = evaluate_one(query, candidate_plan, lang=lang)
     if evaluation.get("schema_ok") is False:
         return None
@@ -1470,6 +1505,7 @@ def _repair_evaluate_candidate(
             "score_proxy": list(proxy),
             "category_aware_score": list(score),
             "failure_vector": failure_vector.to_dict(),
+            "constraint_guard_issues": guard_issues[:12],
         }
     )
     return CandidatePlan(
@@ -1495,10 +1531,12 @@ def _apply_targeted_local_intent(
 ) -> List[CandidatePlan]:
     results: List[CandidatePlan] = []
     seen = set()
+    guard = ParsedConstraintGuard(task, pool, env_adapter)
     if intent.action == "repair_transport_chain" and env_adapter is not None:
         for base in current_candidates:
             if _expired(deadline) or len(results) >= max_new:
                 break
+            base_guard_issues = guard.issues(base.plan)
             try:
                 repaired = ReachabilityRepair().repair_unreachable_edges(
                     base.plan,
@@ -1514,7 +1552,12 @@ def _apply_targeted_local_intent(
                     fingerprint = _fingerprint(candidate.plan)
                     if fingerprint in seen:
                         continue
+                    guard_issues = guard.issues(candidate.plan)
+                    if not guard.allows_transition(base_guard_issues, guard_issues):
+                        continue
                     seen.add(fingerprint)
+                    candidate.metadata = dict(candidate.metadata or {})
+                    candidate.metadata["constraint_guard_issues"] = guard_issues[:12]
                     results.append(candidate)
                     if len(results) >= max_new:
                         break
@@ -1527,6 +1570,7 @@ def _apply_targeted_local_intent(
         for base in current_candidates:
             if _expired(deadline) or len(results) >= max_new:
                 break
+            base_guard_issues = guard.issues(base.plan)
             try:
                 repaired = DayScheduleRepair().repair_time_windows(
                     base.plan,
@@ -1542,7 +1586,12 @@ def _apply_targeted_local_intent(
                     fingerprint = _fingerprint(candidate.plan)
                     if fingerprint in seen:
                         continue
+                    guard_issues = guard.issues(candidate.plan)
+                    if not guard.allows_transition(base_guard_issues, guard_issues):
+                        continue
                     seen.add(fingerprint)
+                    candidate.metadata = dict(candidate.metadata or {})
+                    candidate.metadata["constraint_guard_issues"] = guard_issues[:12]
                     results.append(candidate)
                     if len(results) >= max_new:
                         break
@@ -1554,6 +1603,7 @@ def _apply_targeted_local_intent(
     for base in current_candidates:
         if _expired(deadline) or len(results) >= max_new:
             break
+        base_guard_issues = guard.issues(base.plan)
         variants = _intent_plan_variants(base.plan, task, pool, intent, env_adapter)
         for operator, neighbor, detail in variants:
             if _expired(deadline) or len(results) >= max_new:
@@ -1577,6 +1627,8 @@ def _apply_targeted_local_intent(
                     "intent": intent.to_dict(),
                     "detail": detail,
                 },
+                constraint_guard=guard,
+                baseline_issues=base_guard_issues,
             )
             if candidate is not None:
                 results.append(candidate)

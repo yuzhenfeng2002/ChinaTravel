@@ -1,0 +1,8 @@
+# Python 3.12-compatible dependencies used by the submitted planner.
+# The organizer runtime already supplies PyTorch, Transformers, SGLang,
+# sglang-kernel, Triton, and FlashInfer; do not replace those versions.
+numpy==1.26.4
+pandas==2.2.3
+jsonschema==4.23.0
+geopy==2.4.1
+tqdm==4.66.6

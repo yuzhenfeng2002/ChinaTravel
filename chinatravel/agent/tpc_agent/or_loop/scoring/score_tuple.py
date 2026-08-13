@@ -12,9 +12,10 @@ DEFAULT_SCORE_ORDER = [
     "neg_hard_failure_count",
     "neg_critical_issue_count",
     "neg_budget_excess",
-    ScoreDimension.DAV_CAPPED.value,
     ScoreDimension.DDR_CAPPED.value,
+    ScoreDimension.DAV_CAPPED.value,
     "att_score",
+    "preference_total",
     "neg_att",
     "neg_total_cost",
 ]

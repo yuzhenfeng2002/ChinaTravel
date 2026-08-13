@@ -106,8 +106,10 @@ class _RouteMilpData:
         self.budgets = _budget_limits(self.constraints)
         self.required = _required_constraints(self.constraints)
         self.seed_routes = _seed_route_map(self.seed_plan)
+        self.seed_anchor_coords_by_day = _seed_anchor_coords_by_day(self.seed_plan, self.env_adapter, self.task.target_city)
 
-        intercity_records = _pool_records(self.pool, "intercity_options", "intercities")
+        seed_intercities = _seed_intercity_records(self.seed_plan)
+        intercity_records = seed_intercities + _pool_records(self.pool, "intercity_options", "intercities")
         self.outbounds = _rank_records(
             [
                 record
@@ -155,7 +157,7 @@ class _RouteMilpData:
             ],
             self,
             "hotel",
-            10,
+            _env_int("TPC_V2_ROUTE_MILP_HOTEL_LIMIT", 10),
         )
         self.attractions = _rank_records(
             seed_attractions
@@ -166,7 +168,7 @@ class _RouteMilpData:
             ],
             self,
             "attraction",
-            36,
+            _env_int("TPC_V2_ROUTE_MILP_ATTRACTION_LIMIT", 36),
         )
         self.restaurants = _rank_records(
             seed_restaurants
@@ -177,7 +179,7 @@ class _RouteMilpData:
             ],
             self,
             "restaurant",
-            42,
+            _env_int("TPC_V2_ROUTE_MILP_RESTAURANT_LIMIT", 42),
         )
 
     def intercity_cost(self, outbound: Mapping[str, Any], returned: Mapping[str, Any]) -> float:
@@ -281,42 +283,58 @@ class RouteMilpPlanner:
                     if not data.outbounds or not data.returns or not data.hotels or not data.slots:
                         continue
                     self._max_seed_route_count = max(self._max_seed_route_count, len(getattr(data, "seed_routes", {}) or {}))
-                    for outbound in data.outbounds[:4]:
+                    for outbound, returned, hotel in self._combo_candidates(data):
                         if self._timed_out():
                             break
-                        for returned in data.returns[:4]:
-                            if self._timed_out():
-                                break
-                            if not _intercity_pair_ok(data, outbound, returned):
-                                continue
-                            for hotel in data.hotels[:6]:
-                                if self._timed_out():
-                                    break
-                                combo_count += 1
-                                if combo_count > self._combo_limit:
-                                    self._stopped_reason = "combo_limit"
-                                    return _dedupe_drafts(drafts, max_solutions=max_solutions)
-                                objective, draft = self._solve_combo(
-                                    data,
-                                    outbound,
-                                    returned,
-                                    hotel,
-                                    profile,
-                                    profile_name,
-                                )
-                                if draft is None:
-                                    continue
-                                draft.metadata["or_branch_index"] = branch_index
-                                draft.metadata["or_branch_constraints"] = [
-                                    constraint.to_dict() if hasattr(constraint, "to_dict") else {}
-                                    for constraint in branch_constraints
-                                ]
-                                draft.metadata["portfolio_label"] = profile_name
-                                draft.metadata["milp_request"] = request_obj.to_dict()
-                                draft.metadata["route_milp_diagnostics"] = self.diagnostics()
-                                drafts.append((objective, draft))
+                        combo_count += 1
+                        if combo_count > self._combo_limit:
+                            self._stopped_reason = "combo_limit"
+                            return _dedupe_drafts(drafts, max_solutions=max_solutions)
+                        objective, draft = self._solve_combo(
+                            data,
+                            outbound,
+                            returned,
+                            hotel,
+                            profile,
+                            profile_name,
+                        )
+                        if draft is None:
+                            continue
+                        draft.metadata["or_branch_index"] = branch_index
+                        draft.metadata["or_branch_constraints"] = [
+                            constraint.to_dict() if hasattr(constraint, "to_dict") else {}
+                            for constraint in branch_constraints
+                        ]
+                        draft.metadata["portfolio_label"] = profile_name
+                        draft.metadata["milp_request"] = request_obj.to_dict()
+                        draft.metadata["route_milp_diagnostics"] = self.diagnostics()
+                        drafts.append((objective, draft))
 
         return _dedupe_drafts(drafts, max_solutions=max(1, int(max_solutions or 1)))
+
+    def _combo_candidates(self, data: _RouteMilpData) -> List[Tuple[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]]]:
+        pairs = [
+            (outbound, returned)
+            for outbound in data.outbounds[:6]
+            for returned in data.returns[:6]
+            if _intercity_pair_ok(data, outbound, returned)
+        ]
+        pairs = sorted(
+            pairs,
+            key=lambda pair: (
+                -_onsite_minutes(data, pair[0], pair[1]),
+                _intercity_seed_penalty(pair[0]) + _intercity_seed_penalty(pair[1]),
+                data.intercity_cost(pair[0], pair[1]),
+                _candidate_get(pair[0], "id", "TrainID", "FlightID"),
+                _candidate_get(pair[1], "id", "TrainID", "FlightID"),
+            ),
+        )
+        hotels = list(data.hotels[:6])
+        combos: List[Tuple[Mapping[str, Any], Mapping[str, Any], Mapping[str, Any]]] = []
+        for hotel_rank in range(len(hotels)):
+            for outbound, returned in pairs:
+                combos.append((outbound, returned, hotels[hotel_rank]))
+        return combos
 
     def _solve_combo(
         self,
@@ -327,7 +345,7 @@ class RouteMilpPlanner:
         profile: Mapping[str, float],
         profile_name: str,
     ) -> Tuple[float, Optional[PlanDraft]]:
-        nodes = self._build_nodes(data)
+        nodes = self._build_nodes(data, hotel)
         if not nodes:
             return math.inf, None
 
@@ -462,7 +480,9 @@ class RouteMilpPlanner:
         cost_scale = _objective_cost_scale(data)
         total_slots = len(data.slots)
         max_route_count = max(1.0, float(total_slots + data.days))
-        att_loss_expr = (route_minutes_expr - 15.0 * route_count_expr) / (105.0 * max_route_count)
+        att_excess_expr = model.addVar(lb=0.0, vtype=gp.GRB.CONTINUOUS, name="att_excess")
+        model.addConstr(att_excess_expr >= route_minutes_expr - 15.0 * route_count_expr, "att_excess_lower")
+        att_loss_expr = att_excess_expr / (105.0 * max_route_count)
         missing_expr = float(total_slots) - selected_attractions - selected_meals
 
         objective = (
@@ -503,13 +523,13 @@ class RouteMilpPlanner:
         )
         return objective_value, draft
 
-    def _build_nodes(self, data: _RouteMilpData) -> List[_Node]:
+    def _build_nodes(self, data: _RouteMilpData, hotel: Mapping[str, Any]) -> List[_Node]:
         nodes: List[_Node] = []
         next_index = 0
         for slot_index, slot in enumerate(data.slots):
             kind = str(slot.get("kind") or "")
             records = data.attractions if kind == "attraction" else data.restaurants
-            options = self._slot_options(data, slot, records, kind)
+            options = self._slot_options(data, slot, records, kind, hotel)
             for record_index, record in enumerate(options):
                 if not _seed_record_matches_slot(record, slot, kind):
                     continue
@@ -561,6 +581,7 @@ class RouteMilpPlanner:
         slot: Mapping[str, Any],
         records: Sequence[Mapping[str, Any]],
         kind: str,
+        hotel: Mapping[str, Any],
     ) -> List[Mapping[str, Any]]:
         target_name = str(slot.get("target_name") or slot.get("name") or "").strip()
         label = "attraction_name" if kind == "attraction" else "restaurant_name"
@@ -570,6 +591,7 @@ class RouteMilpPlanner:
             key=lambda record: (
                 0 if target_name and _matches_name(record, target_name) else 1,
                 -_requirement_match_score(data, record, kind),
+                _candidate_anchor_distance(data, record, slot, hotel),
                 _candidate_price(record),
                 _candidate_name(record),
             ),
@@ -942,14 +964,31 @@ def _dedupe_drafts(drafts: Sequence[Tuple[float, PlanDraft]], max_solutions: int
 def _rank_records(records: Sequence[Mapping[str, Any]], data: _RouteMilpData, domain: str, limit: int) -> List[Dict[str, Any]]:
     ranked = sorted(
         [dict(record) for record in _dedupe_records(records)],
-        key=lambda record: (
-            0 if record.get("_route_milp_seed") else 1,
-            -_requirement_match_score(data, record, domain),
-            _candidate_price(record),
-            _candidate_name(record),
-        ),
+        key=lambda record: _record_rank_key(record, data, domain),
     )
     return ranked[:limit]
+
+
+def _record_rank_key(record: Mapping[str, Any], data: _RouteMilpData, domain: str) -> Tuple[Any, ...]:
+    if domain == "intercity":
+        direction = _direction(record)
+        if direction == "return":
+            schedule_rank = -parse_time(_candidate_get(record, "begin_time", "BeginTime", "start_time"))
+        else:
+            schedule_rank = parse_time(_candidate_get(record, "end_time", "EndTime"))
+        return (
+            -_requirement_match_score(data, record, domain),
+            schedule_rank,
+            0 if record.get("_route_milp_seed") else 1,
+            _candidate_price(record),
+            _candidate_name(record),
+        )
+    return (
+        0 if record.get("_route_milp_seed") else 1,
+        -_requirement_match_score(data, record, domain),
+        _candidate_price(record),
+        _candidate_name(record),
+    )
 
 
 def _seed_records(seed_plan: Optional[Mapping[str, Any]], activity_types: Iterable[str]) -> List[Dict[str, Any]]:
@@ -981,6 +1020,108 @@ def _seed_records(seed_plan: Optional[Mapping[str, Any]], activity_types: Iterab
             record["slot_end"] = activity.get("end_time")
             result.append(record)
     return result
+
+
+def _seed_intercity_records(seed_plan: Optional[Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    if not isinstance(seed_plan, Mapping):
+        return []
+    result: List[Dict[str, Any]] = []
+    for day_index, day in enumerate(seed_plan.get("itinerary", []) or [], start=1):
+        if not isinstance(day, Mapping):
+            continue
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, Mapping):
+                continue
+            activity_type = str(activity.get("type") or "").casefold()
+            if activity_type not in {"airplane", "train"}:
+                continue
+            record = dict(activity)
+            record["name"] = _candidate_get(activity, "FlightID", "TrainID", "id") or "{}_{}".format(activity_type, day_index)
+            record["mode"] = activity_type
+            record["type"] = activity_type
+            record["from_station"] = activity.get("start")
+            record["to_station"] = activity.get("end")
+            record["begin_time"] = activity.get("start_time")
+            record["end_time"] = activity.get("end_time")
+            record["_route_milp_seed"] = True
+            result.append(record)
+    return result
+
+
+def _seed_anchor_coords_by_day(
+    seed_plan: Optional[Mapping[str, Any]],
+    env_adapter: Any,
+    city: str,
+) -> Dict[int, List[Tuple[float, float]]]:
+    if not isinstance(seed_plan, Mapping) or env_adapter is None:
+        return {}
+    result: Dict[int, List[Tuple[float, float]]] = {}
+    for day_index, day in enumerate(seed_plan.get("itinerary", []) or [], start=1):
+        if not isinstance(day, Mapping):
+            continue
+        day_number = int(_safe_float(day.get("day"), day_index) or day_index)
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, Mapping):
+                continue
+            activity_type = str(activity.get("type") or "").casefold()
+            if activity_type in {"airplane", "train"}:
+                continue
+            name = str(activity.get("position") or "").strip()
+            coord = _coord_from_name(env_adapter, city, name)
+            if coord is not None:
+                result.setdefault(day_number, []).append(coord)
+    return result
+
+
+def _candidate_anchor_distance(
+    data: _RouteMilpData,
+    record: Mapping[str, Any],
+    slot: Mapping[str, Any],
+    hotel: Mapping[str, Any],
+) -> float:
+    coord = _candidate_coord(data, record)
+    if coord is None:
+        return 9999.0
+    day = int(_safe_float(slot.get("day"), 1) or 1)
+    anchors: List[Tuple[float, float]] = []
+    hotel_coord = _candidate_coord(data, hotel)
+    if hotel_coord is not None:
+        anchors.append(hotel_coord)
+    anchors.extend((getattr(data, "seed_anchor_coords_by_day", {}) or {}).get(day, [])[:12])
+    if not anchors:
+        return 9999.0
+    return min(_geo_km(coord, anchor) for anchor in anchors)
+
+
+def _candidate_coord(data: _RouteMilpData, record: Mapping[str, Any]) -> Optional[Tuple[float, float]]:
+    lat = _safe_float(_candidate_get(record, "lat", "latitude"), None)
+    lon = _safe_float(_candidate_get(record, "lon", "lng", "longitude"), None)
+    if lat is not None and lon is not None:
+        return float(lat), float(lon)
+    if getattr(data, "env_adapter", None) is None:
+        return None
+    return _coord_from_name(data.env_adapter, getattr(data.task, "target_city", ""), _location_name(data, record))
+
+
+def _coord_from_name(env_adapter: Any, city: str, name: str) -> Optional[Tuple[float, float]]:
+    if env_adapter is None or not name:
+        return None
+    try:
+        coord = env_adapter.poi_location(city, name)
+    except Exception:
+        return None
+    if coord is None:
+        return None
+    return float(coord[0]), float(coord[1])
+
+
+def _geo_km(left: Tuple[float, float], right: Tuple[float, float]) -> float:
+    lat1, lon1 = math.radians(left[0]), math.radians(left[1])
+    lat2, lon2 = math.radians(right[0]), math.radians(right[1])
+    d_lat = lat2 - lat1
+    d_lon = lon2 - lon1
+    a = math.sin(d_lat / 2.0) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(d_lon / 2.0) ** 2
+    return 6371.0 * 2.0 * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
 
 
 def _seed_route_map(seed_plan: Optional[Mapping[str, Any]]) -> Dict[Tuple[str, str], _Route]:
@@ -1204,6 +1345,21 @@ def _intercity_pair_ok(data: _RouteMilpData, outbound: Mapping[str, Any], return
     )
 
 
+def _onsite_minutes(data: _RouteMilpData, outbound: Mapping[str, Any], returned: Mapping[str, Any]) -> int:
+    outbound_arrival = parse_time(_candidate_get(outbound, "end_time", "EndTime"))
+    return_departure = parse_time(_candidate_get(returned, "begin_time", "BeginTime", "start_time"))
+    if data.days <= 1:
+        return max(0, return_departure - outbound_arrival)
+    first_day = max(0, parse_time("23:30") - outbound_arrival)
+    middle_days = max(0, data.days - 2) * (parse_time("23:30") - parse_time("07:30"))
+    final_day = max(0, return_departure - parse_time("07:30"))
+    return first_day + middle_days + final_day
+
+
+def _intercity_seed_penalty(record: Mapping[str, Any]) -> int:
+    return 0 if record.get("_route_milp_seed") else 1
+
+
 def _day_source(data: _RouteMilpData, outbound: Mapping[str, Any], hotel: Mapping[str, Any], day: int) -> Tuple[str, int]:
     if day <= 1:
         return (
@@ -1232,7 +1388,19 @@ def _clean_city_prefix(data: _RouteMilpData, value: Any) -> str:
     for city in (getattr(data.task, "target_city", ""), getattr(data.task, "start_city", "")):
         city_text = str(city or "").strip()
         if city_text and text.casefold().startswith((city_text + " ").casefold()):
-            return text[len(city_text) :].strip()
+            stripped = text[len(city_text) :].strip()
+            adapter = getattr(data, "env_adapter", None)
+            if adapter is not None:
+                try:
+                    if adapter.poi_location(city_text, text) is not None:
+                        return text
+                    if stripped and adapter.poi_location(city_text, stripped) is not None:
+                        return stripped
+                except Exception:
+                    pass
+            if any(token in text.casefold() for token in ("airport", "railway station", "train station")):
+                return text
+            return stripped
     return text
 
 

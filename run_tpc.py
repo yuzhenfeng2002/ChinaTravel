@@ -89,7 +89,7 @@ if __name__ == "__main__":
 
     cache_dir = os.path.join(project_root_path, "cache")
 
-    method = args.agent + "_" + args.llm
+    method = args.agent + "_" + args.llm + os.environ.get("TPC_METHOD_SUFFIX", "")
     if args.lang == "en":
         method += "_en"
     if args.agent == "LLM-modulo":

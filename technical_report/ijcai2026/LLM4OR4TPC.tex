@@ -1,0 +1,404 @@
+%%%% LLM4OR4TPC.tex
+%%%% TPC 2026 Phase 2 technical report
+
+\typeout{LLM4OR4TPC TPC 2026 Phase 2 Technical Report}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+% Official IJCAI--ECAI 2026 author-kit style.
+\usepackage{ijcai26}
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+% Tectonic/XeTeX defaults to TU encoding; T1 keeps the official Times package
+% on its intended PostScript font path instead of silently substituting Latin
+% Modern while preserving the IJCAI metrics.
+\usepackage[T1]{fontenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{balance}
+
+\urlstyle{same}
+
+% Tectonic uses XeTeX, whose PDF driver lacks pdfTeX's \pdfinfo primitive.
+% Keep the official template block below unchanged while supplying the
+% equivalent driver special when this source is compiled with XeTeX.
+\ifdefined\XeTeXversion
+  \providecommand{\pdfinfo}[1]{\special{pdf:docinfo <<#1>>}}
+\fi
+
+% Required by the IJCAI--ECAI 2026 template.  Title and author information
+% intentionally remain outside this metadata block.
+\pdfinfo{
+/TemplateVersion (IJCAI.2026.0)
+}
+
+\title{LLM4OR4TPC: Constraint-Guided Language and Operations Research for Travel Planning}
+
+\author{
+Team LLM4OR4TPC
+\affiliations
+TPC 2026 Travel Planning Challenge, Phase 2
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present LLM4OR4TPC, a hybrid agent that combines language-model supervision
+with deterministic constraint compilation, environment-grounded retrieval,
+bounded operations-research search, and failure-specific repair.  The language
+model supports conditional parsing, parser auditing, critic/director repair,
+and quality guidance through 15-second calls without retries.  Deterministic
+components retain plan authority: they sanitize model proposals, ground every
+entity and numeric fact, and enforce schema, chronology, budgets, and parsed
+logical requirements.  A hard-first acceptance rule prevents preference gains
+from displacing feasible plans.  The Phase~2 harness accepts natural-language
+queries without DSL or verifier-only fields, respects the supplied method and
+split, and budgets the complete 100-query run against the official five-hour
+limit.  In a deterministic ablation on 100 released Phase~2 familiar queries,
+the pipeline produced 100 schema-valid plans, satisfied 1,108 of 1,109
+individual hard constraints, and completed in 2,375.2 seconds without fallback
+files.
+\end{abstract}
+
+\section{Introduction}
+
+We study multi-day itinerary construction in ChinaTravel, an open-ended
+benchmark with compositional constraint validation~\cite{shao2026chinatravel}.
+Each query combines trip facts with requirements over attractions, restaurants,
+accommodation, intercity travel, local routes, time windows, multiplicities,
+and monetary limits.  A valid answer must ground every entity and movement in
+the supplied environment, remain chronologically executable, and satisfy the
+evaluator's JSON contract.
+
+Direct language-model generation creates three coupled failure modes.  Fluent
+output may contain a nonexistent or subtly misnamed entity; a local edit may
+invalidate routes, costs, opening hours, or a distant hard requirement; and
+unconstrained regeneration yields unpredictable latency.  These risks are
+material in Phase~2: the evaluator supplies 100 held-out natural-language
+queries without DSL or verifier-only fields and allows five hours for the
+complete run.
+
+Our main contribution is an architecture that separates semantic assistance
+from plan authority.  A typed intermediate representation (IR) connects
+language understanding to search, while environment adapters remain the only
+source of entities and numeric facts.  A Qwen/SGLang~\cite{zheng2024sglang}
+adapter proposes parses, diagnoses, repair intents, and quality guidance, but
+typed sanitizers and deterministic tools decide which proposals affect a plan.
+The resulting system contributes (i) natural-language constraint compilation
+without oracle fields, (ii) route-aware planning with evaluator-aligned cyclic
+repair, and (iii) a self-contained harness with process supervision, atomic
+results, and strict split isolation.
+
+\subsection{End-to-End Control Flow}
+
+Explicit data contracts isolate each stage.  Query loading emits public JSON;
+compilation emits \emph{TaskIR}; retrieval emits typed environment records;
+search emits candidates with provenance; and scoring emits a comparable
+objective with machine-readable failures.  Repair tools consume those failures
+and return new candidates, while only the finalizer may write a result.  The
+same boundaries allow parsing, environment access, search, repair, and
+serialization to be tested independently.
+
+Algorithm~\ref{alg:planner} summarizes the per-query control flow.  The
+deterministic parser and candidate pools are always available; model parsing,
+auditing, and guidance remain behind typed sanitizers and are enabled in the
+submitted profile.  The loop retains the best-so-far candidate after every
+repair, so a failed tool cannot erase an earlier feasible plan.  A final public
+environment gate may restore the highest-ranked valid candidate from history.
+
+\begin{algorithm}[t]
+\caption{Deadline-bounded planning for one public query}
+\label{alg:planner}
+\begin{algorithmic}[1]
+\REQUIRE Public query $q$, environment $E$, deadline $D$
+\STATE $z \leftarrow \textsc{ParseToTaskIR}(q)$
+\STATE $P \leftarrow \textsc{GroundPools}(E,z)$
+\STATE $x \leftarrow \textsc{Finalize}(\textsc{ConstructDP}(z,P))$
+\STATE $x^\star \leftarrow x$
+\FOR{each bounded hard-repair round before $D$}
+  \STATE $e \leftarrow \textsc{Diagnose}(q,z,E,x)$
+  \IF{$e$ contains no repairable hard failure}
+    \STATE \textbf{break}
+  \ENDIF
+  \STATE $I \leftarrow \textsc{SanitizeIntents}(\textsc{Direct}(e))$
+  \STATE $x \leftarrow \textsc{Finalize}(\textsc{ApplyTools}(x,I,E,z))$
+  \STATE $x^\star \leftarrow \max_F(x^\star,x)$
+\ENDFOR
+\STATE $x^\star \leftarrow \textsc{BoundedQualitySearch}(x^\star,E,z,D)$
+\RETURN $\textsc{VisibleEnvGate}(x^\star,\textsc{History})$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Constraint-Guided Planning}
+
+\subsection{Typed Query Compilation}
+
+Typed compilation makes the natural-language requirements explicit before
+search.  The launcher first removes the development-only keys
+\texttt{hard\_logic}, \texttt{hard\_logic.py},
+\texttt{hard\_logic\_py}, and \texttt{hard\_logic\_nl}.  The remaining public
+query is compiled into \emph{TaskIR}: scalar fields record the trip, each
+\emph{ConstraintIR} records a typed requirement with scope and provenance, and
+\emph{OrGroupIR} preserves disjunctions as alternatives rather than flattening
+them into simultaneous obligations.
+
+The deterministic English parser is the primary compiler.  Its grammar covers
+total and domain budgets; required and forbidden names; attraction and
+restaurant types; hotel features, capacity, and proximity; visit durations and
+time windows; ticket and room multiplicities; and local or intercity modes.
+Canonicalizers normalize numbers, currencies, clock expressions, concept
+synonyms, and compound names.  Source spans retain the evidence needed for
+diagnosis.
+
+The conditional LLM parser and auditor are both enabled in the submitted
+profile.  The auditor receives only the public query and serialized TaskIR;
+its fixed output schema requires an exact supporting phrase and confidence for
+each proposed addition.  A sanitizer rejects unknown kinds, unsupported entity
+names, malformed values, and claims without textual evidence.  Low-confidence
+additions remain diagnostic, while a higher threshold is required before an
+addition may direct hard repair.  The model can therefore expose a missed
+construction but cannot introduce an ungrounded itinerary item.
+
+\subsection{Grounding and Candidate Pools}
+
+The structured environment is the sole authority for plan facts.  Adapters
+lazily retrieve hotels, attractions, restaurants, intercity options,
+coordinates, and point-to-point routes; names, identifiers, prices, opening
+intervals, modes, distances, and durations are copied from these records.
+Retrieval starts with bounded pools and expands only the affected domain.
+Inner-city routes are loaded on demand and cached to avoid materializing every
+pair.
+
+Hard requirements filter or reserve candidates before search.  Required
+entities are not discarded to improve a preference score.  Accommodation
+selection jointly considers features, capacity, room count, nightly cost, and
+proximity; intercity selection checks both trip boundaries when a query scopes
+a mode globally.  An empty feasible domain is recorded with the conflicting
+requirements so repair can target the cause.
+
+\subsection{Construction and Route-Aware Search}
+
+Route-aware construction checks temporal feasibility during search.  An
+initial template places intercity anchors, accommodation, meals, and attraction
+slots; a bounded label-setting dynamic program (DP) then reselects activities
+over the ordered slots.  Each label tracks time, location, used entities,
+monetary and route cost, accumulated travel time, and missed slots.  Dominance
+pruning and beam limits bound the state space.  Opening hours, visit durations,
+mandatory intervals, and transfers are enforced in transitions rather than
+deferred until rendering.
+
+The Phase~2 profile forcibly disables legacy Gurobi, route-MILP, the
+MILP/global-reselection tool, and quality-MILP paths.  The separate non-MILP DP
+planner remains active, preserving global reselection across a day's activity
+sequence without a commercial solver dependency.
+
+The finalizer converts each selected state to the exact result schema.  It
+canonicalizes fields, recomputes routes and cost categories from grounded
+records, normalizes meal and opening-hour representations, and validates the
+schema.  Scoring therefore never uses costs left stale by an earlier edit.
+
+Chronology uses one ordered timeline per day.  Intercity arrival constrains the
+first target-city activity and departure constrains the last; between
+activities, the earlier end time plus grounded route duration must not exceed
+the later start time.  Required visits with explicit windows include the
+transfer needed to reach them.  Cost recomputation multiplies tickets by party
+size and rooms by the required room count and nights, while transport follows
+the environment's pricing granularity.  Search and diagnosis consume the same
+normalized facts.
+
+\subsection{Cyclic Diagnosis and Repair}
+
+Repair is driven by structured failures rather than plan regeneration.  The
+deterministic scorer reports schema, environment, commonsense, hard-logic,
+cost, and preference dimensions.  A director maps failures to typed tools for
+pool expansion, entity replacement, mandatory-activity insertion, time-window
+placement, transport correction, budget repair, route recomputation, or local
+search.  The enabled LLM critic/director may add at most four sanitized intents
+per call; a separate bounded call guides the quality pass.
+
+For candidate $x$, acceptance is lexicographic:
+\begin{equation*}
+  F(x)=\langle V_{\mathrm{schema}},V_{\mathrm{env}},V_{\mathrm{hard}},
+  -n_{\mathrm{fail}},Q(x)\rangle,
+\end{equation*}
+where schema, environment, and hard-constraint validity precede failure count
+and the preference vector $Q$.  Thus, a denser or shorter itinerary cannot
+replace a hard-feasible candidate with an invalid plan.  Constraint guards also
+compare every neighbor with the incumbent's satisfied hard set.
+
+Repair is intentionally local in scope.  A time-window failure first attempts
+movement or swapping within the affected day; a mode failure reselects the
+relevant transport boundary; a budget failure ranks substitutions by saved
+cost per lost preference.  Candidate expansion is used only when current pools
+cannot support the requested repair.  After each tool call, regression guards
+recheck the incumbent's satisfied names, types, OR branches, hotel facts, and
+transport requirements.  This policy reduces oscillation: expensive global DP
+reselection is reserved for conflicts that cannot be resolved by a targeted
+edit.
+
+After hard repair converges, quality enrichment targets four attractions and
+three meals per full day, shorter local movement, and stronger attraction and
+dining preferences.  It explores bounded replacements, insertions, removals,
+and route variants.  Two repair rounds and two quality passes limit worst-case
+work; each accepted candidate is finalized and rescored.
+
+Before serialization, a final gate checks the incumbent and ranked history for
+schema and commonsense validity using public fields only.  It never hydrates or
+executes hard-logic fields.  If quality search regresses environment validity,
+the gate restores the best valid earlier candidate.
+
+\section{Harness and Runtime Reliability}
+
+The package exposes the organizer's required entry point and arguments:
+\begin{quote}\small
+\resizebox{\linewidth}{!}{\texttt{python agent\_env/scripts/solve\_script\_with\_harness.py}}\\
+\texttt{-{}-method METHOD -{}-split SPLIT}
+\end{quote}
+The command-line split is authoritative: the loader resolves its UID list
+without assuming a name or query count, and never hard-codes the released
+public split.  Automatic discovery ranks Phase~2/final/test signals and refuses
+to silently choose Phase~1 or familiar development data.  The result for UID
+$u$ is written to \path{results/<method>/<u>.json}.
+
+The official constraint is five hours for all 100 queries; it does not impose a
+separate per-query limit.  Internally, the harness caps normal planning at 150
+seconds per query and budgets against a 17,400-second horizon, 10 minutes below
+the official limit.  It withholds 120 seconds from allocatable planning time.
+With elapsed time $\tau$ and $N$ queries remaining, the next allowance is
+\begin{equation*}
+ t_u=\min\left\{150,\max\left\{10,
+ \frac{17{,}400-120-\tau}{N}\right\}\right\},
+\end{equation*}
+while sufficient global time remains; near exhaustion, the launcher writes
+fallbacks directly.  On Debian, each planner runs in a supervised forked child.
+The parent terminates it five seconds after its assigned budget even if nested
+code catches an exception or signal.  A POSIX timer is the fallback on systems
+without \texttt{fork}.
+
+Timeouts, exceptions, model failures, or invalid output produce a minimal
+schema-valid fallback, guaranteeing one JSON object per UID.  Resume mode skips
+only parseable, schema-valid files.  Each result is written to a temporary
+sibling and atomically renamed, so interruption cannot leave partial JSON.
+Verbose traces remain outside \texttt{results}.
+
+The SGLang adapter uses the Python standard library.  It discovers the served
+model identifier from \path{/v1/models}, calls
+\path{/v1/chat/completions}, requests JSON mode when supported, disables
+thinking for bounded latency, and falls back to a core request for older
+OpenAI-compatible shims.  The submitted profile enables every contained model
+stage with a 15-second timeout, a 768-token cap, and zero retries per call.  It
+uses only the organizer's local endpoint and requires no credentials, external
+network access, Codex, or OpenCode.
+
+\subsection{Failure Containment and Packaging}
+
+Mutable per-query work is isolated in the supervised child, although the parent
+imports the planner once.  An abnormal child cannot corrupt the UID sequence.
+The parent validates returned objects against the packaged schema and otherwise
+constructs a minimal plan from public trip fields.  Summary rows record status
+and elapsed time without changing the required result format.
+
+The archive contains the launcher, agent, prompts, configuration, environment
+adapter, schema, and all Python modules used at runtime.  Development results,
+evaluation answers, credentials, and the technical report are excluded.
+Archive validation rejects absolute paths, path traversal, stale bytecode,
+accidental secrets, and unexpected result files before computing the digest.
+
+\section{Validation}
+
+Validation separates deterministic correctness from model-assisted quality.
+Fifty-four focused tests cover CLI propagation, arbitrary split sizes,
+oracle-field stripping, discovery isolation, output validation, process
+timeouts, model compatibility, parsing, canonical facts, chronology,
+transport, and repair; all passed under Python 3.9 and the target Python
+3.12.13.  A further 27 tests from the latest official evaluator revision
+passed, covering query resolution, grounding, concepts, language propagation,
+transport helpers, chronology, meals, scoring, and caches.
+
+\begin{table}[t]
+\centering
+\caption{Pre-submission validation.  The stress batch disables the LLM and
+therefore measures deterministic parsing, grounding, repair, and runtime.}
+\label{tab:validation}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Result \\
+\midrule
+Focused harness/agent tests & 54/54 \\
+Official evaluator regression tests & 27/27 \\
+No-DSL parser audit & 100/100 \\
+Unknown or empty constraint parses & 0 \\
+Stress-batch schema validity & 100/100 \\
+Stress-batch commonsense validity & 100/100 \\
+Complete hard-logic passes & 99/100 \\
+Individual hard constraints & 1,108/1,109 \\
+Fallback results & 0 \\
+Total batch runtime (s) & 2,375.2 \\
+Mean / maximum runtime (s) & 23.75 / 71.12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The no-DSL audit parsed all 100 released Phase~2 familiar queries from public
+natural language alone, producing 5--13 constraints per query and no unknown
+or empty non-structural parse.  The deterministic stress batch used the
+150-second internal budget but disabled model calls; all 100 result files
+passed schema and commonsense validation.  After every affected case was
+regenerated, 99 plans passed complete hard logic and 1,108 of 1,109 individual
+hard constraints passed (99.9098\%).  In the remaining released case, the
+grounded plans we found could not jointly satisfy a CNY~521 local-transport cap,
+three widely separated mandatory attractions, and hotel
+feature/capacity/budget requirements that leave one qualifying hotel.  We
+preserve the mandatory entities rather than remove them to obtain a nominal
+pass.
+
+We also extracted the submitted ZIP into a clean directory, verified its
+373-file manifest and SHA-256 digest, and ran the formal command on a
+three-query, no-DSL fixture.  It produced three correctly located,
+schema-valid files without fallback.  These tests do not estimate the hidden
+Phase~2 score; they test the failure boundaries most likely to prevent a formal
+run from completing.
+
+\balance
+\section{Limitations and Safeguards}
+
+The method trades exhaustive optimization for deadline reliability.  It may
+miss constraints when the deterministic grammar lacks a construction and the
+auditor times out or fails sanitization.  Beam-pruned DP and bounded local
+search need not find a globally optimal itinerary.  Static environment records
+also omit real-time disruptions.  Accordingly, infeasible combinations are
+reported rather than hidden by removing mandatory activities.
+
+Verifier code and ground-truth fields are never passed to the parser, model, or
+planning loop.  Model proposals require text evidence and typed sanitization;
+submitted entities and numeric facts are re-grounded before acceptance.  These
+boundaries retain semantic assistance while keeping plan construction
+deterministic and auditable.
+
+\section{Conclusion}
+
+LLM4OR4TPC treats travel planning as constrained search supported by language
+understanding.  Typed compilation, exact environment access, hard-first cyclic
+repair, and deadline-aware execution jointly address semantic coverage,
+feasibility, and runtime reliability.  The submitted package is self-contained,
+model-assisted, and aligned with the organizer's no-DSL input, formal command,
+output path, and five-hour batch limit.  A natural next step is adaptive model
+supervision for uncertain parses.
+
+\bibliographystyle{named}
+\bibliography{LLM4OR4TPC}
+
+\end{document}

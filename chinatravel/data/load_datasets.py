@@ -2,7 +2,6 @@ import sys
 import os
 import json
 import numpy as np
-from datasets import load_dataset as hg_load_dataset
 import ast
 
 project_root_path = os.path.dirname(
@@ -15,6 +14,9 @@ if project_root_path not in sys.path:
 from chinatravel.environment.language import normalize_lang
 
 
+_ORACLE_FIELDS = {"hard_logic", "hard_logic.py", "hard_logic_py", "hard_logic_nl"}
+
+
 class NpEncoder(json.JSONEncoder):
     def default(self, obj):
         if isinstance(obj, np.integer):
@@ -24,6 +26,68 @@ class NpEncoder(json.JSONEncoder):
         if isinstance(obj, np.ndarray):
             return obj.tolist()
         return super(NpEncoder, self).default(obj)
+
+
+def _strip_oracle_fields(query):
+    for field in _ORACLE_FIELDS:
+        query.pop(field, None)
+    return query
+
+
+def _resolve_local_query_paths(data_dir, split, query_ids, lang):
+    """Resolve every configured UID exactly once, following the official loader."""
+
+    preferred_names = [split]
+    if lang == "en" and not split.endswith("_EN"):
+        preferred_names.append("{}_EN".format(split))
+    preferred_dirs = [
+        os.path.join(data_dir, name)
+        for name in preferred_names
+        if os.path.isdir(os.path.join(data_dir, name))
+    ]
+    for split_dir in preferred_dirs:
+        paths = {
+            query_id: os.path.join(split_dir, "{}.json".format(query_id))
+            for query_id in query_ids
+        }
+        if all(os.path.isfile(path) for path in paths.values()):
+            return paths
+    if preferred_dirs:
+        missing = {
+            split_dir: [
+                query_id
+                for query_id in query_ids
+                if not os.path.isfile(
+                    os.path.join(split_dir, "{}.json".format(query_id))
+                )
+            ]
+            for split_dir in preferred_dirs
+        }
+        raise ValueError(
+            "Split directory does not contain every configured UID: {}".format(missing)
+        )
+
+    indexed_paths = {query_id: [] for query_id in query_ids}
+    for directory_name in sorted(os.listdir(data_dir)):
+        directory = os.path.join(data_dir, directory_name)
+        if not os.path.isdir(directory):
+            continue
+        for query_id in query_ids:
+            path = os.path.join(directory, "{}.json".format(query_id))
+            if os.path.isfile(path):
+                indexed_paths[query_id].append(path)
+
+    missing = [query_id for query_id, paths in indexed_paths.items() if not paths]
+    ambiguous = {
+        query_id: paths for query_id, paths in indexed_paths.items() if len(paths) > 1
+    }
+    if missing or ambiguous:
+        raise ValueError(
+            "Unable to resolve local split {!r}: missing={}, ambiguous={}".format(
+                split, missing, ambiguous
+            )
+        )
+    return {query_id: paths[0] for query_id, paths in indexed_paths.items()}
 
 
 def load_query_local(args, version="", verbose=False):
@@ -43,10 +107,11 @@ def load_query_local(args, version="", verbose=False):
     print("config file for testing split: {}".format(split_config_file))
 
     query_id_list = []
-    with open(split_config_file, "r") as f:
+    with open(split_config_file, "r", encoding="utf-8") as f:
         for line in f.readlines():
             line = line.strip()
-            query_id_list.append(line)
+            if line:
+                query_id_list.append(line)
 
     if verbose:
         print(query_id_list)
@@ -55,28 +120,21 @@ def load_query_local(args, version="", verbose=False):
     if lang == "en":
         data_dir = os.path.join(data_dir, "en")
 
-    dir_list = os.listdir(data_dir)
-    for dir_i in dir_list:
-        dir_ii = os.path.join(data_dir, dir_i)
-        if os.path.isdir(dir_ii):
-            file_list = os.listdir(dir_ii)
-
-            for file_i in file_list:
-                query_id = file_i.split(".")[0]
-                if query_id in query_id_list:
-                    data_i = json.load(
-                        open(os.path.join(dir_ii, file_i), encoding="utf-8")
-                    )
-
-                    if hasattr(args, 'oracle_translation') and not args.oracle_translation:
-                        if "hard_logic" in data_i:
-                            del data_i["hard_logic"]
-                        if "hard_logic_py" in data_i:
-                            del data_i["hard_logic_py"]
-                        if "hard_logic_nl" in data_i:
-                            del data_i["hard_logic_nl"]
-
-                    query_data[query_id] = data_i
+    query_paths = _resolve_local_query_paths(
+        data_dir, args.splits, query_id_list, lang
+    )
+    for query_id in query_id_list:
+        with open(query_paths[query_id], encoding="utf-8") as query_file:
+            data_i = json.load(query_file)
+        if data_i.get("uid") != query_id:
+            raise ValueError(
+                "Query UID mismatch for {}: expected {!r}, got {!r}".format(
+                    query_paths[query_id], query_id, data_i.get("uid")
+                )
+            )
+        if not getattr(args, "oracle_translation", False):
+            _strip_oracle_fields(data_i)
+        query_data[query_id] = data_i
 
     # print(query_data)
 
@@ -115,6 +173,11 @@ def load_query(args):
     #     config_name = "validation"
     # elif args.splits in ["human1000"]:
     #     config_name = "test"
+    # Phase 2 uses local held-out files.  Keep the optional Hugging Face
+    # dependency lazy so a self-contained local harness does not need to import
+    # the full datasets/transformers stack at startup.
+    from datasets import load_dataset as hg_load_dataset
+
     query_data = hg_load_dataset("LAMDA-NeSy/ChinaTravel", name=config_name)[args.splits].to_list()
 
 
@@ -126,12 +189,7 @@ def load_query(args):
     data_dict = {}
     for data_i in query_data:
         if not getattr(args, "oracle_translation", False):
-            if "hard_logic" in data_i:
-                del data_i["hard_logic"]
-            if "hard_logic_py" in data_i:
-                del data_i["hard_logic_py"]
-            if "hard_logic_nl" in data_i:
-                del data_i["hard_logic_nl"]
+            _strip_oracle_fields(data_i)
 
         data_dict[data_i["uid"]] = data_i
 
@@ -164,4 +222,3 @@ if __name__ == "__main__":
             print(uid, query_data[uid])
         else:
             raise ValueError(f"{uid} not in query_data")
-

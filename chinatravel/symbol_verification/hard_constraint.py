@@ -1,5 +1,7 @@
 import sys
 import os
+import json
+import re
 
 from chinatravel.environment.tools.accommodations.apis import Accommodations
 from chinatravel.environment.tools.restaurants.apis import Restaurants
@@ -11,6 +13,7 @@ from chinatravel.environment.language import CITY_NAMES, normalize_lang
 from chinatravel.symbol_verification.concept_func import (
     func_dict,
     normalize_concept_constraint_source,
+    normalize_poi_name,
     set_concept_func_lang,
 )
 from chinatravel.evaluation.utils import load_json_file
@@ -48,6 +51,41 @@ def _set_tool_lang(lang):
         )
     accommodation, restaurants, attractions = _TOOLS_BY_LANG[lang]
     set_concept_func_lang(lang)
+
+
+_ACTIVITY_POSITION_EQ_RE = re.compile(
+    r"^(?P<prefix>\s*if\s+activity_position\(activity\)\s*==\s*)'"
+    r"(?P<value>.*)'(?P<suffix>\s*:\s*)$",
+    re.MULTILINE,
+)
+_POI_DISTANCE_TARGET_RE = re.compile(
+    r"poi_distance\((?P<prefix>\s*target_city\(plan\)\s*,\s*)'"
+    r"(?P<value>[^\n]*)'(?P<suffix>\s*,\s*accommodation_position\s*\))"
+)
+
+
+def _normalize_legacy_hard_logic_py(constraint):
+    """Rewrite generated POI string literals that were emitted with single quotes."""
+    if not isinstance(constraint, str):
+        return constraint
+
+    def replace_activity_position(match):
+        return (
+            f"{match.group('prefix')}"
+            f"{json.dumps(match.group('value'), ensure_ascii=False)}"
+            f"{match.group('suffix')}"
+        )
+
+    def replace_poi_distance(match):
+        return (
+            "poi_distance("
+            f"{match.group('prefix')}"
+            f"{json.dumps(match.group('value'), ensure_ascii=False)}"
+            f"{match.group('suffix')}"
+        )
+
+    constraint = _ACTIVITY_POSITION_EQ_RE.sub(replace_activity_position, constraint)
+    return _POI_DISTANCE_TARGET_RE.sub(replace_poi_distance, constraint)
 
 
 def calc_cost_from_itinerary_wo_intercity(itinerary, people_number):
@@ -209,6 +247,7 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
 
             if not "position" in activity:
                 continue
+            position = normalize_poi_name(activity["position"])
 
             if (
                 activity["type"] == "breakfast"
@@ -216,11 +255,11 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
                 or activity["type"] == "dinner"
             ):
                 select_food_type = restaurants.select(
-                    target_city, key="name", func=lambda x: x == activity["position"]
+                    target_city, key="name", func=lambda x: x == position
                 )["cuisine"]
                 if not select_food_type.empty:
                     food_type.add(select_food_type.iloc[0])
-                restaurant_names.add(activity["position"])
+                restaurant_names.add(position)
 
                 if "cost" in activity:
                     food_prices.append(activity["cost"])
@@ -230,11 +269,11 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
 
             if activity["type"] == "accommodation":
                 select_hotel_type = accommodation.select(
-                    target_city, key="name", func=lambda x: x == activity["position"]
+                    target_city, key="name", func=lambda x: x == position
                 )["featurehoteltype"]
                 if not select_hotel_type.empty:
                     hotel_feature.add(select_hotel_type.iloc[0])
-                hotel_names.add(activity["position"])
+                hotel_names.add(position)
 
                 if "cost" in activity:
                     hotel_prices.append(activity["cost"])
@@ -250,7 +289,7 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
 
             if activity["type"] == "attraction":
                 select_attraction_type = attractions.select(
-                    target_city, key="name", func=lambda x: x == activity["position"]
+                    target_city, key="name", func=lambda x: x == position
                 )["type"]
                 if not select_attraction_type.empty:
                     spot_type.add(select_attraction_type.iloc[0])
@@ -261,7 +300,7 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
                     # print(ood_attractions_dataframe.loc[ood_attractions_dataframe['name'] == activity["position"]])
 
                     attraction_sel = ood_attractions_dataframe.loc[
-                        ood_attractions_dataframe["name"] == activity["position"]
+                        ood_attractions_dataframe["name"] == position
                     ]
                     if len(attraction_sel) > 0:
                         attraction_info = attraction_sel.iloc[0]
@@ -269,7 +308,7 @@ def get_symbolic_concepts(symbolic_input, plan_json, need_ood=False):
                         for ood_type in ood_type_dict:
                             if attraction_info[ood_type] == 1:
                                 spot_type.add(ood_type_dict[ood_type])
-                attraction_names.add(activity["position"])
+                attraction_names.add(position)
 
                 if "cost" in activity:
                     total_cost += activity.get("cost", 0)
@@ -448,7 +487,9 @@ for activity in allactivities(plan):
 """
     # hard_logic_py.append(debug_logic_py)
     for constraint in hard_logic_py:
+        original_constraint = constraint
         constraint = normalize_concept_constraint_source(constraint)
+        constraint = _normalize_legacy_hard_logic_py(constraint)
         vars_dict = deepcopy(func_dict)
         vars_dict["plan"] = plan
         # exec(constraint, {"__builtins__": {"set": set, "print": print}}, vars_dict)
@@ -471,7 +512,7 @@ for activity in allactivities(plan):
             # results.append(result)
         except Exception as e:
             if verbose:
-                print(f"Error evaluating constraint '{constraint}': {e}")
+                print(f"Error evaluating constraint '{original_constraint}': {e}")
             results.append(False)
         # print(results)
     return results

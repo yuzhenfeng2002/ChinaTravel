@@ -17,4 +17,8 @@ your_tpc_scores.json
 uv.lock
 .venv
 agent_env/runs
+agent_env/phase2_logs/
 agent_env/config.toml
+dist/
+output/
+tmp/

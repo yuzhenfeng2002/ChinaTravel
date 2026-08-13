@@ -10,7 +10,7 @@ from ..core.ir import CandidatePlan, RepairIntent, ToolName, ToolResult
 from ..planning.plan_builder import normalize_plan
 from .activity_utils import make_activity
 from .base import BaseTool, ToolContext
-from .replace_entity import _canonicalize_innercity_segments, _goto, _minutes, _norm_name, _raw_goto, _repair_day_transports, _required_names, _route_has_unrealistic_walk, _sort_day
+from .replace_entity import _activity_location, _canonicalize_innercity_segments, _goto, _minutes, _norm_name, _raw_goto, _repair_day_transports, _required_names, _route_has_unrealistic_walk, _same_name, _sort_day
 
 
 class FinalRepairTool(BaseTool):
@@ -53,6 +53,7 @@ class FinalRepairTool(BaseTool):
                 _sort_day(day)
                 _repair_day_transports(cleanup_context, day)
             cleanup_log["normalized_transports"] += _repair_cross_day_start_transports(repaired_plan, cleanup_context)
+            cleanup_log["normalized_transports"] += _enforce_innercity_mode_transports(repaired_plan, cleanup_context)
             cleanup_log["normalized_transports"] += _normalize_innercity_transport_costs(repaired_plan, cleanup_context)
         if (
             cleanup_log["removed"]
@@ -108,12 +109,17 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
     cleanup["normalized_names"].extend(_ensure_required_property_entities(plan, context))
     cleanup["removed"].extend(_remove_forbidden_property_entities(plan, context))
     cleanup["normalized_accommodations"].extend(_ensure_required_hotel_near_poi(plan, context))
+    # Required-name/feature/near-POI repairs can replace the accommodation
+    # after the first facts pass.  Re-read the canonical database row so the
+    # final price, bed capacity, room count, and cost match the new hotel.
+    cleanup["normalized_accommodations"].extend(_normalize_accommodation_facts(plan, context))
     cleanup["removed"].extend(_dedupe_attractions(plan, context)["removed"])
     cleanup["removed"].extend(_dedupe_restaurants(plan)["removed"])
     cleanup["normalized_chronology"].extend(_reschedule_required_attractions(plan, context))
     cleanup["normalized_chronology"].extend(_ensure_required_visit_order(plan, context))
     cleanup["normalized_meals"].extend(_normalize_required_restaurant_meals(plan, context))
     cleanup["normalized_chronology"].extend(_enforce_required_time_windows(plan, context))
+    cleanup["removed"].extend(_dedupe_meal_types(plan, context))
     cleanup["normalized_durations"].extend(_enforce_required_durations(plan, context))
     cleanup["normalized_chronology"].extend(_reschedule_closed_local_activities(plan, context))
     cleanup["removed"].extend(_prune_closed_optional_activities(plan, context)["removed"])
@@ -231,7 +237,169 @@ def _cleanup_plan_after_repair(plan: dict, context: ToolContext) -> dict:
         cleanup["normalized_transports"] += _repair_cross_day_start_transports(plan, context)
         cleanup["normalized_transports"] += _repair_space_chain_transports(plan, context)
         cleanup["normalized_transports"] += _normalize_innercity_transport_costs(plan, context)
+    final_meal_duplicates = _dedupe_meal_types(plan, context)
+    if final_meal_duplicates:
+        cleanup["removed"].extend(final_meal_duplicates)
+        for day in plan.get("itinerary", []) or []:
+            _sort_day(day)
+            _repair_day_transports(context, day)
+        cleanup["normalized_transports"] += _repair_cross_day_start_transports(plan, context)
+        cleanup["normalized_transports"] += _repair_space_chain_transports(plan, context)
+    cleanup["normalized_transports"] += _enforce_innercity_mode_transports(plan, context)
+    cleanup["normalized_transports"] += _normalize_innercity_transport_costs(plan, context)
     return cleanup
+
+
+def _enforce_innercity_mode_transports(plan: dict, context: ToolContext) -> int:
+    constrained, allowed_modes, required_modes = _allowed_innercity_modes_for_repair(context)
+    if not constrained or not allowed_modes:
+        return 0
+    changed = 0
+    # The official spatial validator treats the itinerary as one continuous
+    # chain, including the transition from a day's final accommodation to the
+    # next day's first activity. Preserve that predecessor across day bounds;
+    # resetting it here could erase a valid cross-day route when its mode was
+    # being repaired, leaving an empty transport list between different POIs.
+    previous = None
+    previous_day = None
+    for day in plan.get("itinerary", []) or []:
+        for activity in day.get("activities", []) or []:
+            if not isinstance(activity, dict):
+                continue
+            current_location = _activity_location(activity, context)
+            if not current_location:
+                if _is_intercity(activity):
+                    previous = activity
+                continue
+            previous_location = _activity_location(previous, context) if previous else ""
+            route = activity.get("transports") if isinstance(activity.get("transports"), list) else []
+            needs_repair = not _route_satisfies_innercity_modes(route, allowed_modes, required_modes)
+            if previous_location and not _same_name(previous_location, current_location) and needs_repair:
+                if previous_day is day and isinstance(previous, Mapping):
+                    start_time = previous.get("end_time") or activity.get("start_time")
+                else:
+                    # Overnight travel is represented on the next day's first
+                    # activity. Do not reuse the previous accommodation's
+                    # evening end time as a next-morning departure.
+                    start_time = _format_minutes(
+                        max(0, _minutes(activity.get("start_time")) - 90)
+                    )
+                replacement = _strict_innercity_route(
+                    context,
+                    previous_location,
+                    current_location,
+                    start_time or activity.get("start_time"),
+                    allowed_modes,
+                    required_modes,
+                )
+                if replacement:
+                    activity["transports"] = replacement
+                    changed += 1
+            elif not previous_location and route and needs_repair:
+                activity["transports"] = []
+                changed += 1
+            previous = activity
+            previous_day = day
+    return changed
+
+
+def _allowed_innercity_modes_for_repair(context: ToolContext) -> tuple[bool, List[str], set[str]]:
+    allowed = {"taxi", "metro", "walk"}
+    required: set[str] = set()
+    constrained = False
+    for constraint in getattr(context.task, "constraints", []) or []:
+        if str(getattr(constraint, "kind", "") or "") != "innercity_mode":
+            continue
+        modes = {
+            _canonical_innercity_mode(value)
+            for value in _innercity_mode_values(getattr(constraint, "value", None))
+            if _canonical_innercity_mode(value) in {"taxi", "metro", "walk"}
+        }
+        if not modes:
+            continue
+        constrained = True
+        operator = str(getattr(constraint, "operator", "") or "")
+        if "forbid" in operator:
+            allowed -= modes
+        else:
+            required |= modes
+    if required:
+        allowed &= required
+    ordered = [mode for mode in _preferred_innercity_mode_order(context, required) if mode in allowed]
+    return constrained, ordered, required
+
+
+def _innercity_mode_values(value: Any) -> List[Any]:
+    if isinstance(value, Mapping):
+        values: List[Any] = []
+        for key in ("mode", "transport", "transportation", "innercity", "any", "value"):
+            if key in value:
+                values.extend(_innercity_mode_values(value.get(key)))
+        if values:
+            return values
+    result: List[Any] = []
+    for item in _as_list(value):
+        if isinstance(item, Mapping):
+            result.extend(_innercity_mode_values(item))
+        else:
+            result.append(item)
+    return result
+
+
+def _preferred_innercity_mode_order(context: ToolContext, required: set[str]) -> List[str]:
+    budget_pressure = _innercity_budget_limit(context) is not None
+    base = ["metro", "walk", "taxi"] if budget_pressure else ["taxi", "metro", "walk"]
+    if not required:
+        return base
+    return [mode for mode in base if mode in required] + [mode for mode in base if mode not in required]
+
+
+def _route_satisfies_innercity_modes(route: Any, allowed_modes: List[str], required_modes: set[str]) -> bool:
+    if not isinstance(route, list):
+        return not required_modes
+    mode = _activity_innercity_mode(route)
+    if required_modes and mode not in required_modes:
+        return False
+    if mode and mode not in set(allowed_modes):
+        return False
+    return True
+
+
+def _strict_innercity_route(
+    context: ToolContext,
+    start: str,
+    end: str,
+    start_time: Any,
+    allowed_modes: List[str],
+    required_modes: set[str],
+) -> list:
+    best_route: list = []
+    best_cost: Optional[float] = None
+    cost_pressure = _innercity_budget_limit(context) is not None
+    forced_metro = (
+        set(allowed_modes) == {"metro"}
+        or "metro" in required_modes
+        or ("taxi" not in allowed_modes and "metro" in allowed_modes)
+    )
+    for mode in allowed_modes:
+        try:
+            raw = _raw_goto(context, start, end, start_time, mode)
+        except Exception:
+            raw = []
+        route = _canonicalize_innercity_segments(context, raw, mode)
+        if not route:
+            continue
+        if _route_has_unrealistic_walk(route, requested_mode=mode, allow_long_metro_access=mode == "metro" and (cost_pressure or forced_metro)):
+            continue
+        if not _route_satisfies_innercity_modes(route, allowed_modes, required_modes):
+            continue
+        cost = sum(_float_value(item.get("cost"), 0.0) for item in route if isinstance(item, Mapping))
+        if best_cost is None or cost < best_cost:
+            best_cost = cost
+            best_route = route
+        if not cost_pressure:
+            return route
+    return best_route
 
 
 def _repair_innercity_budget_after_route_cleanup(plan: dict, context: ToolContext) -> dict:
@@ -322,6 +490,12 @@ def _canonicalize_activity_names(plan: dict, context: ToolContext) -> List[dict]
         for activity in day.get("activities", []) or []:
             if not isinstance(activity, dict):
                 continue
+            if (
+                activity.get("type") == "breakfast"
+                and _find_exact_named_record(context, "hotel", str(activity.get("position") or ""))
+                and not _find_exact_named_record(context, "restaurant", str(activity.get("position") or ""))
+            ):
+                continue
             records = list(records_by_domain.get(activity.get("type")) or [])
             records.extend(_environment_records_for_activity_type(context, activity.get("type"), env_record_cache))
             if not records:
@@ -405,10 +579,14 @@ def _canonical_pool_name(records: List[Mapping[str, Any]], name: str) -> str:
 
 
 def _normalize_accommodation_facts(plan: dict, context: ToolContext) -> List[dict]:
-    records = list(context.pool.records_for_domain("hotel"))
-    records.extend(_environment_records_for_activity_type(context, "accommodation", {}))
+    # Prefer raw environment rows: candidate-pool projections may contain
+    # derived ``room_type`` values that are useful for search but are not the
+    # canonical ``numbed`` fact checked by the official evaluator.
+    records = list(_environment_records_for_activity_type(context, "accommodation", {}))
+    records.extend(context.pool.records_for_domain("hotel"))
     changes: List[dict] = []
     people = max(1, int(getattr(context.task, "people_number", 1) or 1))
+    required_rooms = _required_room_count(context)
     for day in plan.get("itinerary", []) or []:
         for activity in day.get("activities", []) or []:
             if not isinstance(activity, dict) or activity.get("type") != "accommodation":
@@ -421,7 +599,7 @@ def _normalize_accommodation_facts(plan: dict, context: ToolContext) -> List[dic
             price = _float_value(_record_value(record, ("price", "Price")), None)
             if room_type is None or room_type <= 0 or price is None:
                 continue
-            rooms = max(1, int((people + room_type - 1) // room_type))
+            rooms = required_rooms or max(1, int((people + room_type - 1) // room_type))
             old = {
                 "position": activity.get("position"),
                 "room_type": activity.get("room_type"),
@@ -444,6 +622,21 @@ def _normalize_accommodation_facts(plan: dict, context: ToolContext) -> List[dic
             if old != new:
                 changes.append({"day": day.get("day"), "old": old, "new": new, "reason": "official_accommodation_facts"})
     return changes
+
+
+def _required_room_count(context: ToolContext) -> Optional[int]:
+    for constraint in getattr(context.task, "constraints", []) or []:
+        if str(getattr(constraint, "kind", "") or "") != "room_count":
+            continue
+        if str(getattr(constraint, "operator", "") or "") not in {"eq", "require_all"}:
+            continue
+        try:
+            value = int(getattr(constraint, "value", 0) or 0)
+        except (TypeError, ValueError):
+            continue
+        if value > 0:
+            return value
+    return None
 
 
 def _find_record_by_activity_name(records: List[Mapping[str, Any]], activity: Mapping[str, Any]) -> Mapping[str, Any]:
@@ -640,18 +833,20 @@ def _ensure_or_time_window(plan: dict, context: ToolContext, window: Mapping[str
     }
     if activity.get("type") in {"breakfast", "lunch", "dinner"}:
         activity["type"] = _meal_type_for_start(start)
-    activity["start_time"] = start
-    activity["end_time"] = end
+    scheduled_start, scheduled_end = _clip_window_to_opening_hours(context, activity, start, end)
+    activity["start_time"] = scheduled_start
+    activity["end_time"] = scheduled_end
     activity["transports"] = []
     _prune_optional_overlaps(day, activity, context)
     _sort_day(day)
     _repair_day_transports(context, day)
+    _align_window_activity_after_transport(activity)
     return {
         "domain": _domain_for_required_target(context, target),
         "name": activity.get("position") or target,
         "day": day.get("day"),
         "old": old,
-        "new": {"type": activity.get("type"), "start_time": start, "end_time": end},
+        "new": {"type": activity.get("type"), "start_time": scheduled_start, "end_time": scheduled_end},
         "inserted": inserted,
         "constraint_kind": "visit_time_window",
     }
@@ -986,14 +1181,21 @@ def _visit_time_window_satisfied(plan: Mapping[str, Any], window: Mapping[str, A
     target = str(window.get("poi") or window.get("target") or window.get("name") or "").strip()
     if not target:
         return False
-    located = _find_activity_day(plan, target, exact=exact)
+    located = _find_activity_day_for_domain(
+        plan,
+        target,
+        str(window.get("activity_domain") or ""),
+        exact=exact,
+    )
     if not located:
         return False
     _, activity = located
     start = _minutes(activity.get("start_time"))
     end = _minutes(activity.get("end_time"))
     if window.get("start") and window.get("end"):
-        return start <= _minutes(window.get("start")) and end >= _minutes(window.get("end"))
+        if window.get("window_semantics") == "activity_covers":
+            return start <= _minutes(window.get("start")) and end >= _minutes(window.get("end"))
+        return start >= _minutes(window.get("start")) and end <= _minutes(window.get("end"))
     for event in ("arrive", "leave"):
         rule = window.get(event)
         if not isinstance(rule, Mapping):
@@ -1089,8 +1291,7 @@ def _dedupe_attractions(plan: dict, context: ToolContext) -> dict:
 
 
 def _find_attraction_record(context: ToolContext, name: str) -> Optional[Mapping[str, Any]]:
-    records = list(context.pool.records_for_domain("attraction"))
-    records.extend(_environment_records_for_activity_type(context, "attraction", {}))
+    records = _canonical_domain_records(context, "attraction")
     needle = _norm_name(name)
     if not needle:
         return None
@@ -1099,7 +1300,7 @@ def _find_attraction_record(context: ToolContext, name: str) -> Optional[Mapping
             return record
     for record in records:
         candidate = _norm_name(_candidate_name(record))
-        if candidate and (candidate in needle or needle in candidate):
+        if min(len(candidate), len(needle)) >= 8 and (candidate in needle or needle in candidate):
             return record
     return None
 
@@ -1116,7 +1317,7 @@ def _ensure_required_named_entities(plan: dict, context: ToolContext) -> List[di
         values = [str(value).strip() for value in _as_list(getattr(constraint, "value", None)) if str(value).strip()]
         strict = _hard_logic_exact_constraint(constraint)
         if str(getattr(constraint, "operator", "") or "") == "require_any" and len(values) > 1:
-            if any(_find_activity_day(plan, value, exact=strict) for value in values):
+            if any(_find_activity_day_for_domain(plan, value, domain, exact=strict) for value in values):
                 continue
             values = values[:1]
         for name in values:
@@ -1131,9 +1332,13 @@ def _ensure_required_named_entities(plan: dict, context: ToolContext) -> List[di
         value = dict(getattr(constraint, "value", {}) or {})
         target = str(value.get("poi") or value.get("target") or value.get("name") or "").strip()
         strict = _hard_logic_exact_constraint(constraint)
-        if not target or _find_activity_day(plan, target, exact=strict):
+        domain = str(
+            value.get("activity_domain")
+            or (getattr(constraint, "metadata", {}) or {}).get("activity_domain")
+            or _domain_for_required_target(context, target)
+        )
+        if not target or _find_activity_day_for_domain(plan, target, domain, exact=strict):
             continue
-        domain = _domain_for_required_target(context, target)
         change = _ensure_named_entity(plan, context, domain, target, strict=strict)
         if change:
             change["constraint_kind"] = kind
@@ -1372,7 +1577,7 @@ def _ensure_required_visit_order(plan: dict, context: ToolContext) -> List[dict]
 
 
 def _ensure_named_entity(plan: dict, context: ToolContext, domain: str, name: str, strict: bool = False) -> Optional[dict]:
-    if _find_activity_day(plan, name, exact=strict):
+    if _find_activity_day_for_domain(plan, name, domain, exact=strict):
         return None
     finder = {
         "attraction": _find_attraction_record,
@@ -1380,6 +1585,10 @@ def _ensure_named_entity(plan: dict, context: ToolContext, domain: str, name: st
         "hotel": _find_hotel_record,
     }.get(domain)
     record = _find_exact_named_record(context, domain, name) if strict else (finder(context, name) if finder else None)
+    if not record and domain == "restaurant":
+        hotel_record = _find_exact_named_record(context, "hotel", name)
+        if hotel_record:
+            return _insert_hotel_breakfast_entity(plan, context, hotel_record, requested_name=name)
     if not record:
         return {"domain": domain, "name": name, "missing_candidate": True, "strict_hard_logic_name": bool(strict)}
     return _insert_record_entity(plan, context, domain, record, requested_name=name)
@@ -1470,6 +1679,64 @@ def _insert_record_entity(
         changed_days = _replace_hotels_with_record(plan, context, record)
         return {"domain": domain, "name": activity.get("position"), "days": changed_days, "property": property_value}
     return None
+
+
+def _insert_hotel_breakfast_entity(
+    plan: dict,
+    context: ToolContext,
+    record: Mapping[str, Any],
+    requested_name: str = "",
+) -> Optional[dict]:
+    slots = [slot for slot in _available_meal_slots(plan) if slot[1] == "breakfast"]
+    if not slots:
+        required = {_norm_name(name) for name in _required_restaurant_names(context.task)}
+        for day in plan.get("itinerary", []) or []:
+            activities = day.get("activities", []) or []
+            removable = next(
+                (
+                    activity
+                    for activity in activities
+                    if isinstance(activity, Mapping)
+                    and activity.get("type") == "breakfast"
+                    and _norm_name(activity.get("position")) not in required
+                ),
+                None,
+            )
+            if removable is None:
+                continue
+            day["activities"] = [activity for activity in activities if activity is not removable]
+            slots = [slot for slot in _available_meal_slots(plan) if slot[1] == "breakfast"]
+            if slots:
+                break
+    if not slots:
+        return {
+            "domain": "restaurant",
+            "name": requested_name or _candidate_name(record),
+            "missing_candidate": True,
+            "hotel_breakfast": True,
+        }
+    day, meal, start, end = slots[0]
+    people = max(1, int(getattr(context.task, "people_number", 1) or 1))
+    activity = {
+        "type": meal,
+        "position": _candidate_name(record) or requested_name,
+        "start_time": start,
+        "end_time": end,
+        "price": 0.0,
+        "cost": 0.0,
+        "tickets": people,
+        "transports": [],
+    }
+    day.setdefault("activities", []).append(activity)
+    _sort_day(day)
+    _repair_day_transports(context, day)
+    return {
+        "domain": "restaurant",
+        "name": activity["position"],
+        "day": day.get("day"),
+        "meal": meal,
+        "hotel_breakfast": True,
+    }
 
 
 def _best_required_restaurant_slot(plan: dict) -> tuple[dict, str, str, str]:
@@ -1563,9 +1830,7 @@ def _find_hotel_record(context: ToolContext, name: str) -> Optional[Mapping[str,
 
 
 def _find_exact_named_record(context: ToolContext, domain: str, name: str) -> Optional[Mapping[str, Any]]:
-    activity_type = {"restaurant": "lunch", "hotel": "accommodation", "attraction": "attraction"}.get(domain, domain)
-    records = list(context.pool.records_for_domain(domain))
-    records.extend(_environment_records_for_activity_type(context, activity_type, {}))
+    records = _canonical_domain_records(context, domain)
     needle = _norm_name(name)
     if not needle:
         return None
@@ -1585,9 +1850,7 @@ def _find_hotel_room_type_record(context: ToolContext, wanted: set[str]) -> Opti
 
 
 def _find_named_record(context: ToolContext, domain: str, name: str) -> Optional[Mapping[str, Any]]:
-    activity_type = {"restaurant": "lunch", "hotel": "accommodation", "attraction": "attraction"}.get(domain, domain)
-    records = list(context.pool.records_for_domain(domain))
-    records.extend(_environment_records_for_activity_type(context, activity_type, {}))
+    records = _canonical_domain_records(context, domain)
     needle = _norm_name(name)
     if not needle:
         return None
@@ -1597,9 +1860,21 @@ def _find_named_record(context: ToolContext, domain: str, name: str) -> Optional
     for record in records:
         candidate = _candidate_name(record)
         cand_norm = _norm_name(candidate)
-        if cand_norm and (cand_norm in needle or needle in cand_norm):
+        if min(len(cand_norm), len(needle)) >= 8 and (cand_norm in needle or needle in cand_norm):
             return record
     return None
+
+
+def _canonical_domain_records(context: ToolContext, domain: str) -> List[Mapping[str, Any]]:
+    activity_type = {
+        "restaurant": "lunch",
+        "hotel": "accommodation",
+        "attraction": "attraction",
+    }.get(domain, domain)
+    environment_records = _environment_records_for_activity_type(context, activity_type, {})
+    if environment_records:
+        return list(environment_records)
+    return list(context.pool.records_for_domain(domain))
 
 
 def _find_property_record(context: ToolContext, domain: str, value: str) -> Optional[Mapping[str, Any]]:
@@ -2792,6 +3067,13 @@ def _record_for_activity(context: ToolContext, activity: Mapping[str, Any], cach
     if not name:
         return {}
     domain = "restaurant" if activity_type in {"breakfast", "lunch", "dinner"} else "attraction"
+    if domain == "restaurant":
+        exact_restaurant = _find_exact_named_record(context, "restaurant", name)
+        if _find_exact_named_record(context, "hotel", name) and not exact_restaurant:
+            # Some released constraints intentionally use a hotel name as a
+            # zero-cost breakfast.  Do not fuzzily bind that name to an
+            # unrelated restaurant and reschedule it as lunch or dinner.
+            return {}
     records = list(context.pool.records_for_domain(domain))
     records.extend(_environment_records_for_activity_type(context, activity_type, cache))
     needle = _norm_name(name)
@@ -2845,12 +3127,27 @@ def _within_window(start: str, end: str, open_time: str, close_time: str) -> boo
 def _best_open_slot(activity: Mapping[str, Any], open_time: str, close_time: str, duration: int) -> Optional[tuple[str, str, Optional[str]]]:
     activity_type = str(activity.get("type") or "")
     if activity_type in {"breakfast", "lunch", "dinner"}:
-        slots = [
-            ("breakfast", "07:30"),
-            ("lunch", "12:00"),
-            ("dinner", "18:00"),
-            ("lunch", open_time),
+        meal_windows = {
+            "breakfast": ("06:00", "09:00", "07:30"),
+            "lunch": ("11:00", "14:00", "12:00"),
+            "dinner": ("17:00", "20:00", "18:00"),
+        }
+        meal_order = [activity_type] + [
+            meal for meal in ("breakfast", "lunch", "dinner") if meal != activity_type
         ]
+        for meal in meal_order:
+            lower, upper, nominal = meal_windows[meal]
+            lower_min = max(_minutes(open_time), _minutes(lower))
+            upper_min = min(_minutes(close_time), _minutes(upper))
+            slot_duration = min(duration, upper_min - lower_min)
+            if slot_duration < 15:
+                continue
+            start_min = min(
+                max(lower_min, _minutes(nominal)),
+                upper_min - slot_duration,
+            )
+            return _format_minutes(start_min), _format_minutes(start_min + slot_duration), meal
+        return None
     else:
         slots = [(None, activity.get("start_time") or ""), (None, "09:30"), (None, "10:00"), (None, "14:00"), (None, open_time)]
     for slot_type, start in slots:
@@ -3136,9 +3433,9 @@ def _repair_cross_day_start_transports(plan: Mapping[str, Any], context: ToolCon
 def _repair_space_chain_transports(plan: Mapping[str, Any], context: ToolContext) -> int:
     changed = 0
     previous_location = ""
-    previous_end_time = ""
     for day in plan.get("itinerary", []) or []:
-        for activity in day.get("activities", []) or []:
+        previous_end_time = ""
+        for activity_index, activity in enumerate(day.get("activities", []) or []):
             if not isinstance(activity, dict):
                 continue
             current_location = _transport_origin(activity)
@@ -3152,7 +3449,15 @@ def _repair_space_chain_transports(plan: Mapping[str, Any], context: ToolContext
                     and _route_matches_current_goto(context, transports)
                 )
                 if not valid:
-                    activity["transports"] = _goto(context, previous_location, current_location, previous_end_time or activity.get("start_time"))
+                    departure = previous_end_time
+                    if not departure and activity_index == 0:
+                        departure = _format_minutes(max(0, _minutes(activity.get("start_time")) - 90))
+                    activity["transports"] = _goto(
+                        context,
+                        previous_location,
+                        current_location,
+                        departure or activity.get("start_time"),
+                    )
                     changed += 1
             previous_location = _transport_destination(activity) or current_location or previous_location
             previous_end_time = str(activity.get("end_time") or previous_end_time or "")
@@ -3269,6 +3574,73 @@ def _enforce_intercity_mode_constraints(plan: dict, context: ToolContext) -> Lis
     if not itinerary:
         return []
     changes: List[dict] = []
+    global_required = _required_global_intercity_modes(context)
+    if len(global_required) > 1:
+        anchors = {
+            "outbound": (itinerary[0], _first_intercity(itinerary[0], "outbound")),
+            "return": (itinerary[-1], _first_intercity(itinerary[-1], "return")),
+        }
+        mode_counts: Dict[str, int] = {}
+        for _direction, (_day, anchor) in anchors.items():
+            if anchor:
+                mode = _canonical_intercity_mode(anchor.get("type") or anchor.get("mode") or "")
+                mode_counts[mode] = mode_counts.get(mode, 0) + 1
+        for missing_mode in sorted(global_required - set(mode_counts)):
+            replacement_choice = None
+            for direction, (day, anchor) in anchors.items():
+                if not anchor:
+                    continue
+                current_mode = _canonical_intercity_mode(anchor.get("type") or anchor.get("mode") or "")
+                if current_mode in global_required and mode_counts.get(current_mode, 0) <= 1:
+                    continue
+                if direction == "outbound":
+                    local_starts = [
+                        _minutes(activity.get("start_time"))
+                        for activity in day.get("activities", []) or []
+                        if isinstance(activity, dict) and not _is_intercity(activity)
+                    ]
+                    record = _best_intercity_record(
+                        context,
+                        direction,
+                        latest_end=(min(local_starts) - 45 if local_starts else None),
+                        allowed_modes={missing_mode},
+                    )
+                else:
+                    local_ends = [
+                        _minutes(activity.get("end_time"))
+                        for activity in day.get("activities", []) or []
+                        if isinstance(activity, dict) and not _is_intercity(activity)
+                    ]
+                    record = _best_intercity_record(
+                        context,
+                        direction,
+                        earliest_begin=(max(local_ends) + 45 if local_ends else None),
+                        allowed_modes={missing_mode},
+                    )
+                if record:
+                    replacement_choice = (direction, anchor, current_mode, record)
+                    break
+            if replacement_choice is None:
+                continue
+            direction, anchor, old_mode, record = replacement_choice
+            old = anchor.get("FlightID") or anchor.get("TrainID") or anchor.get("id")
+            old_transports = list(anchor.get("transports") or [])
+            anchor.clear()
+            anchor.update(_intercity_activity(record, context, direction))
+            if direction == "return":
+                anchor["transports"] = old_transports
+            mode_counts[old_mode] = max(0, mode_counts.get(old_mode, 1) - 1)
+            mode_counts[missing_mode] = mode_counts.get(missing_mode, 0) + 1
+            changes.append(
+                {
+                    "direction": direction,
+                    "old": old,
+                    "old_mode": old_mode,
+                    "new": record.get("id"),
+                    "new_mode": missing_mode,
+                    "reason": "global_intercity_mode_coverage",
+                }
+            )
     for direction, day in (("outbound", itinerary[0]), ("return", itinerary[-1])):
         anchor = _first_intercity(day, direction)
         if not anchor:
@@ -3306,14 +3678,33 @@ def _enforce_intercity_mode_constraints(plan: dict, context: ToolContext) -> Lis
     return changes
 
 
+def _required_global_intercity_modes(context: ToolContext) -> set[str]:
+    required: set[str] = set()
+    for constraint in _all_constraints(context.task):
+        if str(getattr(constraint, "kind", "") or "") != "intercity_mode":
+            continue
+        if str(getattr(constraint, "operator", "") or "") != "require_all":
+            continue
+        value = getattr(constraint, "value", None)
+        if isinstance(value, Mapping):
+            continue
+        required.update(
+            mode
+            for mode in (_canonical_intercity_mode(item) for item in _as_list(value))
+            if mode in {"train", "airplane"}
+        )
+    return required
+
+
 def _normalize_required_restaurant_meals(plan: dict, context: ToolContext) -> List[dict]:
-    protected = _time_window_target_names(context.task)
+    protected = _restaurant_time_window_target_names(context.task)
     required = [name for name in _required_restaurant_names(context.task) if _norm_name(name) not in protected]
     if not required:
         return []
     required_set = {_norm_name(name) for name in required}
     itinerary = plan.get("itinerary", []) or []
     found: Dict[str, dict] = {}
+    found_days: Dict[str, dict] = {}
     for day in itinerary:
         kept = []
         for activity in day.get("activities", []) or []:
@@ -3322,67 +3713,481 @@ def _normalize_required_restaurant_meals(plan: dict, context: ToolContext) -> Li
                 and activity.get("type") in {"breakfast", "lunch", "dinner"}
                 and _norm_name(activity.get("position")) in required_set
             ):
-                found.setdefault(_norm_name(activity.get("position")), dict(activity))
+                key = _norm_name(activity.get("position"))
+                found.setdefault(key, dict(activity))
+                found_days.setdefault(key, day)
                 continue
             kept.append(activity)
         day["activities"] = kept
+    for name in required:
+        key = _norm_name(name)
+        if key in found:
+            continue
+        record = _find_exact_named_record(context, "restaurant", name)
+        if record:
+            activity = make_activity(record, "restaurant", context.task)
+            activity["position"] = _candidate_name(record) or name
+            found[key] = activity
+            continue
+        hotel_record = _find_exact_named_record(context, "hotel", name)
+        if hotel_record:
+            found[key] = {
+                "type": "breakfast",
+                "position": _candidate_name(hotel_record) or name,
+                "start_time": "07:30",
+                "end_time": "08:15",
+                "price": 0.0,
+                "cost": 0.0,
+                "tickets": max(1, int(getattr(context.task, "people_number", 1) or 1)),
+                "transports": [],
+            }
     if not found:
         return []
     slots = _available_meal_slots(plan)
     changes: List[dict] = []
-    for name in required:
-        key = _norm_name(name)
-        activity = found.get(key)
-        if not activity or not slots:
-            continue
-        day, meal_type, start, end = slots.pop(0)
+    required_items = [(name, found[_norm_name(name)]) for name in required if _norm_name(name) in found]
+    assignment = _required_meal_slot_assignment(context, required_items, slots)
+    if assignment is None:
+        all_required = {_norm_name(name) for name in _required_restaurant_names(context.task)}
+        optional_meals = [
+            (day, activity)
+            for day in itinerary
+            for activity in day.get("activities", []) or []
+            if isinstance(activity, dict)
+            and activity.get("type") in {"breakfast", "lunch", "dinner"}
+            and _norm_name(activity.get("position")) not in all_required
+        ]
+        removed_optional = []
+        for day, activity in optional_meals:
+            day["activities"] = [item for item in day.get("activities", []) or [] if item is not activity]
+            removed_optional.append((day, activity))
+            slots = _available_meal_slots(plan)
+            assignment = _required_meal_slot_assignment(context, required_items, slots)
+            if assignment is not None:
+                changes.extend(
+                    {
+                        "position": removed.get("position"),
+                        "old": {"type": removed.get("type"), "start_time": removed.get("start_time"), "end_time": removed.get("end_time")},
+                        "new": None,
+                        "reason": "make_room_for_required_restaurant",
+                    }
+                    for _, removed in removed_optional
+                )
+                break
+        if assignment is None:
+            for day, activity in removed_optional:
+                day.setdefault("activities", []).append(activity)
+            assignment = _required_meal_slot_assignment(context, required_items, _available_meal_slots(plan), allow_partial=True)
+    assigned = set()
+    for name, activity, slot in assignment or []:
+        day, meal_type, start, end = slot
         old = {"type": activity.get("type"), "start_time": activity.get("start_time"), "end_time": activity.get("end_time")}
         activity["type"] = meal_type
         activity["start_time"] = start
         activity["end_time"] = end
+        if not _find_exact_named_record(context, "restaurant", str(activity.get("position") or "")):
+            activity["price"] = 0.0
+            activity["cost"] = 0.0
         activity["transports"] = []
         day.setdefault("activities", []).append(activity)
+        assigned.add(_norm_name(name))
         changes.append({"position": activity.get("position"), "old": old, "new": {"type": meal_type, "start_time": start, "end_time": end}})
+    # A failed/partial slot assignment must never silently delete a mandatory
+    # restaurant. Restore its original grounded activity and make room by
+    # pruning only overlapping optional activities; later chronology repair
+    # will rebuild its incoming route.
+    for name, activity in required_items:
+        key = _norm_name(name)
+        if key in assigned:
+            continue
+        day = found_days.get(key) or _best_day_for_restaurant(plan)
+        day.setdefault("activities", []).append(activity)
+        _prune_optional_overlaps(day, activity, context)
+        changes.append(
+            {
+                "position": activity.get("position"),
+                "old": None,
+                "new": {
+                    "type": activity.get("type"),
+                    "start_time": activity.get("start_time"),
+                    "end_time": activity.get("end_time"),
+                },
+                "reason": "restore_unassigned_required_restaurant",
+            }
+        )
     for day in itinerary:
         _sort_day(day)
     return changes
 
 
+def _required_meal_slot_assignment(
+    context: ToolContext,
+    required_items: List[tuple[str, dict]],
+    slots: List[tuple],
+    allow_partial: bool = False,
+) -> Optional[List[tuple[str, dict, tuple]]]:
+    ordered = sorted(
+        required_items,
+        key=lambda item: sum(
+            1
+            for _, _, start, end in slots
+            if _meal_slot_matches_opening_hours(context, item[1], start, end)
+        ),
+    )
+
+    def search(index: int, remaining: List[tuple]) -> Optional[List[tuple[str, dict, tuple]]]:
+        if index >= len(ordered):
+            return []
+        name, activity = ordered[index]
+        for slot_index, slot in enumerate(remaining):
+            _, _, start, end = slot
+            if not _meal_slot_matches_opening_hours(context, activity, start, end):
+                continue
+            tail = search(index + 1, remaining[:slot_index] + remaining[slot_index + 1 :])
+            if tail is not None:
+                return [(name, activity, slot)] + tail
+        if allow_partial:
+            return search(index + 1, remaining)
+        return None
+
+    return search(0, list(slots))
+
+
+def _dedupe_meal_types(plan: dict, context: ToolContext) -> List[dict]:
+    required = {_norm_name(name) for name in _required_restaurant_names(context.task)}
+    window_targets = _time_window_target_names(context.task)
+    removed: List[dict] = []
+    for day in plan.get("itinerary", []) or []:
+        by_type: Dict[str, List[dict]] = {}
+        for activity in day.get("activities", []) or []:
+            if isinstance(activity, dict) and activity.get("type") in {"breakfast", "lunch", "dinner"}:
+                by_type.setdefault(str(activity["type"]), []).append(activity)
+        drop_ids = set()
+        for meal_type, activities in by_type.items():
+            if len(activities) <= 1:
+                continue
+            ranked = sorted(
+                activities,
+                key=lambda activity: (
+                    0 if _norm_name(activity.get("position")) in window_targets else 1,
+                    0 if _norm_name(activity.get("position")) in required else 1,
+                    _minutes(activity.get("start_time")),
+                ),
+            )
+            for activity in ranked[1:]:
+                drop_ids.add(id(activity))
+                removed.append(
+                    {
+                        "day": day.get("day"),
+                        "position": activity.get("position"),
+                        "type": meal_type,
+                        "reason": "duplicate_meal_type",
+                    }
+                )
+        if drop_ids:
+            day["activities"] = [
+                activity
+                for activity in day.get("activities", []) or []
+                if id(activity) not in drop_ids
+            ]
+    return removed
+
+
+def _meal_slot_matches_opening_hours(
+    context: ToolContext,
+    activity: Mapping[str, Any],
+    start: str,
+    end: str,
+) -> bool:
+    name = str(activity.get("position") or "")
+    exact_restaurant = _find_exact_named_record(context, "restaurant", name)
+    if _find_exact_named_record(context, "hotel", name) and not exact_restaurant:
+        return _minutes(start) >= 6 * 60 and _minutes(end) <= 9 * 60
+    record = exact_restaurant or _find_restaurant_record(context, name)
+    open_time, close_time = _opening_window(record)
+    return not open_time or not close_time or _within_window(start, end, open_time, close_time)
+
+
 def _enforce_required_time_windows(plan: dict, context: ToolContext) -> List[dict]:
     changes: List[dict] = []
-    for target, start, end, strict in _required_time_windows(context.task):
-        located = _find_activity_day(plan, target, exact=strict)
+    for target, start, end, strict, domain in _required_time_windows(context.task):
+        resolved_domain = str(domain or "").casefold() or _domain_for_required_target(context, target)
+        located = _find_activity_day_for_domain(plan, target, resolved_domain, exact=True)
+        canonical_exists = bool(_find_exact_named_record(context, resolved_domain, target))
+        if resolved_domain == "restaurant" and not canonical_exists:
+            canonical_exists = bool(_find_exact_named_record(context, "hotel", target))
+        if not located and canonical_exists:
+            inserted = _ensure_named_entity(plan, context, resolved_domain, target, strict=True)
+            if inserted:
+                inserted["reason"] = "exact_time_window_target"
+                changes.append(inserted)
+            located = _find_activity_day_for_domain(plan, target, resolved_domain, exact=True)
+        if not located and not strict:
+            located = _find_activity_day_for_domain(plan, target, resolved_domain, exact=False)
         if not located:
             continue
-        day, activity = located
-        if activity.get("type") not in {"attraction", "breakfast", "lunch", "dinner"}:
+        original_day, activity = located
+        if activity.get("type") not in {"accommodation", "attraction", "breakfast", "lunch", "dinner"}:
             continue
         old = {"type": activity.get("type"), "start_time": activity.get("start_time"), "end_time": activity.get("end_time")}
+        old["day"] = original_day.get("day")
         if activity.get("type") in {"breakfast", "lunch", "dinner"}:
             activity["type"] = _meal_type_for_start(start)
-        activity["start_time"] = start
-        activity["end_time"] = end or start
+        scheduled_start, scheduled_end = _clip_window_to_opening_hours(
+            context,
+            activity,
+            start,
+            end or start,
+        )
+        activity["start_time"] = scheduled_start
+        activity["end_time"] = scheduled_end
         activity["transports"] = []
-        _prune_optional_overlaps(day, activity, context)
-        changes.append({"position": activity.get("position"), "old": old, "new": {"type": activity.get("type"), "start_time": activity.get("start_time"), "end_time": activity.get("end_time")}, "reason": "required_time_window"})
+        if activity.get("type") == "accommodation":
+            if _minutes(activity.get("end_time")) > 20 * 60 + 30:
+                activity["start_time"] = _format_minutes(
+                    max(_minutes(activity.get("start_time")), 20 * 60 + 30)
+                )
+            _sort_day(original_day)
+            _repair_day_transports(context, original_day)
+            _align_window_activity_after_transport(activity)
+            changes.append(
+                {
+                    "position": activity.get("position"),
+                    "old": old,
+                    "new": {
+                        "day": original_day.get("day"),
+                        "type": activity.get("type"),
+                        "start_time": activity.get("start_time"),
+                        "end_time": activity.get("end_time"),
+                    },
+                    "reason": "required_time_window",
+                }
+            )
+            continue
+        _remove_activity_instance(plan, activity)
+        target_day = _best_required_window_day(
+            plan,
+            context,
+            activity,
+            scheduled_start,
+            scheduled_end,
+            preferred=original_day,
+        )
+        target_day.setdefault("activities", []).append(activity)
+        _shift_overlapping_required_after_window(target_day, activity, context)
+        _prune_optional_overlaps(target_day, activity, context)
+        _sort_day(target_day)
+        _repair_day_transports(context, target_day)
+        _align_window_activity_after_transport(activity)
+        if target_day is not original_day:
+            _sort_day(original_day)
+            _repair_day_transports(context, original_day)
+        changes.append({"position": activity.get("position"), "old": old, "new": {"day": target_day.get("day"), "type": activity.get("type"), "start_time": activity.get("start_time"), "end_time": activity.get("end_time")}, "reason": "required_time_window"})
     return changes
 
 
-def _required_time_windows(task: Any) -> List[tuple[str, str, str, bool]]:
-    windows: List[tuple[str, str, str, bool]] = []
+def _clip_window_to_opening_hours(
+    context: ToolContext,
+    activity: Mapping[str, Any],
+    start: str,
+    end: str,
+) -> tuple[str, str]:
+    record = _record_for_activity(context, activity, {})
+    open_time, close_time = _opening_window(record)
+    if not open_time or not close_time:
+        return start, end
+    clipped_start = max(_minutes(start), _minutes(open_time))
+    clipped_end = min(_minutes(end), _minutes(close_time))
+    if clipped_end <= clipped_start:
+        return start, end
+    return _format_minutes(clipped_start), _format_minutes(clipped_end)
+
+
+def _align_window_activity_after_transport(activity: dict) -> bool:
+    arrival = _incoming_transport_end(activity)
+    start = _minutes(activity.get("start_time"))
+    end = _minutes(activity.get("end_time"))
+    if arrival <= start or arrival >= end:
+        return False
+    activity["start_time"] = _format_minutes(arrival)
+    return True
+
+
+def _shift_overlapping_required_after_window(
+    day: dict,
+    window_activity: Mapping[str, Any],
+    context: ToolContext,
+) -> List[dict]:
+    required = _required_activity_names({"itinerary": [day]}, context)
+    window_targets = _time_window_target_names(context.task)
+    window_end = _minutes(window_activity.get("end_time"))
+    changes: List[dict] = []
+    for activity in day.get("activities", []) or []:
+        if (
+            not isinstance(activity, dict)
+            or activity is window_activity
+            or activity.get("type") != "attraction"
+        ):
+            continue
+        name = _norm_name(activity.get("position"))
+        if name not in required or name in window_targets:
+            continue
+        start = _minutes(activity.get("start_time"))
+        end = _minutes(activity.get("end_time"))
+        if start >= window_end or end <= _minutes(window_activity.get("start_time")):
+            continue
+        record = _record_for_activity(context, activity, {})
+        _, close_time = _opening_window(record)
+        latest_end = _minutes(close_time) if close_time else min(23 * 60 + 59, window_end + max(30, end - start))
+        new_start = window_end + 5
+        new_end = min(latest_end, new_start + max(30, end - start))
+        if new_end - new_start < 15:
+            continue
+        old = {"start_time": activity.get("start_time"), "end_time": activity.get("end_time")}
+        activity["start_time"] = _format_minutes(new_start)
+        activity["end_time"] = _format_minutes(new_end)
+        activity["transports"] = []
+        changes.append(
+            {
+                "position": activity.get("position"),
+                "old": old,
+                "new": {"start_time": activity["start_time"], "end_time": activity["end_time"]},
+                "reason": "required_window_overlap",
+            }
+        )
+    return changes
+
+
+def _best_required_window_day(
+    plan: Mapping[str, Any],
+    context: ToolContext,
+    activity: Mapping[str, Any],
+    start: str,
+    end: str,
+    preferred: Optional[Mapping[str, Any]] = None,
+) -> dict:
+    itinerary = [day for day in plan.get("itinerary", []) or [] if isinstance(day, dict)]
+    if not itinerary:
+        day = {"day": 1, "activities": []}
+        plan["itinerary"] = [day]
+        return day
+    required = _required_activity_names(plan, context)
+    options = []
+    for index, day in enumerate(itinerary):
+        if not _slot_allowed_by_day_anchors(day, start, end, index, len(itinerary)):
+            continue
+        required_overlap = _required_window_overlap_count(day, activity, start, end, required)
+        transport_conflict = _required_window_transport_conflict_count(
+            day,
+            context,
+            activity,
+            start,
+            end,
+            required,
+        )
+        options.append(
+            (
+                required_overlap + transport_conflict,
+                required_overlap,
+                transport_conflict,
+                _day_pressure(day),
+                0 if day is preferred else 1,
+                index,
+                day,
+            )
+        )
+    if not options:
+        return preferred if isinstance(preferred, dict) else itinerary[0]
+    return min(options, key=lambda item: item[:6])[-1]
+
+
+def _required_window_overlap_count(
+    day: Mapping[str, Any],
+    moving: Mapping[str, Any],
+    start: str,
+    end: str,
+    required: set[str],
+) -> int:
+    start_min = _minutes(start)
+    end_min = _minutes(end)
+    count = 0
+    for existing in day.get("activities", []) or []:
+        if not isinstance(existing, Mapping) or existing is moving or _is_intercity(existing):
+            continue
+        if existing.get("type") == "accommodation":
+            continue
+        name = _norm_name(existing.get("position") or existing.get("name"))
+        if name not in required:
+            continue
+        existing_start = _minutes(existing.get("start_time"))
+        existing_end = _minutes(existing.get("end_time"))
+        if start_min < existing_end and end_min > existing_start:
+            count += 1
+    return count
+
+
+def _required_window_transport_conflict_count(
+    day: Mapping[str, Any],
+    context: ToolContext,
+    moving: Mapping[str, Any],
+    start: str,
+    end: str,
+    required: set[str],
+) -> int:
+    """Count required activities that cannot be reached around this window."""
+
+    moving_start = _minutes(start)
+    moving_end = _minutes(end)
+    moving_location = _activity_location(moving, context)
+    if not moving_location:
+        return 0
+    count = 0
+    for existing in day.get("activities", []) or []:
+        if not isinstance(existing, Mapping) or existing is moving or _is_intercity(existing):
+            continue
+        name = _norm_name(existing.get("position") or existing.get("name"))
+        if name not in required:
+            continue
+        existing_location = _activity_location(existing, context)
+        if not existing_location or _same_name(existing_location, moving_location):
+            continue
+        existing_start = _minutes(existing.get("start_time"))
+        existing_end = _minutes(existing.get("end_time"))
+        if existing_end <= moving_start:
+            route = _goto(context, existing_location, moving_location, existing.get("end_time"))
+            if route and _minutes(route[-1].get("end_time")) > moving_start:
+                count += 1
+        elif moving_end <= existing_start:
+            route = _goto(context, moving_location, existing_location, end)
+            if route and _minutes(route[-1].get("end_time")) > existing_start:
+                count += 1
+    return count
+
+
+def _required_time_windows(task: Any) -> List[tuple[str, str, str, bool, str]]:
+    windows: List[tuple[str, str, str, bool, str]] = []
     for constraint in list(getattr(task, "constraints", []) or []):
         if getattr(constraint, "kind", "") != "visit_time_window" or not isinstance(getattr(constraint, "value", None), Mapping):
             continue
         value = dict(constraint.value)
         target = str(value.get("poi") or value.get("target") or value.get("name") or "").strip()
         start, end = _time_window_bounds(value)
+        domain = str(
+            value.get("activity_domain")
+            or (getattr(constraint, "metadata", {}) or {}).get("activity_domain")
+            or ""
+        )
         if target and start:
-            windows.append((target, start, end, _hard_logic_exact_constraint(constraint)))
+            windows.append((target, start, end, _hard_logic_exact_constraint(constraint), domain))
     return windows
 
 
 def _time_window_target_names(task: Any) -> set[str]:
-    return {_norm_name(target) for target, _, _, _ in _required_time_windows(task) if _norm_name(target)}
+    return {
+        _norm_name(target)
+        for target, _, _, _, _ in _required_time_windows(task)
+        if _norm_name(target)
+    }
 
 
 def _time_window_bounds(window: Mapping[str, Any]) -> tuple[str, str]:
@@ -3465,6 +4270,45 @@ def _find_activity_day(plan: Mapping[str, Any], target: str, exact: bool = False
     return None
 
 
+def _find_activity_day_for_domain(
+    plan: Mapping[str, Any],
+    target: str,
+    domain: str,
+    exact: bool = False,
+) -> Optional[tuple]:
+    allowed_types = {
+        "attraction": {"attraction"},
+        "restaurant": {"breakfast", "lunch", "dinner"},
+        "hotel": {"accommodation"},
+    }.get(str(domain or "").casefold())
+    if not allowed_types:
+        return _find_activity_day(plan, target, exact=exact)
+    filtered = {
+        **dict(plan),
+        "itinerary": [
+            {
+                **dict(day),
+                "activities": [
+                    activity
+                    for activity in day.get("activities", []) or []
+                    if isinstance(activity, dict) and activity.get("type") in allowed_types
+                ],
+            }
+            for day in plan.get("itinerary", []) or []
+            if isinstance(day, Mapping)
+        ],
+    }
+    located = _find_activity_day(filtered, target, exact=exact)
+    if not located:
+        return None
+    filtered_day, activity = located
+    day_number = filtered_day.get("day")
+    for original_day in plan.get("itinerary", []) or []:
+        if original_day.get("day") == day_number and activity in (original_day.get("activities", []) or []):
+            return original_day, activity
+    return None
+
+
 def _prune_optional_overlaps(day: Mapping[str, Any], locked: Mapping[str, Any], context: ToolContext) -> None:
     required = _required_names(context.task, extra={locked.get("position")})
     locked_start = _minutes(locked.get("start_time"))
@@ -3507,6 +4351,16 @@ def _restore_required_restaurants_from_source(plan: dict, source_plan: Mapping[s
             key = _norm_name(activity.get("position"))
             if key not in required or key in present:
                 continue
+            # Candidate generation may project a query name into the restaurant
+            # pool even when the canonical database only contains a hotel/POI
+            # with that name.  Restoring such an activity creates an unverifiable
+            # zero-price restaurant and damages otherwise valid plans.
+            name = str(activity.get("position") or "")
+            if not (
+                _find_exact_named_record(context, "restaurant", name)
+                or _find_exact_named_record(context, "hotel", name)
+            ):
+                continue
             target_day = _best_day_for_restaurant(plan)
             clone = dict(activity)
             clone["transports"] = []
@@ -3537,12 +4391,23 @@ def _available_meal_slots(plan: Mapping[str, Any]) -> List[tuple]:
             returned = _first_intercity(day, "return")
             if returned:
                 latest = min(latest, _minutes(returned.get("start_time")) - 45)
+        occupied_types = {
+            str(activity.get("type") or "")
+            for activity in day.get("activities", []) or []
+            if isinstance(activity, Mapping)
+            and activity.get("type") in {"breakfast", "lunch", "dinner"}
+        }
         for meal_type, start, end in (
             ("lunch", "12:00", "13:00"),
             ("dinner", "18:00", "19:00"),
             ("breakfast", "07:30", "08:15"),
         ):
-            if _minutes(start) >= earliest and _minutes(end) <= latest:
+            if (
+                meal_type not in occupied_types
+                and _minutes(start) >= earliest
+                and _minutes(end) <= latest
+                and _slot_available(day, start, end)
+            ):
                 slots.append((day, meal_type, start, end))
     return slots
 
@@ -3559,6 +4424,14 @@ def _required_restaurant_names(task: Any) -> List[str]:
         if kind not in {"restaurant_name", "visit_duration", "visit_time_window"}:
             continue
         raw = getattr(constraint, "value", None)
+        if kind in {"visit_duration", "visit_time_window"} and isinstance(raw, Mapping):
+            domain = str(
+                raw.get("activity_domain")
+                or (getattr(constraint, "metadata", {}) or {}).get("activity_domain")
+                or ""
+            ).casefold()
+            if domain and domain != "restaurant":
+                continue
         if isinstance(raw, Mapping):
             values = [raw.get("poi") or raw.get("target") or raw.get("name")]
         else:
@@ -3568,6 +4441,14 @@ def _required_restaurant_names(task: Any) -> List[str]:
             if text and _norm_name(text) not in {_norm_name(existing) for existing in names}:
                 names.append(text)
     return names
+
+
+def _restaurant_time_window_target_names(task: Any) -> set[str]:
+    return {
+        _norm_name(target)
+        for target, _, _, _, domain in _required_time_windows(task)
+        if _norm_name(target) and str(domain or "").casefold() == "restaurant"
+    }
 
 
 def _first_intercity(day: Mapping[str, Any], direction: str) -> Optional[dict]:

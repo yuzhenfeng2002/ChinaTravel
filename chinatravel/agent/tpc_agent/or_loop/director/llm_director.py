@@ -261,7 +261,7 @@ def _preference_status(score_report: ScoreReport) -> Dict[str, Any]:
         "avg_attractions_per_day": _float(dimensions.get("avg_attractions_per_day", dav * 4.0)),
         "avg_meals_per_day": _float(dimensions.get("avg_dining_per_day", ddr * 3.0)),
         "avg_innercity_transport_minutes": att_minutes,
-        "preference_total": _float(dimensions.get("preference_total", dav + ddr + att_score)),
+        "preference_total": _float(dimensions.get("preference_total", _weighted_quality(dav, ddr, att_score))),
         "gaps": {
             "attractions_per_day": _float(dimensions.get("dav_gap", max(0.0, 4.0 - dav * 4.0))),
             "meals_per_day": _float(dimensions.get("ddr_gap", max(0.0, 3.0 - ddr * 3.0))),
@@ -323,6 +323,22 @@ def _float(value: Any) -> float:
 def _att_score(avg_transport_minutes: float) -> float:
     score = (-1.0 / 105.0) * float(avg_transport_minutes or 0.0) + (8.0 / 7.0)
     return max(0.0, min(1.0, score))
+
+
+def _weighted_quality(dav: float, ddr: float, att_score: float) -> float:
+    return (
+        _quality_weight("DDR") * float(ddr or 0.0)
+        + _quality_weight("DAV") * float(dav or 0.0)
+        + _quality_weight("ATT") * float(att_score or 0.0)
+    )
+
+
+def _quality_weight(name: str) -> float:
+    defaults = {"DDR": 2.2, "DAV": 1.25, "ATT": 1.0}
+    try:
+        return float(os.environ.get("TPC_V2_SCORE_WEIGHT_{}".format(name), defaults[name]))
+    except (TypeError, ValueError, KeyError):
+        return float(defaults.get(name, 1.0))
 
 
 def _candidate_pool_summary(state: LoopState) -> dict:

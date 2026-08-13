@@ -123,19 +123,23 @@ def score_proxy(query: Any, plan: Mapping[str, Any]) -> Tuple[Any, ...]:
 
     lang = "en" if _query_mapping(query).get("target_city") in _english_cities() else "zh"
     evaluation = evaluate_one(query, plan, lang=lang)
-    dav = _estimated_dav(plan)
-    ddr = _estimated_ddr(plan)
+    avg_attractions_per_day = _avg_attractions_per_day(plan)
+    avg_meals_per_day = _avg_meals_per_day(plan)
+    dav = _capped_ratio(avg_attractions_per_day, 4.0)
+    ddr = _capped_ratio(avg_meals_per_day, 3.0)
     att = _estimated_att(plan)
     att_score = _att_score(att)
-    preference_total = dav + ddr + att_score
+    preference_total = _preference_quality(dav=dav, ddr=ddr, att_score=att_score)
     return (
         _bool_score(evaluation.get("schema_ok")),
         _bool_score(evaluation.get("commonsense_ok")),
         _bool_score(evaluation.get("hard_logic_ok")),
         preference_total,
-        dav,
         ddr,
+        dav,
         att_score,
+        min(3.0, avg_meals_per_day),
+        min(4.0, avg_attractions_per_day),
         -att,
         -_plan_cost(plan),
     )
@@ -255,17 +259,38 @@ def _bool_score(value: Any) -> int:
 def _estimated_dav(plan: Mapping[str, Any]) -> float:
     """Official-style DAV proxy: attractions per day normalized by 4."""
 
-    days = _day_count(plan)
-    attraction_count = sum(1 for activity in _activities(plan) if activity.get("type") == "attraction")
-    return max(0.0, min(1.0, attraction_count / float(4 * days)))
+    return _capped_ratio(_avg_attractions_per_day(plan), 4.0)
 
 
 def _estimated_ddr(plan: Mapping[str, Any]) -> float:
     """Official-style DDR proxy: meal recommendations per day normalized by 3."""
 
+    return _capped_ratio(_avg_meals_per_day(plan), 3.0)
+
+
+def _avg_attractions_per_day(plan: Mapping[str, Any]) -> float:
+    days = _day_count(plan)
+    attraction_count = sum(1 for activity in _activities(plan) if activity.get("type") == "attraction")
+    return attraction_count / float(days)
+
+
+def _avg_meals_per_day(plan: Mapping[str, Any]) -> float:
     days = _day_count(plan)
     meal_count = sum(1 for activity in _activities(plan) if activity.get("type") in {"breakfast", "lunch", "dinner"})
-    return max(0.0, min(1.0, meal_count / float(3 * days)))
+    return meal_count / float(days)
+
+
+def _capped_ratio(value: float, target: float) -> float:
+    if target <= 0:
+        return 0.0
+    return max(0.0, min(1.0, float(value or 0.0) / float(target)))
+
+
+def _preference_quality(dav: float, ddr: float, att_score: float) -> float:
+    ddr_weight = _env_float("TPC_V2_SCORE_WEIGHT_DDR", 2.2)
+    dav_weight = _env_float("TPC_V2_SCORE_WEIGHT_DAV", 1.25)
+    att_weight = _env_float("TPC_V2_SCORE_WEIGHT_ATT", 1.0)
+    return ddr_weight * float(ddr or 0.0) + dav_weight * float(dav or 0.0) + att_weight * float(att_score or 0.0)
 
 
 def _estimated_att(plan: Mapping[str, Any]) -> float:
@@ -333,6 +358,16 @@ def _as_float(value: Any, default: float = 0.0) -> float:
         return float(value)
     except (TypeError, ValueError):
         return default
+
+
+def _env_float(name: str, default: float) -> float:
+    value = os.environ.get(name)
+    if value in (None, ""):
+        return float(default)
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return float(default)
 
 
 def _english_cities() -> set:

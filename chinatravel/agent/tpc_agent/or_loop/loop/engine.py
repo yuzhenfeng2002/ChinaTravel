@@ -1,6 +1,7 @@
 """TPC V2 cyclic OR-loop engine."""
 
 import copy
+import json
 import os
 import time
 from typing import Any, Dict, Mapping, Optional
@@ -14,9 +15,10 @@ from ..director.deterministic_director import DeterministicDirector
 from ..director.llm_director import LLMDirector
 from ..director.router import IntentRouter
 from ..parse.query_parser import parse_task
+from ..parse.llm_parser_auditor import audit_and_apply as audit_parser_with_llm
 from ..planning.initial_planner import build_initial_plan
 from ..scoring.deterministic_scorer import DeterministicScorer
-from ..scoring.official_wrapper import evaluate_official, hydrate_official_query
+from ..scoring.official_wrapper import evaluate_official, evaluate_visible_environment, hydrate_official_query
 from ..scoring.score_tuple import as_tuple
 from ..tools.add_remove_activity import AddRemoveActivityTool
 from ..tools.base import ToolContext
@@ -47,7 +49,7 @@ class TPCV2Engine:
         self.total_timeout = float(total_timeout or 300.0)
         self.config = _config(config or {})
         self.log_dir = log_dir
-        self.scorer = DeterministicScorer(lang=lang, use_official=True)
+        self.scorer = DeterministicScorer(lang=lang, use_official=self.config.get("use_official_eval", True))
         self.router = IntentRouter()
         self.state: Optional[LoopState] = None
         self.logs: Dict[str, Any] = {}
@@ -66,36 +68,82 @@ class TPCV2Engine:
         self.logs = log
         self.state = None
         try:
-            scoring_query = hydrate_official_query(dict(query or {}), lang=self.lang)
+            raw_query = dict(query or {})
+            scoring_query = (
+                hydrate_official_query(raw_query, lang=self.lang)
+                if self.config.get("use_official_eval", True)
+                else raw_query
+            )
             task = parse_task(
-                scoring_query,
+                raw_query,
                 backbone_llm=self.backbone_llm,
-                oracle_translation=bool(oracle_translation or scoring_query.get("hard_logic_py") or scoring_query.get("hard_logic")),
+                oracle_translation=bool(oracle_translation or raw_query.get("hard_logic_py") or raw_query.get("hard_logic")),
+            )
+            task, parser_audit = audit_parser_with_llm(
+                raw_query,
+                task,
+                backbone_llm=self.backbone_llm,
+                enabled=self.config.get("enable_llm_parser_audit", False),
+                merge_confidence=float(self.config.get("llm_parser_audit_merge_confidence", 0.82)),
+                block_confidence=float(self.config.get("llm_parser_audit_block_confidence", 0.55)),
             )
             if not task.uid:
                 task.uid = uid
             uid = task.uid or uid
             log["uid"] = uid
             log["parsed_task"] = task.to_dict()
+            if parser_audit.get("enabled"):
+                log["llm_parser_audit"] = parser_audit
 
             env_adapter = EnvAdapter(lang=self.lang)
             pool = CandidateExpander(env_adapter).build_initial_pool(task, env_adapter=env_adapter)
             log["candidate_counts"] = pool.counts()
             log["candidate_pool_metadata"] = pool.metadata
 
-            initial = build_initial_plan(task, pool, env_adapter=env_adapter, deadline=deadline, lang=self.lang)
+            warm_candidates, warm_log = _load_warm_start_candidates(uid, task, self.config, self.log_dir)
+            if warm_log.get("enabled"):
+                log["warm_start"] = warm_log
+
+            if warm_candidates and self.config.get("warm_start_prefer", True):
+                initial = warm_candidates[0]
+                warm_log["used_as_initial"] = initial.label
+            else:
+                initial = build_initial_plan(task, pool, env_adapter=env_adapter, deadline=deadline, lang=self.lang)
             state = LoopState(task=task, candidate_pool=pool, started_at=started, deadline=deadline)
             self.state = state
             state.best_plan = initial
             state.candidate_plans.append(initial)
 
-            initial_repaired = _final_repair_candidate(initial, state, env_adapter, deadline)
+            initial_is_warm = bool(initial.metadata.get("warm_start_existing_result"))
+            initial_repaired = None
+            if not (initial_is_warm and not self.config.get("warm_start_final_repair", False)):
+                initial_repaired = _final_repair_candidate(initial, state, env_adapter, deadline)
             if initial_repaired is not None:
                 state.best_plan = initial_repaired
                 state.candidate_plans[-1] = initial_repaired
             state.best_score = self.scorer.score(scoring_query, task, state.candidate_pool, state.best_plan)
+            state.best_plan.score = state.best_score
             state.failure_vector = state.best_score.failure_vector
             log["initial_score"] = state.best_score.to_dict()
+            if initial_is_warm:
+                warm_log.setdefault("scored_candidates", []).append(
+                    _warm_start_score_log(state.best_plan, state.best_score, accepted=True, used_as_initial=True)
+                )
+
+            if warm_candidates and not self.config.get("warm_start_prefer", True):
+                for warm_candidate in warm_candidates[: max(1, int(self.config.get("warm_start_max_candidates", 1)))]:
+                    if time.time() >= deadline - 1.0:
+                        break
+                    _score_warm_start_candidate(
+                        warm_candidate,
+                        state,
+                        scorer=self.scorer,
+                        query=scoring_query,
+                        env_adapter=env_adapter,
+                        deadline=deadline,
+                        config=self.config,
+                        warm_log=warm_log,
+                    )
 
             blackboard = Blackboard(state)
             tools = _tool_registry()
@@ -162,6 +210,7 @@ class TPCV2Engine:
                         if result.updated_pool is not None and state.best_plan is not None:
                             state.candidate_pool = result.updated_pool
                             state.best_score = self.scorer.score(scoring_query, task, state.candidate_pool, state.best_plan)
+                            state.best_plan.score = state.best_score
                             state.failure_vector = state.best_score.failure_vector
                         round_log["tool_calls"].append(result.to_dict())
                         for candidate in list(result.candidates or []):
@@ -206,6 +255,17 @@ class TPCV2Engine:
                 log["quality_enrichment"] = quality_log
                 state.metadata["quality_enrichment"] = quality_log
 
+            if self.config.get("enable_visible_environment_gate", True):
+                visible_gate_log = _select_visible_environment_candidate(
+                    raw_query,
+                    state,
+                    lang=self.lang,
+                    deadline=deadline,
+                    max_candidates=int(self.config.get("visible_environment_gate_max_candidates", 24)),
+                )
+                log["visible_environment_gate"] = visible_gate_log
+                state.metadata["visible_environment_gate"] = visible_gate_log
+
             best = state.best_plan.plan_json if state.best_plan else _minimal_plan(task)
             best = dict(best)
             best["elapsed_time(sec)"] = time.time() - started
@@ -246,6 +306,162 @@ class TPCV2Engine:
 
 class OrLoopEngine(TPCV2Engine):
     pass
+
+
+def _load_warm_start_candidates(
+    uid: str,
+    task: Any,
+    config: Mapping[str, Any],
+    log_dir: Optional[str],
+) -> tuple[list[CandidatePlan], Dict[str, Any]]:
+    enabled = bool(config.get("warm_start_results", False))
+    log: Dict[str, Any] = {
+        "enabled": enabled,
+        "uid": uid,
+        "candidate_paths": [],
+    }
+    if not enabled:
+        return [], log
+    candidates: list[CandidatePlan] = []
+    for directory in _warm_start_result_dirs(config, log_dir):
+        path = os.path.join(directory, "{}.json".format(uid))
+        record = {"path": path, "exists": os.path.exists(path)}
+        log["candidate_paths"].append(record)
+        if not os.path.exists(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                payload = json.load(fh)
+            plan = _sanitize_warm_start_plan(payload, task)
+            if not _non_empty_plan(plan):
+                record["status"] = "skipped_empty_or_error_plan"
+                continue
+            candidates.append(
+                CandidatePlan(
+                    label="warm_start_existing_result",
+                    plan=plan,
+                    source="warm_start_existing_result",
+                    metadata={
+                        "warm_start_existing_result": True,
+                        "warm_start_path": path,
+                        "skip_engine_final_repair": not bool(config.get("warm_start_final_repair", False)),
+                    },
+                )
+            )
+            record["status"] = "loaded"
+            if len(candidates) >= max(1, int(config.get("warm_start_max_candidates", 1))):
+                break
+        except Exception as exc:
+            record["status"] = "error"
+            record["error"] = "{}: {}".format(type(exc).__name__, exc)
+    log["loaded_count"] = len(candidates)
+    return candidates, log
+
+
+def _warm_start_result_dirs(config: Mapping[str, Any], log_dir: Optional[str]) -> list[str]:
+    raw_dirs = []
+    configured = str(config.get("warm_start_results_dir") or "").strip()
+    if configured:
+        raw_dirs.extend(item.strip() for item in configured.split(os.pathsep) if item.strip())
+    if log_dir:
+        method = os.path.basename(os.path.abspath(log_dir))
+        root = os.path.dirname(os.path.dirname(os.path.abspath(log_dir)))
+        raw_dirs.append(os.path.join(root, "results", method))
+    raw_dirs.append(os.path.join(os.getcwd(), "results", "TPCAgent_deepseek_en"))
+    result = []
+    seen = set()
+    for item in raw_dirs:
+        path = os.path.abspath(os.path.expanduser(item))
+        if path in seen:
+            continue
+        seen.add(path)
+        result.append(path)
+    return result
+
+
+def _sanitize_warm_start_plan(payload: Any, task: Any) -> Dict[str, Any]:
+    if isinstance(payload, Mapping) and isinstance(payload.get("plan"), Mapping):
+        payload = payload.get("plan")
+    if not isinstance(payload, Mapping):
+        return {}
+    plan = copy.deepcopy(dict(payload))
+    plan.pop("elapsed_time(sec)", None)
+    plan.pop("error", None)
+    plan.setdefault("people_number", max(1, int(getattr(task, "people_number", 1) or 1)))
+    plan.setdefault("start_city", getattr(task, "start_city", ""))
+    plan.setdefault("target_city", getattr(task, "target_city", ""))
+    itinerary = plan.get("itinerary")
+    if not isinstance(itinerary, list):
+        plan["itinerary"] = [
+            {"day": day, "activities": []}
+            for day in range(1, max(1, int(getattr(task, "days", 1) or 1)) + 1)
+        ]
+    return plan
+
+
+def _score_warm_start_candidate(
+    candidate: CandidatePlan,
+    state: LoopState,
+    scorer: DeterministicScorer,
+    query: Mapping[str, Any],
+    env_adapter: Any,
+    deadline: float,
+    config: Mapping[str, Any],
+    warm_log: Dict[str, Any],
+) -> None:
+    candidate_to_score = candidate
+    if config.get("warm_start_final_repair", False):
+        repaired = _final_repair_candidate(candidate, state, env_adapter, deadline)
+        if repaired is not None:
+            candidate_to_score = repaired
+    score = scorer.score(query, state.task, state.candidate_pool, candidate_to_score)
+    candidate_to_score.score = score
+    state.candidate_plans.append(candidate_to_score)
+    accepted = should_accept(state.best_plan, candidate_to_score)
+    if accepted:
+        state.best_plan = candidate_to_score
+        state.best_score = score
+        state.failure_vector = score.failure_vector
+        state.no_improvement_rounds = 0
+    else:
+        state.rejected_candidates.append(candidate_to_score)
+    warm_log.setdefault("scored_candidates", []).append(
+        _warm_start_score_log(candidate_to_score, score, accepted=accepted, used_as_initial=False)
+    )
+
+
+def _warm_start_score_log(
+    candidate: Optional[CandidatePlan],
+    score: Optional[ScoreReport],
+    accepted: bool,
+    used_as_initial: bool,
+) -> Dict[str, Any]:
+    if score is None:
+        return {
+            "label": candidate.label if candidate else None,
+            "accepted": bool(accepted),
+            "used_as_initial": bool(used_as_initial),
+            "status": "unscored",
+        }
+    return {
+        "label": candidate.label if candidate else None,
+        "accepted": bool(accepted),
+        "used_as_initial": bool(used_as_initial),
+        "score_tuple": list(score.score_tuple or []),
+        "dav": score.dav,
+        "ddr": score.ddr,
+        "att": score.att,
+        "total_cost": score.total_cost,
+        "hard_pass": _score_hard_pass(score),
+        "issues": [issue.code for issue in list(score.issues or [])[:5]],
+    }
+
+
+def _non_empty_plan(plan: Mapping[str, Any]) -> bool:
+    itinerary = plan.get("itinerary") if isinstance(plan, Mapping) else None
+    return isinstance(itinerary, list) and any(
+        isinstance(day, Mapping) and day.get("activities") for day in itinerary
+    )
 
 
 def _tool_registry():
@@ -387,6 +603,17 @@ def _post_pass_quality_enrichment(
         "accepted": [],
         "rejected": [],
     }
+    if config.get("quality_expand_pool", True):
+        context = _expand_quality_candidate_pool(
+            state=state,
+            scorer=scorer,
+            query=query,
+            task=task,
+            env_adapter=env_adapter,
+            deadline=deadline,
+            config=config,
+            summary=summary,
+        )
     max_passes = max(1, int(config.get("quality_passes", 2)))
     local_subrounds = max(1, int(config.get("quality_local_search_subrounds", 1)))
     base_local_neighbors = max(1, int(config.get("quality_local_search_max_neighbors", 24)))
@@ -414,7 +641,7 @@ def _post_pass_quality_enrichment(
                 "logs": result.logs,
             }
         )
-        _score_quality_candidates(result.candidates or [], state, scorer, query, env_adapter, deadline, summary, targets)
+        _score_quality_candidates(result.candidates or [], state, scorer, query, env_adapter, deadline, summary, targets, use_official_eval=config.get("use_official_eval", True))
         if _quality_targets_met(state.best_score, targets):
             summary["stopped_reason"] = "quality_targets_met"
             summary["passes"][-1]["end"] = _quality_score_summary(state.best_score)
@@ -449,7 +676,7 @@ def _post_pass_quality_enrichment(
                         "logs": result.logs,
                     }
                 )
-                _score_quality_candidates(result.candidates or [], state, scorer, query, env_adapter, deadline, summary, targets)
+                _score_quality_candidates(result.candidates or [], state, scorer, query, env_adapter, deadline, summary, targets, use_official_eval=config.get("use_official_eval", True))
                 if _quality_targets_met(state.best_score, targets):
                     summary["stopped_reason"] = "quality_targets_met"
                     break
@@ -506,12 +733,12 @@ def _post_pass_quality_enrichment(
                 "logs": result.logs,
             }
         )
-        _score_quality_candidates(result.candidates or [], state, scorer, query, env_adapter, deadline, summary, targets)
+        _score_quality_candidates(result.candidates or [], state, scorer, query, env_adapter, deadline, summary, targets, use_official_eval=config.get("use_official_eval", True))
 
-    final_fresh_failure = _fresh_quality_official_failure(query, state.best_plan, getattr(scorer, "lang", "en"), force=True)
+    final_fresh_failure = _fresh_quality_official_failure(query, state.best_plan, getattr(scorer, "lang", "en"), force=True, use_official_eval=config.get("use_official_eval", True))
     if final_fresh_failure:
         failed_summary = _quality_score_summary(state.best_score) if state.best_score else None
-        fallback_fresh_failure = _fresh_quality_official_failure(query, fallback_plan, getattr(scorer, "lang", "en"), force=True)
+        fallback_fresh_failure = _fresh_quality_official_failure(query, fallback_plan, getattr(scorer, "lang", "en"), force=True, use_official_eval=config.get("use_official_eval", True))
         if not fallback_fresh_failure:
             state.rejected_candidates.append(state.best_plan)
             summary.setdefault("rejected", []).append(
@@ -547,6 +774,173 @@ def _post_pass_quality_enrichment(
     return summary
 
 
+def _select_visible_environment_candidate(
+    query: Mapping[str, Any],
+    state: LoopState,
+    lang: str,
+    deadline: float,
+    max_candidates: int = 24,
+    evaluator: Any = evaluate_visible_environment,
+) -> Dict[str, Any]:
+    """Keep the highest-ranked candidate passing public environment checks."""
+
+    incumbent = state.best_plan
+    summary: Dict[str, Any] = {
+        "enabled": True,
+        "incumbent_label": incumbent.label if incumbent else None,
+        "selected_label": incumbent.label if incumbent else None,
+        "recovered": False,
+        "checked": [],
+    }
+    if incumbent is None:
+        summary["status"] = "skipped_no_candidate"
+        return summary
+
+    ranked = sorted(
+        (candidate for candidate in state.candidate_plans if candidate is not None),
+        key=_candidate_rank,
+        reverse=True,
+    )
+    ordered = [incumbent] + ranked
+    seen = set()
+    candidates: list[CandidatePlan] = []
+    for candidate in ordered:
+        try:
+            fingerprint = json.dumps(candidate.plan_json, ensure_ascii=False, sort_keys=True, default=str)
+        except Exception:
+            fingerprint = "object:{}".format(id(candidate.plan_json))
+        if fingerprint in seen:
+            continue
+        seen.add(fingerprint)
+        candidates.append(candidate)
+        if len(candidates) >= max(1, int(max_candidates or 1)):
+            break
+
+    for candidate in candidates:
+        if time.time() >= deadline - 0.5:
+            summary["status"] = "stopped_time_budget"
+            return summary
+        evaluation = evaluator(query, candidate.plan_json, lang=lang)
+        passed = evaluation.get("schema_ok") is True and evaluation.get("commonsense_ok") is True
+        summary["checked"].append(
+            {
+                "label": candidate.label,
+                "schema_ok": evaluation.get("schema_ok"),
+                "commonsense_ok": evaluation.get("commonsense_ok"),
+                "errors": list(evaluation.get("error_summary") or [])[:3],
+            }
+        )
+        candidate.metadata["visible_environment_check"] = evaluation
+        if not passed:
+            continue
+        state.best_plan = candidate
+        if candidate.score is not None:
+            state.best_score = candidate.score
+            state.failure_vector = candidate.score.failure_vector
+        summary["selected_label"] = candidate.label
+        summary["recovered"] = candidate is not incumbent
+        summary["status"] = "passed"
+        return summary
+
+    summary["status"] = "no_passing_candidate"
+    return summary
+
+
+def _candidate_rank(candidate: CandidatePlan) -> tuple[Any, ...]:
+    if candidate.score is None:
+        return ()
+    return as_tuple(candidate.score)
+
+
+def _expand_quality_candidate_pool(
+    state: LoopState,
+    scorer: DeterministicScorer,
+    query: Mapping[str, Any],
+    task: Any,
+    env_adapter: Any,
+    deadline: float,
+    config: Mapping[str, Any],
+    summary: Dict[str, Any],
+) -> ToolContext:
+    context = ToolContext(task=task, pool=state.candidate_pool, state=state, env_adapter=env_adapter, deadline=deadline)
+    before_counts = state.candidate_pool.counts() if state.candidate_pool else {}
+    expansion_logs = []
+    min_time_left = float(config.get("quality_min_time_left", 5.0))
+    raw_top_k = int(config.get("quality_expand_top_k", 24))
+    top_k = None if raw_top_k <= 0 else max(1, raw_top_k)
+    for domain, filters in _quality_expansion_specs(config, top_k=top_k):
+        if deadline - time.time() < min_time_left:
+            expansion_logs.append({"domain": domain, "status": "skipped_time_budget"})
+            break
+        intent = RepairIntent(
+            action=ActionName.EXPAND_CANDIDATES.value,
+            target_type=domain,
+            candidate_filter=filters,
+            reason="Expand candidate pool before post-pass quality refinement.",
+            priority=4,
+            confidence=1.0,
+            source="post_pass_quality_enrichment",
+            tool_hint=ToolName.EXPAND_CANDIDATES.value,
+        )
+        result = ExpandCandidatesTool().run(context, intent)
+        state.tool_results.append(result)
+        expansion_logs.append(
+            {
+                "domain": domain,
+                "filters": dict(filters),
+                "status": result.status,
+                "error": result.error,
+                "logs": result.logs,
+            }
+        )
+        summary["tool_results"].append(
+            {
+                "phase": "quality_pool_expansion",
+                "tool": result.tool_name,
+                "status": result.status,
+                "error": result.error,
+                "candidate_count": len(result.candidates or []),
+                "logs": result.logs,
+            }
+        )
+        if result.updated_pool is not None:
+            state.candidate_pool = result.updated_pool
+            context.pool = state.candidate_pool
+    if state.best_plan is not None:
+        state.best_score = scorer.score(query, task, state.candidate_pool, state.best_plan)
+        state.failure_vector = state.best_score.failure_vector
+    summary["pool_expansion"] = {
+        "before_counts": before_counts,
+        "after_counts": state.candidate_pool.counts() if state.candidate_pool else {},
+        "logs": expansion_logs,
+    }
+    return context
+
+
+def _quality_expansion_specs(config: Mapping[str, Any], top_k: Optional[int]) -> list[tuple[str, Dict[str, Any]]]:
+    raw = str(
+        config.get(
+            "quality_expand_domains",
+            "hotel,attraction,restaurant,intercity:train,intercity:airplane",
+        )
+        or ""
+    )
+    specs: list[tuple[str, Dict[str, Any]]] = []
+    for item in raw.replace(";", ",").split(","):
+        token = item.strip()
+        if not token:
+            continue
+        if ":" in token:
+            domain, mode = [part.strip() for part in token.split(":", 1)]
+        else:
+            domain, mode = token, ""
+        filters: Dict[str, Any] = {"domain": domain, "top_k": top_k}
+        if domain == "intercity" and mode:
+            filters["mode"] = mode
+        specs.append((domain, filters))
+    return specs
+
+
 def _score_quality_candidates(
     candidates: list[CandidatePlan],
     state: LoopState,
@@ -556,6 +950,7 @@ def _score_quality_candidates(
     deadline: float,
     summary: Dict[str, Any],
     targets: Optional[Mapping[str, float]] = None,
+    use_official_eval: bool = True,
 ) -> None:
     for candidate in list(candidates or []):
         if deadline - time.time() < 1.0:
@@ -566,7 +961,7 @@ def _score_quality_candidates(
         score = scorer.score(query, state.task, state.candidate_pool, candidate_to_score)
         candidate_to_score.score = score
         state.candidate_plans.append(candidate_to_score)
-        fresh_failure = _fresh_quality_official_failure(query, candidate_to_score, getattr(scorer, "lang", "en"))
+        fresh_failure = _fresh_quality_official_failure(query, candidate_to_score, getattr(scorer, "lang", "en"), use_official_eval=use_official_eval)
         if fresh_failure:
             state.rejected_candidates.append(candidate_to_score)
             summary["rejected"].append(
@@ -646,9 +1041,18 @@ def _score_hard_pass(report: Optional[ScoreReport]) -> bool:
     return True
 
 
-def _fresh_quality_official_failure(query: Mapping[str, Any], candidate: Optional[CandidatePlan], lang: str, force: bool = False) -> Optional[Dict[str, Any]]:
+def _fresh_quality_official_failure(
+    query: Mapping[str, Any],
+    candidate: Optional[CandidatePlan],
+    lang: str,
+    force: bool = False,
+    use_official_eval: bool = True,
+) -> Optional[Dict[str, Any]]:
     if candidate is None:
         return {"errors": ["missing_candidate"], "evaluation": {}}
+    if not use_official_eval:
+        candidate.metadata["fresh_official_quality_check"] = {"status": "skipped_official_eval_disabled"}
+        return None
     if not force and not _needs_fresh_quality_official_check(candidate):
         return None
     evaluation = evaluate_official(hydrate_official_query(dict(query or {}), lang=lang), candidate.plan_json, lang=lang)
@@ -716,8 +1120,8 @@ def _quality_accept_reason(current_score: Optional[ScoreReport], candidate: Cand
     candidate_att = float(candidate_score.att if candidate_score.att is not None else 120.0)
     current_att_score = _att_score(current_att)
     candidate_att_score = _att_score(candidate_att)
-    current_quality = current_dav + current_ddr + current_att_score
-    candidate_quality = candidate_dav + candidate_ddr + candidate_att_score
+    current_quality = _weighted_quality(current_dav, current_ddr, current_att_score)
+    candidate_quality = _weighted_quality(candidate_dav, candidate_ddr, candidate_att_score)
     target_dav = float((targets or {}).get("dav", 1.0))
     target_ddr = float((targets or {}).get("ddr", 1.0))
     target_att = float((targets or {}).get("att_minutes", 15.0))
@@ -753,7 +1157,7 @@ def _quality_score_summary(report: ScoreReport) -> Dict[str, Any]:
         "att_score": att_score,
         "avg_attractions_per_day": float(dimensions.get("avg_attractions_per_day", float(report.dav or 0.0) * 4.0)),
         "avg_meals_per_day": float(dimensions.get("avg_dining_per_day", float(report.ddr or 0.0) * 3.0)),
-        "preference_total": float(dimensions.get("preference_total", float(report.dav or 0.0) + float(report.ddr or 0.0) + att_score)),
+        "preference_total": float(dimensions.get("preference_total", _weighted_quality(float(report.dav or 0.0), float(report.ddr or 0.0), att_score))),
         "total_cost": float(report.total_cost or 0.0),
         "score_tuple": list(report.score_tuple or []),
     }
@@ -766,7 +1170,27 @@ def _att_score(avg_transport_minutes: float) -> float:
 
 def _quality_target_gap(dav: float, ddr: float, att_minutes: float, target_dav: float, target_ddr: float, target_att: float) -> float:
     att_gap = 0.0 if att_minutes < 0 else max(0.0, float(att_minutes) - float(target_att)) / 105.0
-    return max(0.0, float(target_dav) - float(dav)) + max(0.0, float(target_ddr) - float(ddr)) + att_gap
+    return (
+        _quality_weight("DDR") * max(0.0, float(target_ddr) - float(ddr))
+        + _quality_weight("DAV") * max(0.0, float(target_dav) - float(dav))
+        + _quality_weight("ATT") * att_gap
+    )
+
+
+def _weighted_quality(dav: float, ddr: float, att_score: float) -> float:
+    return (
+        _quality_weight("DDR") * float(ddr or 0.0)
+        + _quality_weight("DAV") * float(dav or 0.0)
+        + _quality_weight("ATT") * float(att_score or 0.0)
+    )
+
+
+def _quality_weight(name: str) -> float:
+    defaults = {"DDR": 2.2, "DAV": 1.25, "ATT": 1.0}
+    try:
+        return float(os.environ.get("TPC_V2_SCORE_WEIGHT_{}".format(name), defaults[name]))
+    except (TypeError, ValueError, KeyError):
+        return float(defaults.get(name, 1.0))
 
 
 def _quality_targets_met(report: Optional[ScoreReport], targets: Mapping[str, float]) -> bool:
@@ -867,6 +1291,16 @@ def _config(values: Mapping[str, Any]) -> Dict[str, Any]:
         "top_k": int(values.get("top_k", os.environ.get("TPC_V2_TOP_K", 4))),
         "enable_llm_critic": _env_bool("TPC_V2_ENABLE_LLM_CRITIC", values.get("enable_llm_critic", False)),
         "enable_llm_director": _env_bool("TPC_V2_ENABLE_LLM_DIRECTOR", values.get("enable_llm_director", False)),
+        "enable_llm_parser_audit": _env_bool(
+            "TPC_V2_ENABLE_LLM_PARSER_AUDIT",
+            values.get(
+                "enable_llm_parser_audit",
+                _env_bool("TPC_V2_ENABLE_LLM_CRITIC", values.get("enable_llm_critic", False))
+                or _env_bool("TPC_V2_ENABLE_LLM_DIRECTOR", values.get("enable_llm_director", False)),
+            ),
+        ),
+        "llm_parser_audit_merge_confidence": float(values.get("llm_parser_audit_merge_confidence", os.environ.get("TPC_V2_LLM_PARSER_AUDIT_MERGE_CONFIDENCE", 0.82))),
+        "llm_parser_audit_block_confidence": float(values.get("llm_parser_audit_block_confidence", os.environ.get("TPC_V2_LLM_PARSER_AUDIT_BLOCK_CONFIDENCE", 0.55))),
         "use_gurobi": _env_bool("TPC_V2_USE_GUROBI", values.get("use_gurobi", False)),
         "enable_quality_enrichment": _env_bool("TPC_V2_ENABLE_QUALITY_ENRICHMENT", values.get("enable_quality_enrichment", True)),
         "quality_target_dav": float(values.get("quality_target_dav", os.environ.get("TPC_V2_QUALITY_TARGET_DAV", 1.0))),
@@ -883,9 +1317,31 @@ def _config(values: Mapping[str, Any]) -> Dict[str, Any]:
         "quality_passes": int(values.get("quality_passes", os.environ.get("TPC_V2_QUALITY_PASSES", 2))),
         "quality_use_llm_director": _env_bool("TPC_V2_QUALITY_USE_LLM_DIRECTOR", values.get("quality_use_llm_director", False)),
         "quality_use_milp": _env_bool("TPC_V2_QUALITY_USE_MILP", values.get("quality_use_milp", True)),
+        "use_official_eval": _env_bool("TPC_V2_USE_OFFICIAL_EVAL", values.get("use_official_eval", True)),
+        "enable_visible_environment_gate": _env_bool(
+            "TPC_V2_ENABLE_VISIBLE_ENV_GATE",
+            values.get("enable_visible_environment_gate", True),
+        ),
+        "visible_environment_gate_max_candidates": int(
+            values.get(
+                "visible_environment_gate_max_candidates",
+                os.environ.get("TPC_V2_VISIBLE_ENV_GATE_MAX_CANDIDATES", 24),
+            )
+        ),
+        "quality_expand_pool": _env_bool("TPC_V2_QUALITY_EXPAND_POOL", values.get("quality_expand_pool", True)),
+        "quality_expand_top_k": int(values.get("quality_expand_top_k", os.environ.get("TPC_V2_QUALITY_EXPAND_TOP_K", 24))),
+        "quality_expand_domains": values.get(
+            "quality_expand_domains",
+            os.environ.get("TPC_V2_QUALITY_EXPAND_DOMAINS", "hotel,attraction,restaurant,intercity:train,intercity:airplane"),
+        ),
         "quality_min_time_left": float(values.get("quality_min_time_left", os.environ.get("TPC_V2_QUALITY_MIN_TIME_LEFT", 5.0))),
         "quality_milp_min_time_left": float(values.get("quality_milp_min_time_left", os.environ.get("TPC_V2_QUALITY_MILP_MIN_TIME_LEFT", 12.0))),
         "quality_milp_time_limit": int(values.get("quality_milp_time_limit", os.environ.get("TPC_V2_QUALITY_MILP_TIME_LIMIT", 8))),
+        "warm_start_results": _env_bool("TPC_V2_WARM_START_RESULTS", values.get("warm_start_results", False)),
+        "warm_start_results_dir": values.get("warm_start_results_dir", os.environ.get("TPC_V2_WARM_START_RESULTS_DIR", "")),
+        "warm_start_prefer": _env_bool("TPC_V2_WARM_START_PREFER", values.get("warm_start_prefer", True)),
+        "warm_start_final_repair": _env_bool("TPC_V2_WARM_START_FINAL_REPAIR", values.get("warm_start_final_repair", False)),
+        "warm_start_max_candidates": int(values.get("warm_start_max_candidates", os.environ.get("TPC_V2_WARM_START_MAX_CANDIDATES", 1))),
         "log_level": values.get("log_level", os.environ.get("TPC_V2_LOG_LEVEL", "INFO")),
     }
 

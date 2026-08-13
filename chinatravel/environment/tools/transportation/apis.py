@@ -1,7 +1,8 @@
 import os
 import json
 import heapq
-from chinatravel.environment.distance import geodesic
+from geopy.distance import geodesic
+from geographiclib.geodesic import Geodesic
 
 from chinatravel.environment.tools.poi.apis import Poi
 from chinatravel.environment.language import CITY_SLUGS, city_names, normalize_lang, relative_database_path
@@ -96,12 +97,34 @@ def find_shortest_path(graph, start, end):
 def find_nearest_station(location, stations):
     nearest_station = None
     min_distance = float("inf")
+    latitude, longitude = location
+    inverse = Geodesic.WGS84.Inverse
     for station in stations:
-        distance = geodesic(location, station["position"]).kilometers
+        station_latitude, station_longitude = station["position"]
+        distance = (
+            inverse(
+                latitude,
+                longitude,
+                station_latitude,
+                station_longitude,
+            )["s12"]
+            / 1000.0
+        )
         if distance < min_distance:
             min_distance = distance
             nearest_station = station
     return nearest_station, min_distance
+
+
+def _valid_coordinate_pair(value):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        return False
+    try:
+        float(value[0])
+        float(value[1])
+    except (TypeError, ValueError):
+        return False
+    return True
 
 
 def calculate_cost_taxi(distance):
@@ -164,6 +187,16 @@ class Transportation:
             self.graphs[city] = build_graph(self.city_lines_dict[city])
 
         self.poi_search = Poi(lang=self.lang)
+        self._nearest_station_cache = {}
+
+    def _find_nearest_station(self, city, location_name, location):
+        cache_key = (city, location_name)
+        if cache_key not in self._nearest_station_cache:
+            self._nearest_station_cache[cache_key] = find_nearest_station(
+                location,
+                self.city_stations_dict[city],
+            )
+        return self._nearest_station_cache[cache_key]
 
     def goto(self, city, start, end, start_time, transport_type, verbose=False):
         if transport_type not in ["walk", "metro", "taxi"]:
@@ -172,6 +205,12 @@ class Transportation:
         locationB = end
         coordinate_A = self.poi_search.search(city, locationA)
         coordinate_B = self.poi_search.search(city, locationB)
+        # ``Poi.search`` returns an explanatory string for an unknown name.
+        # Treat that as an unavailable route instead of passing the string to
+        # geopy/metro code, where it is unpacked character-by-character and
+        # raises misleading coordinate-shape errors.
+        if not _valid_coordinate_pair(coordinate_A) or not _valid_coordinate_pair(coordinate_B):
+            return []
         city_cn = city
         if city in self.city_list_chinese:
             city = self.city_list[self.city_list_chinese.index(city)]
@@ -230,11 +269,15 @@ class Transportation:
 
         elif transport_type == "metro":
             graph = self.graphs[city]
-            stationA, distanceA = find_nearest_station(
-                locationA, self.city_stations_dict[city]
+            stationA, distanceA = self._find_nearest_station(
+                city,
+                locationA_name,
+                locationA,
             )
-            stationB, distanceB = find_nearest_station(
-                locationB, self.city_stations_dict[city]
+            stationB, distanceB = self._find_nearest_station(
+                city,
+                locationB_name,
+                locationB,
             )
             if stationA == stationB:
                 if verbose:

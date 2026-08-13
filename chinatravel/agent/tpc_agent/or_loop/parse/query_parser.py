@@ -13,7 +13,7 @@ from .llm_constraint_parser import parse_with_llm, should_call_llm_parser
 from .nl_regex_parser import parse_nl_constraints
 
 
-ORACLE_KEYS = ("hard_logic", "hard_logic_py", "hard_logic_nl")
+ORACLE_KEYS = ("hard_logic", "hard_logic.py", "hard_logic_py", "hard_logic_nl")
 
 
 def parse_task(
@@ -271,11 +271,33 @@ def _postprocess_constraints(
     if added_group:
         changes.append({"action": "add_inferred_or_group_constraints", "count": added_group})
 
+    if not or_groups:
+        inferred_or_groups = _infer_numbered_or_groups(text)
+        if inferred_or_groups:
+            removed_global = _remove_constraints_covered_by_or_groups(constraints, inferred_or_groups)
+            or_groups.extend(inferred_or_groups)
+            changes.append(
+                {
+                    "action": "infer_numbered_or_group",
+                    "count": len(inferred_or_groups),
+                    "removed_global_constraints": removed_global,
+                }
+            )
+
     removed_redundant = 0
+    removed_redundant += _drop_redundant_or_require_any(constraints)
     for group in or_groups:
         removed_redundant += _drop_redundant_or_require_any(group.constraints)
     if removed_redundant:
         changes.append({"action": "drop_redundant_or_require_any_subset", "count": removed_redundant})
+
+    removed_subset = _drop_redundant_subset_constraints(constraints)
+    if removed_subset:
+        changes.append({"action": "drop_redundant_subset_constraints", "count": removed_subset})
+    for group in or_groups:
+        removed_subset = _drop_redundant_subset_constraints(group.constraints)
+        if removed_subset:
+            changes.append({"action": "drop_redundant_subset_constraints_in_group", "count": removed_subset})
 
     _sanitize_constraint_list(constraints, changes)
     for group in or_groups:
@@ -314,6 +336,14 @@ def _sanitize_constraint_list(items: List[ConstraintIR], changes: List[Dict[str,
         if repaired is not constraint:
             changes.append({"action": "repair_hard_logic_set_values", "kind": constraint.kind})
             constraint = repaired
+        free_budget = _free_attraction_budget_constraint(constraint)
+        if free_budget is not None:
+            changes.append({"action": "convert_free_attraction_type_to_budget", "kind": constraint.kind})
+            constraint = free_budget
+        repaired_budget = _repair_budget_constraint_kind(constraint)
+        if repaired_budget is not constraint:
+            changes.append({"action": "repair_budget_constraint_kind", "from": constraint.kind, "to": repaired_budget.kind})
+            constraint = repaired_budget
         text = constraint.text or constraint.raw_text
         operator = str(constraint.operator or "")
         kind = str(constraint.kind or "")
@@ -335,7 +365,21 @@ def _sanitize_constraint_list(items: List[ConstraintIR], changes: List[Dict[str,
         if _is_spurious_family_room_hotel_type(constraint):
             changes.append({"action": "drop_spurious_room_type_from_hotel_type", "kind": kind, "text": text[:120]})
             continue
-        if operator in {"require_any", "require_all"} and _is_negative_constraint_context(text, constraint) and _negative_convertible_kind(kind):
+        if _is_spurious_intercity_forbid_from_positive_return(constraint):
+            changes.append({"action": "drop_spurious_intercity_forbid_from_positive_return", "kind": kind, "text": text[:120]})
+            continue
+        positive_repair = _repair_false_forbid_from_later_positive_entity(constraint)
+        if positive_repair is not constraint:
+            changes.append({"action": "repair_false_forbid_from_later_positive_entity", "kind": kind, "text": text[:120]})
+            constraint = positive_repair
+            operator = str(constraint.operator or "")
+            kind = str(constraint.kind or "")
+        if (
+            operator in {"require_any", "require_all"}
+            and not (dict(constraint.metadata or {}).get("v2_repaired_from_operator"))
+            and _is_negative_constraint_context(text, constraint)
+            and _negative_convertible_kind(kind)
+        ):
             value = constraint.value
             if kind in {"hotel_name", "restaurant_name", "attraction_name"}:
                 split_names = _split_entity_names(_strip_entity_list_prefix(_strip_trailing_connectors(text)))
@@ -360,6 +404,12 @@ def _sanitize_constraint_list(items: List[ConstraintIR], changes: List[Dict[str,
             changes.append({"action": "convert_negative_requirement_to_forbid", "kind": kind, "text": text[:120]})
             _split_embedded_entity_names(replacement, changes)
             _canonicalize_constraint_values(replacement, changes)
+            if _is_spurious_intercity_forbid_from_positive_return(replacement):
+                changes.append({"action": "drop_spurious_intercity_forbid_from_positive_return", "kind": kind, "text": text[:120]})
+                continue
+            if _constraint_has_only_spurious_entity_values(replacement):
+                changes.append({"action": "drop_spurious_entity_after_negative_conversion", "kind": kind, "text": text[:120]})
+                continue
             sanitized.append(replacement)
             continue
         if _is_spurious_capitalized_park_type(constraint):
@@ -395,6 +445,78 @@ def _repair_hard_logic_set_values(constraint: ConstraintIR) -> ConstraintIR:
         confidence=max(float(constraint.confidence or 0.0), float(repaired.confidence or 0.0)),
         day=constraint.day,
         metadata=dict(constraint.metadata or {}),
+    )
+
+
+def _free_attraction_budget_constraint(constraint: ConstraintIR) -> Optional[ConstraintIR]:
+    if _is_exact_hard_logic_constraint(constraint):
+        return None
+    if str(constraint.kind or "") != "attraction_type":
+        return None
+    values = {_normal_value(value) for value in _as_list(constraint.value)}
+    text = "{} {}".format(constraint.text or "", constraint.raw_text or "").casefold()
+    if "free" not in values and "freeattractions" not in values and "free attractions" not in text:
+        return None
+    if not re.search(r"\bfree\s+attractions?\b", text):
+        return None
+    return ConstraintIR(
+        kind="budget_attraction",
+        operator="leq",
+        value=0.0,
+        unit="CNY",
+        scope=constraint.scope,
+        text=constraint.text,
+        raw_text=constraint.raw_text,
+        source=constraint.source or "v2_parser_postprocess",
+        confidence=max(float(constraint.confidence or 0.0), 0.9),
+        day=constraint.day,
+        metadata={**dict(constraint.metadata or {}), "v2_converted_from_kind": "attraction_type"},
+    )
+
+
+def _repair_budget_constraint_kind(constraint: ConstraintIR) -> ConstraintIR:
+    kind = str(constraint.kind or "")
+    if kind not in {"innercity_budget", "budget_intercity", "budget_total"}:
+        return constraint
+    if _is_exact_hard_logic_constraint(constraint):
+        return constraint
+    text = "{} {}".format(constraint.text or "", constraint.raw_text or "")
+    lowered = text.casefold()
+    target_kind = kind
+    if re.search(
+        r"\b(?:total|overall)\s+(?:activity|activities)(?:\s+and|\s*\+)\s+"
+        r"(?:intra[-\s]?city|inner[-\s]?city|in[-\s]?city|city|local)\s+"
+        r"transport(?:ation)?\s+cost\b",
+        lowered,
+    ):
+        # The released Phase 2 wording denotes all activity costs plus local
+        # transports (the official ``total_cost`` expression), not transport
+        # cost alone merely because it contains “in-city transportation”.
+        target_kind = "budget_total"
+    elif re.search(r"\b(?:cross[-\s]?city|inter[-\s]?city|between\s+cities|city[-\s]?to[-\s]?city)\b", lowered):
+        target_kind = "budget_intercity"
+    elif re.search(
+        r"\b(?:intra[-\s]?city|inner[-\s]?city|within\s+the\s+city|travel\s+within\s+the\s+city|"
+        r"transportation\s+within\s+the\s+city|city\s+transportation|getting\s+around\s+the\s+city|local\s+transport(?:ation)?)\b",
+        lowered,
+    ):
+        target_kind = "innercity_budget"
+    elif re.search(r"\b(?:total|overall|whole\s+trip|trip|travel)\s+(?:travel\s+)?budget\b", lowered):
+        target_kind = "budget_total"
+    if target_kind == kind:
+        return constraint
+    return ConstraintIR(
+        kind=target_kind,
+        operator=constraint.operator,
+        value=constraint.value,
+        unit=constraint.unit,
+        scope=constraint.scope,
+        text=constraint.text,
+        raw_text=constraint.raw_text,
+        source=constraint.source,
+        confidence=constraint.confidence,
+        day=constraint.day,
+        metadata={**dict(constraint.metadata or {}), "v2_repaired_from_kind": kind},
     )
 
 
@@ -434,7 +556,15 @@ def _canonicalize_constraint_values(constraint: ConstraintIR, changes: List[Dict
         values = [_clean_cuisine_value(str(value)) for value in raw_values]
     else:
         values = [_canonical_attraction_type_value(str(value)) for value in raw_values]
+        context = "{} {}".format(constraint.text or "", constraint.raw_text or "")
+        if re.search(r"\bamusement\s+parks?\s*/\s*sports?\s+entertainment\b", context, flags=re.IGNORECASE):
+            values = [
+                "Amusement Park/Sports Entertainment" if _norm_type_text(value) == _norm_type_text("park") else value
+                for value in values
+            ]
     values = [value for value in values if value]
+    if kind == "attraction_type":
+        values = _prune_redundant_attraction_type_values(values)
     if not values:
         return
     before = _normal_value(constraint.value)
@@ -447,6 +577,58 @@ def _canonicalize_constraint_values(constraint: ConstraintIR, changes: List[Dict
 def _is_exact_hard_logic_constraint(constraint: ConstraintIR) -> bool:
     metadata = dict(getattr(constraint, "metadata", {}) or {})
     return str(getattr(constraint, "source", "") or "") == "hard_logic_py" or bool(metadata.get("exact_hard_logic"))
+
+
+def _constraint_has_only_spurious_entity_values(constraint: ConstraintIR) -> bool:
+    if constraint.kind not in {"hotel_name", "restaurant_name", "attraction_name"}:
+        return False
+    values = [str(value).strip() for value in _as_list(constraint.value) if str(value).strip()]
+    return bool(values) and all(_looks_like_spurious_entity_tail(value) for value in values)
+
+
+def _repair_false_forbid_from_later_positive_entity(constraint: ConstraintIR) -> ConstraintIR:
+    kind = str(constraint.kind or "")
+    if kind not in {"attraction_name", "restaurant_name", "hotel_name"} or str(constraint.operator or "") != "forbid_any":
+        return constraint
+    text = (constraint.text or constraint.raw_text or "").casefold()
+    values = [str(value).strip() for value in _as_list(constraint.value) if str(value).strip()]
+    if not text or not values:
+        return constraint
+    verb = {"attraction_name": r"visit", "restaurant_name": r"(?:try|dine\s+at|eat\s+at)", "hotel_name": r"stay\s+at"}[kind]
+    positive = re.compile(r"\b(?:want|wish|hope|prefer|would\s+like)\s+to\s+{}\b".format(verb), flags=re.IGNORECASE)
+    negative = re.compile(r"\b(?:do\s+not|don't|dont|avoid|not\s+want)\b", flags=re.IGNORECASE)
+    repaired_values: List[str] = []
+    for value in values:
+        position = text.find(value.casefold())
+        if position < 0:
+            return constraint
+        before = text[:position]
+        positives = list(positive.finditer(before))
+        if not positives:
+            return constraint
+        negatives = list(negative.finditer(before))
+        if negatives:
+            last_negative = negatives[-1]
+            last_positive = positives[-1]
+            if last_negative.start() > last_positive.start():
+                return constraint
+            bridge = before[last_negative.start() : last_positive.start()]
+            if not re.search(r"(?:[.;,]|\band\b)", bridge, flags=re.IGNORECASE):
+                return constraint
+        repaired_values.append(value)
+    return ConstraintIR(
+        kind=kind,
+        operator="require_all",
+        value=repaired_values,
+        unit=constraint.unit,
+        scope=constraint.scope,
+        text=constraint.text,
+        raw_text=constraint.raw_text,
+        source=constraint.source,
+        confidence=constraint.confidence,
+        day=constraint.day,
+        metadata={**dict(constraint.metadata or {}), "v2_repaired_from_operator": "forbid_any"},
+    )
 
 
 def _split_embedded_entity_names(constraint: ConstraintIR, changes: List[Dict[str, Any]]) -> None:
@@ -467,11 +649,7 @@ def _split_embedded_entity_names(constraint: ConstraintIR, changes: List[Dict[st
     changed = False
     for value in raw_values:
         if _should_split_embedded_entity_value(value):
-            if "," in value:
-                parts = _split_entity_names(value)
-            else:
-                parts = [_clean_name(part) for part in re.split(r"\s+and\s+", value, flags=re.IGNORECASE)]
-                parts = [part for part in parts if part]
+            parts = _split_entity_names(value)
             if len(parts) > 1:
                 values.extend(parts)
                 changed = True
@@ -507,6 +685,8 @@ def _should_split_embedded_entity_value(value: str) -> bool:
         return False
     if lowered in {"bakery and desserts"}:
         return False
+    if re.search(r"\bmuseum\s+of\s+\w+\s+and\s+\w+\b", lowered):
+        return False
     if "," in text and text.count(",") == 1 and not re.search(r"\s+(?:and|or)\s+", text, flags=re.IGNORECASE):
         return False
     return bool(re.search(r"\s+and\s+", text, flags=re.IGNORECASE) or re.search(r",\s*(?:and\s+)?", text))
@@ -531,12 +711,65 @@ def _drop_redundant_or_require_any(items: List[ConstraintIR]) -> int:
             kept.append(constraint)
             continue
         values = {_normal_value(value) for value in _as_list(constraint.value)}
-        if values and any(values < all_values for all_values in require_all_by_kind.get(constraint.kind, [])):
+        if values and any(values <= all_values for all_values in require_all_by_kind.get(constraint.kind, [])):
             removed += 1
             continue
         kept.append(constraint)
     items[:] = kept
     return removed
+
+
+def _drop_redundant_subset_constraints(items: List[ConstraintIR]) -> int:
+    allowed = {"hotel_feature", "restaurant_cuisine", "attraction_type"}
+    kept: List[ConstraintIR] = []
+    removed = 0
+    for constraint in items:
+        kind = str(constraint.kind or "")
+        if _is_redundant_intercity_require_any(constraint, items):
+            removed += 1
+            continue
+        if kind not in allowed or str(constraint.source or "") == "hard_logic_py":
+            kept.append(constraint)
+            continue
+        values = {_normal_value(value) for value in _as_list(constraint.value)}
+        if not values:
+            kept.append(constraint)
+            continue
+        redundant = False
+        for other in items:
+            if other is constraint:
+                continue
+            if str(other.kind or "") != kind or str(other.operator or "") != str(constraint.operator or ""):
+                continue
+            other_values = {_normal_value(value) for value in _as_list(other.value)}
+            if values and values < other_values:
+                redundant = True
+                break
+        if redundant:
+            removed += 1
+            continue
+        kept.append(constraint)
+    items[:] = kept
+    return removed
+
+
+def _is_redundant_intercity_require_any(constraint: ConstraintIR, items: List[ConstraintIR]) -> bool:
+    if constraint.kind != "intercity_mode" or str(constraint.operator or "") != "require_any":
+        return False
+    if not isinstance(constraint.value, Mapping):
+        return False
+    requested = {str(key): str(value) for key, value in constraint.value.items()}
+    if not requested:
+        return False
+    for other in items:
+        if other is constraint or other.kind != "intercity_mode" or str(other.operator or "") != "require_all":
+            continue
+        if not isinstance(other.value, Mapping):
+            continue
+        other_values = {str(key): str(value) for key, value in other.value.items()}
+        if requested.items() <= other_values.items():
+            return True
+    return False
 
 
 def _remove_or_group_constraints_from_global(items: List[ConstraintIR]) -> int:
@@ -637,22 +870,43 @@ def _drop_redundant_partial_name_constraints(items: List[ConstraintIR]) -> int:
             str(value).strip() for value in _as_list(constraint.value) if str(value).strip()
         )
     if not exact_by_kind:
-        return 0
+        exact_by_kind = {}
 
     kept: List[ConstraintIR] = []
     removed = 0
     for constraint in items:
         kind = str(constraint.kind or "")
-        if kind not in exact_by_kind or str(constraint.source or "") == "hard_logic_py":
+        if kind not in {"restaurant_name", "attraction_name", "hotel_name"} or str(constraint.source or "") == "hard_logic_py":
             kept.append(constraint)
             continue
         values = [str(value).strip() for value in _as_list(constraint.value) if str(value).strip()]
-        if values and all(_covered_by_hard_logic_name(value, exact_by_kind[kind]) for value in values):
+        if values and kind in exact_by_kind and all(_covered_by_hard_logic_name(value, exact_by_kind[kind]) for value in values):
+            removed += 1
+            continue
+        redundant_peer = False
+        for other in items:
+            if other is constraint:
+                continue
+            if str(other.kind or "") != kind or str(other.operator or "") != str(constraint.operator or ""):
+                continue
+            other_values = [str(value).strip() for value in _as_list(other.value) if str(value).strip()]
+            if _same_entity_value_set(values, other_values):
+                continue
+            if values and other_values and all(_covered_by_hard_logic_name(value, other_values) for value in values):
+                redundant_peer = True
+                break
+        if redundant_peer:
             removed += 1
             continue
         kept.append(constraint)
     items[:] = kept
     return removed
+
+
+def _same_entity_value_set(left: List[str], right: List[str]) -> bool:
+    return {_compact_name(value) for value in left if _compact_name(value)} == {
+        _compact_name(value) for value in right if _compact_name(value)
+    }
 
 
 def _covered_by_hard_logic_name(value: str, hard_values: List[str]) -> bool:
@@ -790,20 +1044,179 @@ def _should_flatten_local_list_or_groups(text: str) -> bool:
     )
 
 
+def _infer_numbered_or_groups(text: str) -> List[OrGroupIR]:
+    if not _has_numbered_or_marker(text):
+        return []
+    clauses = _numbered_condition_clauses(text)
+    if len(clauses) < 2:
+        return []
+    group_id = "v2_inferred_or_group_1"
+    constraints: List[ConstraintIR] = []
+    branch_count = 0
+    for index, clause in enumerate(clauses, start=1):
+        parsed = _infer_nl_constraints(clause)
+        parsed = [constraint for constraint in parsed if constraint.kind != "unknown"]
+        if not parsed:
+            continue
+        branch_count += 1
+        for constraint in parsed:
+            constraint.metadata = {
+                **dict(constraint.metadata or {}),
+                "or_group_id": group_id,
+                "or_index": index,
+                "v2_inferred_numbered_or": True,
+            }
+        constraints.extend(parsed)
+    if branch_count < 2 or not constraints:
+        return []
+    return [
+        OrGroupIR(
+            id=group_id,
+            constraints=constraints,
+            operator="require_any",
+            text=" ".join(clauses),
+            raw_text=str(text or ""),
+            source="v2_parser_postprocess",
+            confidence=min([float(constraint.confidence or 0.75) for constraint in constraints] or [0.75]),
+            metadata={"v2_inferred_numbered_or": True, "branch_count": branch_count},
+        )
+    ]
+
+
+def _has_numbered_or_marker(text: str) -> bool:
+    lowered = str(text or "").casefold()
+    return bool(
+        re.search(
+            r"\b(?:any\s+one|at\s+least\s+one|one\s+of\s+the\s+following|either|following\s+conditions?\s+must\s+be\s+satisfied|conditions?\s+must\s+be\s+met)\b",
+            lowered,
+        )
+    )
+
+
+def _numbered_condition_clauses(text: str) -> List[str]:
+    source = str(text or "")
+    matches = list(re.finditer(r"(?:^|[\n;]|\s)(\d+)\.\s+(?=[A-Z\"'])", source))
+    if len(matches) < 2:
+        return []
+    clauses: List[str] = []
+    for index, match in enumerate(matches):
+        start = match.end()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(source)
+        clause = source[start:end].strip(" ;\n\t")
+        if clause:
+            clauses.append(clause)
+    return clauses
+
+
+def _remove_constraints_covered_by_or_groups(constraints: List[ConstraintIR], groups: List[OrGroupIR]) -> int:
+    group_keys = {_constraint_loose_key(constraint) for group in groups for constraint in group.constraints or []}
+    if not group_keys:
+        return 0
+    before = len(constraints)
+    constraints[:] = [constraint for constraint in constraints if _constraint_loose_key(constraint) not in group_keys]
+    return before - len(constraints)
+
+
+def _constraint_loose_key(constraint: ConstraintIR) -> Tuple[str, str, str]:
+    return (
+        str(constraint.kind or ""),
+        _normal_value(constraint.value),
+        str(constraint.scope or ""),
+    )
+
+
 def _infer_nl_constraints(text: str) -> List[ConstraintIR]:
     text = _clean(text)
     if not text:
         return []
     inferred: List[ConstraintIR] = []
+    inferred.extend(_infer_budget_constraints(text))
     inferred.extend(_infer_restaurant_cuisine_constraints(text))
     inferred.extend(_infer_restaurant_name_constraints(text))
+    inferred.extend(_infer_hotel_name_constraints(text))
     inferred.extend(_infer_hotel_feature_constraints(text))
     inferred.extend(_infer_hotel_near_poi_constraints(text))
+    inferred.extend(_infer_visit_time_window_constraints(text))
     inferred.extend(_infer_activity_duration_constraints(text))
+    inferred.extend(_infer_visit_order_constraints(text))
     inferred.extend(_infer_attraction_name_constraints(text))
     inferred.extend(_infer_attraction_type_constraints(text))
+    inferred.extend(_infer_innercity_mode_constraints(text))
     inferred.extend(_infer_intercity_mode_constraints(text))
     return inferred
+
+
+def _infer_budget_constraints(text: str) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    constraints.extend(_infer_free_attraction_budget_constraints(text))
+    specs: Tuple[Tuple[str, str], ...] = (
+        ("budget_total", r"(?:total|overall|whole\s+trip|trip|travel)(?:\s+travel)?"),
+        ("budget_intercity", r"(?:cross[-\s]?city|inter[-\s]?city|between\s+cities|city[-\s]?to[-\s]?city)"),
+        ("innercity_budget", r"(?:intra[-\s]?city|inner[-\s]?city|within\s+the\s+city|travel\s+within\s+the\s+city|transportation\s+within\s+the\s+city|city\s+transportation|getting\s+around\s+the\s+city|local\s+transport(?:ation)?)"),
+        ("budget_hotel", r"(?:hotel|accommodation|lodging)"),
+        ("budget_restaurant", r"(?:restaurant|restaurants|meal|meals|dining|food)"),
+        ("budget_attraction", r"(?:sightseeing|attraction|attractions|ticket|tickets)"),
+    )
+    for kind, label in specs:
+        constraints.extend(_budget_constraints_for_label(text, kind, label))
+    return constraints
+
+
+def _infer_free_attraction_budget_constraints(text: str) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    patterns = (
+        r"\bonly\s+(?:want\s+to\s+)?visit\s+free\s+attractions?\b",
+        r"\bvisit\s+only\s+free\s+attractions?\b",
+        r"\bonly\s+free\s+attractions?\b",
+    )
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            sentence = _sentence_for_match(text, match)
+            constraints.append(
+                ConstraintIR(
+                    kind="budget_attraction",
+                    operator="leq",
+                    value=0.0,
+                    unit="CNY",
+                    text=sentence,
+                    raw_text=sentence,
+                    source="v2_parser_postprocess",
+                    confidence=0.92,
+                    metadata={"inferred_from": "free_attraction_phrase"},
+                )
+            )
+    return constraints
+
+
+def _budget_constraints_for_label(text: str, kind: str, label_pattern: str) -> List[ConstraintIR]:
+    amount = r"([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)"
+    patterns = (
+        r"\b(?:the\s+)?(?:{})(?:\s+(?:transportation|transport|travel|trip|cost|expense|expenses))?\s+budget\s*(?:is|of|:|=)?\s*{}".format(label_pattern, amount),
+        r"\b(?:the\s+)?budget\s+for\s+(?:{})(?:\s+(?:transportation|transport|travel|trip|cost|expense|expenses))?\s*(?:is|of|:|=)?\s*{}".format(label_pattern, amount),
+        r"\b(?:a\s+)?budget\s+of\s+{}\s+for\s+(?:{})(?:\s+(?:transportation|transport|travel|trip|cost|expense|expenses))?".format(amount, label_pattern),
+    )
+    constraints: List[ConstraintIR] = []
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            try:
+                value = float(match.group(1).replace(",", ""))
+            except (TypeError, ValueError):
+                continue
+            sentence = _sentence_for_match(text, match)
+            constraints.append(
+                ConstraintIR(
+                    kind=kind,
+                    operator="leq",
+                    value=value,
+                    unit="CNY",
+                    text=sentence,
+                    raw_text=sentence,
+                    source="v2_parser_postprocess",
+                    confidence=0.9,
+                    metadata={"inferred_from": "budget_phrase"},
+                )
+            )
+    return constraints
 
 
 def _infer_restaurant_cuisine_constraints(text: str) -> List[ConstraintIR]:
@@ -822,6 +1235,10 @@ def _infer_restaurant_cuisine_constraints(text: str) -> List[ConstraintIR]:
             r"(?:do\s+not\s+(?:want\s+to\s+|wish\s+to\s+)?(?:try|eat|have)|avoid)\s+(?:the\s+)?(?:following\s+)?restaurant\s+(?:types?|cuisines?)\s*[:：]?\s*([^.;\n]+)",
         ),
         (
+            "forbid_any",
+            r"(?:do\s+not\s+(?:want\s+to\s+|wish\s+to\s+)?(?:try|eat|have)|avoid)\s+(?:the\s+)?(?:following\s+)?types?\s+of\s+restaurants?\s*[:：]?\s*([^.;\n]+)",
+        ),
+        (
             "require_any",
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+try\s+one\s+of\s+(?:the\s+)?(?:following\s+)?types?\s+of\s+restaurants?\s*[:：]?\s*([^.;\n]+)",
         ),
@@ -836,6 +1253,14 @@ def _infer_restaurant_cuisine_constraints(text: str) -> List[ConstraintIR]:
         (
             "require_all",
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+try\s+(?:the\s+)?(?:following\s+)?restaurant\s+(?:types?|cuisines?)\s*[:：]?\s*([^.;\n]+)",
+        ),
+        (
+            "require_all",
+            r"(?:want|wish|hope|prefer|would\s+like)?\s*(?:to\s+)?(?:try|eat|have|dine\s+at)\s+(?:an?\s+)?([A-Za-z][A-Za-z' -]{1,60}?(?:cuisine|food|buffet|seafood|snacks?|hot\s*pot|cafe))\s+restaurants?\b",
+        ),
+        (
+            "require_all",
+            r"(?:want|wish|hope|prefer|would\s+like)?\s*(?:to\s+)?(?:try|eat|have|dine\s+at)\s+(?:an?\s+)?restaurants?\s+of\s+(?:the\s+)?(?:type|cuisine)\s*[:：]?\s*([^.;\n]+)",
         ),
     )
     for operator, pattern in patterns:
@@ -869,15 +1294,19 @@ def _infer_restaurant_name_constraints(text: str) -> List[ConstraintIR]:
     patterns: Tuple[Tuple[str, str], ...] = (
         (
             "require_any",
-            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+try\s+one\s+of\s+(?:these\s+|the\s+following\s+|following\s+)?restaurants?\s*[:：]\s*([^.;\n]+)",
+            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+try\s+one\s+of\s+(?:these\s+|the\s+following\s+|following\s+)?restaurants?\s*[:：]\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
         ),
         (
             "require_all",
-            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+try\s+(?:these\s+|the\s+following\s+|following\s+|the\s+)?restaurants?\s*[:：]\s*([^.;\n]+)",
+            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+try\s+(?:these\s+|the\s+following\s+|following\s+|the\s+)?restaurants?\s*[:：]\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
         ),
         (
             "require_all",
-            r"(?:^|[\n;])\s*-?\s*(?:try|dine\s+at|visit)\s+(?:the\s+)?(?:following\s+)?restaurants?\s*[:：]\s*([^.;\n]+)",
+            r"(?:^|[\n;])\s*-?\s*(?:try|dine\s+at|visit)\s+(?:the\s+)?(?:following\s+)?restaurants?\s*[:：]\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
+        ),
+        (
+            "require_all",
+            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+dine\s+at\s+(?:these\s+|the\s+following\s+|following\s+|the\s+)?restaurants?\s*[:：]\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
         ),
         (
             "require_all",
@@ -889,7 +1318,7 @@ def _infer_restaurant_name_constraints(text: str) -> List[ConstraintIR]:
         ),
         (
             "forbid_any",
-            r"(?:do\s+not\s+(?:want\s+to\s+|wish\s+to\s+)?(?:dine\s+at|try)|avoid)\s+(?:the\s+)?(?:following\s+)?restaurants?\s*[:：]?\s*([^.;\n]+)",
+            r"(?:do\s+not\s+(?:want\s+to\s+|wish\s+to\s+)?(?:dine\s+at|try)|avoid)\s+(?:the\s+)?(?:following\s+)?restaurants?\s*[:：]?\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
         ),
     )
     for operator, pattern in patterns:
@@ -919,7 +1348,7 @@ def _infer_attraction_name_constraints(text: str) -> List[ConstraintIR]:
     patterns: Tuple[Tuple[str, str], ...] = (
         (
             "require_all",
-            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+visit\s+([^.;\n]+?)(?:\s+between\s+[0-2]?\d:[0-5]\d\s+and\s+[0-2]?\d:[0-5]\d|[.;\n]|$)",
+            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+visit\s+((?:(?:\bNo\.\s*)|[^.;\n])+?)(?:\s+between\s+[0-2]?\d:[0-5]\d\s+and\s+[0-2]?\d:[0-5]\d|[.;\n]|$)",
         ),
         (
             "forbid_any",
@@ -962,6 +1391,10 @@ def _infer_attraction_type_constraints(text: str) -> List[ConstraintIR]:
             r"(?:do\s+not\s+(?:want\s+to\s+|wish\s+to\s+)?visit|don't\s+(?:want\s+to\s+)?visit|dont\s+(?:want\s+to\s+)?visit|avoid)\s+([^.;\n]+)",
         ),
         (
+            "forbid_any",
+            r"\bno\s+visits?\s+to\s+([^.;\n]+)",
+        ),
+        (
             "require_all",
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+visit\s+([^.;\n]+)",
         ),
@@ -973,9 +1406,11 @@ def _infer_attraction_type_constraints(text: str) -> List[ConstraintIR]:
     for operator, pattern in patterns:
         for match in re.finditer(pattern, text, flags=re.IGNORECASE):
             sentence = _sentence_for_match(text, match)
-            if operator.startswith("require") and _is_negative_context(sentence):
+            raw = _strip_following_negative_clause(_strip_trailing_connectors(match.group(1)))
+            if operator.startswith("require") and _is_negative_context(raw):
                 continue
-            raw = _strip_trailing_connectors(match.group(1))
+            if _looks_like_named_attraction_entity(raw):
+                continue
             values = _extract_known_attraction_types(raw)
             if not values:
                 continue
@@ -996,6 +1431,66 @@ def _infer_attraction_type_constraints(text: str) -> List[ConstraintIR]:
     return constraints
 
 
+def _infer_hotel_name_constraints(text: str) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    patterns: Tuple[Tuple[str, str], ...] = (
+        (
+            "require_all",
+            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+stay\s+at\s+(?:these\s+|the\s+following\s+|following\s+|the\s+)?hotels?\s*[:：]\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
+        ),
+        (
+            "require_all",
+            r"(?:^|[\n;])\s*-?\s*stay\s+at\s+(?:the\s+)?(?:following\s+)?hotels?\s*[:：]\s*((?:(?:\bNo\.\s*)|[^.;\n])*)",
+        ),
+        (
+            "require_all",
+            r"(?:^|[.;\n])\s*-?\s*stay\s+at\s+((?:(?:\bNo\.\s*)|[^.;\n])*)",
+        ),
+        (
+            "require_all",
+            r"(?:,\s*|\s+)and\s+stay\s+at\s+((?:(?:\bNo\.\s*)|[^.;\n])*)",
+        ),
+    )
+    for operator, pattern in patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            sentence = _sentence_for_match(text, match)
+            if _is_negative_context(sentence):
+                continue
+            raw = _strip_trailing_connectors(match.group(1))
+            # A contained stay window is already represented by the Phase 2
+            # hotel-name and visit-time-window constraints.  The looser
+            # fallback phrase matcher must not absorb ``between HH:MM`` into
+            # the hotel name and then displace that exact constraint.
+            raw = re.sub(
+                r"\s+between\s+[0-2]?\d:[0-5]\d\s+and\s+[0-2]?\d:[0-5]\d\s*$",
+                "",
+                raw,
+                flags=re.IGNORECASE,
+            ).strip()
+            lowered = raw.casefold()
+            if not raw or re.search(r"\bfor\s+(?:at\s+least|no\s+less\s+than|more\s+than|over)\s+\d+\s*(?:minutes?|mins?|hours?|hrs?)\b", lowered):
+                continue
+            if re.match(r"^(?:a|an|the)\s+hotels?\s+(?:with|that|of|type)\b", lowered):
+                continue
+            names = _split_entity_names(raw)
+            names = [name for name in names if _looks_like_entity_name(name)]
+            if not names:
+                continue
+            constraints.append(
+                ConstraintIR(
+                    kind="hotel_name",
+                    operator=operator,
+                    value=names,
+                    text=sentence,
+                    raw_text=sentence,
+                    source="v2_parser_postprocess",
+                    confidence=0.84,
+                    metadata={"inferred_from": "hotel_name_phrase"},
+                )
+            )
+    return constraints
+
+
 def _infer_hotel_feature_constraints(text: str) -> List[ConstraintIR]:
     constraints: List[ConstraintIR] = []
     patterns: Tuple[Tuple[str, str], ...] = (
@@ -1008,11 +1503,11 @@ def _infer_hotel_feature_constraints(text: str) -> List[ConstraintIR]:
             r"(?:do\s+not\s+(?:want\s+to\s+|wish\s+to\s+)?stay\s+(?:at|in)|avoid)\s+hotels?\s+(?:that\s+)?(?:offer|offers|provide|provides|have|has)\s+([^.;\n]+)",
         ),
         (
-            "require_any",
+            "require_all",
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+stay\s+(?:at|in)\s+(?:a\s+)?hotels?\s+with\s+([^.;\n]+)",
         ),
         (
-            "require_any",
+            "require_all",
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+stay\s+(?:at|in)\s+(?:a\s+)?hotels?\s+(?:that\s+)?(?:offer|offers|provide|provides|have|has)\s+([^.;\n]+)",
         ),
         (
@@ -1020,23 +1515,35 @@ def _infer_hotel_feature_constraints(text: str) -> List[ConstraintIR]:
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+stay\s+(?:at|in)\s+(?:one\s+of\s+)?(?:the\s+)?(?:following\s+)?hotels?\s+types?\s*[:：]\s*([^.;\n]+)",
         ),
         (
-            "require_any",
+            "require_all",
             r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+stay\s+(?:at|in)\s+(?:a\s+)?([^.;\n]+?)-type\s+hotels?",
         ),
         (
-            "require_any",
+            "require_all",
+            r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+stay\s+(?:at|in)\s+(?:a\s+)?([^.;\n]+?)\s+type\s+hotels?",
+        ),
+        (
+            "require_all",
             r"hotels?\s+with\s+([^.;\n]+)",
         ),
         (
-            "require_any",
+            "require_all",
             r"(?:hotel|accommodation)\s+types?\s*[:：]\s*([^.;\n]+)",
         ),
         (
-            "require_any",
+            "require_all",
+            r"(?:hotel|accommodation)\s+type\s*[:：]\s*([^.;\n]+)",
+        ),
+        (
+            "require_all",
+            r"(?:hotel|accommodation)\s+of\s+the\s+type\s+([^.;\n]+)",
+        ),
+        (
+            "require_all",
             r"(?:hotel|accommodation)\s+of\s+type\s+([^.;\n]+)",
         ),
         (
-            "require_any",
+            "require_all",
             r"(?:hotel|accommodation)\s+of\s+(?:this\s+)?type\s*[:：]?\s*([^.;\n]+)",
         ),
     )
@@ -1044,6 +1551,8 @@ def _infer_hotel_feature_constraints(text: str) -> List[ConstraintIR]:
         for match in re.finditer(pattern, text, flags=re.IGNORECASE):
             sentence = _sentence_for_match(text, match)
             if operator.startswith("require") and _is_negative_context(sentence):
+                continue
+            if operator == "require_all" and re.search(r"\bone\s+of\s+(?:the\s+)?(?:following\s+)?hotels?\s+types?\b", sentence, flags=re.IGNORECASE):
                 continue
             raw = _strip_trailing_connectors(match.group(1))
             values = [_canonical_hotel_feature(value) for value in _split_entity_names(raw)]
@@ -1087,6 +1596,102 @@ def _infer_hotel_near_poi_constraints(text: str) -> List[ConstraintIR]:
     return constraints
 
 
+def _infer_visit_time_window_constraints(text: str) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    patterns: Tuple[Tuple[str, str, str], ...] = (
+        (
+            "leave",
+            "no_earlier_than",
+            r"(?:want|wish|hope|prefer|would\s+like)?\s*(?:to\s+)?(?:leave|depart\s+from|departure\s+from)\s+([^.;\n]+?)\s+no\s+earlier\s+than\s+([0-2]?\d:[0-5]\d)",
+        ),
+        (
+            "leave",
+            "no_later_than",
+            r"(?:want|wish|hope|prefer|would\s+like)?\s*(?:to\s+)?(?:leave|depart\s+from|departure\s+from)\s+([^.;\n]+?)\s+no\s+later\s+than\s+([0-2]?\d:[0-5]\d)",
+        ),
+        (
+            "arrive",
+            "no_later_than",
+            r"(?:want|wish|hope|prefer|would\s+like)?\s*(?:to\s+)?(?:arrive\s+at|reach|get\s+to|arrival\s+at)\s+([^.;\n]+?)\s+no\s+later\s+than\s+([0-2]?\d:[0-5]\d)",
+        ),
+        (
+            "arrive",
+            "no_earlier_than",
+            r"(?:want|wish|hope|prefer|would\s+like)?\s*(?:to\s+)?(?:arrive\s+at|reach|get\s+to|arrival\s+at)\s+([^.;\n]+?)\s+no\s+earlier\s+than\s+([0-2]?\d:[0-5]\d)",
+        ),
+    )
+    for side, relation, pattern in patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            sentence = _sentence_for_match(text, match)
+            if _is_negative_context(sentence):
+                continue
+            poi = _clean_name(_strip_trailing_connectors(match.group(1)))
+            if not poi:
+                continue
+            constraints.append(
+                ConstraintIR(
+                    kind="visit_time_window",
+                    operator="require_all",
+                    value={"poi": poi, side: {"relation": relation, "time": match.group(2)}},
+                    text=sentence,
+                    raw_text=sentence,
+                    source="v2_parser_postprocess",
+                    confidence=0.87,
+                    metadata={"inferred_from": "visit_time_window_phrase"},
+                )
+            )
+    return constraints
+
+
+def _infer_innercity_mode_constraints(text: str) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    for clause in _transport_constraint_clauses(text):
+        lowered = clause.casefold()
+        if not re.search(r"\b(?:do\s+not|don't|dont|avoid|prefer\s+not|no\s+|not\s+wish|not\s+want)\b", lowered):
+            continue
+        if not re.search(r"\b(?:within\s+the\s+city|intra[-\s]?city|inner[-\s]?city|city\s+transportation|getting\s+around|travel\s+within\s+the\s+city|transportation\s+within\s+the\s+city)\b", lowered):
+            continue
+        modes = _extract_innercity_modes(clause)
+        if not modes:
+            continue
+        constraints.append(
+            ConstraintIR(
+                kind="innercity_mode",
+                operator="forbid_any",
+                value=modes,
+                text=clause,
+                raw_text=clause,
+                source="v2_parser_postprocess",
+                confidence=0.89,
+                metadata={"inferred_from": "negative_innercity_mode_phrase"},
+            )
+        )
+    return constraints
+
+
+def _transport_constraint_clauses(text: str) -> List[str]:
+    clauses: List[str] = []
+    for chunk in re.split(r"(?:[.;\n]+|\s+\d+\.\s+)", str(text or "")):
+        cleaned = _clean(chunk)
+        if cleaned:
+            clauses.append(cleaned)
+    return clauses
+
+
+def _extract_innercity_modes(text: str) -> List[str]:
+    lowered = str(text or "").casefold()
+    modes: List[str] = []
+    if re.search(r"\b(?:taxi|taxis|cab|cabs)\b", lowered):
+        modes.append("taxi")
+    if re.search(r"\b(?:metro|subway)\b", lowered):
+        modes.append("metro")
+    if re.search(r"\b(?:bus|buses)\b", lowered):
+        modes.append("bus")
+    if re.search(r"\b(?:walk|walking|on\s+foot)\b", lowered):
+        modes.append("walk")
+    return modes
+
+
 def _infer_intercity_mode_constraints(text: str) -> List[ConstraintIR]:
     constraints: List[ConstraintIR] = []
     patterns: Tuple[Tuple[str, str, str, str], ...] = (
@@ -1096,8 +1701,12 @@ def _infer_intercity_mode_constraints(text: str) -> List[ConstraintIR]:
         ("forbid_any", "return", "train", r"(?:do\s+not|don't|dont|avoid|not\s+want\s+to)\s+(?:want\s+to\s+)?take\s+(?:a\s+)?train\s+(?:back|for\s+the\s+return|to\s+return|on\s+return)"),
         ("require_any", "outbound", "airplane", r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+(?:fly|take\s+(?:an?\s+)?(?:airplane|flight|plane))\s+(?:to|towards?)\s+(?:the\s+)?(?:destination|target|city)"),
         ("require_any", "outbound", "train", r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+take\s+(?:a\s+)?train\s+(?:to|towards?)\s+(?:the\s+)?(?:destination|target|city)"),
+        ("require_any", "outbound", "airplane", r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+travel\s+(?:to|towards?)\s+(?:the\s+)?(?:destination|target|city)\s+by\s+(?:airplane|flight|plane)"),
+        ("require_any", "outbound", "train", r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+travel\s+(?:to|towards?)\s+(?:the\s+)?(?:destination|target|city)\s+by\s+train"),
         ("require_any", "return", "airplane", r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+(?:fly|take\s+(?:an?\s+)?(?:airplane|flight|plane))\s+(?:back|for\s+the\s+return|to\s+return|on\s+return)"),
         ("require_any", "return", "train", r"(?:want|wish|hope|prefer|would\s+like)\s+to\s+take\s+(?:a\s+)?train\s+(?:back|for\s+the\s+return|to\s+return|on\s+return)"),
+        ("require_any", "return", "airplane", r"(?:want|wish|hope|prefer|would\s+like).*?\breturn\s+by\s+(?:airplane|flight|plane)"),
+        ("require_any", "return", "train", r"(?:want|wish|hope|prefer|would\s+like).*?\breturn\s+by\s+train"),
     )
     for operator, scope, mode, pattern in patterns:
         for match in re.finditer(pattern, text, flags=re.IGNORECASE):
@@ -1153,6 +1762,36 @@ def _infer_activity_duration_constraints(text: str) -> List[ConstraintIR]:
                     source="v2_parser_postprocess",
                     confidence=0.84,
                     metadata={"inferred_from": "activity_duration_phrase"},
+                )
+            )
+    return constraints
+
+
+def _infer_visit_order_constraints(text: str) -> List[ConstraintIR]:
+    constraints: List[ConstraintIR] = []
+    patterns: Tuple[str, ...] = (
+        r"\bfirst\s+(?:go\s+to|visit|try|eat\s+at|dine\s+at)\s+(.+?)\s*,?\s+then\s+(?:(?:go\s+to|visit|try|eat\s+at|dine\s+at)\s+)?([^.;\n]+)",
+        r"\b(?:go\s+to|visit|try|eat\s+at|dine\s+at)\s+(.+?)\s+before\s+(?:going\s+to|visiting|trying|eating\s+at|dining\s+at)\s+([^.;\n]+)",
+    )
+    for pattern in patterns:
+        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+            sentence = _sentence_for_match(text, match)
+            if _is_negative_context(sentence):
+                continue
+            before = _clean_name(_strip_trailing_connectors(match.group(1))).strip(" .,:;")
+            after = _clean_name(_strip_trailing_connectors(match.group(2))).strip(" .,:;")
+            if not before or not after:
+                continue
+            constraints.append(
+                ConstraintIR(
+                    kind="visit_order",
+                    operator="before",
+                    value={"before": before, "after": after},
+                    text=sentence,
+                    raw_text=sentence,
+                    source="v2_parser_postprocess",
+                    confidence=0.9,
+                    metadata={"inferred_from": "visit_order_phrase"},
                 )
             )
     return constraints
@@ -1240,10 +1879,15 @@ def _is_spurious_restaurant_name_type_constraint(constraint: ConstraintIR) -> bo
     values = [str(value).strip().casefold() for value in _as_list(constraint.value)]
     if re.search(r"\brestaurants?\s+of\s+(?:the\s+following\s+)?types?\b", text):
         return True
+    if re.search(r"\brestaurants?\s+serving\s+[^.;\n]*\bcuisine\b", text):
+        return True
     return any(
         value.startswith("of the following type")
+        or value.startswith("of the types ")
+        or value.startswith("of the type")
         or value.startswith("of the type ")
         or value.startswith("of type ")
+        or value.startswith("serving ") and "cuisine" in value
         or value in {"seafood", "other", "korean cuisine", "bakery", "desserts", "bakery and desserts"}
         for value in values
     )
@@ -1263,9 +1907,14 @@ def _is_spurious_hotel_name_feature_constraint(constraint: ConstraintIR) -> bool
         return False
     text = (constraint.text or constraint.raw_text or "").casefold()
     values = [str(value).strip().casefold() for value in _as_list(constraint.value)]
-    if re.search(r"\bhotel\s+of\s+(?:this\s+)?types?\b|\bhotel\s+types?\b", text):
+    if re.search(r"\bhotel\s+of\s+(?:this\s+)?types?\b|\bhotel\s+types?\b|\bhotel\s+with\b|\bhotel\s+that\s+(?:has|have|offers?|provides?)\b", text):
         return True
-    return any("hotel of" in value and "type" in value for value in values)
+    return any(
+        ("hotel of" in value and "type" in value)
+        or value.startswith("a hotel with ")
+        or value.startswith("hotel with ")
+        for value in values
+    )
 
 
 def _is_spurious_family_room_hotel_type(constraint: ConstraintIR) -> bool:
@@ -1282,6 +1931,23 @@ def _is_spurious_family_room_hotel_type(constraint: ConstraintIR) -> bool:
     )
 
 
+def _is_spurious_intercity_forbid_from_positive_return(constraint: ConstraintIR) -> bool:
+    if constraint.kind != "intercity_mode" or str(constraint.operator or "") != "forbid_any":
+        return False
+    if not isinstance(constraint.value, Mapping):
+        return False
+    mode = str(constraint.value.get("return") or "").casefold().strip()
+    if mode not in {"airplane", "train"}:
+        return False
+    text = (constraint.text or constraint.raw_text or "")
+    pattern = r"\breturn\s+by\s+{}\b".format("airplane|flight|plane" if mode == "airplane" else "train")
+    match = re.search(pattern, text, flags=re.IGNORECASE)
+    if not match:
+        return False
+    prefix = text[max(0, match.start() - 48) : match.start()]
+    return not re.search(r"\b(?:do\s+not|don't|dont|avoid|not\s+want)\b", prefix, flags=re.IGNORECASE)
+
+
 def _is_spurious_capitalized_park_type(constraint: ConstraintIR) -> bool:
     if constraint.kind != "attraction_type":
         return False
@@ -1294,6 +1960,18 @@ def _is_spurious_capitalized_park_type(constraint: ConstraintIR) -> bool:
 
 def _looks_like_capitalized_park_name(text: str) -> bool:
     return bool(re.search(r"\b[A-Z][A-Za-z0-9'&-]*(?:\s+[A-Z][A-Za-z0-9'&-]*)*\s+Park\b", text))
+
+
+def _looks_like_named_attraction_entity(text: str) -> bool:
+    value = str(text or "").strip()
+    if re.search(r"\b[A-Z][A-Za-z0-9'&-]*(?:\s+[A-Z][A-Za-z0-9'&-]*)*\s+Museum\s+of\b", value):
+        return True
+    museum_match = re.search(r"\b([A-Z][A-Za-z0-9'&-]*(?:\s+[A-Z][A-Za-z0-9'&-]*)*)\s+Museum\b", value)
+    if museum_match and museum_match.group(1).strip().casefold() not in {"art"}:
+        return True
+    if re.search(r"\b[A-Z][A-Za-z0-9'&-]*(?:\s+[A-Z][A-Za-z0-9'&-]*)*\s+(?:Park|Garden|Temple|Museum)\s*(?:\(|$)", value):
+        return True
+    return False
 
 
 def _looks_like_generic_attraction_types(raw: str) -> bool:
@@ -1384,7 +2062,7 @@ _ATTRACTION_TYPE_PATTERNS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("Cultural Landscape", (r"\bcultural\s+landscapes?\b",)),
     ("Cultural Tourism Area", (r"\bcultural\s+tourism\s+areas?\b",)),
     ("university campus", (r"\buniversity\s+campus\b", r"\bcampus\b")),
-    ("historical site", (r"\bhistorical\s+site\b", r"\bhistoric\s+site\b")),
+    ("historical site", (r"\bhistorical\s+sites?\b", r"\bhistoric\s+sites?\b")),
     ("natural scenery", (r"\bnatural\s+scener(?:y|ies)\b",)),
     ("Garden", (r"\bgardens?\b",)),
     ("Other", (r"\bother\b",)),
@@ -1559,6 +2237,17 @@ def _and_belongs_to_entity_name(text: str, index: int) -> bool:
     right = right_tail[: min(cutoffs)].strip()
     if not left or not right:
         return False
+    if re.search(r"\bmuseum\s+of\s+\w+$", left, flags=re.IGNORECASE) and len(re.findall(r"[A-Za-z0-9]+", right)) <= 3:
+        return True
+    # Preserve compound proper names such as ``China Science and Technology
+    # Museum``.  A preceding entity suffix still wins below, so a real list
+    # such as ``Olympic Park and Palace Museum`` remains split.
+    if (
+        re.search(r"\b(?:museum|library|park|garden|temple|palace|tower|center|centre)$", right, flags=re.IGNORECASE)
+        and re.match(r"^[A-Z]", left)
+        and not re.search(r"\b(?:restaurant|branch|hotel|inn|mansion|pavilion|house|museum|library|park|garden|temple|palace|tower|center|centre)$", left, flags=re.IGNORECASE)
+    ):
+        return True
     if re.search(r"\b(?:restaurant|branch|hotel|inn|mansion|pavilion|house|museum|park|temple)\b", left, flags=re.IGNORECASE):
         return False
     return ":" in right and bool(re.match(r"^[A-Z][A-Za-z' -]+", left))
@@ -1622,7 +2311,11 @@ def _should_merge_entity_fragment(previous: str, current: str) -> bool:
         return False
     lowered_prev = prev.casefold()
     lowered_cur = cur.casefold()
-    if "·" in cur and re.search(r"\b(?:hotel|langham|westin|atour|restaurant|mansion|pavilion|house)\b", lowered_prev):
+    if (
+        "·" in cur
+        and re.search(r"\b(?:hotel|langham|westin|atour|restaurant|mansion|pavilion|house)\b", lowered_prev)
+        and not re.search(r"\b(?:hotel|restaurant|house|noodle|cuisine|mansion|pavilion)\b", lowered_cur)
+    ):
         return True
     if re.search(r"\b(?:shangri-la|langham|westin|atour)\b", lowered_prev) and lowered_cur in {
         "shanghai",
@@ -1638,9 +2331,16 @@ def _should_merge_entity_fragment(previous: str, current: str) -> bool:
         return True
     if re.search(r"\b(?:westin|langham|shangri-la)\b", lowered_prev) and re.search(r"\brestaurant\b", lowered_cur):
         return True
-    if re.search(r"\b(?:hotel|inn|hostel|resort)\b", lowered_prev) and re.search(
-        r"\b(?:metro\s+station|station|road|street|avenue|district|airport|railway|l(a|u)jiazui)\b",
-        lowered_cur,
+    if (
+        re.search(r"\b(?:hotel|inn|hostel|resort)\b", lowered_prev)
+        and re.search(
+            r"\b(?:metro\s+station|station|road|street|avenue|district|airport|railway|l(a|u)jiazui)\b",
+            lowered_cur,
+        )
+        and not re.search(
+            r"\b(?:hotel|restaurant|inn|hostel|resort|branch|museum|park|garden|temple|palace|tower|center|centre)\b",
+            lowered_cur,
+        )
     ):
         return True
     if (
@@ -1654,7 +2354,19 @@ def _should_merge_entity_fragment(previous: str, current: str) -> bool:
 
 
 def _looks_like_spurious_entity_tail(value: str) -> bool:
-    return bool(re.match(r"^(?:we|i)\s+(?:do\s+not|don't|dont|hope|want|wish)\b", str(value or "").strip(), flags=re.IGNORECASE))
+    text = str(value or "").strip()
+    text = re.sub(r"^\s*[-•]\s*", "", text)
+    if re.match(r"^[0-2]?\d:[0-5]\d(?:\s|$)", text):
+        return True
+    if re.match(r"^(?:we are|we're|i am|i'm|our group|a group|one person|two of us)\b.*\b(?:travel(?:ing|ling)?|depart(?:ing)?|trip)\b", text, flags=re.IGNORECASE):
+        return True
+    return bool(
+        re.match(
+            r"^(?:(?:we|i)\s+)?(?:do\s+not|don't|dont|hope|want|wish|prefer|would\s+like|visit|arrive|leave|stay|serving)\b",
+            text,
+            flags=re.IGNORECASE,
+        )
+    )
 
 
 def _strip_entity_list_prefix(value: str) -> str:
@@ -1695,7 +2407,11 @@ def _strip_leading_article(value: str) -> str:
 
 def _clean_cuisine_value(value: str) -> str:
     text = _clean_name(value)
-    text = re.sub(r"^(?:restaurants?\s+of\s+(?:the\s+)?type|of\s+(?:the\s+)?type)\s+", "", text, flags=re.IGNORECASE)
+    text = text.strip(" \"'“”")
+    text = re.sub(r"^s\s+[\"'“”]?", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"^(?:restaurants?\s+of\s+(?:the\s+)?(?:following\s+)?types?|of\s+(?:the\s+)?(?:following\s+)?types?)\s*[:：]?\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"^(?:the\s+)?(?:following\s+)?types?\s+of\s+restaurants?\s*[:：]\s*", "", text, flags=re.IGNORECASE)
+    text = text.strip(" \"'“”")
     if text.casefold() == "bakery and desserts":
         return "Bakery and Desserts"
     text = re.sub(r"\s+cuisines?$", " cuisine", text, flags=re.IGNORECASE)
@@ -1744,10 +2460,41 @@ def _canonical_attraction_type_value(value: str) -> str:
     return text
 
 
+def _prune_redundant_attraction_type_values(values: List[str]) -> List[str]:
+    keys = {_norm_type_text(value) for value in values}
+    pruned = list(values)
+    if _norm_type_text("Amusement Park/Sports Entertainment") in keys:
+        pruned = [
+            value
+            for value in pruned
+            if _norm_type_text(value) not in {_norm_type_text("amusement park"), _norm_type_text("sports entertainment"), _norm_type_text("park")}
+        ]
+    if _norm_type_text("Art Museum") in {_norm_type_text(value) for value in pruned}:
+        pruned = [value for value in pruned if _norm_type_text(value) != _norm_type_text("museum")]
+    seen = set()
+    result: List[str] = []
+    for value in pruned:
+        key = _norm_type_text(value)
+        if key in seen:
+            continue
+        seen.add(key)
+        result.append(value)
+    return result
+
+
+def _strip_following_negative_clause(value: str) -> str:
+    return re.split(
+        r"(?:,\s*)?(?:and\s+)?(?:we\s+|i\s+)?(?:do\s+not|don't|dont|avoid|not\s+want|no\s+)\b",
+        str(value or ""),
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0].strip(" .,:;")
+
+
 def _strip_trailing_connectors(value: str) -> str:
     text = str(value or "")
     text = re.split(
-        r"(?:\s+-\s+(?:want|wish|hope|prefer|would\s+like|do\s+not|we|i)\b|(?:,\s*)?(?:and\s+)?(?:we\s+|i\s+)?(?:also\s+)?(?:want|wish|hope|prefer|would\s+like)\s+to\s+(?:visit|try|stay)\b|(?:,\s*)?and\s+we\s+(?:also\s+)?(?:want|wish|hope|prefer|would\s+like|do\s+not)\b|(?:,\s*)?and\s+also\s+(?:want|wish|hope|prefer|would\s+like|do\s+not)\b|\s+(?:with|and\s+stay|and\s+visit|and\s+return|for\s+transportation)\b)",
+        r"(?:\s+-\s+(?:want|wish|hope|prefer|would\s+like|do\s+not|we|i|total|overall|budget|the\s+budget|sightseeing|accommodation|hotel|restaurant|inter[-\s]?city|intra[-\s]?city)\b|(?:,\s*)?(?:and\s+)?(?:we\s+|i\s+)?(?:also\s+)?(?:want|wish|hope|prefer|would\s+like)\s+to\s+(?:visit|try|stay)\b|(?:,\s*)?and\s+if\b|(?:,\s*)?and\s+(?:an?\s+)?(?:inter[-\s]?city|intra[-\s]?city|inner[-\s]?city|cross[-\s]?city|total|overall|accommodation|hotel|restaurant|sightseeing|transport)\b(?=[^,.;]*\bbudget\b)|(?:,\s*)?and\s+we\s+(?:also\s+)?(?:want|wish|hope|prefer|would\s+like|do\s+not)\b|(?:,\s*)?and\s+also\s+(?:want|wish|hope|prefer|would\s+like|do\s+not)\b|\s+(?:with|and\s+stay|and\s+visit|and\s+return|for\s+transportation)\b)",
         text,
         maxsplit=1,
         flags=re.IGNORECASE,

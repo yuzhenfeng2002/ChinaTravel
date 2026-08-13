@@ -23,12 +23,14 @@ class ConstraintKind(str, Enum):
     HOTEL_NAME = "hotel_name"
     HOTEL_NEAR_POI = "hotel_near_poi"
     ROOM_TYPE = "room_type"
+    ROOM_COUNT = "room_count"
     ATTRACTION_TYPE = "attraction_type"
     ATTRACTION_NAME = "attraction_name"
     RESTAURANT_CUISINE = "restaurant_cuisine"
     RESTAURANT_NAME = "restaurant_name"
     INNERCITY_MODE = "innercity_mode"
     INTERCITY_MODE = "intercity_mode"
+    VISIT_ORDER = "visit_order"
     VISIT_TIME_WINDOW = "visit_time_window"
     IF_DISTANCE_GT_MODE = "if_distance_gt_mode"
 
@@ -57,12 +59,14 @@ HOTEL_FEATURE = ConstraintKind.HOTEL_FEATURE.value
 HOTEL_NAME = ConstraintKind.HOTEL_NAME.value
 HOTEL_NEAR_POI = ConstraintKind.HOTEL_NEAR_POI.value
 ROOM_TYPE = ConstraintKind.ROOM_TYPE.value
+ROOM_COUNT = ConstraintKind.ROOM_COUNT.value
 ATTRACTION_TYPE = ConstraintKind.ATTRACTION_TYPE.value
 ATTRACTION_NAME = ConstraintKind.ATTRACTION_NAME.value
 RESTAURANT_CUISINE = ConstraintKind.RESTAURANT_CUISINE.value
 RESTAURANT_NAME = ConstraintKind.RESTAURANT_NAME.value
 INNERCITY_MODE = ConstraintKind.INNERCITY_MODE.value
 INTERCITY_MODE = ConstraintKind.INTERCITY_MODE.value
+VISIT_ORDER = ConstraintKind.VISIT_ORDER.value
 VISIT_TIME_WINDOW = ConstraintKind.VISIT_TIME_WINDOW.value
 IF_DISTANCE_GT_MODE = ConstraintKind.IF_DISTANCE_GT_MODE.value
 

@@ -683,7 +683,7 @@ def _without_oracle_fields(query: Any) -> Any:
     if not isinstance(query, Mapping):
         return query
     result = dict(query)
-    for key in ("hard_logic", "hard_logic_py", "hard_logic_nl"):
+    for key in ("hard_logic", "hard_logic.py", "hard_logic_py", "hard_logic_nl"):
         result.pop(key, None)
     return result
 

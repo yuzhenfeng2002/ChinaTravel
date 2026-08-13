@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import Any, Dict, Hashable, List, Optional, Tuple
 
 import pandas as pd
@@ -93,6 +94,11 @@ class EnvAdapter:
         mode: str,
     ) -> List[Dict[str, Any]]:
         normalized_mode = self._innercity_mode(mode)
+        if self._cache.get(self._invalid_goto_poi_key(city, start)) or self._cache.get(self._invalid_goto_poi_key(city, end)):
+            return []
+        invalid_pair_key = self._invalid_goto_pair_key(city, start, end)
+        if self._cache.get(invalid_pair_key):
+            return []
         key = (
             "goto",
             self._city_key(city),
@@ -111,14 +117,27 @@ class EnvAdapter:
                     normalized_mode,
                 )
             except Exception as exc:
-                logger.warning(
-                    "goto lookup failed for %s %s -> %s by %s: %s",
-                    city,
-                    start,
-                    end,
-                    normalized_mode,
-                    exc,
-                )
+                if self._is_bad_poi_route_error(exc):
+                    self._cache[invalid_pair_key] = True
+                    self._cache[self._invalid_goto_pair_key(city, end, start)] = True
+                    self._record_bad_goto_poi(city, start)
+                    self._record_bad_goto_poi(city, end)
+                    logger.warning(
+                        "goto lookup disabled for invalid POI pair %s %s <-> %s: %s",
+                        city,
+                        start,
+                        end,
+                        exc,
+                    )
+                else:
+                    logger.warning(
+                        "goto lookup failed for %s %s -> %s by %s: %s",
+                        city,
+                        start,
+                        end,
+                        normalized_mode,
+                        exc,
+                    )
                 result = []
             self._cache[key] = self._ensure_records(result, "goto")
         return [dict(item) for item in self._cache[key]]
@@ -314,6 +333,50 @@ class EnvAdapter:
 
     def _text_key(self, text: str) -> str:
         return str(text or "").strip().casefold()
+
+    def _invalid_goto_pair_key(self, city: str, start: str, end: str) -> Tuple[str, str, str, str]:
+        return (
+            "goto_invalid_pair",
+            self._city_key(city),
+            self._text_key(start),
+            self._text_key(end),
+        )
+
+    def _invalid_goto_poi_key(self, city: str, poi: str) -> Tuple[str, str, str]:
+        return ("goto_invalid_poi", self._city_key(city), self._text_key(poi))
+
+    def _bad_goto_poi_count_key(self, city: str, poi: str) -> Tuple[str, str, str]:
+        return ("goto_bad_poi_count", self._city_key(city), self._text_key(poi))
+
+    def _record_bad_goto_poi(self, city: str, poi: str) -> None:
+        text = self._text_key(poi)
+        if not text:
+            return
+        invalid_key = self._invalid_goto_poi_key(city, poi)
+        if self._cache.get(invalid_key):
+            return
+        count_key = self._bad_goto_poi_count_key(city, poi)
+        count = int(self._cache.get(count_key, 0) or 0) + 1
+        self._cache[count_key] = count
+        if count >= self._bad_goto_poi_threshold():
+            self._cache[invalid_key] = True
+            logger.warning("goto lookup disabled for repeatedly invalid POI %s %s", city, poi)
+
+    @staticmethod
+    def _bad_goto_poi_threshold() -> int:
+        try:
+            return max(2, int(os.environ.get("TPC_V2_BAD_GOTO_POI_THRESHOLD", 3)))
+        except (TypeError, ValueError):
+            return 3
+
+    @staticmethod
+    def _is_bad_poi_route_error(exc: Exception) -> bool:
+        text = str(exc or "").casefold()
+        return (
+            "failed to create point" in text
+            or "unknown format" in text
+            or "could not convert string to float" in text
+        )
 
     def _time_key(self, value: str) -> str:
         text = str(value or "00:00").strip()

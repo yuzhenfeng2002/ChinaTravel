@@ -13,7 +13,7 @@ import os
 import sys
 from tqdm import tqdm
 
-
+    
 import pandas as pd
 
 # accommodation = Accommodations()
@@ -67,11 +67,11 @@ def evaluate_commonsense_constraints(data_index, symbolic_input_dict, plan_json_
 
     for ii, idx in tqdm(enumerate(data_index), total=len(data_index)):
     # for i,(symbolic_input,plan_json) in enumerate(zip(symbolic_input_list,plan_json_list)):
-
+        
 
 
         symbolic_input, plan_json = symbolic_input_dict[idx], plan_json_dict[idx]
-
+        
         if verbose:
             print(symbolic_input)
             print(plan_json)
@@ -80,10 +80,10 @@ def evaluate_commonsense_constraints(data_index, symbolic_input_dict, plan_json_
             for func in func_list:
 
                 table_res, error_info = func(symbolic_input, plan_json, verbose=verbose)
-
+                
                 if verbose:
                     print(error_info)
-
+                
                 for colum_i in table_res.columns:
                     if colum_i not in result_agg.columns:
                         result_agg[colum_i] = 0
@@ -103,27 +103,27 @@ def evaluate_commonsense_constraints(data_index, symbolic_input_dict, plan_json_
                 "Commonsense evaluation failed for {}: {}".format(idx, message),
                 file=sys.stderr,
             )
-
-
+        
+                            
 
     total_count=len(data_index)
     micro_accuracy = 1. - result_agg.drop("data_id", axis=1).sum().sum() / (total_count * (result_agg.shape[1] - 1))
-
+    
     macro_accuracy = individual_succ / total_count
 
     return macro_accuracy*100, micro_accuracy*100, result_agg, pass_id
 
 if __name__ == "__main__":
-
-
-
+    
+    
+    
     from evaluation.utils import load_json_file
     # test_example=load_json_file("./example/query_53.json")
     # test_plan=load_json_file("./example/plan_53.json")
     # evaluate_commonsense_constraints([test_example], [test_plan])
-
+    
     # exit(0)
-
+    
     symbolic_input_list=[]
     plan_json_list=[]
 
@@ -150,10 +150,10 @@ if __name__ == "__main__":
     # print(Is_time_correct(test_example,test_plan))
     # print(Is_space_correct(test_example,test_plan))
 
-
+    
     # pass_flag = True
 
-
+    
 
     # info_list = []
     # for func_i in func_list:
@@ -165,7 +165,7 @@ if __name__ == "__main__":
     #     info_list.append(info)
 
     # print("final result: ", pass_flag)
-
+    
     # for item in info_list:
     #     print(item)
     # print(info_list)

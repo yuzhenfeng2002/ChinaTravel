@@ -7,8 +7,6 @@ eval_exp.sh
 cache/
 results/
 eval_res/
-ablations/
-run_backups/
 debug.sh
 eval_1000.sh
 human150.sh
@@ -17,8 +15,14 @@ your_tpc_scores.json
 uv.lock
 .venv
 agent_env/runs
-agent_env/phase2_logs/
 agent_env/config.toml
+local_eval_logs/
+chinatravel/environment/database_en.zip
+translation_api_config.json
+artifacts/
+ablations/
+run_backups/
+agent_env/phase2_logs/
 dist/
 output/
 tmp/

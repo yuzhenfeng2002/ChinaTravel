@@ -1,0 +1,404 @@
+{
+  "people_number": 4,
+  "start_city": "Hangzhou",
+  "target_city": "Beijing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "04:53",
+          "end_time": "06:17",
+          "start": "Hangzhou Xiaoshan International Airport",
+          "end": "Beijing Capital International Airport",
+          "price": 524.92,
+          "cost": 2099.68,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 4,
+          "FlightID": "FL497"
+        },
+        {
+          "type": "breakfast",
+          "position": "Yin San Douzhi (Temple of Heaven Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 17.0,
+          "cost": 68.0,
+          "transports": [
+            {
+              "start": "Beijing Capital International Airport",
+              "end": "Yin San Douzhi (Temple of Heaven Branch)",
+              "mode": "taxi",
+              "start_time": "06:17",
+              "end_time": "06:56",
+              "cost": 114.54,
+              "distance": 26.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 114.54
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "National Museum of China",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yin San Douzhi (Temple of Heaven Branch)",
+              "end": "National Museum of China",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:18",
+              "cost": 12.97,
+              "distance": 2.36,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.97
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Dahua Pancake (Jiaodaokou North Scissors Lane Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 48.0,
+          "transports": [
+            {
+              "start": "National Museum of China",
+              "end": "Dahua Pancake (Jiaodaokou North Scissors Lane Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:34",
+              "cost": 14.62,
+              "distance": 2.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.62
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Beijing Aquarium",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dahua Pancake (Jiaodaokou North Scissors Lane Branch)",
+              "end": "Beijing Aquarium",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 24.71,
+              "distance": 5.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.71
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "The Palace Museum",
+          "start_time": "15:22",
+          "end_time": "16:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Beijing Aquarium",
+              "end": "The Palace Museum",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:08",
+              "cost": 24.29,
+              "distance": 5.6,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.29
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jingshan Park",
+          "start_time": "16:33",
+          "end_time": "18:03",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "The Palace Museum",
+              "end": "Jingshan Park",
+              "mode": "taxi",
+              "start_time": "16:22",
+              "end_time": "16:23",
+              "cost": 11.0,
+              "distance": 0.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Wenyu Dairy Shop (Nanluoguxiang Branch)",
+          "start_time": "18:14",
+          "end_time": "19:14",
+          "price": 22.0,
+          "cost": 88.0,
+          "transports": [
+            {
+              "start": "Jingshan Park",
+              "end": "Wenyu Dairy Shop (Nanluoguxiang Branch)",
+              "mode": "taxi",
+              "start_time": "18:03",
+              "end_time": "18:04",
+              "cost": 11.0,
+              "distance": 0.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Beijing LanWan International Hotel (Capital Airport Xinguozhan Branch)",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 269.0,
+          "cost": 538.0,
+          "transports": [
+            {
+              "start": "Wenyu Dairy Shop (Nanluoguxiang Branch)",
+              "end": "Beijing LanWan International Hotel (Capital Airport Xinguozhan Branch)",
+              "mode": "taxi",
+              "start_time": "19:14",
+              "end_time": "19:43",
+              "cost": 84.41,
+              "distance": 19.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 84.41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Helude Candied Hawthorn Sticks",
+          "start_time": "08:05",
+          "end_time": "08:50",
+          "price": 7.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Beijing LanWan International Hotel (Capital Airport Xinguozhan Branch)",
+              "end": "Helude Candied Hawthorn Sticks",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:00",
+              "price": 85.59,
+              "cost": 85.59,
+              "distance": 20.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Palace Museum Treasure Gallery",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Helude Candied Hawthorn Sticks",
+              "end": "Palace Museum Treasure Gallery",
+              "mode": "taxi",
+              "start_time": "08:50",
+              "end_time": "08:51",
+              "cost": 11.0,
+              "distance": 1.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Heyan Roubing Beijing Pie (Xila Hutong Branch)",
+          "start_time": "12:36",
+          "end_time": "13:36",
+          "price": 64.0,
+          "cost": 256.0,
+          "transports": [
+            {
+              "start": "Palace Museum Treasure Gallery",
+              "end": "Heyan Roubing Beijing Pie (Xila Hutong Branch)",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:31",
+              "cost": 11.0,
+              "distance": 1.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hall of Prayer for Good Harvests",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Heyan Roubing Beijing Pie (Xila Hutong Branch)",
+              "end": "Hall of Prayer for Good Harvests",
+              "mode": "taxi",
+              "start_time": "13:36",
+              "end_time": "13:40",
+              "cost": 15.41,
+              "distance": 3.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.41
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tiananmen Square",
+          "start_time": "16:44",
+          "end_time": "17:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hall of Prayer for Good Harvests",
+              "end": "Tiananmen Square",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:33",
+              "cost": 13.76,
+              "distance": 2.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.76
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Beijing Working People's Cultural Palace",
+          "start_time": "17:58",
+          "end_time": "18:58",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Tiananmen Square",
+              "end": "Beijing Working People's Cultural Palace",
+              "mode": "taxi",
+              "start_time": "17:44",
+              "end_time": "17:45",
+              "cost": 11.0,
+              "distance": 0.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "South City Fragrance (Xinjiekou Branch)",
+          "start_time": "19:04",
+          "end_time": "19:49",
+          "price": 26.0,
+          "cost": 104.0,
+          "transports": [
+            {
+              "start": "Beijing Working People's Cultural Palace",
+              "end": "South City Fragrance (Xinjiekou Branch)",
+              "mode": "taxi",
+              "start_time": "18:58",
+              "end_time": "19:03",
+              "cost": 17.33,
+              "distance": 3.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.33
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:21",
+          "end_time": "23:45",
+          "start": "Beijing Capital International Airport",
+          "end": "Hangzhou Xiaoshan International Airport",
+          "price": 518.45,
+          "cost": 2073.8,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "South City Fragrance (Xinjiekou Branch)",
+              "end": "Beijing Capital International Airport",
+              "mode": "taxi",
+              "start_time": "19:49",
+              "end_time": "20:26",
+              "cost": 108.16,
+              "distance": 25.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 108.16
+            }
+          ],
+          "FlightID": "FL131",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 15.681263208389282,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,800 @@
+{
+  "people_number": 3,
+  "start_city": "上海",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:38",
+          "end_time": "03:09",
+          "start": "上海虹桥国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL013",
+          "price": 607.72,
+          "cost": 607.72,
+          "tickets": 3,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "03:30",
+          "end_time": "07:00",
+          "room_type": 1,
+          "rooms": 3,
+          "price": 278,
+          "cost": 834,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "mode": "taxi",
+              "start_time": "03:30",
+              "end_time": "03:45",
+              "price": 41.16,
+              "cost": 41.16,
+              "distance": 10.32,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "breakfast",
+          "position": "新西园餐厅(金硕路店)",
+          "start_time": "07:30",
+          "end_time": "08:00",
+          "price": 40,
+          "cost": 40,
+          "transports": [
+            {
+              "start": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "end": "新西园餐厅(金硕路店)",
+              "mode": "walk",
+              "start_time": "07:00",
+              "end_time": "07:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.79
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "深圳珠宝博物馆",
+          "start_time": "10:00",
+          "end_time": "13:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "新西园餐厅(金硕路店)",
+              "end": "平洲-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "泰安-地铁站",
+              "mode": "metro",
+              "start_time": "08:08",
+              "end_time": "09:02",
+              "price": 6,
+              "cost": 6,
+              "distance": 27.4,
+              "tickets": 3
+            },
+            {
+              "start": "泰安-地铁站",
+              "end": "深圳珠宝博物馆",
+              "mode": "walk",
+              "start_time": "09:02",
+              "end_time": "09:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "gaga(欢乐港湾城市店)",
+          "start_time": "13:45",
+          "end_time": "14:45",
+          "price": 80,
+          "cost": 80,
+          "transports": [
+            {
+              "start": "深圳珠宝博物馆",
+              "end": "gaga(欢乐港湾城市店)",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.92
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "蜜湖1979文化创意园",
+          "start_time": "15:15",
+          "end_time": "17:15",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "gaga(欢乐港湾城市店)",
+              "end": "泰安-地铁站",
+              "mode": "walk",
+              "start_time": "14:45",
+              "end_time": "14:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.57
+            },
+            {
+              "start": "泰安-地铁站",
+              "end": "美京-地铁站",
+              "mode": "metro",
+              "start_time": "14:51",
+              "end_time": "15:11",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.29,
+              "tickets": 3
+            },
+            {
+              "start": "美京-地铁站",
+              "end": "蜜湖1979文化创意园",
+              "mode": "walk",
+              "start_time": "15:11",
+              "end_time": "15:14",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.31
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "点心传奇(左林红湾店)",
+          "start_time": "17:30",
+          "end_time": "18:30",
+          "price": 90,
+          "cost": 90,
+          "transports": [
+            {
+              "start": "蜜湖1979文化创意园",
+              "end": "点心传奇(左林红湾店)",
+              "mode": "walk",
+              "start_time": "17:15",
+              "end_time": "17:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.41
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "19:19",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 3,
+          "price": 278,
+          "cost": 834,
+          "transports": [
+            {
+              "start": "点心传奇(左林红湾店)",
+              "end": "美京-地铁站",
+              "mode": "walk",
+              "start_time": "18:30",
+              "end_time": "18:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.23
+            },
+            {
+              "start": "美京-地铁站",
+              "end": "平洲-地铁站",
+              "mode": "metro",
+              "start_time": "18:32",
+              "end_time": "19:06",
+              "price": 5,
+              "cost": 5,
+              "distance": 17.22,
+              "tickets": 3
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "mode": "walk",
+              "start_time": "19:06",
+              "end_time": "19:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "欢乐港湾",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "end": "平洲-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "宝华-地铁站",
+              "mode": "metro",
+              "start_time": "09:13",
+              "end_time": "09:18",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.6,
+              "tickets": 3
+            },
+            {
+              "start": "宝华-地铁站",
+              "end": "欢乐港湾",
+              "mode": "walk",
+              "start_time": "09:18",
+              "end_time": "09:22",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.37
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "故乡山川火锅(欢乐港湾店)",
+          "start_time": "11:45",
+          "end_time": "12:45",
+          "price": 144,
+          "cost": 144,
+          "transports": [
+            {
+              "start": "欢乐港湾",
+              "end": "故乡山川火锅(欢乐港湾店)",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:39",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.79
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "深圳湾公园",
+          "start_time": "13:10",
+          "end_time": "16:10",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "故乡山川火锅(欢乐港湾店)",
+              "end": "临海-地铁站",
+              "mode": "walk",
+              "start_time": "12:45",
+              "end_time": "12:49",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.37
+            },
+            {
+              "start": "临海-地铁站",
+              "end": "红树湾-地铁站",
+              "mode": "metro",
+              "start_time": "12:49",
+              "end_time": "13:05",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.41,
+              "tickets": 3
+            },
+            {
+              "start": "红树湾-地铁站",
+              "end": "深圳湾公园",
+              "mode": "walk",
+              "start_time": "13:05",
+              "end_time": "13:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.11
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "深圳华侨城欢乐海岸",
+          "start_time": "16:30",
+          "end_time": "17:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "深圳湾公园",
+              "end": "红树湾-地铁站",
+              "mode": "walk",
+              "start_time": "16:10",
+              "end_time": "16:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.11
+            },
+            {
+              "start": "红树湾-地铁站",
+              "end": "侨城东-地铁站",
+              "mode": "metro",
+              "start_time": "16:11",
+              "end_time": "16:17",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.01,
+              "tickets": 3
+            },
+            {
+              "start": "侨城东-地铁站",
+              "end": "深圳华侨城欢乐海岸",
+              "mode": "walk",
+              "start_time": "16:17",
+              "end_time": "16:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "陈鹏鹏卤鹅饭店(欢乐海岸店)",
+          "start_time": "17:45",
+          "end_time": "18:45",
+          "price": 109,
+          "cost": 109,
+          "transports": [
+            {
+              "start": "深圳华侨城欢乐海岸",
+              "end": "陈鹏鹏卤鹅饭店(欢乐海岸店)",
+              "mode": "walk",
+              "start_time": "17:30",
+              "end_time": "17:37",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.62
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "19:28",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 3,
+          "price": 278,
+          "cost": 834,
+          "transports": [
+            {
+              "start": "陈鹏鹏卤鹅饭店(欢乐海岸店)",
+              "end": "深圳湾公园-地铁站",
+              "mode": "walk",
+              "start_time": "18:45",
+              "end_time": "18:48",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.33
+            },
+            {
+              "start": "深圳湾公园-地铁站",
+              "end": "平洲-地铁站",
+              "mode": "metro",
+              "start_time": "18:48",
+              "end_time": "19:15",
+              "price": 4,
+              "cost": 4,
+              "distance": 13.64,
+              "tickets": 3
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "mode": "walk",
+              "start_time": "19:15",
+              "end_time": "19:28",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "东门老街",
+          "start_time": "10:10",
+          "end_time": "12:10",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "end": "平洲-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "沙布-地铁站",
+              "mode": "metro",
+              "start_time": "09:13",
+              "end_time": "10:05",
+              "price": 6,
+              "cost": 6,
+              "distance": 26.01,
+              "tickets": 3
+            },
+            {
+              "start": "沙布-地铁站",
+              "end": "东门老街",
+              "mode": "walk",
+              "start_time": "10:05",
+              "end_time": "10:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.14
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "唐宫(东门店)",
+          "start_time": "12:30",
+          "end_time": "13:30",
+          "price": 131,
+          "cost": 131,
+          "transports": [
+            {
+              "start": "东门老街",
+              "end": "唐宫(东门店)",
+              "mode": "walk",
+              "start_time": "12:10",
+              "end_time": "12:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.79
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "福田红树林生态公园",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "唐宫(东门店)",
+              "end": "老街-地铁站",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.17
+            },
+            {
+              "start": "老街-地铁站",
+              "end": "益田-地铁站",
+              "mode": "metro",
+              "start_time": "13:32",
+              "end_time": "13:46",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.46,
+              "tickets": 3
+            },
+            {
+              "start": "益田-地铁站",
+              "end": "福田红树林生态公园",
+              "mode": "walk",
+              "start_time": "13:46",
+              "end_time": "13:48",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "尊宝披萨(上沙店)",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 34,
+          "cost": 34,
+          "transports": [
+            {
+              "start": "福田红树林生态公园",
+              "end": "益田-地铁站",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "益田-地铁站",
+              "end": "上沙-地铁站",
+              "mode": "metro",
+              "start_time": "16:32",
+              "end_time": "16:35",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.84,
+              "tickets": 3
+            },
+            {
+              "start": "上沙-地铁站",
+              "end": "尊宝披萨(上沙店)",
+              "mode": "walk",
+              "start_time": "16:35",
+              "end_time": "16:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.8
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "18:57",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 3,
+          "price": 278,
+          "cost": 834,
+          "transports": [
+            {
+              "start": "尊宝披萨(上沙店)",
+              "end": "上沙-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:09",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.8
+            },
+            {
+              "start": "上沙-地铁站",
+              "end": "平洲-地铁站",
+              "mode": "metro",
+              "start_time": "18:09",
+              "end_time": "18:44",
+              "price": 5,
+              "cost": 5,
+              "distance": 17.65,
+              "tickets": 3
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "mode": "walk",
+              "start_time": "18:44",
+              "end_time": "18:57",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "维也纳国际酒店(深圳前海欢乐港湾店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "滨海文化公园",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "维也纳国际酒店(深圳前海欢乐港湾店)",
+              "end": "平洲-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "宝华-地铁站",
+              "mode": "metro",
+              "start_time": "09:13",
+              "end_time": "09:18",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.6,
+              "tickets": 3
+            },
+            {
+              "start": "宝华-地铁站",
+              "end": "滨海文化公园",
+              "mode": "walk",
+              "start_time": "09:18",
+              "end_time": "09:24",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "大鸽饭(大千里店)",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 107,
+          "cost": 107,
+          "transports": [
+            {
+              "start": "滨海文化公园",
+              "end": "宝华-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            },
+            {
+              "start": "宝华-地铁站",
+              "end": "平洲-地铁站",
+              "mode": "metro",
+              "start_time": "11:06",
+              "end_time": "11:11",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.6,
+              "tickets": 3
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "大鸽饭(大千里店)",
+              "mode": "walk",
+              "start_time": "11:11",
+              "end_time": "11:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "16:16",
+          "end_time": "17:47",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "FlightID": "FL162",
+          "price": 559.04,
+          "cost": 559.04,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "大鸽饭(大千里店)",
+              "end": "平洲-地铁站",
+              "mode": "walk",
+              "start_time": "12:30",
+              "end_time": "12:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            },
+            {
+              "start": "平洲-地铁站",
+              "end": "机场东-地铁站",
+              "mode": "metro",
+              "start_time": "12:32",
+              "end_time": "12:51",
+              "price": 4,
+              "cost": 4,
+              "distance": 9.96,
+              "tickets": 3
+            },
+            {
+              "start": "机场东-地铁站",
+              "end": "深圳宝安国际机场",
+              "mode": "walk",
+              "start_time": "12:51",
+              "end_time": "12:56",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

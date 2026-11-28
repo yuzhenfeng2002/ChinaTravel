@@ -1,0 +1,318 @@
+{
+  "people_number": 3,
+  "start_city": "上海",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "07:28",
+          "end_time": "08:59",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL011",
+          "price": 619.66,
+          "cost": 619.66,
+          "tickets": 3,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Zunbao Pizza (Shangsha Branch)",
+          "start_time": "11:30",
+          "end_time": "12:20",
+          "price": 34,
+          "cost": 34,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "walk",
+              "start_time": "09:30",
+              "end_time": "09:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            },
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Zunbao Pizza (Shangsha Branch)",
+              "mode": "metro",
+              "start_time": "11:00",
+              "end_time": "11:27",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Honey Lake 1979 Cultural and Creative Park",
+          "start_time": "13:00",
+          "end_time": "14:20",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Zunbao Pizza (Shangsha Branch)",
+              "end": "Honey Lake 1979 Cultural and Creative Park",
+              "mode": "metro",
+              "start_time": "12:30",
+              "end_time": "12:50",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Museum",
+          "start_time": "14:45",
+          "end_time": "16:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Honey Lake 1979 Cultural and Creative Park",
+              "end": "Shenzhen Museum",
+              "mode": "metro",
+              "start_time": "14:30",
+              "end_time": "14:40",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Metropark Hotel Shenzhen",
+          "start_time": "17:00",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 387,
+          "cost": 387,
+          "transports": [
+            {
+              "start": "Shenzhen Museum",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "metro",
+              "start_time": "17:00",
+              "end_time": "17:12",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "09:40",
+          "end_time": "12:20",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Shenzhen Bay Park",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:33",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "13:00",
+          "end_time": "14:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "metro",
+              "start_time": "12:30",
+              "end_time": "12:49",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Metropark Hotel Shenzhen",
+          "start_time": "15:31",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 387,
+          "cost": 387,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:31",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "10:00",
+          "end_time": "12:20",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Dameisha Seaside Park",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:48",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Dapeng Peninsula",
+          "start_time": "13:10",
+          "end_time": "15:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "Dapeng Peninsula",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "13:06",
+              "price": 102.87,
+              "cost": 102.87,
+              "distance": 24.04,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Metropark Hotel Shenzhen",
+          "start_time": "17:03",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 387,
+          "cost": 387,
+          "transports": [
+            {
+              "start": "Dapeng Peninsula",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "17:03",
+              "price": 186.68,
+              "cost": 186.68,
+              "distance": 42.66,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Jujiao Beach",
+          "start_time": "10:10",
+          "end_time": "14:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Jujiao Beach",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "10:07",
+              "price": 198.17,
+              "cost": 198.17,
+              "distance": 45.21,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:08",
+          "end_time": "20:39",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "FlightID": "FL168",
+          "price": 624.58,
+          "cost": 624.58,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "Jujiao Beach",
+              "end": "深圳宝安国际机场",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "16:55",
+              "price": 340.35,
+              "cost": 340.35,
+              "distance": 76.81,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

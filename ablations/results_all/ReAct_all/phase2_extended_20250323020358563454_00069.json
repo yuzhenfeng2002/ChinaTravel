@@ -1,0 +1,316 @@
+{
+  "people_number": 4,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "FlightID": "FL165",
+          "price": 636.61,
+          "cost": 636.61,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "start_time": "21:16",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 2,
+          "price": 307,
+          "cost": 307,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "metro",
+              "start_time": "08:30",
+              "end_time": "09:03",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Eileen Chang's Former Residence",
+          "start_time": "09:45",
+          "end_time": "11:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Eileen Chang's Former Residence",
+              "mode": "metro",
+              "start_time": "09:30",
+              "end_time": "09:39",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+          "start_time": "12:07",
+          "end_time": "13:37",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Eileen Chang's Former Residence",
+              "end": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+              "mode": "metro",
+              "start_time": "11:50",
+              "end_time": "12:01",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Era of Life",
+          "start_time": "14:00",
+          "end_time": "17:30",
+          "price": 238,
+          "cost": 238,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+              "end": "Era of Life",
+              "mode": "metro",
+              "start_time": "13:40",
+              "end_time": "13:48",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Meilongzhen",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "price": 202,
+          "cost": 202,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "start_time": "21:16",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 2,
+          "price": 307,
+          "cost": 307,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "metro",
+              "start_time": "20:30",
+              "end_time": "20:36",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Shanghai Starry Sky Art Museum",
+          "start_time": "10:00",
+          "end_time": "11:45",
+          "price": 39.8,
+          "cost": 39.8,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Shanghai Starry Sky Art Museum",
+              "mode": "metro",
+              "start_time": "09:30",
+              "end_time": "09:44",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "BELLOCO (Jing'an)",
+          "start_time": "12:30",
+          "end_time": "13:30",
+          "price": 149,
+          "cost": 149,
+          "transports": [
+            {
+              "start": "Shanghai Starry Sky Art Museum",
+              "end": "BELLOCO (Jing'an)",
+              "mode": "metro",
+              "start_time": "12:00",
+              "end_time": "12:15",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "1Eins Bistro",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "price": 108,
+          "cost": 108,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "start_time": "21:16",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 2,
+          "price": 307,
+          "cost": 307,
+          "transports": [
+            {
+              "start": "BELLOCO (Jing'an)",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "metro",
+              "start_time": "20:30",
+              "end_time": "20:35",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "China Art Museum",
+          "start_time": "10:15",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "China Art Museum",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:10",
+              "price": 29.5,
+              "cost": 29.5,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "De Da Western Restaurant",
+          "start_time": "12:45",
+          "end_time": "13:30",
+          "price": 124,
+          "cost": 124,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Pudong Art Museum",
+          "start_time": "13:30",
+          "end_time": "16:00",
+          "price": 80,
+          "cost": 80,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "China Art Museum",
+              "end": "Pudong Art Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "price": 25.57,
+              "cost": 25.57,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Speechless Yakitori",
+          "start_time": "16:30",
+          "end_time": "17:30",
+          "price": 153,
+          "cost": 153,
+          "transports": []
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:48",
+          "end_time": "01:19",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL014",
+          "price": 640.93,
+          "cost": 640.93,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Pudong Art Museum",
+              "end": "上海浦东国际机场",
+              "mode": "taxi",
+              "start_time": "21:00",
+              "end_time": "21:47",
+              "price": 137.19,
+              "cost": 137.19,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

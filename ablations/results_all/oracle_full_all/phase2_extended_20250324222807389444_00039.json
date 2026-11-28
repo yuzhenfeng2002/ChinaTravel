@@ -1,0 +1,594 @@
+{
+  "people_number": 1,
+  "start_city": "Beijing",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "21:35",
+          "end_time": "00:00",
+          "start": "Beijing Daxing International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 944.96,
+          "cost": 944.96,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL099",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "07:10",
+          "end_time": "07:55",
+          "price": 40.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "start_time": "00:00",
+              "end_time": "00:14",
+              "cost": 39.15,
+              "distance": 9.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.15
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Guanlan Ancient Market",
+          "start_time": "08:32",
+          "end_time": "09:02",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "Guanlan Ancient Market",
+              "mode": "taxi",
+              "start_time": "07:55",
+              "end_time": "08:32",
+              "cost": 108.65,
+              "distance": 25.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 108.65
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Qingfeng Pigeon (Zhongke Valley Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 81.0,
+          "cost": 81.0,
+          "transports": [
+            {
+              "start": "Guanlan Ancient Market",
+              "end": "Qingfeng Pigeon (Zhongke Valley Branch)",
+              "mode": "taxi",
+              "start_time": "09:02",
+              "end_time": "09:09",
+              "cost": 22.45,
+              "distance": 5.07,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.45
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qingfeng Pigeon (Zhongke Valley Branch)",
+              "end": "Dameisha Seaside Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:36",
+              "cost": 105.22,
+              "distance": 24.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 105.22
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Guangdong Wutong Mountain National Forest Park",
+          "start_time": "16:20",
+          "end_time": "18:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "Guangdong Wutong Mountain National Forest Park",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:14",
+              "cost": 38.39,
+              "distance": 9.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.39
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Turtle Old Lucky Herbal Tea Shop (Fenghuang Road Branch)",
+          "start_time": "18:35",
+          "end_time": "19:20",
+          "price": 16.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Guangdong Wutong Mountain National Forest Park",
+              "end": "Turtle Old Lucky Herbal Tea Shop (Fenghuang Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:34",
+              "cost": 38.28,
+              "distance": 9.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.28
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Beach",
+          "start_time": "20:49",
+          "end_time": "22:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Turtle Old Lucky Herbal Tea Shop (Fenghuang Road Branch)",
+              "end": "Dameisha Beach",
+              "mode": "taxi",
+              "start_time": "19:20",
+              "end_time": "19:48",
+              "cost": 81.32,
+              "distance": 19.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 81.32
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Xi 'an Hotel (Shenzhen Luohu East Store)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "23:23",
+          "end_time": "24:05",
+          "price": 295.0,
+          "cost": 295.0,
+          "transports": [
+            {
+              "start": "Dameisha Beach",
+              "end": "Xi 'an Hotel (Shenzhen Luohu East Store)",
+              "mode": "taxi",
+              "start_time": "22:49",
+              "end_time": "23:18",
+              "cost": 83.84,
+              "distance": 19.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 83.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:41",
+          "end_time": "08:26",
+          "price": 24.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Xi 'an Hotel (Shenzhen Luohu East Store)",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:41",
+              "price": 32.11,
+              "cost": 32.11,
+              "distance": 7.83,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shangwei Art Village",
+          "start_time": "08:46",
+          "end_time": "09:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Shangwei Art Village",
+              "mode": "taxi",
+              "start_time": "08:26",
+              "end_time": "08:46",
+              "cost": 57.03,
+              "distance": 13.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.03
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Fuxinji Pig Stomach Chicken (Dongmen Maoye Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 80.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Shangwei Art Village",
+              "end": "Fuxinji Pig Stomach Chicken (Dongmen Maoye Branch)",
+              "mode": "taxi",
+              "start_time": "09:16",
+              "end_time": "09:39",
+              "cost": 65.41,
+              "distance": 15.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 65.41
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Fuxinji Pig Stomach Chicken (Dongmen Maoye Branch)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:33",
+              "cost": 94.62,
+              "distance": 22.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 94.62
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Sea World Culture and Arts Center",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Sea World Culture and Arts Center",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:01",
+              "cost": 11.0,
+              "distance": 1.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Yun Hai Yao (Shenzhen Luohu Jinguanghua Branch)",
+          "start_time": "18:31",
+          "end_time": "19:16",
+          "price": 93.0,
+          "cost": 93.0,
+          "transports": [
+            {
+              "start": "Sea World Culture and Arts Center",
+              "end": "Yun Hai Yao (Shenzhen Luohu Jinguanghua Branch)",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:31",
+              "cost": 89.78,
+              "distance": 21.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 89.78
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "20:34",
+          "end_time": "22:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yun Hai Yao (Shenzhen Luohu Jinguanghua Branch)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "19:16",
+              "end_time": "19:39",
+              "cost": 64.82,
+              "distance": 15.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 64.82
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Xi 'an Hotel (Shenzhen Luohu East Store)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "23:07",
+          "end_time": "23:38",
+          "price": 295.0,
+          "cost": 295.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Xi 'an Hotel (Shenzhen Luohu East Store)",
+              "mode": "taxi",
+              "start_time": "22:34",
+              "end_time": "22:59",
+              "cost": 70.26,
+              "distance": 16.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 70.26
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Xi 'an Hotel (Shenzhen Luohu East Store)",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "06:00",
+              "end_time": "06:17",
+              "cost": 47.88,
+              "distance": 11.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.88
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "09:05",
+          "end_time": "10:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:48",
+              "cost": 96.2,
+              "distance": 22.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 96.2
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "10:05",
+              "end_time": "10:09",
+              "cost": 15.22,
+              "distance": 3.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.22
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:52",
+              "cost": 63.26,
+              "distance": 15.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 63.26
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 19.08,
+              "distance": 4.11,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.08
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Original Flavor Coconut Chicken (Sui Bao Yitian Store)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 100.0,
+          "cost": 100.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Original Flavor Coconut Chicken (Sui Bao Yitian Store)",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:07",
+              "cost": 21.19,
+              "distance": 4.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.19
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shekou Industrial Zone",
+          "start_time": "19:35",
+          "end_time": "21:35",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Original Flavor Coconut Chicken (Sui Bao Yitian Store)",
+              "end": "Shekou Industrial Zone",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:35",
+              "cost": 55.5,
+              "distance": 13.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 55.5
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:24",
+          "end_time": "01:49",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Beijing Daxing International Airport",
+          "price": 1006.35,
+          "cost": 1006.35,
+          "transports": [
+            {
+              "start": "Shekou Industrial Zone",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "21:35",
+              "end_time": "22:05",
+              "cost": 84.86,
+              "distance": 20.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 84.86
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL174",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 22.016180992126465,
+  "planner_version": "or_loop_v2"
+}

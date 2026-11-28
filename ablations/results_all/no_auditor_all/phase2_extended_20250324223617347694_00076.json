@@ -1,0 +1,287 @@
+{
+  "people_number": 5,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [],
+          "tickets": 5,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Suzhou Railway Station-Metro Station",
+              "mode": "walk",
+              "start_time": "03:19",
+              "end_time": "03:20",
+              "cost": 0.0,
+              "distance": 0.13,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Suzhou Railway Station-Metro Station",
+              "end": "Wangxing Bridge Suzhou University-Metro Station",
+              "mode": "metro",
+              "start_time": "03:20",
+              "end_time": "03:27",
+              "cost": 10.0,
+              "distance": 3.95,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 5
+            },
+            {
+              "start": "Wangxing Bridge Suzhou University-Metro Station",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "walk",
+              "start_time": "03:27",
+              "end_time": "03:32",
+              "cost": 0.0,
+              "distance": 0.42,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "True Interest Garden",
+          "start_time": "09:18",
+          "end_time": "09:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "Wangxing Bridge Suzhou University-Metro Station",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:20",
+              "cost": 0.0,
+              "distance": 0.42,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Wangxing Bridge Suzhou University-Metro Station",
+              "end": "Suzhou Bay East-Metro Station",
+              "mode": "metro",
+              "start_time": "08:20",
+              "end_time": "08:56",
+              "cost": 25.0,
+              "distance": 18.49,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 5
+            },
+            {
+              "start": "Suzhou Bay East-Metro Station",
+              "end": "True Interest Garden",
+              "mode": "walk",
+              "start_time": "08:56",
+              "end_time": "09:18",
+              "cost": 0.0,
+              "distance": 1.9,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Dingji Carnival Hotel (Wujiang Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 261.0,
+          "cost": 1305.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "True Interest Garden",
+              "end": "Suzhou Bay East-Metro Station",
+              "mode": "walk",
+              "start_time": "09:48",
+              "end_time": "10:10",
+              "cost": 0.0,
+              "distance": 1.9,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Suzhou Bay East-Metro Station",
+              "end": "Gujiadang-Metro Station",
+              "mode": "metro",
+              "start_time": "10:10",
+              "end_time": "10:11",
+              "cost": 10.0,
+              "distance": 0.99,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 5
+            },
+            {
+              "start": "Gujiadang-Metro Station",
+              "end": "Dingji Carnival Hotel (Wujiang Branch)",
+              "mode": "walk",
+              "start_time": "10:11",
+              "end_time": "10:41",
+              "cost": 0.0,
+              "distance": 2.57,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 206.0,
+          "cost": 618.0,
+          "transports": [
+            {
+              "start": "Dingji Carnival Hotel (Wujiang Branch)",
+              "end": "Gujiadang-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:30",
+              "cost": 0.0,
+              "distance": 2.57,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gujiadang-Metro Station",
+              "end": "Jiangxing West Road-Metro Station",
+              "mode": "metro",
+              "start_time": "13:30",
+              "end_time": "13:36",
+              "cost": 10.0,
+              "distance": 3.15,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 5
+            },
+            {
+              "start": "Jiangxing West Road-Metro Station",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "walk",
+              "start_time": "13:36",
+              "end_time": "13:53",
+              "cost": 0.0,
+              "distance": 1.47,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "start_time": "07:00",
+          "end_time": "07:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 206.0,
+          "cost": 618.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "13:50",
+          "end_time": "17:09",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Jiangxing West Road-Metro Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "00:00",
+              "end_time": "00:17",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 1.47
+            },
+            {
+              "start": "Jiangxing West Road-Metro Station",
+              "end": "Suzhou Railway Station-Metro Station",
+              "mode": "metro",
+              "type": "metro",
+              "start_time": "00:17",
+              "end_time": "00:53",
+              "price": 5.0,
+              "cost": 25.0,
+              "distance": 18.01,
+              "tickets": 5
+            },
+            {
+              "start": "Suzhou Railway Station-Metro Station",
+              "end": "Suzhou Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "00:53",
+              "end_time": "00:54",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.13
+            }
+          ],
+          "TrainID": "K738",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.14347791671753,
+  "planner_version": "or_loop_v2"
+}

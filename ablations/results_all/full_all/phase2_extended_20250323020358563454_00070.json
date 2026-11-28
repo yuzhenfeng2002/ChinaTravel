@@ -1,0 +1,548 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "03:17",
+          "end_time": "04:48",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Hongqiao International Airport",
+          "price": 571.18,
+          "cost": 2284.72,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 4,
+          "FlightID": "FL164"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 108.0,
+          "cost": 432.0,
+          "transports": [
+            {
+              "start": "Shanghai Hongqiao International Airport",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "start_time": "04:48",
+              "end_time": "05:06",
+              "cost": 50.88,
+              "distance": 12.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 50.88
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "09:16",
+              "cost": 177.78,
+              "distance": 40.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 177.78
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "The St. Regis Shanghai Jingan · Yan Ting Chinese Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 434.0,
+          "cost": 1736.0,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "The St. Regis Shanghai Jingan · Yan Ting Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:29",
+              "cost": 174.02,
+              "distance": 39.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 174.02
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "14:25",
+          "end_time": "15:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "The St. Regis Shanghai Jingan · Yan Ting Chinese Restaurant",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:35",
+              "cost": 102.43,
+              "distance": 23.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 102.43
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "17:18",
+          "end_time": "18:18",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "15:55",
+              "end_time": "15:57",
+              "cost": 11.0,
+              "distance": 1.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Qingchun Pumen (Taikoo Li Qiantan Branch)",
+          "start_time": "18:47",
+          "end_time": "19:32",
+          "price": 112.0,
+          "cost": 448.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Qingchun Pumen (Taikoo Li Qiantan Branch)",
+              "mode": "taxi",
+              "start_time": "18:18",
+              "end_time": "18:44",
+              "cost": 75.12,
+              "distance": 17.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 75.12
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Library",
+          "start_time": "19:40",
+          "end_time": "20:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qingchun Pumen (Taikoo Li Qiantan Branch)",
+              "end": "Xujiahui Library",
+              "mode": "taxi",
+              "start_time": "19:32",
+              "end_time": "19:40",
+              "cost": 25.68,
+              "distance": 5.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.68
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "21:23",
+          "end_time": "23:53",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "Xujiahui Library",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "20:40",
+              "end_time": "20:47",
+              "cost": 22.63,
+              "distance": 5.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.63
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.3,
+              "cost": 11.3,
+              "distance": 1.89,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Era of Life",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "price": 238.0,
+          "cost": 952.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Era of Life",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "08:19",
+              "cost": 11.45,
+              "distance": 1.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.45
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "13:05",
+          "end_time": "13:55",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:00",
+              "cost": 11.0,
+              "distance": 0.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "13:55",
+              "end_time": "13:56",
+              "cost": 11.0,
+              "distance": 0.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "15:04",
+          "end_time": "16:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:04",
+              "cost": 15.09,
+              "distance": 2.97,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.09
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "16:12",
+          "end_time": "18:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "16:04",
+              "end_time": "16:12",
+              "cost": 23.93,
+              "distance": 5.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.93
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Haijinzi (Shaanxi South Road Branch)",
+          "start_time": "18:38",
+          "end_time": "19:38",
+          "price": 70.0,
+          "cost": 280.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Haijinzi (Shaanxi South Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:12",
+              "end_time": "18:20",
+              "cost": 23.51,
+              "distance": 5.37,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.51
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "Haijinzi (Shaanxi South Road Branch)",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "19:38",
+              "end_time": "19:41",
+              "cost": 12.63,
+              "distance": 2.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.63
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:34",
+          "end_time": "08:19",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:34",
+              "price": 15.13,
+              "cost": 15.13,
+              "distance": 2.98,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "08:19",
+              "end_time": "09:03",
+              "cost": 127.75,
+              "distance": 29.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 127.75
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Ming Court at Cordis Shanghai Hongqiao",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 829.0,
+          "cost": 3316.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Ming Court at Cordis Shanghai Hongqiao",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:26",
+              "cost": 74.07,
+              "distance": 17.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 74.07
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Planetarium",
+          "start_time": "14:39",
+          "end_time": "15:39",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Ming Court at Cordis Shanghai Hongqiao",
+              "end": "Shanghai Planetarium",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "14:39",
+              "cost": 293.15,
+              "distance": 66.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 293.15
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Ningguo Vegetarian Restaurant (Huajing Road Branch)",
+          "start_time": "17:55",
+          "end_time": "18:40",
+          "price": 75.0,
+          "cost": 300.0,
+          "transports": [
+            {
+              "start": "Shanghai Planetarium",
+              "end": "Ningguo Vegetarian Restaurant (Huajing Road Branch)",
+              "mode": "taxi",
+              "start_time": "15:39",
+              "end_time": "16:55",
+              "cost": 225.41,
+              "distance": 51.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 225.41
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Ningguo Vegetarian Restaurant (Huajing Road Branch)",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "18:40",
+              "end_time": "18:59",
+              "cost": 54.49,
+              "distance": 13.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 54.49
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.163952827453613,
+  "planner_version": "or_loop_v2"
+}

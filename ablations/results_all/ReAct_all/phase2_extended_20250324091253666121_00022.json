@@ -1,0 +1,519 @@
+{
+  "people_number": 5,
+  "start_city": "重庆",
+  "target_city": "成都",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:13",
+          "end_time": "07:37",
+          "start": "重庆西站",
+          "end": "成都东站",
+          "TrainID": "G8588",
+          "price": 171.7,
+          "cost": 171.7,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "成都大熊猫繁育研究基地",
+          "start_time": "08:30",
+          "end_time": "10:20",
+          "price": 55,
+          "cost": 55,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都东站",
+              "end": "成都悦惠美酒店",
+              "mode": "metro",
+              "start_time": "07:50",
+              "end_time": "08:10",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.39,
+              "tickets": 5
+            },
+            {
+              "start": "成都悦惠美酒店",
+              "end": "成都大熊猫繁育研究基地",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:16",
+              "price": 43.21,
+              "cost": 43.21,
+              "distance": 10.78,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "武侯祠",
+          "start_time": "11:00",
+          "end_time": "12:30",
+          "price": 50,
+          "cost": 50,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都大熊猫繁育研究基地",
+              "end": "武侯祠",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:50",
+              "price": 55.95,
+              "cost": 55.95,
+              "distance": 13.61,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "张老二凉粉(东子口店)",
+          "start_time": "12:40",
+          "end_time": "13:00",
+          "price": 17,
+          "cost": 17,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "杜甫草堂",
+          "start_time": "13:30",
+          "end_time": "15:30",
+          "price": 50,
+          "cost": 50,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "武侯祠",
+              "end": "杜甫草堂",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:17",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.72,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "成都博物馆",
+          "start_time": "16:30",
+          "end_time": "17:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "杜甫草堂",
+              "end": "成都博物馆",
+              "mode": "metro",
+              "start_time": "16:00",
+              "end_time": "16:16",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.4,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "严太婆锅盔(文殊院店)",
+          "start_time": "18:00",
+          "end_time": "18:30",
+          "price": 10,
+          "cost": 10,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都博物馆",
+              "end": "成都悦惠美酒店",
+              "mode": "metro",
+              "start_time": "17:30",
+              "end_time": "17:41",
+              "price": 2,
+              "cost": 2,
+              "distance": 0.71,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "成都悦惠美酒店",
+          "start_time": "22:18",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 5,
+          "price": 158,
+          "cost": 158,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "严太婆锅盔(文殊院店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 10,
+          "cost": 10,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "四川博物院",
+          "start_time": "09:15",
+          "end_time": "11:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都悦惠美酒店",
+              "end": "四川博物院",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:09",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.72,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "文殊院素斋",
+          "start_time": "12:00",
+          "end_time": "12:30",
+          "price": 23,
+          "cost": 23,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "金沙遗址博物馆",
+          "start_time": "12:15",
+          "end_time": "15:00",
+          "price": 66,
+          "cost": 66,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "四川博物院",
+              "end": "金沙遗址博物馆",
+              "mode": "metro",
+              "start_time": "12:00",
+              "end_time": "12:07",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.23,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "张老二凉粉(东子口店)",
+          "start_time": "18:00",
+          "end_time": "18:30",
+          "price": 17,
+          "cost": 17,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "金沙遗址博物馆",
+              "end": "成都悦惠美酒店",
+              "mode": "metro",
+              "start_time": "15:30",
+              "end_time": "15:44",
+              "price": 3,
+              "cost": 3,
+              "distance": 4.98,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "成都悦惠美酒店",
+          "start_time": "22:18",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 5,
+          "price": 158,
+          "cost": 158,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "成都悦惠美酒店",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "lunch",
+          "position": "成都悦惠美酒店",
+          "start_time": "12:00",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "平安桥天主教堂",
+          "start_time": "14:30",
+          "end_time": "16:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都悦惠美酒店",
+              "end": "平安桥天主教堂",
+              "mode": "metro",
+              "start_time": "13:30",
+              "end_time": "14:01",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.28,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "成都悦惠美酒店",
+          "start_time": "18:00",
+          "end_time": "18:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "平安桥天主教堂",
+              "end": "成都悦惠美酒店",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:40",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.62,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "成都悦惠美酒店",
+          "start_time": "22:18",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 5,
+          "price": 158,
+          "cost": 158,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "严太婆锅盔(文殊院店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 10,
+          "cost": 10,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "成都永陵博物馆",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 20,
+          "cost": 20,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都悦惠美酒店",
+              "end": "成都永陵博物馆",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:15",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.28,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "文殊院素斋",
+          "start_time": "12:00",
+          "end_time": "12:30",
+          "price": 23,
+          "cost": 23,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "dinner",
+          "position": "张老二凉粉(东子口店)",
+          "start_time": "18:00",
+          "end_time": "18:30",
+          "price": 17,
+          "cost": 17,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "成都悦惠美酒店",
+          "start_time": "22:18",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 5,
+          "price": 158,
+          "cost": 158,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "严太婆锅盔(文殊院店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 10,
+          "cost": 10,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "lunch",
+          "position": "文殊院素斋",
+          "start_time": "12:00",
+          "end_time": "12:30",
+          "price": 23,
+          "cost": 23,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "成都自然博物馆",
+          "start_time": "14:30",
+          "end_time": "16:00",
+          "price": 20,
+          "cost": 20,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都悦惠美酒店",
+              "end": "成都自然博物馆",
+              "mode": "metro",
+              "start_time": "14:00",
+              "end_time": "14:28",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.34,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "四川科技馆",
+          "start_time": "16:30",
+          "end_time": "18:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都自然博物馆",
+              "end": "四川科技馆",
+              "mode": "metro",
+              "start_time": "16:00",
+              "end_time": "16:28",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.68,
+              "tickets": 5
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "张老二凉粉(东子口店)",
+          "start_time": "18:30",
+          "end_time": "19:00",
+          "price": 17,
+          "cost": 17,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "train",
+          "start_time": "22:26",
+          "end_time": "23:44",
+          "start": "成都东站",
+          "end": "重庆西站",
+          "TrainID": "G8585",
+          "price": 171.7,
+          "cost": 171.7,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "四川科技馆",
+              "end": "成都东站",
+              "mode": "metro",
+              "start_time": "21:00",
+              "end_time": "21:19",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.23,
+              "tickets": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

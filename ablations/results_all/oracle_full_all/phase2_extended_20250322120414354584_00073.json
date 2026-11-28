@@ -1,0 +1,495 @@
+{
+  "people_number": 3,
+  "start_city": "Shanghai",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:38",
+          "end_time": "03:09",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 607.72,
+          "cost": 1823.16,
+          "transports": [],
+          "tickets": 3,
+          "FlightID": "FL013",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "03:09",
+              "end_time": "03:47",
+              "cost": 110.35,
+              "distance": 25.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 110.35
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:40",
+              "cost": 72.42,
+              "distance": 17.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 72.42
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Old Zhou's Shunde Double-Skin Milk",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 20.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Old Zhou's Shunde Double-Skin Milk",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:55",
+              "cost": 71.36,
+              "distance": 17.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 71.36
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Old Zhou's Shunde Double-Skin Milk",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:14",
+              "cost": 38.95,
+              "distance": 9.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.95
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "17:08",
+          "end_time": "18:08",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:08",
+              "cost": 25.62,
+              "distance": 5.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.62
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Splendid China",
+          "start_time": "18:50",
+          "end_time": "20:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Splendid China",
+              "mode": "taxi",
+              "start_time": "18:08",
+              "end_time": "18:20",
+              "cost": 33.52,
+              "distance": 8.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.52
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "20:45",
+          "end_time": "21:15",
+          "price": 231.0,
+          "cost": 693.0,
+          "transports": [
+            {
+              "start": "Splendid China",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "20:20",
+              "end_time": "20:45",
+              "cost": 71.15,
+              "distance": 16.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 71.15
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Wutong Mountain Art Town",
+          "start_time": "09:00",
+          "end_time": "09:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Wutong Mountain Art Town",
+              "mode": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:47",
+              "cost": 47.19,
+              "distance": 11.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.19
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 693.0,
+          "transports": [
+            {
+              "start": "Wutong Mountain Art Town",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "09:30",
+              "end_time": "09:47",
+              "cost": 47.19,
+              "distance": 11.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.19
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Dameisha Seaside Park",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:48",
+              "cost": 94.95,
+              "distance": 22.28,
+              "type": "taxi",
+              "cars": 1,
+              "price": 94.95
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Fairy Lake Botanical Garden",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "Fairy Lake Botanical Garden",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:50",
+              "cost": 56.5,
+              "distance": 13.73,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.5
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Rainbow Bridge Park",
+          "start_time": "15:44",
+          "end_time": "16:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Fairy Lake Botanical Garden",
+              "end": "Rainbow Bridge Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:44",
+              "cost": 127.61,
+              "distance": 29.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 127.61
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Guanhu Beach",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rainbow Bridge Park",
+              "end": "Guanhu Beach",
+              "mode": "taxi",
+              "start_time": "16:44",
+              "end_time": "18:00",
+              "cost": 223.72,
+              "distance": 50.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 223.72
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 693.0,
+          "transports": [
+            {
+              "start": "Guanhu Beach",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "19:30",
+              "end_time": "20:20",
+              "cost": 146.02,
+              "distance": 33.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 146.02
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:11",
+              "price": 118.98,
+              "cost": 118.98,
+              "distance": 27.62,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Guangdong Wutong Mountain National Forest Park",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Guangdong Wutong Mountain National Forest Park",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "12:19",
+              "cost": 144.57,
+              "distance": 33.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 144.57
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "17:11",
+          "end_time": "18:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangdong Wutong Mountain National Forest Park",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:35",
+              "cost": 18.68,
+              "distance": 3.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.68
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "North Station Central Park",
+          "start_time": "19:22",
+          "end_time": "20:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "North Station Central Park",
+              "mode": "taxi",
+              "start_time": "18:11",
+              "end_time": "18:44",
+              "cost": 95.28,
+              "distance": 22.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 95.28
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 1718.4,
+          "transports": [
+            {
+              "start": "North Station Central Park",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "20:22",
+              "end_time": "20:54",
+              "cost": 93.43,
+              "distance": 21.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.43
+            }
+          ],
+          "tickets": 3,
+          "FlightID": "FL166",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 31.05755114555359,
+  "planner_version": "or_loop_v2"
+}

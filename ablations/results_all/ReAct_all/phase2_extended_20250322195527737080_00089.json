@@ -1,0 +1,516 @@
+{
+  "people_number": 1,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "breakfast",
+          "position": "兴华楼(福州路总店)",
+          "start_time": "09:15",
+          "end_time": "09:45",
+          "price": 260,
+          "cost": 260,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "兴华楼(福州路总店)",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "虹桥T1",
+              "end": "南京东路",
+              "mode": "metro",
+              "start_time": "08:40",
+              "end_time": "09:05",
+              "price": 5,
+              "cost": 5,
+              "distance": 14.07,
+              "tickets": 1
+            },
+            {
+              "start": "南京东路",
+              "end": "兴华楼(福州路总店)",
+              "mode": "walk",
+              "start_time": "09:05",
+              "end_time": "09:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "南京路步行街",
+          "start_time": "09:51",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "兴华楼(福州路总店)",
+              "end": "南京路步行街",
+              "mode": "taxi",
+              "start_time": "09:50",
+              "end_time": "09:51",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.2,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "人民广场",
+          "start_time": "10:36",
+          "end_time": "11:15",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "南京路步行街",
+              "end": "人民广场",
+              "mode": "taxi",
+              "start_time": "10:35",
+              "end_time": "10:36",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.27,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "上海博物馆",
+          "start_time": "11:20",
+          "end_time": "12:20",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "人民广场",
+              "end": "上海博物馆",
+              "mode": "taxi",
+              "start_time": "11:20",
+              "end_time": "11:20",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.17,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "三马路餐厅",
+          "start_time": "12:25",
+          "end_time": "13:15",
+          "price": 99,
+          "cost": 99,
+          "transports": [
+            {
+              "start": "上海博物馆",
+              "end": "三马路餐厅",
+              "mode": "taxi",
+              "start_time": "12:25",
+              "end_time": "12:25",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.1,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "静安寺",
+          "start_time": "13:24",
+          "end_time": "14:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "三马路餐厅",
+              "end": "静安寺",
+              "mode": "taxi",
+              "start_time": "13:20",
+              "end_time": "13:24",
+              "price": 15.2,
+              "cost": 15.2,
+              "distance": 3,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "田子坊",
+          "start_time": "14:51",
+          "end_time": "15:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "静安寺",
+              "end": "田子坊",
+              "mode": "walk",
+              "start_time": "14:35",
+              "end_time": "14:43",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.8
+            },
+            {
+              "start": "南京西路",
+              "end": "新天地",
+              "mode": "metro",
+              "start_time": "14:43",
+              "end_time": "14:49",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.08,
+              "tickets": 1
+            },
+            {
+              "start": "新天地",
+              "end": "田子坊",
+              "mode": "walk",
+              "start_time": "14:49",
+              "end_time": "14:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.25
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "外滩",
+          "start_time": "16:13",
+          "end_time": "17:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "田子坊",
+              "end": "新天地",
+              "mode": "walk",
+              "start_time": "15:55",
+              "end_time": "15:57",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.25
+            },
+            {
+              "start": "新天地",
+              "end": "陆家嘴",
+              "mode": "metro",
+              "start_time": "15:57",
+              "end_time": "16:09",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.53,
+              "tickets": 1
+            },
+            {
+              "start": "陆家嘴",
+              "end": "外滩",
+              "mode": "walk",
+              "start_time": "16:09",
+              "end_time": "16:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "小江山(白玉兰广场)",
+          "start_time": "17:47",
+          "end_time": "18:45",
+          "price": 97,
+          "cost": 97,
+          "transports": [
+            {
+              "start": "外滩",
+              "end": "陆家嘴",
+              "mode": "walk",
+              "start_time": "17:35",
+              "end_time": "17:39",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            },
+            {
+              "start": "陆家嘴",
+              "end": "国际客运中心",
+              "mode": "metro",
+              "start_time": "17:39",
+              "end_time": "17:45",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.37,
+              "tickets": 1
+            },
+            {
+              "start": "国际客运中心",
+              "end": "小江山(白玉兰广场)",
+              "mode": "walk",
+              "start_time": "17:45",
+              "end_time": "17:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "上海东方滨江大酒店",
+          "start_time": "19:00",
+          "end_time": "24:00",
+          "price": 950,
+          "cost": 950,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "小江山(白玉兰广场)",
+              "end": "国际客运中心",
+              "mode": "walk",
+              "start_time": "18:50",
+              "end_time": "18:52",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.2
+            },
+            {
+              "start": "国际客运中心",
+              "end": "陆家嘴",
+              "mode": "metro",
+              "start_time": "18:52",
+              "end_time": "18:56",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.37,
+              "tickets": 1
+            },
+            {
+              "start": "陆家嘴",
+              "end": "上海东方滨江大酒店",
+              "mode": "walk",
+              "start_time": "18:56",
+              "end_time": "19:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "中共二大会址纪念馆",
+          "start_time": "09:14",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "上海东方滨江大酒店",
+              "end": "陆家嘴",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            },
+            {
+              "start": "陆家嘴",
+              "end": "人民广场",
+              "mode": "metro",
+              "start_time": "09:04",
+              "end_time": "09:11",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.65,
+              "tickets": 1
+            },
+            {
+              "start": "人民广场",
+              "end": "中共二大会址纪念馆",
+              "mode": "walk",
+              "start_time": "09:11",
+              "end_time": "09:14",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Era of Life",
+          "start_time": "10:43",
+          "end_time": "14:00",
+          "price": 238,
+          "cost": 238,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "中共二大会址纪念馆",
+              "end": "人民广场",
+              "mode": "walk",
+              "start_time": "10:35",
+              "end_time": "10:38",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "人民广场",
+              "end": "新闸路",
+              "mode": "metro",
+              "start_time": "10:38",
+              "end_time": "10:41",
+              "price": 2,
+              "cost": 2,
+              "distance": 0.91,
+              "tickets": 1
+            },
+            {
+              "start": "新闸路",
+              "end": "Era of Life",
+              "mode": "walk",
+              "start_time": "10:41",
+              "end_time": "10:43",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.41
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "京云华烤鸭点心",
+          "start_time": "14:13",
+          "end_time": "15:00",
+          "price": 107,
+          "cost": 107,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "新闸路",
+              "mode": "walk",
+              "start_time": "14:05",
+              "end_time": "14:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.41
+            },
+            {
+              "start": "新闸路",
+              "end": "人民广场",
+              "mode": "metro",
+              "start_time": "14:07",
+              "end_time": "14:10",
+              "price": 2,
+              "cost": 2,
+              "distance": 0.91,
+              "tickets": 1
+            },
+            {
+              "start": "人民广场",
+              "end": "京云华烤鸭点心",
+              "mode": "walk",
+              "start_time": "14:10",
+              "end_time": "14:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.32
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "京云华烤鸭点心",
+              "end": "人民广场",
+              "mode": "walk",
+              "start_time": "15:10",
+              "end_time": "15:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.32
+            },
+            {
+              "start": "人民广场",
+              "end": "浦东机场",
+              "mode": "metro",
+              "start_time": "15:13",
+              "end_time": "16:20",
+              "price": 7,
+              "cost": 7,
+              "distance": 32.78,
+              "tickets": 1
+            },
+            {
+              "start": "浦东机场",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "16:20",
+              "end_time": "16:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

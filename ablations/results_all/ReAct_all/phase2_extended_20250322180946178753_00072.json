@@ -1,0 +1,564 @@
+{
+  "people_number": 4,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "应东村",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "虹桥1号航站楼-地铁站",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:39",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "虹桥1号航站楼-地铁站",
+              "end": "外高桥保税区南-地铁站",
+              "mode": "metro",
+              "start_time": "08:39",
+              "end_time": "09:35",
+              "price": 7,
+              "cost": 7,
+              "distance": 28.22,
+              "tickets": 4
+            },
+            {
+              "start": "外高桥保税区南-地铁站",
+              "end": "应东村",
+              "mode": "walk",
+              "start_time": "09:35",
+              "end_time": "09:39",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.4
+            }
+          ],
+          "price": 38,
+          "cost": 38,
+          "tickets": 4,
+          "start_time": "10:00",
+          "end_time": "11:00"
+        },
+        {
+          "position": "帕兰暹罗料理(大学路店)",
+          "type": "lunch",
+          "transports": [
+            {
+              "start": "应东村",
+              "end": "外高桥保税区南-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.4
+            },
+            {
+              "start": "外高桥保税区南-地铁站",
+              "end": "江湾体育场-地铁站",
+              "mode": "metro",
+              "start_time": "11:04",
+              "end_time": "11:21",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.65,
+              "tickets": 4
+            },
+            {
+              "start": "江湾体育场-地铁站",
+              "end": "帕兰暹罗料理(大学路店)",
+              "mode": "walk",
+              "start_time": "11:21",
+              "end_time": "11:26",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.46
+            }
+          ],
+          "price": 123,
+          "cost": 123,
+          "start_time": "11:30",
+          "end_time": "12:30"
+        },
+        {
+          "position": "鲁迅公园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "帕兰暹罗料理(大学路店)",
+              "end": "江湾体育场-地铁站",
+              "mode": "walk",
+              "start_time": "12:30",
+              "end_time": "12:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.46
+            },
+            {
+              "start": "江湾体育场-地铁站",
+              "end": "曲阳路-地铁站",
+              "mode": "metro",
+              "start_time": "12:35",
+              "end_time": "12:42",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.73,
+              "tickets": 4
+            },
+            {
+              "start": "曲阳路-地铁站",
+              "end": "鲁迅公园",
+              "mode": "walk",
+              "start_time": "12:42",
+              "end_time": "12:43",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.15
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "13:00",
+          "end_time": "14:00"
+        },
+        {
+          "position": "鲁迅纪念馆",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "鲁迅公园",
+              "end": "鲁迅纪念馆",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.22
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "14:10",
+          "end_time": "15:10"
+        },
+        {
+          "position": "多伦路文化名人街",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "鲁迅纪念馆",
+              "end": "多伦路文化名人街",
+              "mode": "walk",
+              "start_time": "15:10",
+              "end_time": "15:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.85
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "15:30",
+          "end_time": "16:30"
+        },
+        {
+          "position": "1933老场坊",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "多伦路文化名人街",
+              "end": "1933老场坊",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.3
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "17:00",
+          "end_time": "18:00"
+        },
+        {
+          "position": "嘉虹酒店(上海浦东机场川沙地铁站店)",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "1933老场坊",
+              "end": "临平路-地铁站",
+              "mode": "walk",
+              "start_time": "19:04",
+              "end_time": "19:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            },
+            {
+              "start": "临平路-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "19:06",
+              "end_time": "19:47",
+              "price": 5,
+              "cost": 5,
+              "distance": 20.54,
+              "tickets": 4
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "嘉虹酒店(上海浦东机场川沙地铁站店)",
+              "mode": "walk",
+              "start_time": "19:47",
+              "end_time": "19:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ],
+          "room_type": 2,
+          "rooms": 2,
+          "price": 303,
+          "cost": 303,
+          "start_time": "19:51",
+          "end_time": "24:00"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "川沙古镇",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "嘉虹酒店(上海浦东机场川沙地铁站店)",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "凌空路-地铁站",
+              "mode": "metro",
+              "start_time": "08:04",
+              "end_time": "08:09",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.56,
+              "tickets": 4
+            },
+            {
+              "start": "凌空路-地铁站",
+              "end": "川沙古镇",
+              "mode": "walk",
+              "start_time": "08:09",
+              "end_time": "08:27",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.56
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "08:30",
+          "end_time": "09:30"
+        },
+        {
+          "position": "浦东机场博物馆",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "川沙古镇",
+              "end": "凌空路-地铁站",
+              "mode": "walk",
+              "start_time": "09:30",
+              "end_time": "09:48",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.56
+            },
+            {
+              "start": "凌空路-地铁站",
+              "end": "浦东国际机场-地铁站",
+              "mode": "metro",
+              "start_time": "09:48",
+              "end_time": "10:06",
+              "price": 4,
+              "cost": 4,
+              "distance": 9.05,
+              "tickets": 4
+            },
+            {
+              "start": "浦东国际机场-地铁站",
+              "end": "浦东机场博物馆",
+              "mode": "walk",
+              "start_time": "10:06",
+              "end_time": "10:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "10:30",
+          "end_time": "12:30"
+        },
+        {
+          "position": "紫阳花园大酒店",
+          "type": "lunch",
+          "transports": [
+            {
+              "start": "浦东机场博物馆",
+              "end": "浦东国际机场-地铁站",
+              "mode": "walk",
+              "start_time": "12:30",
+              "end_time": "12:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            },
+            {
+              "start": "浦东国际机场-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "12:45",
+              "end_time": "13:06",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.98,
+              "tickets": 4
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "紫阳花园大酒店",
+              "mode": "walk",
+              "start_time": "13:06",
+              "end_time": "13:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.21
+            }
+          ],
+          "price": 164,
+          "cost": 164,
+          "start_time": "13:40",
+          "end_time": "14:40"
+        },
+        {
+          "position": "川沙公园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "紫阳花园大酒店",
+              "end": "川沙公园",
+              "mode": "taxi",
+              "start_time": "14:40",
+              "end_time": "14:44",
+              "price": 16.31,
+              "cost": 16.31,
+              "distance": 3.32,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "15:00",
+          "end_time": "17:00"
+        },
+        {
+          "position": "紫阳花园大酒店",
+          "type": "dinner",
+          "transports": [
+            {
+              "start": "川沙公园",
+              "end": "紫阳花园大酒店",
+              "mode": "taxi",
+              "start_time": "17:30",
+              "end_time": "17:34",
+              "price": 16.31,
+              "cost": 16.31,
+              "distance": 3.32,
+              "tickets": 1
+            }
+          ],
+          "price": 164,
+          "cost": 164,
+          "start_time": "18:00",
+          "end_time": "19:00"
+        },
+        {
+          "position": "嘉虹酒店(上海浦东机场川沙地铁站店)",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "紫阳花园大酒店",
+              "end": "嘉虹酒店(上海浦东机场川沙地铁站店)",
+              "mode": "taxi",
+              "start_time": "19:49",
+              "end_time": "19:51",
+              "price": 11.41,
+              "cost": 11.41,
+              "distance": 1.92,
+              "tickets": 1
+            }
+          ],
+          "room_type": 2,
+          "rooms": 2,
+          "price": 303,
+          "cost": 303,
+          "start_time": "19:51",
+          "end_time": "24:00"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "紫阳花园大酒店",
+          "type": "breakfast",
+          "transports": [
+            {
+              "start": "嘉虹酒店(上海浦东机场川沙地铁站店)",
+              "end": "紫阳花园大酒店",
+              "mode": "taxi",
+              "start_time": "09:20",
+              "end_time": "09:22",
+              "price": 11.41,
+              "cost": 11.41,
+              "distance": 1.92,
+              "tickets": 1
+            }
+          ],
+          "price": 164,
+          "cost": 164,
+          "start_time": "09:30",
+          "end_time": "10:15"
+        },
+        {
+          "position": "上海薰衣草公园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "紫阳花园大酒店",
+              "end": "上海薰衣草公园",
+              "mode": "taxi",
+              "start_time": "10:15",
+              "end_time": "10:19",
+              "price": 15.3,
+              "cost": 15.3,
+              "distance": 3.03,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "10:30",
+          "end_time": "11:30"
+        },
+        {
+          "position": "紫阳花园大酒店",
+          "type": "lunch",
+          "transports": [
+            {
+              "start": "上海薰衣草公园",
+              "end": "紫阳花园大酒店",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:34",
+              "price": 15.3,
+              "cost": 15.3,
+              "distance": 3.03,
+              "tickets": 1
+            }
+          ],
+          "price": 164,
+          "cost": 164,
+          "start_time": "12:00",
+          "end_time": "13:00"
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "紫阳花园大酒店",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:26",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.21
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "浦东国际机场-地铁站",
+              "mode": "metro",
+              "start_time": "13:26",
+              "end_time": "13:47",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.98,
+              "tickets": 4
+            },
+            {
+              "start": "浦东国际机场-地铁站",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "13:47",
+              "end_time": "14:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

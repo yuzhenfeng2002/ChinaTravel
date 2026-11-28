@@ -1,0 +1,399 @@
+{
+  "people_number": 4,
+  "start_city": "南京",
+  "target_city": "武汉",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:55",
+          "end_time": "09:25",
+          "start": "南京南站",
+          "end": "武汉站",
+          "TrainID": "G3591",
+          "price": 296.86,
+          "cost": 296.86,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "东湖国家湿地公园",
+          "type": "attraction",
+          "start_time": "10:30",
+          "end_time": "13:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "武汉站",
+              "end": "武汉站东广场-地铁站",
+              "mode": "walk",
+              "start_time": "09:30",
+              "end_time": "09:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "武汉站东广场-地铁站",
+              "end": "古家山-地铁站",
+              "mode": "metro",
+              "start_time": "09:32",
+              "end_time": "09:46",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.02,
+              "tickets": 4
+            },
+            {
+              "start": "古家山-地铁站",
+              "end": "东湖国家湿地公园",
+              "mode": "walk",
+              "start_time": "09:46",
+              "end_time": "10:18",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.73
+            }
+          ]
+        },
+        {
+          "position": "湖畔小馆(东湖店)",
+          "type": "lunch",
+          "start_time": "13:10",
+          "end_time": "14:10",
+          "cost": 387,
+          "price": 387,
+          "transports": []
+        },
+        {
+          "position": "湖畔小馆(东湖店)",
+          "type": "dinner",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "cost": 387,
+          "price": 387,
+          "transports": []
+        },
+        {
+          "position": "甜蜜酒店",
+          "type": "accommodation",
+          "start_time": "22:30",
+          "end_time": "24:00",
+          "cost": 88,
+          "price": 88,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "东湖国家湿地公园",
+              "end": "古家山-地铁站",
+              "mode": "walk",
+              "start_time": "21:00",
+              "end_time": "21:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.73
+            },
+            {
+              "start": "古家山-地铁站",
+              "end": "华中科技大学-地铁站",
+              "mode": "metro",
+              "start_time": "21:32",
+              "end_time": "21:46",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.15,
+              "tickets": 4
+            },
+            {
+              "start": "华中科技大学-地铁站",
+              "end": "甜蜜酒店",
+              "mode": "walk",
+              "start_time": "21:46",
+              "end_time": "21:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "周恩来故居",
+          "type": "attraction",
+          "start_time": "08:45",
+          "end_time": "09:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "甜蜜酒店",
+              "end": "华中科技大学-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.35
+            },
+            {
+              "start": "华中科技大学-地铁站",
+              "end": "光谷屯-地铁站",
+              "mode": "metro",
+              "start_time": "08:04",
+              "end_time": "08:14",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.08,
+              "tickets": 4
+            },
+            {
+              "start": "光谷屯-地铁站",
+              "end": "周恩来故居",
+              "mode": "walk",
+              "start_time": "08:14",
+              "end_time": "08:43",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.47
+            }
+          ]
+        },
+        {
+          "position": "超级鸟局",
+          "type": "attraction",
+          "start_time": "10:40",
+          "end_time": "13:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "周恩来故居",
+              "end": "超级鸟局",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:34",
+              "price": 15.55,
+              "cost": 15.55,
+              "distance": 0
+            }
+          ]
+        },
+        {
+          "position": "湖畔小馆(东湖店)",
+          "type": "lunch",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "cost": 387,
+          "price": 387,
+          "transports": [
+            {
+              "start": "超级鸟局",
+              "end": "小红山-地铁站",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            },
+            {
+              "start": "小红山-地铁站",
+              "end": "省博物馆湖北日报-地铁站",
+              "mode": "metro",
+              "start_time": "12:06",
+              "end_time": "12:12",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.47,
+              "tickets": 4
+            },
+            {
+              "start": "省博物馆湖北日报-地铁站",
+              "end": "湖畔小馆(东湖店)",
+              "mode": "walk",
+              "start_time": "12:12",
+              "end_time": "12:25",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            }
+          ]
+        },
+        {
+          "position": "湖畔小馆(东湖店)",
+          "type": "dinner",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "cost": 387,
+          "price": 387,
+          "transports": []
+        },
+        {
+          "position": "甜蜜酒店",
+          "type": "accommodation",
+          "start_time": "22:30",
+          "end_time": "24:00",
+          "cost": 88,
+          "price": 88,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "湖畔小馆(东湖店)",
+              "end": "省博物馆湖北日报-地铁站",
+              "mode": "walk",
+              "start_time": "20:00",
+              "end_time": "20:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.14
+            },
+            {
+              "start": "省博物馆湖北日报-地铁站",
+              "end": "华中科技大学-地铁站",
+              "mode": "metro",
+              "start_time": "20:13",
+              "end_time": "20:28",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.91,
+              "tickets": 4
+            },
+            {
+              "start": "华中科技大学-地铁站",
+              "end": "甜蜜酒店",
+              "mode": "walk",
+              "start_time": "20:28",
+              "end_time": "20:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "意大利风情街",
+          "type": "attraction",
+          "start_time": "08:15",
+          "end_time": "10:05",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "甜蜜酒店",
+              "end": "意大利风情街",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.31
+            }
+          ]
+        },
+        {
+          "position": "美味香豆腐皮",
+          "type": "lunch",
+          "start_time": "11:00",
+          "end_time": "12:00",
+          "cost": 11,
+          "price": 11,
+          "transports": [
+            {
+              "start": "意大利风情街",
+              "end": "华中科技大学-地铁站",
+              "mode": "walk",
+              "start_time": "10:05",
+              "end_time": "10:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.11
+            },
+            {
+              "start": "华中科技大学-地铁站",
+              "end": "光谷屯-地铁站",
+              "mode": "metro",
+              "start_time": "10:06",
+              "end_time": "10:16",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.08,
+              "tickets": 4
+            },
+            {
+              "start": "光谷屯-地铁站",
+              "end": "美味香豆腐皮",
+              "mode": "walk",
+              "start_time": "10:16",
+              "end_time": "10:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.35
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:49",
+          "end_time": "00:23",
+          "start": "武汉天河国际机场",
+          "end": "南京禄口国际机场",
+          "FlightID": "FL632",
+          "price": 484.17,
+          "cost": 484.17,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "美味香豆腐皮",
+              "end": "光谷屯-地铁站",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.35
+            },
+            {
+              "start": "光谷屯-地铁站",
+              "end": "天河机场-地铁站",
+              "mode": "metro",
+              "start_time": "12:04",
+              "end_time": "13:05",
+              "price": 7,
+              "cost": 7,
+              "distance": 30.94,
+              "tickets": 4
+            },
+            {
+              "start": "天河机场-地铁站",
+              "end": "武汉天河国际机场",
+              "mode": "walk",
+              "start_time": "13:05",
+              "end_time": "13:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.55
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

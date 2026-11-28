@@ -1,0 +1,266 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:47",
+          "end_time": "07:21",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 460.75,
+          "cost": 1843.0,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL711",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+          "start_time": "07:53",
+          "end_time": "08:38",
+          "price": 5.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Wuhan Tianhe International Airport",
+              "end": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "07:21",
+              "end_time": "07:53",
+              "cost": 91.56,
+              "distance": 21.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.56
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "08:38",
+              "end_time": "08:43",
+              "cost": 17.5,
+              "distance": 3.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.5
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Feng's Fresh Fish Paste Noodle Soup",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "Feng's Fresh Fish Paste Noodle Soup",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 11.82,
+              "distance": 2.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.82
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Police Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Feng's Fresh Fish Paste Noodle Soup",
+              "end": "Wuhan Police Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "cost": 27.44,
+              "distance": 6.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.44
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan University",
+          "start_time": "15:12",
+          "end_time": "17:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Police Museum",
+              "end": "Wuhan University",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:12",
+              "cost": 34.74,
+              "distance": 8.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Shuita Li's Crispy Dumplings (Shuita Branch)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 7.0,
+          "cost": 28.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Wuhan University",
+              "end": "Shuita Li's Crispy Dumplings (Shuita Branch)",
+              "mode": "taxi",
+              "start_time": "17:12",
+              "end_time": "17:25",
+              "cost": 35.73,
+              "distance": 8.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.73
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Cultural Tourism Group · Yuehan Wharf (Yangtze River Night Cruise)",
+          "start_time": "19:08",
+          "end_time": "21:38",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shuita Li's Crispy Dumplings (Shuita Branch)",
+              "end": "Wuhan Cultural Tourism Group · Yuehan Wharf (Yangtze River Night Cruise)",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:04",
+              "cost": 14.8,
+              "distance": 2.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.8
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "start_time": "21:52",
+          "end_time": "24:22",
+          "price": 37.0,
+          "cost": 74.0,
+          "transports": [
+            {
+              "start": "Wuhan Cultural Tourism Group · Yuehan Wharf (Yangtze River Night Cruise)",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "taxi",
+              "start_time": "21:38",
+              "end_time": "21:52",
+              "cost": 37.43,
+              "distance": 9.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.43
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+          "start_time": "07:45",
+          "end_time": "08:30",
+          "price": 8.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:45",
+              "price": 41.24,
+              "cost": 41.24,
+              "distance": 10.34,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:49",
+          "end_time": "00:23",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 484.17,
+          "cost": 1936.68,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "end": "Wuhan Tianhe International Airport",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "09:02",
+              "cost": 91.85,
+              "distance": 21.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.85
+            }
+          ],
+          "FlightID": "FL632",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 6.146209001541138,
+  "planner_version": "or_loop_v2"
+}

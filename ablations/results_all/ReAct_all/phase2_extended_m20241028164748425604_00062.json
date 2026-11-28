@@ -1,0 +1,312 @@
+{
+  "people_number": 1,
+  "start_city": "重庆",
+  "target_city": "成都",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:28",
+          "end_time": "09:15",
+          "start": "重庆北站",
+          "end": "成都东站",
+          "TrainID": "C71",
+          "price": 118.87,
+          "cost": 118.87,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "成都博物馆",
+          "start_time": "09:45",
+          "end_time": "10:25",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "成都东站",
+              "end": "成都博物馆",
+              "mode": "metro",
+              "start_time": "09:20",
+              "end_time": "09:42",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "文殊坊",
+          "start_time": "10:50",
+          "end_time": "12:15",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "成都博物馆",
+              "end": "文殊坊",
+              "mode": "metro",
+              "start_time": "10:30",
+              "end_time": "10:46",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "荣荣北京大学铺盖面(总店)",
+          "start_time": "10:50",
+          "end_time": "12:15",
+          "price": 17,
+          "cost": 17,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "文殊坊",
+              "end": "荣荣北京大学铺盖面(总店)",
+              "mode": "walk",
+              "start_time": "10:46",
+              "end_time": "10:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "文殊院",
+          "start_time": "12:30",
+          "end_time": "12:55",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "荣荣北京大学铺盖面(总店)",
+              "end": "文殊院",
+              "mode": "walk",
+              "start_time": "12:15",
+              "end_time": "12:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "宽窄巷子",
+          "start_time": "13:20",
+          "end_time": "13:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "文殊院",
+              "end": "宽窄巷子",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:17",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "锦里古街",
+          "start_time": "14:20",
+          "end_time": "14:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "宽窄巷子",
+              "end": "锦里古街",
+              "mode": "metro",
+              "start_time": "14:00",
+              "end_time": "14:19",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "四川博物院",
+          "start_time": "15:15",
+          "end_time": "16:15",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "锦里古街",
+              "end": "四川博物院",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:12",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "天府广场",
+          "start_time": "16:45",
+          "end_time": "17:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "四川博物院",
+              "end": "天府广场",
+              "mode": "metro",
+              "start_time": "16:30",
+              "end_time": "16:41",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "成都双流国际机场美居酒店",
+          "start_time": "18:43",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 1,
+          "price": 314,
+          "cost": 314,
+          "transports": [
+            {
+              "start": "天府广场",
+              "end": "成都双流国际机场美居酒店",
+              "mode": "metro",
+              "start_time": "18:00",
+              "end_time": "18:43",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "成都人民公园",
+          "start_time": "09:45",
+          "end_time": "14:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "成都双流国际机场美居酒店",
+              "end": "成都人民公园",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:41",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "成都人民公园附近餐厅",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 30,
+          "cost": 30,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "成都双流国际机场美居酒店",
+          "start_time": "15:41",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 1,
+          "price": 314,
+          "cost": 314,
+          "transports": [
+            {
+              "start": "成都人民公园",
+              "end": "成都双流国际机场美居酒店",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:41",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "19:23",
+          "end_time": "22:03",
+          "start": "成都东站",
+          "end": "重庆北站",
+          "TrainID": "C72",
+          "price": 118.87,
+          "cost": 118.87,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "成都双流国际机场美居酒店",
+              "end": "成都东站",
+              "mode": "metro",
+              "start_time": "17:30",
+              "end_time": "18:16",
+              "price": 6,
+              "cost": 6,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

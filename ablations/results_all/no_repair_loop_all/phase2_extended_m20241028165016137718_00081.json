@@ -1,0 +1,535 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:47",
+          "end_time": "07:21",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 460.75,
+          "cost": 1843.0,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL711",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Feng's Fresh Fish Paste Noodle Soup",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 6.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Wuhan Tianhe International Airport",
+              "end": "Feng's Fresh Fish Paste Noodle Soup",
+              "mode": "taxi",
+              "start_time": "07:21",
+              "end_time": "08:00",
+              "cost": 114.03,
+              "distance": 26.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 114.03
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Baotong Temple",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Feng's Fresh Fish Paste Noodle Soup",
+              "end": "Baotong Temple",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "08:52",
+              "cost": 22.06,
+              "distance": 4.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.06
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 319.0,
+          "cost": 1276.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Baotong Temple",
+              "end": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:42",
+              "cost": 32.76,
+              "distance": 8.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.76
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Hubei Provincial Museum",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+              "end": "Hubei Provincial Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "cost": 33.74,
+              "distance": 8.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "15:45",
+          "end_time": "17:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hubei Provincial Museum",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:41",
+              "cost": 31.87,
+              "distance": 7.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.87
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Pizza Hut (Zhongnan Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 65.0,
+          "cost": 260.0,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "Pizza Hut (Zhongnan Branch)",
+              "mode": "taxi",
+              "start_time": "17:15",
+              "end_time": "17:22",
+              "cost": 21.63,
+              "distance": 4.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.63
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "start_time": "20:44",
+          "end_time": "23:14",
+          "price": 37.0,
+          "cost": 74.0,
+          "transports": [
+            {
+              "start": "Pizza Hut (Zhongnan Branch)",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:19",
+              "cost": 16.22,
+              "distance": 3.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.22
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "start_time": "07:00",
+          "end_time": "07:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan University",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Wuhan University",
+              "mode": "taxi",
+              "start_time": "07:45",
+              "end_time": "07:48",
+              "cost": 13.55,
+              "distance": 2.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.55
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Lakeside Inn (East Lake Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 387.0,
+          "cost": 1548.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Wuhan University",
+              "end": "Lakeside Inn (East Lake Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:32",
+              "cost": 11.0,
+              "distance": 1.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "East Lake Mo Hill Scenic Area",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lakeside Inn (East Lake Branch)",
+              "end": "East Lake Mo Hill Scenic Area",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 19.66,
+              "distance": 4.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.66
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "East Lake Sand Beach Scenic Area",
+          "start_time": "16:16",
+          "end_time": "17:46",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "East Lake Mo Hill Scenic Area",
+              "end": "East Lake Sand Beach Scenic Area",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:04",
+              "cost": 15.12,
+              "distance": 2.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.12
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Yangtze River Glory Cruise",
+          "start_time": "18:03",
+          "end_time": "19:03",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "East Lake Sand Beach Scenic Area",
+              "end": "Yangtze River Glory Cruise",
+              "mode": "taxi",
+              "start_time": "17:46",
+              "end_time": "17:59",
+              "cost": 35.8,
+              "distance": 8.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.8
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Speed Pizza (CapitaMall 1818 Branch)",
+          "start_time": "19:10",
+          "end_time": "19:55",
+          "price": 89.0,
+          "cost": 356.0,
+          "transports": [
+            {
+              "start": "Yangtze River Glory Cruise",
+              "end": "Speed Pizza (CapitaMall 1818 Branch)",
+              "mode": "taxi",
+              "start_time": "19:03",
+              "end_time": "19:10",
+              "cost": 21.67,
+              "distance": 4.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.67
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 37.0,
+          "cost": 74.0,
+          "transports": [
+            {
+              "start": "Speed Pizza (CapitaMall 1818 Branch)",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "taxi",
+              "start_time": "19:55",
+              "end_time": "20:01",
+              "cost": 18.72,
+              "distance": 4.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.72
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+          "start_time": "07:45",
+          "end_time": "08:30",
+          "price": 8.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:45",
+              "price": 41.24,
+              "cost": 41.24,
+              "distance": 10.34,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Guiyuan Temple",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "end": "Guiyuan Temple",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "08:36",
+              "cost": 19.92,
+              "distance": 4.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.92
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Sightseeing Cruise",
+          "start_time": "10:41",
+          "end_time": "11:41",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guiyuan Temple",
+              "end": "Wuhan Sightseeing Cruise",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "cost": 13.93,
+              "distance": 2.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.93
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 5.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Wuhan Sightseeing Cruise",
+              "end": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "11:41",
+              "end_time": "11:46",
+              "cost": 17.7,
+              "distance": 3.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.7
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuchang Uprising Memorial of the 1911 Revolution",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "end": "Wuchang Uprising Memorial of the 1911 Revolution",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:07",
+              "cost": 22.45,
+              "distance": 5.07,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.45
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Old House Lotus Fragrance · Hubei Cuisine · Intangible Cultural Heritage Lotus Root Soup · Wuchang Fish (Yellow Crane Tower View Store)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 83.0,
+          "cost": 332.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Wuchang Uprising Memorial of the 1911 Revolution",
+              "end": "Old House Lotus Fragrance · Hubei Cuisine · Intangible Cultural Heritage Lotus Root Soup · Wuchang Fish (Yellow Crane Tower View Store)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "cost": 11.0,
+              "distance": 1.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:17",
+          "end_time": "19:51",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 422.95,
+          "cost": 1691.8,
+          "transports": [
+            {
+              "start": "Old House Lotus Fragrance · Hubei Cuisine · Intangible Cultural Heritage Lotus Root Soup · Wuchang Fish (Yellow Crane Tower View Store)",
+              "end": "Wuhan Tianhe International Airport",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:54",
+              "cost": 112.72,
+              "distance": 26.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 112.72
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL637",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.435452938079834,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,404 @@
+{
+  "people_number": 4,
+  "start_city": "Hangzhou",
+  "target_city": "Beijing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "04:53",
+          "end_time": "06:17",
+          "start": "Hangzhou Xiaoshan International Airport",
+          "end": "Beijing Capital International Airport",
+          "price": 524.92,
+          "cost": 2099.68,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 4,
+          "FlightID": "FL497"
+        },
+        {
+          "type": "breakfast",
+          "position": "Yin San Douzhi (Temple of Heaven Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 17.0,
+          "cost": 68.0,
+          "transports": [
+            {
+              "start": "Beijing Capital International Airport",
+              "end": "Yin San Douzhi (Temple of Heaven Branch)",
+              "mode": "taxi",
+              "start_time": "06:17",
+              "end_time": "06:56",
+              "cost": 114.54,
+              "distance": 26.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 114.54
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tiananmen Square",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yin San Douzhi (Temple of Heaven Branch)",
+              "end": "Tiananmen Square",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:18",
+              "cost": 12.75,
+              "distance": 2.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.75
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Dahua Pancake (Jiaodaokou North Scissors Lane Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 48.0,
+          "transports": [
+            {
+              "start": "Tiananmen Square",
+              "end": "Dahua Pancake (Jiaodaokou North Scissors Lane Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:34",
+              "cost": 15.35,
+              "distance": 3.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.35
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "The Palace Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dahua Pancake (Jiaodaokou North Scissors Lane Branch)",
+              "end": "The Palace Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.0,
+              "distance": 1.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Olympic Park",
+          "start_time": "15:21",
+          "end_time": "16:21",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "The Palace Museum",
+              "end": "Olympic Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:12",
+              "cost": 33.93,
+              "distance": 8.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.93
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Old Summer Palace",
+          "start_time": "16:42",
+          "end_time": "18:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Olympic Park",
+              "end": "Old Summer Palace",
+              "mode": "taxi",
+              "start_time": "16:21",
+              "end_time": "16:32",
+              "cost": 32.24,
+              "distance": 7.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.24
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Wenyu Dairy Shop (Nanluoguxiang Branch)",
+          "start_time": "18:29",
+          "end_time": "19:29",
+          "price": 22.0,
+          "cost": 88.0,
+          "transports": [
+            {
+              "start": "Old Summer Palace",
+              "end": "Wenyu Dairy Shop (Nanluoguxiang Branch)",
+              "mode": "taxi",
+              "start_time": "18:12",
+              "end_time": "18:29",
+              "cost": 47.53,
+              "distance": 11.74,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.53
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Beijing LanWan International Hotel (Capital Airport Xinguozhan Branch)",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 269.0,
+          "cost": 538.0,
+          "transports": [
+            {
+              "start": "Wenyu Dairy Shop (Nanluoguxiang Branch)",
+              "end": "Beijing LanWan International Hotel (Capital Airport Xinguozhan Branch)",
+              "mode": "taxi",
+              "start_time": "19:29",
+              "end_time": "19:58",
+              "cost": 84.41,
+              "distance": 19.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 84.41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Helude Candied Hawthorn Sticks",
+          "start_time": "08:05",
+          "end_time": "08:50",
+          "price": 7.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Beijing LanWan International Hotel (Capital Airport Xinguozhan Branch)",
+              "end": "Helude Candied Hawthorn Sticks",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:00",
+              "price": 85.59,
+              "cost": 85.59,
+              "distance": 20.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jingshan Park",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Helude Candied Hawthorn Sticks",
+              "end": "Jingshan Park",
+              "mode": "taxi",
+              "start_time": "08:50",
+              "end_time": "08:52",
+              "cost": 11.0,
+              "distance": 1.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "South City Fragrance (Xinjiekou Branch)",
+          "start_time": "12:40",
+          "end_time": "13:40",
+          "price": 26.0,
+          "cost": 104.0,
+          "transports": [
+            {
+              "start": "Jingshan Park",
+              "end": "South City Fragrance (Xinjiekou Branch)",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:34",
+              "cost": 14.1,
+              "distance": 2.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Beijing Working People's Cultural Palace",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "South City Fragrance (Xinjiekou Branch)",
+              "end": "Beijing Working People's Cultural Palace",
+              "mode": "taxi",
+              "start_time": "13:40",
+              "end_time": "13:45",
+              "cost": 17.33,
+              "distance": 3.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.33
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Chaoyang Park",
+          "start_time": "16:44",
+          "end_time": "17:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Beijing Working People's Cultural Palace",
+              "end": "Chaoyang Park",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:41",
+              "cost": 32.32,
+              "distance": 7.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.32
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Wolfgang's Steakhouse (Sanlitun Branch)",
+          "start_time": "18:10",
+          "end_time": "18:55",
+          "price": 1100.0,
+          "cost": 4400.0,
+          "transports": [
+            {
+              "start": "Chaoyang Park",
+              "end": "Wolfgang's Steakhouse (Sanlitun Branch)",
+              "mode": "taxi",
+              "start_time": "17:44",
+              "end_time": "17:48",
+              "cost": 16.2,
+              "distance": 3.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.2
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Sanlitun",
+          "start_time": "19:05",
+          "end_time": "20:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wolfgang's Steakhouse (Sanlitun Branch)",
+              "end": "Sanlitun",
+              "mode": "taxi",
+              "start_time": "18:55",
+              "end_time": "18:56",
+              "cost": 11.0,
+              "distance": 0.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:21",
+          "end_time": "23:45",
+          "start": "Beijing Capital International Airport",
+          "end": "Hangzhou Xiaoshan International Airport",
+          "price": 518.45,
+          "cost": 2073.8,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sanlitun",
+              "end": "Beijing Capital International Airport",
+              "mode": "taxi",
+              "start_time": "20:05",
+              "end_time": "20:34",
+              "cost": 84.02,
+              "distance": 19.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 84.02
+            }
+          ],
+          "FlightID": "FL131",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.263580322265625,
+  "planner_version": "or_loop_v2"
+}

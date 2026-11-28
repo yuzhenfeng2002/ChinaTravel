@@ -1,0 +1,712 @@
+{
+  "people_number": 5,
+  "start_city": "Nanjing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "start_time": "00:38",
+          "end_time": "06:26",
+          "start": "Nanjing Station",
+          "end": "Shanghai South Railway Station",
+          "price": 107.86,
+          "cost": 539.3,
+          "tickets": 5,
+          "transports": [],
+          "TrainID": "K5837",
+          "type": "train"
+        },
+        {
+          "position": "The Bund",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "06:59",
+          "end_time": "08:29",
+          "transports": [
+            {
+              "start": "Shanghai South Railway Station",
+              "end": "Shanghai South Railway Station-Metro Station",
+              "mode": "walk",
+              "start_time": "06:26",
+              "end_time": "06:28",
+              "cost": 0,
+              "distance": 0.18,
+              "price": 0
+            },
+            {
+              "start": "Shanghai South Railway Station-Metro Station",
+              "end": "Lujiazui-Metro Station",
+              "mode": "metro",
+              "start_time": "06:28",
+              "end_time": "06:51",
+              "cost": 20,
+              "distance": 11.54,
+              "price": 4,
+              "tickets": 5
+            },
+            {
+              "start": "Lujiazui-Metro Station",
+              "end": "The Bund",
+              "mode": "walk",
+              "start_time": "06:51",
+              "end_time": "06:59",
+              "cost": 0,
+              "distance": 0.74,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Yu Garden",
+          "type": "attraction",
+          "price": 40,
+          "cost": 200,
+          "start_time": "09:00",
+          "end_time": "10:30",
+          "transports": [
+            {
+              "start": "The Bund",
+              "end": "Yu Garden",
+              "mode": "taxi",
+              "start_time": "08:29",
+              "end_time": "08:30",
+              "cost": 22.0,
+              "distance": 1.24,
+              "price": 11.0,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Nanjing Road Pedestrian Street",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "10:50",
+          "end_time": "12:20",
+          "transports": [
+            {
+              "start": "Yu Garden",
+              "end": "Lujiazui-Metro Station",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:38",
+              "cost": 0,
+              "distance": 0.71,
+              "price": 0
+            },
+            {
+              "start": "Lujiazui-Metro Station",
+              "end": "Tiantong Road-Metro Station",
+              "mode": "metro",
+              "start_time": "10:38",
+              "end_time": "10:41",
+              "cost": 10,
+              "distance": 1.98,
+              "price": 2,
+              "tickets": 5
+            },
+            {
+              "start": "Tiantong Road-Metro Station",
+              "end": "Nanjing Road Pedestrian Street",
+              "mode": "walk",
+              "start_time": "10:41",
+              "end_time": "10:50",
+              "cost": 0,
+              "distance": 0.8,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "People's Square",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "12:35",
+          "end_time": "14:05",
+          "transports": [
+            {
+              "start": "Nanjing Road Pedestrian Street",
+              "end": "Tiantong Road-Metro Station",
+              "mode": "walk",
+              "start_time": "12:20",
+              "end_time": "12:29",
+              "cost": 0,
+              "distance": 0.8,
+              "price": 0
+            },
+            {
+              "start": "Tiantong Road-Metro Station",
+              "end": "East Nanjing Road-Metro Station",
+              "mode": "metro",
+              "start_time": "12:29",
+              "end_time": "12:30",
+              "cost": 10,
+              "distance": 0.67,
+              "price": 2,
+              "tickets": 5
+            },
+            {
+              "start": "East Nanjing Road-Metro Station",
+              "end": "People's Square",
+              "mode": "walk",
+              "start_time": "12:30",
+              "end_time": "12:35",
+              "cost": 0,
+              "distance": 0.45,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Shanghai Museum",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "14:05",
+          "end_time": "15:35",
+          "transports": [
+            {
+              "start": "People's Square",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "14:05",
+              "end_time": "14:05",
+              "cost": 22.0,
+              "distance": 0.17,
+              "price": 11.0,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Xintiandi",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "15:44",
+          "end_time": "17:14",
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "East Nanjing Road-Metro Station",
+              "mode": "walk",
+              "start_time": "15:35",
+              "end_time": "15:40",
+              "cost": 0,
+              "distance": 0.49,
+              "price": 0
+            },
+            {
+              "start": "East Nanjing Road-Metro Station",
+              "end": "Great World-Metro Station",
+              "mode": "metro",
+              "start_time": "15:40",
+              "end_time": "15:42",
+              "cost": 10,
+              "distance": 1.3,
+              "price": 2,
+              "tickets": 5
+            },
+            {
+              "start": "Great World-Metro Station",
+              "end": "Xintiandi",
+              "mode": "walk",
+              "start_time": "15:42",
+              "end_time": "15:44",
+              "cost": 0,
+              "distance": 0.2,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Tianzifang",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "17:21",
+          "end_time": "18:51",
+          "transports": [
+            {
+              "start": "Xintiandi",
+              "end": "Great World-Metro Station",
+              "mode": "walk",
+              "start_time": "17:14",
+              "end_time": "17:16",
+              "cost": 0,
+              "distance": 0.2,
+              "price": 0
+            },
+            {
+              "start": "Great World-Metro Station",
+              "end": "Site of the First National Congress of the Communist Party of China · Xintiandi-Metro Station",
+              "mode": "metro",
+              "start_time": "17:16",
+              "end_time": "17:18",
+              "cost": 10,
+              "distance": 1.28,
+              "price": 2,
+              "tickets": 5
+            },
+            {
+              "start": "Site of the First National Congress of the Communist Party of China · Xintiandi-Metro Station",
+              "end": "Tianzifang",
+              "mode": "walk",
+              "start_time": "17:18",
+              "end_time": "17:21",
+              "cost": 0,
+              "distance": 0.25,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Maglev Train",
+          "type": "attraction",
+          "price": 50,
+          "cost": 250,
+          "start_time": "19:16",
+          "end_time": "20:46",
+          "transports": [
+            {
+              "start": "Tianzifang",
+              "end": "Site of the First National Congress of the Communist Party of China · Xintiandi-Metro Station",
+              "mode": "walk",
+              "start_time": "18:51",
+              "end_time": "18:54",
+              "cost": 0,
+              "distance": 0.25,
+              "price": 0
+            },
+            {
+              "start": "Site of the First National Congress of the Communist Party of China · Xintiandi-Metro Station",
+              "end": "Huamu Road-Metro Station",
+              "mode": "metro",
+              "start_time": "18:54",
+              "end_time": "19:10",
+              "cost": 15,
+              "distance": 8.36,
+              "price": 3,
+              "tickets": 5
+            },
+            {
+              "start": "Huamu Road-Metro Station",
+              "end": "Maglev Train",
+              "mode": "walk",
+              "start_time": "19:10",
+              "end_time": "19:16",
+              "cost": 0,
+              "distance": 0.57,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "type": "accommodation",
+          "price": 303,
+          "cost": 909,
+          "start_time": "21:22",
+          "end_time": "24:00",
+          "transports": [
+            {
+              "start": "Maglev Train",
+              "end": "Huamu Road-Metro Station",
+              "mode": "walk",
+              "start_time": "20:46",
+              "end_time": "20:52",
+              "cost": 0,
+              "distance": 0.57,
+              "price": 0
+            },
+            {
+              "start": "Huamu Road-Metro Station",
+              "end": "Chuansha-Metro Station",
+              "mode": "metro",
+              "start_time": "20:52",
+              "end_time": "21:18",
+              "cost": 20,
+              "distance": 13.19,
+              "price": 4,
+              "tickets": 5
+            },
+            {
+              "start": "Chuansha-Metro Station",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "walk",
+              "start_time": "21:18",
+              "end_time": "21:22",
+              "cost": 0,
+              "distance": 0.36,
+              "price": 0
+            }
+          ],
+          "room_type": "2",
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "type": "breakfast",
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "transports": []
+        },
+        {
+          "position": "Water Realm Exploration",
+          "type": "attraction",
+          "price": 48,
+          "cost": 240,
+          "start_time": "09:40",
+          "end_time": "11:10",
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Chuansha-Metro Station",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:34",
+              "cost": 0,
+              "distance": 0.36,
+              "price": 0
+            },
+            {
+              "start": "Chuansha-Metro Station",
+              "end": "Wildlife Park-Metro Station",
+              "mode": "metro",
+              "start_time": "08:34",
+              "end_time": "09:04",
+              "cost": 25,
+              "distance": 15.12,
+              "price": 5,
+              "tickets": 5
+            },
+            {
+              "start": "Wildlife Park-Metro Station",
+              "end": "Water Realm Exploration",
+              "mode": "walk",
+              "start_time": "09:04",
+              "end_time": "09:40",
+              "cost": 0,
+              "distance": 3.03,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Yong Fu (Huangpu Branch)",
+          "type": "lunch",
+          "price": 600,
+          "cost": 3000,
+          "start_time": "12:47",
+          "end_time": "13:47",
+          "transports": [
+            {
+              "start": "Water Realm Exploration",
+              "end": "Wildlife Park-Metro Station",
+              "mode": "walk",
+              "start_time": "11:10",
+              "end_time": "11:46",
+              "cost": 0,
+              "distance": 3.03,
+              "price": 0
+            },
+            {
+              "start": "Wildlife Park-Metro Station",
+              "end": "Middle Huaihai Road-Metro Station",
+              "mode": "metro",
+              "start_time": "11:46",
+              "end_time": "12:44",
+              "cost": 35,
+              "distance": 29.25,
+              "price": 7,
+              "tickets": 5
+            },
+            {
+              "start": "Middle Huaihai Road-Metro Station",
+              "end": "Yong Fu (Huangpu Branch)",
+              "mode": "walk",
+              "start_time": "12:44",
+              "end_time": "12:47",
+              "cost": 0,
+              "distance": 0.31,
+              "price": 0
+            }
+          ]
+        },
+        {
+          "position": "Oriental Pearl Tower",
+          "type": "attraction",
+          "price": 199,
+          "cost": 995,
+          "start_time": "14:08",
+          "end_time": "15:38",
+          "transports": [
+            {
+              "start": "Yong Fu (Huangpu Branch)",
+              "end": "Middle Huaihai Road-Metro Station",
+              "mode": "walk",
+              "start_time": "13:47",
+              "end_time": "13:50",
+              "cost": 0,
+              "distance": 0.31,
+              "price": 0
+            },
+            {
+              "start": "Middle Huaihai Road-Metro Station",
+              "end": "Lujiazui-Metro Station",
+              "mode": "metro",
+              "start_time": "13:50",
+              "end_time": "13:58",
+              "cost": 15,
+              "distance": 4.13,
+              "price": 3,
+              "tickets": 5
+            },
+            {
+              "start": "Lujiazui-Metro Station",
+              "end": "Oriental Pearl Tower",
+              "mode": "walk",
+              "start_time": "13:58",
+              "end_time": "14:08",
+              "cost": 0,
+              "distance": 0.89,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Juliet's Balcony",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "16:02",
+          "end_time": "17:32",
+          "transports": [
+            {
+              "start": "Oriental Pearl Tower",
+              "end": "Lujiazui-Metro Station",
+              "mode": "walk",
+              "start_time": "15:38",
+              "end_time": "15:48",
+              "cost": 0,
+              "distance": 0.89,
+              "price": 0
+            },
+            {
+              "start": "Lujiazui-Metro Station",
+              "end": "Changshu Road-Metro Station",
+              "mode": "metro",
+              "start_time": "15:48",
+              "end_time": "15:59",
+              "cost": 15,
+              "distance": 5.75,
+              "price": 3,
+              "tickets": 5
+            },
+            {
+              "start": "Changshu Road-Metro Station",
+              "end": "Juliet's Balcony",
+              "mode": "walk",
+              "start_time": "15:59",
+              "end_time": "16:02",
+              "cost": 0,
+              "distance": 0.32,
+              "price": 0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Shanghai Stadium (Shanghai Grand Stage)",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "17:36",
+          "end_time": "19:06",
+          "transports": [
+            {
+              "start": "Juliet's Balcony",
+              "end": "Shanghai Stadium (Shanghai Grand Stage)",
+              "mode": "taxi",
+              "start_time": "17:32",
+              "end_time": "17:36",
+              "cost": 31.12,
+              "distance": 3.1,
+              "price": 15.56,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "position": "Objective Folk Cuisine",
+          "type": "dinner",
+          "price": 116,
+          "cost": 580,
+          "start_time": "19:49",
+          "end_time": "20:49",
+          "transports": [
+            {
+              "start": "Shanghai Stadium (Shanghai Grand Stage)",
+              "end": "Shanghai Stadium-Metro Station",
+              "mode": "walk",
+              "start_time": "19:06",
+              "end_time": "19:09",
+              "cost": 0,
+              "distance": 0.27,
+              "price": 0
+            },
+            {
+              "start": "Shanghai Stadium-Metro Station",
+              "end": "Kangqiao-Metro Station",
+              "mode": "metro",
+              "start_time": "19:09",
+              "end_time": "19:35",
+              "cost": 20,
+              "distance": 13.1,
+              "price": 4,
+              "tickets": 5
+            },
+            {
+              "start": "Kangqiao-Metro Station",
+              "end": "Objective Folk Cuisine",
+              "mode": "walk",
+              "start_time": "19:35",
+              "end_time": "19:49",
+              "cost": 0,
+              "distance": 1.22,
+              "price": 0
+            }
+          ]
+        },
+        {
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "type": "accommodation",
+          "price": 303,
+          "cost": 909,
+          "start_time": "21:34",
+          "end_time": "24:00",
+          "transports": [
+            {
+              "start": "Objective Folk Cuisine",
+              "end": "Kangqiao-Metro Station",
+              "mode": "walk",
+              "start_time": "20:49",
+              "end_time": "21:03",
+              "cost": 0,
+              "distance": 1.22,
+              "price": 0
+            },
+            {
+              "start": "Kangqiao-Metro Station",
+              "end": "Chuansha-Metro Station",
+              "mode": "metro",
+              "start_time": "21:03",
+              "end_time": "21:30",
+              "cost": 20,
+              "distance": 13.77,
+              "price": 4,
+              "tickets": 5
+            },
+            {
+              "start": "Chuansha-Metro Station",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "walk",
+              "start_time": "21:30",
+              "end_time": "21:34",
+              "cost": 0,
+              "distance": 0.36,
+              "price": 0
+            }
+          ],
+          "room_type": "2",
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "start_time": "05:46",
+          "end_time": "07:39",
+          "start": "Shanghai Station",
+          "end": "Nanjing Station",
+          "price": 175.28,
+          "cost": 876.4,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Chuansha-Metro Station",
+              "mode": "walk",
+              "start_time": "00:00",
+              "end_time": "00:04",
+              "cost": 0,
+              "distance": 0.36,
+              "price": 0
+            },
+            {
+              "start": "Chuansha-Metro Station",
+              "end": "Shanghai Railway Station-Metro Station",
+              "mode": "metro",
+              "start_time": "00:04",
+              "end_time": "00:51",
+              "cost": 30,
+              "distance": 23.93,
+              "price": 6,
+              "tickets": 5
+            },
+            {
+              "start": "Shanghai Railway Station-Metro Station",
+              "end": "Shanghai Station",
+              "mode": "walk",
+              "start_time": "00:51",
+              "end_time": "00:53",
+              "cost": 0,
+              "distance": 0.21,
+              "price": 0
+            }
+          ],
+          "TrainID": "G7032",
+          "type": "train"
+        }
+      ]
+    }
+  ],
+  "search_time_sec": 39.55743479728699,
+  "llm_inference_time_sec": 28.447938442230225,
+  "input_token_count": 40178,
+  "output_token_count": 6556,
+  "input_token_maxx": 4303,
+  "llm_rec_count": 23,
+  "llm_rec_format_error_count": 2,
+  "search_nodes": 9578,
+  "backtrack_count": 2300,
+  "constraints_validation_count": 1,
+  "commonsense_pass_count": 1,
+  "logical_pass_count": 1,
+  "all_constraints_pass": 1
+}

@@ -1,0 +1,381 @@
+{
+  "people_number": 2,
+  "start_city": "Wuhan",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:02",
+          "end_time": "00:15",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 442.14,
+          "cost": 884.28,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL617",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 6.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "00:15",
+              "end_time": "01:38",
+              "cost": 245.57,
+              "distance": 55.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 245.57
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Chengdu Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 11.0,
+              "distance": 1.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 5.0,
+          "cost": 10.0,
+          "transports": [
+            {
+              "start": "Chengdu Museum",
+              "end": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:32",
+              "cost": 11.0,
+              "distance": 1.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Temple",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "end": "Manjushri Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 13.06,
+              "distance": 2.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.06
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu People's Park",
+          "start_time": "15:33",
+          "end_time": "16:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Manjushri Temple",
+              "end": "Chengdu People's Park",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:33",
+              "cost": 13.28,
+              "distance": 2.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.28
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "16:55",
+          "end_time": "17:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu People's Park",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "16:33",
+              "end_time": "16:55",
+              "cost": 63.7,
+              "distance": 15.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 63.7
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+          "start_time": "18:19",
+          "end_time": "19:19",
+          "price": 23.0,
+          "cost": 46.0,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:55",
+              "end_time": "18:19",
+              "cost": 68.98,
+              "distance": 16.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.98
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 158.0,
+          "cost": 316.0,
+          "transports": [
+            {
+              "start": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "19:19",
+              "end_time": "19:19",
+              "cost": 11.0,
+              "distance": 0.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Maha Pond",
+          "start_time": "09:10",
+          "end_time": "10:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Maha Pond",
+              "mode": "taxi",
+              "start_time": "07:40",
+              "end_time": "07:40",
+              "cost": 11.0,
+              "distance": 0.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Golden Jade River Roast Goose Restaurant (IFS Chunxi Road Branch)",
+          "start_time": "12:27",
+          "end_time": "13:27",
+          "price": 76.0,
+          "cost": 152.0,
+          "transports": [
+            {
+              "start": "Maha Pond",
+              "end": "Golden Jade River Roast Goose Restaurant (IFS Chunxi Road Branch)",
+              "mode": "taxi",
+              "start_time": "10:10",
+              "end_time": "10:12",
+              "cost": 11.38,
+              "distance": 1.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.38
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Global Center",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Golden Jade River Roast Goose Restaurant (IFS Chunxi Road Branch)",
+              "end": "Chengdu Global Center",
+              "mode": "taxi",
+              "start_time": "13:27",
+              "end_time": "13:40",
+              "cost": 36.41,
+              "distance": 9.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.41
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Grill Master Spicy Grilled Fish (IFS Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 100.0,
+          "cost": 200.0,
+          "transports": [
+            {
+              "start": "Chengdu Global Center",
+              "end": "Grill Master Spicy Grilled Fish (IFS Branch)",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:13",
+              "cost": 35.94,
+              "distance": 8.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.94
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Lianhua Pear Garden Club - Chunxi Theater Sichuan Opera Face-Changing Show",
+          "start_time": "18:21",
+          "end_time": "19:21",
+          "price": 108.0,
+          "cost": 216.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Grill Master Spicy Grilled Fish (IFS Branch)",
+              "end": "Lianhua Pear Garden Club - Chunxi Theater Sichuan Opera Face-Changing Show",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:16",
+              "cost": 11.0,
+              "distance": 1.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "20:02",
+          "end_time": "21:02",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lianhua Pear Garden Club - Chunxi Theater Sichuan Opera Face-Changing Show",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "19:21",
+              "end_time": "19:23",
+              "cost": 11.35,
+              "distance": 1.9,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.35
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:35",
+          "end_time": "23:48",
+          "start": "Chengdu Tianfu International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 443.37,
+          "cost": 886.74,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Chengdu Tianfu International Airport",
+              "mode": "taxi",
+              "start_time": "21:02",
+              "end_time": "22:20",
+              "cost": 231.05,
+              "distance": 52.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 231.05
+            }
+          ],
+          "tickets": 2,
+          "FlightID": "FL466",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 16.27041482925415,
+  "planner_version": "or_loop_v2"
+}

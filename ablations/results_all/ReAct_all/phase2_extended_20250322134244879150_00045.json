@@ -1,0 +1,292 @@
+{
+  "people_number": 2,
+  "start_city": "成都",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "07:30",
+          "end_time": "09:10",
+          "start": "成都双流国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL425",
+          "price": 633.07,
+          "cost": 633.07,
+          "tickets": 2,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "甘坑古镇",
+          "start_time": "11:00",
+          "end_time": "14:00",
+          "price": 26,
+          "cost": 26,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "机场东-地铁站",
+              "mode": "walk",
+              "start_time": "09:10",
+              "end_time": "09:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "机场东-地铁站",
+              "end": "甘坑-地铁站",
+              "mode": "metro",
+              "start_time": "09:35",
+              "end_time": "10:33",
+              "price": 7,
+              "cost": 7,
+              "distance": 29.11,
+              "tickets": 2
+            },
+            {
+              "start": "甘坑-地铁站",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "walk",
+              "start_time": "10:33",
+              "end_time": "10:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            },
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "甘坑古镇",
+              "mode": "metro",
+              "start_time": "11:00",
+              "end_time": "11:30",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.0,
+              "tickets": 2
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "小凉帽农场",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "甘坑古镇",
+              "end": "小凉帽农场",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:05",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.23,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "二十四史书院",
+          "start_time": "15:00",
+          "end_time": "16:00",
+          "price": 39,
+          "cost": 39,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "小凉帽农场",
+              "end": "二十四史书院",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:05",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.33,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "平湖生态园",
+          "start_time": "16:00",
+          "end_time": "17:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "二十四史书院",
+              "end": "平湖生态园",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:05",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.77,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "start_time": "17:30",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 1,
+          "price": 231,
+          "cost": 231,
+          "transports": [
+            {
+              "start": "平湖生态园",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "taxi",
+              "start_time": "17:30",
+              "end_time": "17:40",
+              "price": 15.53,
+              "cost": 15.53,
+              "distance": 3.1,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "凤凰客家餐厅",
+          "start_time": "07:55",
+          "end_time": "08:40",
+          "price": 98,
+          "cost": 98,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "钱江艺术中心",
+          "start_time": "08:45",
+          "end_time": "10:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "钱江艺术中心",
+              "mode": "metro",
+              "start_time": "08:45",
+              "end_time": "09:10",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.5,
+              "tickets": 2
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "大芬油画村",
+          "start_time": "13:00",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "钱江艺术中心",
+              "end": "大芬油画村",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:18",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.2,
+              "tickets": 2
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "大芬美术馆",
+          "start_time": "15:00",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "大芬油画村",
+              "end": "大芬美术馆",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:13",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.0,
+              "tickets": 2
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "求水山公园",
+          "start_time": "16:00",
+          "end_time": "17:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "大芬美术馆",
+              "end": "求水山公园",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:05",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.4,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "20:58",
+          "end_time": "18:44",
+          "start": "深圳东站",
+          "end": "成都西站",
+          "TrainID": "Z586",
+          "price": 667.34,
+          "cost": 667.34,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "求水山公园",
+              "end": "深圳东站",
+              "mode": "metro",
+              "start_time": "18:00",
+              "end_time": "18:26",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.0,
+              "tickets": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

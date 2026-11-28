@@ -1,0 +1,548 @@
+{
+  "people_number": 4,
+  "start_city": "Chongqing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "00:09",
+          "end_time": "01:57",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 709.87,
+          "cost": 2839.48,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL328",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 108.0,
+          "cost": 432.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "start_time": "01:57",
+              "end_time": "02:49",
+              "cost": 150.73,
+              "distance": 34.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.73
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:15",
+              "cost": 11.0,
+              "distance": 0.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Era of Life",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 238.0,
+          "cost": 952.0,
+          "transports": [
+            {
+              "start": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+              "end": "Era of Life",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:00",
+              "cost": 11.0,
+              "distance": 0.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jade Buddha Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 10.0,
+          "cost": 40.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "Jade Buddha Temple",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:33",
+              "cost": 12.54,
+              "distance": 2.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.54
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Park",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jade Buddha Temple",
+              "end": "Jing'an Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:03",
+              "cost": 12.21,
+              "distance": 2.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.21
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "17:12",
+          "end_time": "18:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Park",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:45",
+              "cost": 39.9,
+              "distance": 10.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.9
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Library",
+          "start_time": "18:28",
+          "end_time": "19:28",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Xujiahui Library",
+              "mode": "taxi",
+              "start_time": "18:12",
+              "end_time": "18:28",
+              "cost": 45.41,
+              "distance": 11.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 45.41
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Xujiahui Library",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "19:28",
+              "end_time": "20:04",
+              "cost": 105.3,
+              "distance": 24.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 105.3
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:04",
+              "price": 97.97,
+              "cost": 97.97,
+              "distance": 22.95,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:52",
+              "cost": 12.25,
+              "distance": 2.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.25
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Four Springs Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:38",
+              "cost": 23.89,
+              "distance": 5.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.89
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:44",
+              "cost": 127.75,
+              "distance": 29.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 127.75
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "16:37",
+          "end_time": "17:37",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "16:37",
+              "cost": 197.81,
+              "distance": 45.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 197.81
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "18:06",
+          "end_time": "20:36",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "17:37",
+              "end_time": "17:39",
+              "cost": 11.0,
+              "distance": 1.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "21:49",
+          "end_time": "23:59",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:36",
+              "end_time": "20:42",
+              "cost": 20.38,
+              "distance": 4.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.38
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "The Langham, Shanghai Xintiandi · Cachet Restaurant",
+          "start_time": "08:03",
+          "end_time": "08:48",
+          "price": 280.0,
+          "cost": 1120.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "The Langham, Shanghai Xintiandi · Cachet Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:03",
+              "price": 93.78,
+              "cost": 93.78,
+              "distance": 22.02,
+              "cars": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Eileen Chang's Former Residence",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "The Langham, Shanghai Xintiandi · Cachet Restaurant",
+              "end": "Eileen Chang's Former Residence",
+              "mode": "taxi",
+              "start_time": "08:48",
+              "end_time": "08:51",
+              "cost": 12.3,
+              "distance": 2.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.3
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Eileen Chang's Former Residence",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "cost": 11.83,
+              "distance": 2.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.83
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Planetarium",
+          "start_time": "14:24",
+          "end_time": "15:54",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Shanghai Planetarium",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "14:24",
+              "cost": 247.36,
+              "distance": 56.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 247.36
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "17:17",
+          "end_time": "18:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Planetarium",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "15:54",
+              "end_time": "17:15",
+              "cost": 239.77,
+              "distance": 54.46,
+              "type": "taxi",
+              "cars": 1,
+              "price": 239.77
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "19:22",
+          "end_time": "20:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "18:17",
+              "end_time": "18:45",
+              "cost": 80.68,
+              "distance": 19.11,
+              "type": "taxi",
+              "cars": 1,
+              "price": 80.68
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:23",
+          "end_time": "01:11",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 764.48,
+          "cost": 3057.92,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "20:22",
+              "end_time": "21:09",
+              "cost": 138.6,
+              "distance": 31.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 138.6
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL034",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 24.87961983680725,
+  "planner_version": "or_loop_v2"
+}

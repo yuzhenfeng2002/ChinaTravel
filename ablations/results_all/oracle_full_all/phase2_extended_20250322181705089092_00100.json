@@ -1,0 +1,581 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 2291.2,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "02:05",
+              "cost": 168.54,
+              "distance": 38.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 168.54
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:26",
+              "cost": 30.69,
+              "distance": 7.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 30.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 64.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:08",
+              "cost": 24.96,
+              "distance": 5.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.96
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 24.99,
+              "distance": 5.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.99
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Duoyun Bookstore · Flagship Store",
+          "start_time": "16:07",
+          "end_time": "18:37",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+              "end": "Duoyun Bookstore · Flagship Store",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 0.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+          "start_time": "19:05",
+          "end_time": "19:50",
+          "price": 103.0,
+          "cost": 412.0,
+          "transports": [
+            {
+              "start": "Duoyun Bookstore · Flagship Store",
+              "end": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "18:37",
+              "end_time": "18:38",
+              "cost": 11.0,
+              "distance": 1.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "19:58",
+          "end_time": "21:58",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "19:50",
+              "end_time": "19:58",
+              "cost": 25.06,
+              "distance": 5.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.06
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "22:19",
+          "end_time": "23:34",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "21:58",
+              "end_time": "22:19",
+              "cost": 58.67,
+              "distance": 14.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 58.67
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:04",
+              "price": 97.97,
+              "cost": 97.97,
+              "distance": 22.95,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "10:14",
+          "end_time": "11:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "09:21",
+              "cost": 93.69,
+              "distance": 22.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+          "start_time": "12:48",
+          "end_time": "13:48",
+          "price": 104.0,
+          "cost": 416.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "mode": "taxi",
+              "start_time": "11:44",
+              "end_time": "12:08",
+              "cost": 67.1,
+              "distance": 16.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 67.1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "14:31",
+          "end_time": "15:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "13:48",
+              "end_time": "14:31",
+              "cost": 126.35,
+              "distance": 29.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 126.35
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Peace Hotel Museum",
+          "start_time": "16:43",
+          "end_time": "17:43",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Peace Hotel Museum",
+              "mode": "taxi",
+              "start_time": "15:31",
+              "end_time": "16:22",
+              "cost": 147.71,
+              "distance": 34.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 147.71
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Xiaojiang Mountain · Exquisite Xinjiang Cuisine (Magnolia Plaza Branch)",
+          "start_time": "18:38",
+          "end_time": "19:23",
+          "price": 97.0,
+          "cost": 388.0,
+          "transports": [
+            {
+              "start": "Peace Hotel Museum",
+              "end": "Xiaojiang Mountain · Exquisite Xinjiang Cuisine (Magnolia Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "17:43",
+              "end_time": "17:43",
+              "cost": 11.0,
+              "distance": 0.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "19:57",
+          "end_time": "20:57",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xiaojiang Mountain · Exquisite Xinjiang Cuisine (Magnolia Plaza Branch)",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "19:23",
+              "end_time": "19:54",
+              "cost": 90.69,
+              "distance": 21.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 90.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "21:03",
+          "end_time": "23:33",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:57",
+              "end_time": "21:03",
+              "cost": 20.38,
+              "distance": 4.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.38
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:47",
+              "cost": 91.67,
+              "distance": 21.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.67
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:31",
+              "cost": 11.0,
+              "distance": 0.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 12.74,
+              "distance": 2.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "15:34",
+          "end_time": "17:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:34",
+              "cost": 97.63,
+              "distance": 22.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 97.63
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+          "start_time": "18:20",
+          "end_time": "19:05",
+          "price": 103.0,
+          "cost": 412.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "17:34",
+              "end_time": "17:54",
+              "cost": 56.76,
+              "distance": 13.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.76
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Library",
+          "start_time": "19:22",
+          "end_time": "20:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+              "end": "Xujiahui Library",
+              "mode": "taxi",
+              "start_time": "19:05",
+              "end_time": "19:22",
+              "cost": 46.66,
+              "distance": 11.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 46.66
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Xujiahui Library",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "20:22",
+              "end_time": "20:36",
+              "cost": 38.86,
+              "distance": 9.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.86
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 17.19251298904419,
+  "planner_version": "or_loop_v2"
+}

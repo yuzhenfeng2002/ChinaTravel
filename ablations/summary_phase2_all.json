@@ -1,0 +1,144 @@
+{
+  "full_all": {
+    "MicEPR": 100.0,
+    "MacEPR": 100.0,
+    "C-LPR": 60.509090909090915,
+    "FPR": 2.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 35.92727272727272,
+    "n_pass": 2,
+    "mean_s": 24.577630000000003,
+    "max_s": 42.554,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 331,
+    "llm_err": 0,
+    "n": 100
+  },
+  "no_auditor_all": {
+    "MicEPR": 100.0,
+    "MacEPR": 100.0,
+    "C-LPR": 60.36363636363637,
+    "FPR": 1.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 35.49090909090909,
+    "n_pass": 1,
+    "mean_s": 21.820039999999995,
+    "max_s": 39.319,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 222,
+    "llm_err": 0,
+    "n": 100
+  },
+  "no_llm_all": {
+    "MicEPR": 100.0,
+    "MacEPR": 100.0,
+    "C-LPR": 59.85454545454545,
+    "FPR": 1.0,
+    "DAV": 0.25,
+    "ATT": 1.0,
+    "DDR": 0.0,
+    "Overall": 35.42613636363636,
+    "n_pass": 1,
+    "mean_s": 14.876940000000005,
+    "max_s": 31.593,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 0,
+    "llm_err": 0,
+    "n": 100
+  },
+  "no_repair_loop_all": {
+    "MicEPR": 99.74074074074075,
+    "MacEPR": 93.0,
+    "C-LPR": 55.49090909090909,
+    "FPR": 2.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 33.946801346801344,
+    "n_pass": 2,
+    "mean_s": 19.699069999999995,
+    "max_s": 41.889,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 251,
+    "llm_err": 0,
+    "n": 100
+  },
+  "no_quality_all": {
+    "MicEPR": 100.0,
+    "MacEPR": 100.0,
+    "C-LPR": 60.0,
+    "FPR": 2.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 35.8,
+    "n_pass": 2,
+    "mean_s": 11.667490000000004,
+    "max_s": 31.347,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 273,
+    "llm_err": 0,
+    "n": 100
+  },
+  "ReAct_all": {
+    "MicEPR": 21.071428571428573,
+    "MacEPR": 0.0,
+    "C-LPR": 0.0,
+    "FPR": 0.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 2.107142857142857,
+    "n_pass": 0,
+    "mean_s": 91.88299999999995,
+    "max_s": 135.614,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": null,
+    "llm_err": null,
+    "n": 100
+  },
+  "LLMNeSy_all": {
+    "MicEPR": 3.9259259259259216,
+    "MacEPR": 2.0,
+    "C-LPR": 1.6,
+    "FPR": 2.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 1.7925925925925923,
+    "n_pass": 2,
+    "mean_s": 160.29828000000006,
+    "max_s": 180.051,
+    "fallbacks": 96,
+    "statuses": [
+      "agent_unsuccessful",
+      "ok",
+      "timeout"
+    ],
+    "llm_ok": null,
+    "llm_err": null,
+    "n": 100
+  }
+}

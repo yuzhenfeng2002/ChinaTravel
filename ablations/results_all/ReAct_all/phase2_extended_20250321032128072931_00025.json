@@ -1,0 +1,300 @@
+{
+  "people_number": 5,
+  "start_city": "成都",
+  "target_city": "杭州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "04:48",
+          "end_time": "06:43",
+          "start": "成都双流国际机场",
+          "end": "杭州萧山国际机场",
+          "FlightID": "FL451",
+          "price": 721.13,
+          "cost": 721.13,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "position": "西湖风景名胜区",
+          "type": "attraction",
+          "start_time": "07:43",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "杭州萧山国际机场",
+              "end": "西湖风景名胜区",
+              "mode": "taxi",
+              "start_time": "07:00",
+              "end_time": "07:43",
+              "price": 126.63,
+              "cost": 126.63,
+              "distance": 29.32,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "浙江正宗江南风味",
+          "type": "lunch",
+          "start_time": "11:15",
+          "end_time": "12:40",
+          "price": 112,
+          "cost": 560,
+          "transports": [
+            {
+              "start": "西湖风景名胜区",
+              "end": "浙江正宗江南风味",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.07,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "百叶民宿(西湖店)",
+          "type": "accommodation",
+          "start_time": "22:03",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 5,
+          "price": 149,
+          "cost": 745,
+          "transports": [
+            {
+              "start": "浙江正宗江南风味",
+              "end": "百叶民宿(西湖店)",
+              "mode": "taxi",
+              "start_time": "21:30",
+              "end_time": "21:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.77,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "西湖龙井茶文化景区",
+          "type": "attraction",
+          "start_time": "08:02",
+          "end_time": "10:02",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "西湖龙井茶文化景区",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:02",
+              "price": 11.08,
+              "cost": 11.08,
+              "distance": 1.82,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "浙江正宗江南风味",
+          "type": "lunch",
+          "start_time": "11:15",
+          "end_time": "12:40",
+          "price": 112,
+          "cost": 560,
+          "transports": [
+            {
+              "start": "西湖龙井茶文化景区",
+              "end": "浙江正宗江南风味",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.46,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "雷峰塔",
+          "type": "attraction",
+          "start_time": "13:00",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "浙江正宗江南风味",
+              "end": "雷峰塔",
+              "mode": "taxi",
+              "start_time": "12:45",
+              "end_time": "12:48",
+              "price": 12.51,
+              "cost": 12.51,
+              "distance": 2.23,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "灵隐寺",
+          "type": "attraction",
+          "start_time": "15:10",
+          "end_time": "16:40",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "雷峰塔",
+              "end": "灵隐寺",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:07",
+              "price": 21.18,
+              "cost": 21.18,
+              "distance": 4.71,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "九溪十八涧",
+          "type": "attraction",
+          "start_time": "17:00",
+          "end_time": "19:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "灵隐寺",
+              "end": "九溪十八涧",
+              "mode": "taxi",
+              "start_time": "16:48",
+              "end_time": "16:51",
+              "price": 13.61,
+              "cost": 13.61,
+              "distance": 2.54,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "浙江大学(之江校区)",
+          "type": "attraction",
+          "start_time": "19:03",
+          "end_time": "22:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "九溪十八涧",
+              "end": "浙江大学(之江校区)",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:03",
+              "price": 13.61,
+              "cost": 13.61,
+              "distance": 2.54,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "百叶民宿(西湖店)",
+          "type": "accommodation",
+          "start_time": "22:03",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 5,
+          "price": 149,
+          "cost": 745,
+          "transports": [
+            {
+              "start": "浙江大学(之江校区)",
+              "end": "百叶民宿(西湖店)",
+              "mode": "taxi",
+              "start_time": "22:00",
+              "end_time": "22:03",
+              "price": 12.05,
+              "cost": 12.05,
+              "distance": 2.1,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "清河坊街",
+          "type": "attraction",
+          "start_time": "08:10",
+          "end_time": "10:10",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "清河坊街",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:07",
+              "price": 22.27,
+              "cost": 22.27,
+              "distance": 5.02,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "13:40",
+          "end_time": "15:35",
+          "start": "杭州萧山国际机场",
+          "end": "成都天府国际机场",
+          "FlightID": "FL534",
+          "price": 728.77,
+          "cost": 728.77,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "清河坊街",
+              "end": "杭州萧山国际机场",
+              "mode": "taxi",
+              "start_time": "10:15",
+              "end_time": "10:52",
+              "price": 106.0,
+              "cost": 106.0,
+              "distance": 24.73,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

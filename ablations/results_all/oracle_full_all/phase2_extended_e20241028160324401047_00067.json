@@ -1,0 +1,255 @@
+{
+  "people_number": 1,
+  "start_city": "Hangzhou",
+  "target_city": "Guangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "02:01",
+          "end_time": "03:19",
+          "start": "Hangzhou Xiaoshan International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 506.26,
+          "cost": 506.26,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL517",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+          "start_time": "06:30",
+          "end_time": "07:15",
+          "price": 20.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Guangzhou Baiyun International Airport",
+              "end": "Airport South (Terminal 1)-Metro Station",
+              "mode": "walk",
+              "start_time": "03:19",
+              "end_time": "03:19",
+              "cost": 0.0,
+              "distance": 0.05,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Airport South (Terminal 1)-Metro Station",
+              "end": "Hualin Temple-Metro Station",
+              "mode": "metro",
+              "start_time": "03:19",
+              "end_time": "04:19",
+              "cost": 7.0,
+              "distance": 30.33,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 1
+            },
+            {
+              "start": "Hualin Temple-Metro Station",
+              "end": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+              "mode": "walk",
+              "start_time": "04:19",
+              "end_time": "04:24",
+              "cost": 0.0,
+              "distance": 0.44,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Chimelong Resort",
+          "start_time": "08:09",
+          "end_time": "08:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+              "end": "Hualin Temple-Metro Station",
+              "mode": "walk",
+              "start_time": "07:15",
+              "end_time": "07:20",
+              "cost": 0.0,
+              "distance": 0.44,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Hualin Temple-Metro Station",
+              "end": "Hanxi Changlong-Metro Station",
+              "mode": "metro",
+              "start_time": "07:20",
+              "end_time": "07:52",
+              "cost": 5.0,
+              "distance": 16.21,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 1
+            },
+            {
+              "start": "Hanxi Changlong-Metro Station",
+              "end": "Guangzhou Chimelong Resort",
+              "mode": "walk",
+              "start_time": "07:52",
+              "end_time": "08:09",
+              "cost": 0.0,
+              "distance": 1.49,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Danggong Dessert Shop (Lujiang Branch)",
+          "start_time": "12:42",
+          "end_time": "13:42",
+          "price": 11.0,
+          "cost": 11.0,
+          "transports": [
+            {
+              "start": "Guangzhou Chimelong Resort",
+              "end": "Hanxi Changlong-Metro Station",
+              "mode": "walk",
+              "start_time": "08:20",
+              "end_time": "08:37",
+              "cost": 0.0,
+              "distance": 1.49,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Hanxi Changlong-Metro Station",
+              "end": "Lujiang-Metro Station",
+              "mode": "metro",
+              "start_time": "08:37",
+              "end_time": "09:00",
+              "cost": 4.0,
+              "distance": 11.56,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 1
+            },
+            {
+              "start": "Lujiang-Metro Station",
+              "end": "Danggong Dessert Shop (Lujiang Branch)",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Haixinsha Asian Games Park",
+          "start_time": "14:07",
+          "end_time": "17:07",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Danggong Dessert Shop (Lujiang Branch)",
+              "end": "Lujiang-Metro Station",
+              "mode": "walk",
+              "start_time": "13:42",
+              "end_time": "13:44",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Lujiang-Metro Station",
+              "end": "Liede-Metro Station",
+              "mode": "metro",
+              "start_time": "13:44",
+              "end_time": "13:51",
+              "cost": 2.0,
+              "distance": 3.55,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 1
+            },
+            {
+              "start": "Liede-Metro Station",
+              "end": "Haixinsha Asian Games Park",
+              "mode": "walk",
+              "start_time": "13:51",
+              "end_time": "13:53",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:43",
+          "end_time": "21:01",
+          "start": "Guangzhou Baiyun International Airport",
+          "end": "Hangzhou Xiaoshan International Airport",
+          "price": 499.2,
+          "cost": 499.2,
+          "transports": [
+            {
+              "start": "Haixinsha Asian Games Park",
+              "end": "Liede-Metro Station",
+              "mode": "walk",
+              "start_time": "17:07",
+              "end_time": "17:09",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Liede-Metro Station",
+              "end": "Airport South (Terminal 1)-Metro Station",
+              "mode": "metro",
+              "start_time": "17:09",
+              "end_time": "18:08",
+              "cost": 7.0,
+              "distance": 29.84,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 1
+            },
+            {
+              "start": "Airport South (Terminal 1)-Metro Station",
+              "end": "Guangzhou Baiyun International Airport",
+              "mode": "walk",
+              "start_time": "18:08",
+              "end_time": "18:08",
+              "cost": 0.0,
+              "distance": 0.05,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL291",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 14.728450059890747,
+  "planner_version": "or_loop_v2"
+}

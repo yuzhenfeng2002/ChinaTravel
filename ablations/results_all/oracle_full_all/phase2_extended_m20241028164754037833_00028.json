@@ -1,0 +1,571 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:56",
+          "end_time": "04:29",
+          "start": "Nanjing Station",
+          "end": "Shanghai South Railway Station",
+          "price": 107.86,
+          "cost": 431.44,
+          "transports": [],
+          "tickets": 4,
+          "TrainID": "K1511",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 108.0,
+          "cost": 432.0,
+          "transports": [
+            {
+              "start": "Shanghai South Railway Station",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "start_time": "04:29",
+              "end_time": "04:43",
+              "cost": 37.69,
+              "distance": 9.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Himalaya Art Museum",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Himalaya Art Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:30",
+              "cost": 39.82,
+              "distance": 10.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.82
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 64.0,
+          "transports": [
+            {
+              "start": "Himalaya Art Museum",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:12",
+              "cost": 33.62,
+              "distance": 8.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.62
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Yingdong Village",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 38.0,
+          "cost": 152.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Yingdong Village",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "cost": 27.06,
+              "distance": 6.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.06
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jin Mao Tower Cloud Walk",
+          "start_time": "15:18",
+          "end_time": "17:18",
+          "price": 298.0,
+          "cost": 1192.0,
+          "transports": [
+            {
+              "start": "Yingdong Village",
+              "end": "Jin Mao Tower Cloud Walk",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:18",
+              "cost": 48.82,
+              "distance": 12.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.82
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "17:22",
+          "end_time": "18:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jin Mao Tower Cloud Walk",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "17:18",
+              "end_time": "17:19",
+              "cost": 11.0,
+              "distance": 0.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+          "start_time": "18:48",
+          "end_time": "19:48",
+          "price": 18.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+              "mode": "taxi",
+              "start_time": "18:22",
+              "end_time": "18:48",
+              "cost": 74.68,
+              "distance": 17.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 74.68
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "19:48",
+              "end_time": "20:08",
+              "cost": 57.54,
+              "distance": 13.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.54
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.3,
+              "cost": 11.3,
+              "distance": 1.89,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "08:20",
+              "cost": 12.25,
+              "distance": 2.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.25
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Comics Museum",
+          "start_time": "10:19",
+          "end_time": "13:19",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Shanghai Comics Museum",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:19",
+              "cost": 53.6,
+              "distance": 13.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 53.6
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "City Sightseeing Bus",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 57.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Shanghai Comics Museum",
+              "end": "City Sightseeing Bus",
+              "mode": "taxi",
+              "start_time": "13:19",
+              "end_time": "13:35",
+              "cost": 44.13,
+              "distance": 10.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 44.13
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Gucun Park",
+          "start_time": "15:52",
+          "end_time": "17:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "City Sightseeing Bus",
+              "end": "Gucun Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:25",
+              "cost": 70.14,
+              "distance": 16.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 70.14
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Imperial Court Courtyard (Lujiabang Road Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 80.0,
+          "cost": 320.0,
+          "transports": [
+            {
+              "start": "Gucun Park",
+              "end": "Imperial Court Courtyard (Lujiabang Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:22",
+              "end_time": "17:49",
+              "cost": 76.65,
+              "distance": 18.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 76.65
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "Imperial Court Courtyard (Lujiabang Road Branch)",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:21",
+              "cost": 20.13,
+              "distance": 4.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.13
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 71.0,
+          "cost": 284.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.59,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tongji University (Siping Road Campus)",
+          "start_time": "09:30",
+          "end_time": "12:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+              "end": "Tongji University (Siping Road Campus)",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "08:55",
+              "cost": 29.81,
+              "distance": 7.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.81
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "12:10",
+          "end_time": "13:10",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Tongji University (Siping Road Campus)",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:10",
+              "cost": 28.36,
+              "distance": 6.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.36
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jin Mao Tower",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 98.0,
+          "cost": 392.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Jin Mao Tower",
+              "mode": "taxi",
+              "start_time": "13:10",
+              "end_time": "13:15",
+              "cost": 17.42,
+              "distance": 3.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.42
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "16:20",
+          "end_time": "17:50",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jin Mao Tower",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "16:07",
+              "cost": 198.35,
+              "distance": 45.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 198.35
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Crazy Ones Spanish Paella (Metro City Branch)",
+          "start_time": "18:45",
+          "end_time": "19:30",
+          "price": 105.0,
+          "cost": 420.0,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "mode": "taxi",
+              "start_time": "17:50",
+              "end_time": "18:45",
+              "cost": 161.69,
+              "distance": 37.11,
+              "type": "taxi",
+              "cars": 1,
+              "price": 161.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "20:04",
+          "end_time": "21:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "19:30",
+              "end_time": "20:03",
+              "cost": 95.73,
+              "distance": 22.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 95.73
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:52",
+          "end_time": "23:12",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 293.01,
+          "cost": 1172.04,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "taxi",
+              "start_time": "21:04",
+              "end_time": "21:24",
+              "cost": 56.87,
+              "distance": 13.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.87
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL077",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 16.089722156524658,
+  "planner_version": "or_loop_v2"
+}

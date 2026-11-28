@@ -1,0 +1,594 @@
+{
+  "people_number": 5,
+  "start_city": "Nanjing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:56",
+          "end_time": "04:29",
+          "start": "Nanjing Station",
+          "end": "Shanghai South Railway Station",
+          "price": 107.86,
+          "cost": 539.3,
+          "transports": [],
+          "tickets": 5,
+          "TrainID": "K1511",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 165.0,
+          "transports": [
+            {
+              "start": "Shanghai South Railway Station",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "04:29",
+              "end_time": "04:45",
+              "cost": 88.34,
+              "distance": 10.99,
+              "type": "taxi",
+              "cars": 2,
+              "price": 44.17
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Normandie Apartments",
+          "start_time": "08:22",
+          "end_time": "08:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Normandie Apartments",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:22",
+              "cost": 43.4,
+              "distance": 4.86,
+              "type": "taxi",
+              "cars": 2,
+              "price": 21.7
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "09:26",
+          "end_time": "10:26",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Normandie Apartments",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "08:52",
+              "end_time": "09:26",
+              "cost": 194.08,
+              "distance": 22.74,
+              "type": "taxi",
+              "cars": 2,
+              "price": 97.04
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "10:26",
+              "end_time": "10:28",
+              "cost": 22.0,
+              "distance": 1.45,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "TVB Garden Cafe",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 107.0,
+          "cost": 535.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "TVB Garden Cafe",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:48",
+              "cost": 101.88,
+              "distance": 12.5,
+              "type": "taxi",
+              "cars": 2,
+              "price": 50.94
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "15:01",
+          "end_time": "16:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "TVB Garden Cafe",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:46",
+              "cost": 271.08,
+              "distance": 31.3,
+              "type": "taxi",
+              "cars": 2,
+              "price": 135.54
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Aunt Edamame Restaurant (Jing'an Temple Branch)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 280.0,
+          "cost": 1400.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Aunt Edamame Restaurant (Jing'an Temple Branch)",
+              "mode": "taxi",
+              "start_time": "16:31",
+              "end_time": "16:36",
+              "cost": 36.0,
+              "distance": 3.8,
+              "type": "taxi",
+              "cars": 2,
+              "price": 18.0
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "21:45",
+          "end_time": "24:15",
+          "price": 307.0,
+          "cost": 1535.0,
+          "transports": [
+            {
+              "start": "Aunt Edamame Restaurant (Jing'an Temple Branch)",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:04",
+              "cost": 29.88,
+              "distance": 2.93,
+              "type": "taxi",
+              "cars": 2,
+              "price": 14.94
+            }
+          ],
+          "rooms": 5
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+          "start_time": "07:35",
+          "end_time": "08:20",
+          "price": 163.0,
+          "cost": 815.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 17.07,
+              "cost": 34.14,
+              "distance": 3.54,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Park",
+          "start_time": "08:27",
+          "end_time": "08:57",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "end": "Xujiahui Park",
+              "mode": "taxi",
+              "start_time": "08:20",
+              "end_time": "08:27",
+              "cost": 45.9,
+              "distance": 5.22,
+              "type": "taxi",
+              "cars": 2,
+              "price": 22.95
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Catholic Church",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xujiahui Park",
+              "end": "Xujiahui Catholic Church",
+              "mode": "taxi",
+              "start_time": "08:57",
+              "end_time": "08:58",
+              "cost": 22.0,
+              "distance": 0.91,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Crazy Ones Spanish Paella (Metro City Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 105.0,
+          "cost": 525.0,
+          "transports": [
+            {
+              "start": "Xujiahui Catholic Church",
+              "end": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "cost": 22.0,
+              "distance": 0.63,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "14:23",
+          "end_time": "15:53",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:39",
+              "cost": 226.22,
+              "distance": 26.31,
+              "type": "taxi",
+              "cars": 2,
+              "price": 113.11
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Oppa Charcoal Grilled Meat (Hongquan Road Branch)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 111.0,
+          "cost": 555.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Oppa Charcoal Grilled Meat (Hongquan Road Branch)",
+              "mode": "taxi",
+              "start_time": "15:53",
+              "end_time": "16:22",
+              "cost": 165.84,
+              "distance": 19.6,
+              "type": "taxi",
+              "cars": 2,
+              "price": 82.92
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Korea Street",
+          "start_time": "20:54",
+          "end_time": "22:54",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Oppa Charcoal Grilled Meat (Hongquan Road Branch)",
+              "end": "Korea Street",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:01",
+              "cost": 22.0,
+              "distance": 0.91,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "23:09",
+          "end_time": "25:39",
+          "price": 307.0,
+          "cost": 1535.0,
+          "transports": [
+            {
+              "start": "Korea Street",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "22:54",
+              "end_time": "23:09",
+              "cost": 83.6,
+              "distance": 10.47,
+              "type": "taxi",
+              "cars": 2,
+              "price": 41.8
+            }
+          ],
+          "rooms": 5
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 108.0,
+          "cost": 540.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 11.0,
+              "cost": 22.0,
+              "distance": 1.25,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Jiao Tong University",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Shanghai Jiao Tong University",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "08:22",
+              "cost": 35.38,
+              "distance": 3.71,
+              "type": "taxi",
+              "cars": 2,
+              "price": 17.69
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Jardine 1915 (Binjiang International Plaza Branch)",
+          "start_time": "12:44",
+          "end_time": "13:44",
+          "price": 53.0,
+          "cost": 265.0,
+          "transports": [
+            {
+              "start": "Shanghai Jiao Tong University",
+              "end": "Jardine 1915 (Binjiang International Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:44",
+              "cost": 77.58,
+              "distance": 9.74,
+              "type": "taxi",
+              "cars": 2,
+              "price": 38.79
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jardine 1915 (Binjiang International Plaza Branch)",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "13:44",
+              "end_time": "13:47",
+              "cost": 25.62,
+              "distance": 2.32,
+              "type": "taxi",
+              "cars": 2,
+              "price": 12.81
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Wishing Star Park",
+          "start_time": "16:03",
+          "end_time": "17:03",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Wishing Star Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:28",
+              "cost": 163.12,
+              "distance": 19.3,
+              "type": "taxi",
+              "cars": 2,
+              "price": 81.56
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+          "start_time": "18:04",
+          "end_time": "18:49",
+          "price": 104.0,
+          "cost": 520.0,
+          "transports": [
+            {
+              "start": "Wishing Star Park",
+              "end": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "mode": "taxi",
+              "start_time": "17:03",
+              "end_time": "17:27",
+              "cost": 135.16,
+              "distance": 16.2,
+              "type": "taxi",
+              "cars": 2,
+              "price": 67.58
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "19:19",
+          "end_time": "20:19",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "18:49",
+              "end_time": "19:13",
+              "cost": 134.2,
+              "distance": 16.09,
+              "type": "taxi",
+              "cars": 2,
+              "price": 67.1
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:52",
+          "end_time": "23:12",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 293.01,
+          "cost": 1465.05,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "taxi",
+              "start_time": "20:19",
+              "end_time": "20:39",
+              "cost": 113.74,
+              "distance": 13.82,
+              "type": "taxi",
+              "cars": 2,
+              "price": 56.87
+            }
+          ],
+          "tickets": 5,
+          "FlightID": "FL077",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 31.017825841903687,
+  "planner_version": "or_loop_v2"
+}

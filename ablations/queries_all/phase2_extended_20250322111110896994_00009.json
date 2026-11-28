@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250322111110896994_00009",
+  "start_city": "Nanjing",
+  "target_city": "Shanghai",
+  "days": 3,
+  "people_number": 5,
+  "nature_language": "We are 5 people traveling from Nanjing to Shanghai for 3 days.\nRequirements:\n1. The trip must last 3 days.\n2. The plan must be for 5 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 5 travelers.\n4. Keep all activity and transportation costs on day 1 within 4494 CNY.\n5. Keep the total walking distance within 21.6 kilometers.\n6. Use metro as the primary mode for exactly 13 in-city journeys.\n7. Visit both Xujiahui Park and Normandie Apartments on day 1.\n8. Visit the following attractions: Shanghai Jiao Tong University.\n9. Do not include any of these restaurant types: Snacks.\n10. Dine at TVB Garden Cafe on day 2.\n11. Visit exactly 4 attractions on day 2.\n12. The return intercity trip must depart no earlier than 23:09.\n13. Satisfy at least one of these two requirements (both are allowed): (A) Visit Water Realm Exploration before Maglev Train. (B) Visit Shanghai Jiao Tong University before dining at Aunt Edamame Restaurant (Jing'an Temple Branch).\n14. Do not include any of these hotels: Yunhe Yebo Hotel (Shanghai Hongqiao Hub National Exhibition Center), The QUBE Hotel (Shanghai Pudong), and Crowne Plaza Shanghai Xiayang Lake.\n15. Visit exactly 10 attractions during the trip.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==5)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=5: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=5: result=False",
+    "daily_cost=0\nfor activity in dayactivities(plan, 1):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=4494)",
+    "total_walking_distance=0\nfor activity in allactivities(plan):\n  total_walking_distance+=innercity_transport_distance(activity_transports(activity), 'walk')\nresult=(total_walking_distance<=21.6)",
+    "transport_journey_count=0\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))==\"metro\": transport_journey_count+=1\nresult=(transport_journey_count==13)",
+    "day_attraction_name_set=set()\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Xujiahui Park\", \"Normandie Apartments\"}<=day_attraction_name_set)",
+    "attraction_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_name_set.add(activity_position(activity))\nresult=({\"Shanghai Jiao Tong University\"}<=attraction_name_set)",
+    "restaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=not({\"Snacks\"}&restaurant_type_set)",
+    "day_restaurant_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_restaurant_name_set.add(activity_position(activity))\nresult=({\"TVB Garden Cafe\"}<=day_restaurant_name_set)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==4)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']:\n    result=(activity_start_time(activity)>=\"23:09\")",
+    "result_list=[]\nseen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Water Realm Exploration\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Maglev Train\" and seen_first: result=True\nresult_list.append(result)\nfirst_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Shanghai Jiao Tong University\": first_activity_seen=True\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Aunt Edamame Restaurant (Jing'an Temple Branch)\" and first_activity_seen: result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "accommodation_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_name_set.add(activity_position(activity))\nresult=not({\"Yunhe Yebo Hotel (Shanghai Hongqiao Hub National Exhibition Center)\", \"The QUBE Hotel (Shanghai Pudong)\", \"Crowne Plaza Shanghai Xiayang Lake\"}&accommodation_name_set)",
+    "attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_count+=1\nresult=(attraction_count==10)"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 3 days.",
+    "The plan must be for 5 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 5 travelers.",
+    "Keep all activity and transportation costs on day 1 within 4494 CNY.",
+    "Keep the total walking distance within 21.6 kilometers.",
+    "Use metro as the primary mode for exactly 13 in-city journeys.",
+    "Visit both Xujiahui Park and Normandie Apartments on day 1.",
+    "Visit the following attractions: Shanghai Jiao Tong University.",
+    "Do not include any of these restaurant types: Snacks.",
+    "Dine at TVB Garden Cafe on day 2.",
+    "Visit exactly 4 attractions on day 2.",
+    "The return intercity trip must depart no earlier than 23:09.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Visit Water Realm Exploration before Maglev Train. (B) Visit Shanghai Jiao Tong University before dining at Aunt Edamame Restaurant (Jing'an Temple Branch).",
+    "Do not include any of these hotels: Yunhe Yebo Hotel (Shanghai Hongqiao Hub National Exhibition Center), The QUBE Hotel (Shanghai Pudong), and Crowne Plaza Shanghai Xiayang Lake.",
+    "Visit exactly 10 attractions during the trip."
+  ]
+}

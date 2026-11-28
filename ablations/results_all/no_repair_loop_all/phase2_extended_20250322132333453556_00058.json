@@ -1,0 +1,531 @@
+{
+  "people_number": 3,
+  "start_city": "Shanghai",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:38",
+          "end_time": "03:09",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 607.72,
+          "cost": 1823.16,
+          "transports": [],
+          "tickets": 3,
+          "FlightID": "FL013",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "03:09",
+              "end_time": "03:47",
+              "cost": 110.35,
+              "distance": 25.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 110.35
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:40",
+              "cost": 72.42,
+              "distance": 17.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 72.42
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Zunbao Pizza (Shangsha Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 34.0,
+          "cost": 102.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Zunbao Pizza (Shangsha Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:52",
+              "cost": 60.77,
+              "distance": 14.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.77
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zunbao Pizza (Shangsha Branch)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "cost": 25.89,
+              "distance": 6.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.89
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "17:41",
+          "end_time": "19:41",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:41",
+              "cost": 120.0,
+              "distance": 27.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 120.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+          "room_type": 1,
+          "start_time": "20:38",
+          "end_time": "23:08",
+          "price": 278.0,
+          "cost": 834.0,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+              "mode": "taxi",
+              "start_time": "19:41",
+              "end_time": "20:38",
+              "cost": 167.51,
+              "distance": 38.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 167.51
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+          "room_type": 1,
+          "start_time": "23:49",
+          "end_time": "24:19",
+          "price": 278.0,
+          "cost": 834.0,
+          "transports": [
+            {
+              "start": "Dameisha Beach",
+              "end": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+              "mode": "taxi",
+              "start_time": "22:40",
+              "end_time": "23:49",
+              "cost": 204.03,
+              "distance": 46.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 204.03
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+          "start_time": "08:01",
+          "end_time": "08:46",
+          "price": 55.0,
+          "cost": 165.0,
+          "transports": [
+            {
+              "start": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+              "end": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:01",
+              "price": 88.94,
+              "cost": 88.94,
+              "distance": 20.94,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "08:46",
+              "end_time": "09:09",
+              "cost": 64.83,
+              "distance": 15.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 64.83
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "KUDDO COFFEE (G&G Creative Community Store)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 31.0,
+          "cost": 93.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "KUDDO COFFEE (G&G Creative Community Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:32",
+              "cost": 11.32,
+              "distance": 1.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.32
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:35",
+          "end_time": "16:35",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:15",
+              "cost": 40.09,
+              "distance": 10.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 40.09
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Sea World Culture and Arts Center",
+          "start_time": "17:56",
+          "end_time": "18:56",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Sea World Culture and Arts Center",
+              "mode": "taxi",
+              "start_time": "16:35",
+              "end_time": "16:49",
+              "cost": 39.58,
+              "distance": 9.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.58
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Splendid China",
+          "start_time": "19:39",
+          "end_time": "20:39",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sea World Culture and Arts Center",
+              "end": "Splendid China",
+              "mode": "taxi",
+              "start_time": "18:56",
+              "end_time": "19:10",
+              "cost": 38.41,
+              "distance": 9.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.41
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+          "room_type": 1,
+          "start_time": "21:43",
+          "end_time": "23:59",
+          "price": 278.0,
+          "cost": 834.0,
+          "transports": [
+            {
+              "start": "Splendid China",
+              "end": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+              "mode": "taxi",
+              "start_time": "20:39",
+              "end_time": "20:59",
+              "cost": 56.58,
+              "distance": 13.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.58
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 40.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.79,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Fairy Lake Botanical Garden",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "Fairy Lake Botanical Garden",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "09:03",
+              "cost": 135.54,
+              "distance": 31.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 135.54
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "SAANCI Mountain Pool Coffee (Zhuoyue Center Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 49.0,
+          "cost": 147.0,
+          "transports": [
+            {
+              "start": "Fairy Lake Botanical Garden",
+              "end": "SAANCI Mountain Pool Coffee (Zhuoyue Center Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:49",
+              "cost": 53.37,
+              "distance": 13.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 53.37
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Museum",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "SAANCI Mountain Pool Coffee (Zhuoyue Center Branch)",
+              "end": "Shenzhen Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:01",
+              "cost": 11.0,
+              "distance": 1.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Guangdong Wutong Mountain National Forest Park",
+          "start_time": "16:24",
+          "end_time": "18:24",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Museum",
+              "end": "Guangdong Wutong Mountain National Forest Park",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:24",
+              "cost": 67.72,
+              "distance": 16.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 67.72
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "19:11",
+          "end_time": "20:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangdong Wutong Mountain National Forest Park",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "18:24",
+              "end_time": "19:11",
+              "cost": 136.31,
+              "distance": 31.47,
+              "type": "taxi",
+              "cars": 1,
+              "price": 136.31
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 1718.4,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "20:11",
+              "end_time": "20:32",
+              "cost": 59.54,
+              "distance": 14.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 59.54
+            }
+          ],
+          "tickets": 3,
+          "FlightID": "FL166",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 9.212739944458008,
+  "planner_version": "or_loop_v2"
+}

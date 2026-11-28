@@ -1,0 +1,289 @@
+{
+  "people_number": 1,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "Demores Hotel",
+          "type": "accommodation",
+          "start_time": "08:30",
+          "end_time": "09:30",
+          "cost": 57.6,
+          "price": 57.6,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "Demores Hotel",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "08:50",
+              "price": 57.6,
+              "cost": 57.6,
+              "distance": 13.98,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "中共一大会址",
+          "type": "attraction",
+          "start_time": "09:40",
+          "end_time": "11:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Demores Hotel",
+              "end": "中共一大会址",
+              "mode": "walk",
+              "start_time": "09:30",
+              "end_time": "09:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.86
+            }
+          ]
+        },
+        {
+          "position": "新天地",
+          "type": "attraction",
+          "start_time": "11:31",
+          "end_time": "13:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "中共一大会址",
+              "end": "新天地",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.13
+            }
+          ]
+        },
+        {
+          "position": "淮海路",
+          "type": "attraction",
+          "start_time": "13:06",
+          "end_time": "15:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "新天地",
+              "end": "淮海路",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.55
+            }
+          ]
+        },
+        {
+          "position": "Demores Hotel",
+          "type": "accommodation",
+          "start_time": "15:12",
+          "end_time": "24:00",
+          "cost": 538,
+          "price": 538,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "淮海路",
+              "end": "Demores Hotel",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "思南公馆",
+          "type": "attraction",
+          "start_time": "08:39",
+          "end_time": "10:29",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "思南公馆",
+              "mode": "taxi",
+              "start_time": "08:20",
+              "end_time": "08:39",
+              "price": 53.39,
+              "cost": 53.39,
+              "distance": 13.04,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "致敬大师：毕加索艺术中心",
+          "type": "attraction",
+          "start_time": "10:44",
+          "end_time": "12:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "思南公馆",
+              "end": "致敬大师：毕加索艺术中心",
+              "mode": "metro",
+              "start_time": "10:29",
+              "end_time": "10:44",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.4,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "J Prime Steak and Seafood Restaurant (People's Square Branch)",
+          "type": "lunch",
+          "start_time": "12:18",
+          "end_time": "13:30",
+          "cost": 434,
+          "price": 434,
+          "transports": [
+            {
+              "start": "致敬大师：毕加索艺术中心",
+              "end": "J Prime Steak and Seafood Restaurant (People's Square Branch)",
+              "mode": "metro",
+              "start_time": "12:00",
+              "end_time": "12:18",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.52,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "南京西路",
+          "type": "attraction",
+          "start_time": "13:44",
+          "end_time": "15:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "J Prime Steak and Seafood Restaurant (People's Square Branch)",
+              "end": "南京西路",
+              "mode": "metro",
+              "start_time": "13:30",
+              "end_time": "13:44",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.52,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "田子坊",
+          "type": "attraction",
+          "start_time": "15:11",
+          "end_time": "17:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "南京西路",
+              "end": "田子坊",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:11",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.08,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Kempinski The One Suites Hotel Shanghai Downtown (1Eins Bistro & Lounge)",
+          "type": "dinner",
+          "start_time": "17:03",
+          "end_time": "18:30",
+          "cost": 108,
+          "price": 108,
+          "transports": [
+            {
+              "start": "田子坊",
+              "end": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:03",
+              "price": 12.53,
+              "cost": 12.53,
+              "distance": 2.24,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "上海虹桥国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 598.43,
+          "cost": 598.43,
+          "FlightID": "FL017",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "end": "上海虹桥国际机场",
+              "mode": "taxi",
+              "start_time": "18:30",
+              "end_time": "18:48",
+              "price": 50.88,
+              "cost": 50.88,
+              "distance": 12.48,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

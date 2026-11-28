@@ -1,0 +1,381 @@
+{
+  "people_number": 1,
+  "start_city": "Guangzhou",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:28",
+          "end_time": "00:31",
+          "start": "Guangzhou Baiyun International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 437.42,
+          "cost": 437.42,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL304",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 5.0,
+          "cost": 5.0,
+          "transports": [
+            {
+              "start": "Wuhan Tianhe International Airport",
+              "end": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "00:31",
+              "end_time": "01:03",
+              "cost": 91.56,
+              "distance": 21.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.56
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Turtle Mountain Scenic Area",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "end": "Turtle Mountain Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:21",
+              "cost": 20.34,
+              "distance": 4.47,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.34
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Feng's Fresh Fish Paste Noodle Soup",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Turtle Mountain Scenic Area",
+              "end": "Feng's Fresh Fish Paste Noodle Soup",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:34",
+              "cost": 14.52,
+              "distance": 2.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.52
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Changchun Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Feng's Fresh Fish Paste Noodle Soup",
+              "end": "Changchun Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "cost": 15.3,
+              "distance": 3.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.3
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan University",
+          "start_time": "15:15",
+          "end_time": "17:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Changchun Temple",
+              "end": "Wuhan University",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:06",
+              "cost": 19.77,
+              "distance": 4.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.77
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Luoyu Road Guanggu Square",
+          "start_time": "17:29",
+          "end_time": "18:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan University",
+              "end": "Luoyu Road Guanggu Square",
+              "mode": "taxi",
+              "start_time": "17:15",
+              "end_time": "17:22",
+              "cost": 21.53,
+              "distance": 4.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.53
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+          "start_time": "19:00",
+          "end_time": "20:00",
+          "price": 20.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Luoyu Road Guanggu Square",
+              "end": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "18:59",
+              "end_time": "18:59",
+              "cost": 11.0,
+              "distance": 0.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 37.0,
+          "cost": 37.0,
+          "transports": [
+            {
+              "start": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:06",
+              "cost": 20.32,
+              "distance": 4.46,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.32
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+          "start_time": "07:45",
+          "end_time": "08:30",
+          "price": 8.0,
+          "cost": 8.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:45",
+              "price": 41.24,
+              "cost": 41.24,
+              "distance": 10.34,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "08:34",
+              "cost": 14.87,
+              "distance": 2.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.87
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 11.0,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 11.76,
+              "distance": 2.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.76
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Hubei Provincial Museum",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "end": "Hubei Provincial Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:11",
+              "cost": 32.38,
+              "distance": 7.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.38
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "East Lake Ocean Paradise Happy Water World",
+          "start_time": "15:45",
+          "end_time": "18:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hubei Provincial Museum",
+              "end": "East Lake Ocean Paradise Happy Water World",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:33",
+              "cost": 11.92,
+              "distance": 2.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.92
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "McDonald's (Jiali Branch)",
+          "start_time": "18:30",
+          "end_time": "19:30",
+          "price": 15.0,
+          "cost": 15.0,
+          "transports": [
+            {
+              "start": "East Lake Ocean Paradise Happy Water World",
+              "end": "McDonald's (Jiali Branch)",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:28",
+              "cost": 37.0,
+              "distance": 9.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:09",
+          "end_time": "22:12",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 453.61,
+          "cost": 453.61,
+          "transports": [
+            {
+              "start": "McDonald's (Jiali Branch)",
+              "end": "Wuhan Tianhe International Airport",
+              "mode": "taxi",
+              "start_time": "19:30",
+              "end_time": "20:03",
+              "cost": 96.32,
+              "distance": 22.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 96.32
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL597",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 8.732717037200928,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,533 @@
+{
+  "people_number": 1,
+  "start_city": "广州",
+  "target_city": "武汉",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "05:46",
+          "end_time": "06:49",
+          "start": "广州白云国际机场",
+          "end": "武汉天河国际机场",
+          "price": 387.88,
+          "cost": 387.88,
+          "FlightID": "FL301",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "breakfast",
+          "position": "Ivory International Youth Hostel",
+          "start_time": "07:50",
+          "end_time": "08:45",
+          "price": 0,
+          "cost": 0,
+          "transports": [
+            {
+              "start": "武汉天河国际机场",
+              "end": "天河机场-地铁站",
+              "mode": "walk",
+              "start_time": "07:00",
+              "end_time": "07:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.55
+            },
+            {
+              "start": "天河机场-地铁站",
+              "end": "光谷广场-地铁站",
+              "mode": "metro",
+              "start_time": "07:06",
+              "end_time": "08:07",
+              "price": 7,
+              "cost": 7,
+              "distance": 30.94,
+              "tickets": 1
+            },
+            {
+              "start": "光谷广场-地铁站",
+              "end": "Ivory International Youth Hostel",
+              "mode": "walk",
+              "start_time": "08:07",
+              "end_time": "08:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "武汉大学-风雨操场",
+          "start_time": "09:17",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel",
+              "end": "光谷广场-地铁站",
+              "mode": "walk",
+              "start_time": "08:50",
+              "end_time": "08:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            },
+            {
+              "start": "光谷广场-地铁站",
+              "end": "中南医院-地铁站",
+              "mode": "metro",
+              "start_time": "08:51",
+              "end_time": "08:58",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.87,
+              "tickets": 1
+            },
+            {
+              "start": "中南医院-地铁站",
+              "end": "武汉大学-风雨操场",
+              "mode": "walk",
+              "start_time": "08:58",
+              "end_time": "09:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.61
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "潮town(卓刀泉店)",
+          "start_time": "11:05",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "武汉大学-风雨操场",
+              "end": "中南医院-地铁站",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:49",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.61
+            },
+            {
+              "start": "中南医院-地铁站",
+              "end": "虎泉-地铁站",
+              "mode": "metro",
+              "start_time": "10:49",
+              "end_time": "10:59",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.09,
+              "tickets": 1
+            },
+            {
+              "start": "虎泉-地铁站",
+              "end": "潮town(卓刀泉店)",
+              "mode": "walk",
+              "start_time": "10:59",
+              "end_time": "11:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "虾皇(虎泉店)",
+          "start_time": "12:01",
+          "end_time": "13:00",
+          "price": 129,
+          "cost": 129,
+          "transports": [
+            {
+              "start": "潮town(卓刀泉店)",
+              "end": "虾皇(虎泉店)",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.72,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "超级鸟局",
+          "start_time": "13:18",
+          "end_time": "16:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "虾皇(虎泉店)",
+              "end": "虎泉-地铁站",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.53
+            },
+            {
+              "start": "虎泉-地铁站",
+              "end": "小洪山-地铁站",
+              "mode": "metro",
+              "start_time": "13:06",
+              "end_time": "13:12",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.11,
+              "tickets": 1
+            },
+            {
+              "start": "小洪山-地铁站",
+              "end": "超级鸟局",
+              "mode": "walk",
+              "start_time": "13:12",
+              "end_time": "13:18",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "湖锦酒楼(八一路店)",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 125,
+          "cost": 125,
+          "transports": [
+            {
+              "start": "超级鸟局",
+              "end": "小洪山-地铁站",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:36",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.51
+            },
+            {
+              "start": "小洪山-地铁站",
+              "end": "洪山路-地铁站",
+              "mode": "metro",
+              "start_time": "16:36",
+              "end_time": "16:38",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.37,
+              "tickets": 1
+            },
+            {
+              "start": "洪山路-地铁站",
+              "end": "湖锦酒楼(八一路店)",
+              "mode": "walk",
+              "start_time": "16:38",
+              "end_time": "16:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel",
+          "start_time": "21:22",
+          "end_time": "24:00",
+          "price": 37,
+          "cost": 37,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "湖锦酒楼(八一路店)",
+              "end": "洪山路-地铁站",
+              "mode": "walk",
+              "start_time": "21:22",
+              "end_time": "21:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "洪山路-地铁站",
+              "end": "光谷广场-地铁站",
+              "mode": "metro",
+              "start_time": "21:31",
+              "end_time": "21:37",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.22,
+              "tickets": 1
+            },
+            {
+              "start": "光谷广场-地铁站",
+              "end": "Ivory International Youth Hostel",
+              "mode": "walk",
+              "start_time": "21:37",
+              "end_time": "21:38",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "必胜客(中南店)",
+          "start_time": "08:10",
+          "end_time": "08:50",
+          "price": 65,
+          "cost": 65,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel",
+              "end": "光谷广场-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            },
+            {
+              "start": "光谷广场-地铁站",
+              "end": "中南路-地铁站",
+              "mode": "metro",
+              "start_time": "08:01",
+              "end_time": "08:07",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.43,
+              "tickets": 1
+            },
+            {
+              "start": "中南路-地铁站",
+              "end": "必胜客(中南店)",
+              "mode": "walk",
+              "start_time": "08:07",
+              "end_time": "08:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.06
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "洪山公园",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "必胜客(中南店)",
+              "end": "中南路-地铁站",
+              "mode": "walk",
+              "start_time": "08:50",
+              "end_time": "08:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.06
+            },
+            {
+              "start": "中南路-地铁站",
+              "end": "洪山路-地铁站",
+              "mode": "metro",
+              "start_time": "08:50",
+              "end_time": "08:52",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.37,
+              "tickets": 1
+            },
+            {
+              "start": "洪山路-地铁站",
+              "end": "洪山公园",
+              "mode": "walk",
+              "start_time": "08:52",
+              "end_time": "08:59",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.62
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "宝通寺",
+          "start_time": "10:15",
+          "end_time": "11:15",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "洪山公园",
+              "end": "洪山路-地铁站",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.62
+            },
+            {
+              "start": "洪山路-地铁站",
+              "end": "小洪山-地铁站",
+              "mode": "metro",
+              "start_time": "10:07",
+              "end_time": "10:09",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.37,
+              "tickets": 1
+            },
+            {
+              "start": "小洪山-地铁站",
+              "end": "宝通寺",
+              "mode": "walk",
+              "start_time": "10:09",
+              "end_time": "10:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.56
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "江南小观园(武大店)",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 79,
+          "cost": 79,
+          "transports": [
+            {
+              "start": "宝通寺",
+              "end": "江南小观园(武大店)",
+              "mode": "taxi",
+              "start_time": "11:15",
+              "end_time": "11:16",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.05,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "鹦鹉洲长江大桥",
+          "start_time": "13:00",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "江南小观园(武大店)",
+              "end": "小洪山-地铁站",
+              "mode": "walk",
+              "start_time": "12:30",
+              "end_time": "12:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.48
+            },
+            {
+              "start": "小洪山-地铁站",
+              "end": "复兴路-地铁站",
+              "mode": "metro",
+              "start_time": "12:35",
+              "end_time": "12:44",
+              "price": 3,
+              "cost": 3,
+              "distance": 4.91,
+              "tickets": 1
+            },
+            {
+              "start": "复兴路-地铁站",
+              "end": "鹦鹉洲长江大桥",
+              "mode": "walk",
+              "start_time": "12:44",
+              "end_time": "12:48",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.39
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:10",
+          "end_time": "20:13",
+          "start": "武汉天河国际机场",
+          "end": "广州白云国际机场",
+          "price": 449.77,
+          "cost": 449.77,
+          "FlightID": "FL593",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "鹦鹉洲长江大桥",
+              "end": "复兴路-地铁站",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.39
+            },
+            {
+              "start": "复兴路-地铁站",
+              "end": "天河机场-地铁站",
+              "mode": "metro",
+              "start_time": "16:04",
+              "end_time": "16:58",
+              "price": 6,
+              "cost": 6,
+              "distance": 27.43,
+              "tickets": 1
+            },
+            {
+              "start": "天河机场-地铁站",
+              "end": "武汉天河国际机场",
+              "mode": "walk",
+              "start_time": "16:58",
+              "end_time": "17:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.55
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

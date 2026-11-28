@@ -1,0 +1,466 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:55",
+          "end_time": "09:25",
+          "start": "Nanjing South Railway Station",
+          "end": "Wuhan Station",
+          "price": 296.86,
+          "cost": 1187.44,
+          "transports": [],
+          "tickets": 4,
+          "TrainID": "G3591",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "09:45",
+          "end_time": "11:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Station",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "09:25",
+              "end_time": "09:45",
+              "cost": 57.51,
+              "distance": 13.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.51
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Feng's Fresh Fish Paste Noodle Soup",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "Feng's Fresh Fish Paste Noodle Soup",
+              "mode": "taxi",
+              "start_time": "11:45",
+              "end_time": "11:48",
+              "cost": 11.82,
+              "distance": 2.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.82
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Guiyuan Temple",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Feng's Fresh Fish Paste Noodle Soup",
+              "end": "Guiyuan Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "cost": 15.37,
+              "distance": 3.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.37
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "East Lake Sand Beach Scenic Area",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guiyuan Temple",
+              "end": "East Lake Sand Beach Scenic Area",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:49",
+              "cost": 53.46,
+              "distance": 13.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 53.46
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Post-80s Korean Flavor Bistro",
+          "start_time": "17:35",
+          "end_time": "18:20",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "East Lake Sand Beach Scenic Area",
+              "end": "Post-80s Korean Flavor Bistro",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "17:02",
+              "cost": 35.51,
+              "distance": 8.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.51
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Luoyu Road Guanggu Square",
+          "start_time": "18:29",
+          "end_time": "19:29",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Post-80s Korean Flavor Bistro",
+              "end": "Luoyu Road Guanggu Square",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:22",
+              "cost": 11.57,
+              "distance": 1.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.57
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Sweet Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "22:30",
+          "end_time": "24:00",
+          "price": 88.0,
+          "cost": 352.0,
+          "transports": [
+            {
+              "start": "Luoyu Road Guanggu Square",
+              "end": "Sweet Hotel",
+              "mode": "taxi",
+              "start_time": "19:29",
+              "end_time": "19:30",
+              "cost": 11.0,
+              "distance": 0.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sweet Hotel",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Ma'anshan Forest Park",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Ma'anshan Forest Park",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:22",
+              "cost": 21.31,
+              "distance": 4.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.31
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 319.0,
+          "cost": 1276.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Ma'anshan Forest Park",
+              "end": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:35",
+              "cost": 17.7,
+              "distance": 3.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.7
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "East Lake Mo Hill Scenic Area",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+              "end": "East Lake Mo Hill Scenic Area",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:07",
+              "cost": 22.98,
+              "distance": 5.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.98
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hubei Provincial Museum",
+          "start_time": "15:52",
+          "end_time": "16:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "East Lake Mo Hill Scenic Area",
+              "end": "Hubei Provincial Museum",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:37",
+              "cost": 21.59,
+              "distance": 4.83,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.59
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "World City Optics Valley Pedestrian Street",
+          "start_time": "17:13",
+          "end_time": "18:13",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hubei Provincial Museum",
+              "end": "World City Optics Valley Pedestrian Street",
+              "mode": "taxi",
+              "start_time": "16:52",
+              "end_time": "17:02",
+              "cost": 30.19,
+              "distance": 7.28,
+              "type": "taxi",
+              "cars": 1,
+              "price": 30.19
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+          "start_time": "19:00",
+          "end_time": "20:00",
+          "price": 20.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "World City Optics Valley Pedestrian Street",
+              "end": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "18:13",
+              "end_time": "18:14",
+              "cost": 11.0,
+              "distance": 0.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Sweet Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 88.0,
+          "cost": 352.0,
+          "transports": [
+            {
+              "start": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+              "end": "Sweet Hotel",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:00",
+              "cost": 11.0,
+              "distance": 0.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Italian Style Street",
+          "start_time": "08:15",
+          "end_time": "10:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Italian Style Street",
+              "mode": "taxi",
+              "start_time": "06:45",
+              "end_time": "06:45",
+              "cost": 11.0,
+              "distance": 0.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Delicious and Fragrant Bean Curd Skins",
+          "start_time": "11:00",
+          "end_time": "12:00",
+          "price": 11.0,
+          "cost": 44.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Italian Style Street",
+              "end": "Delicious and Fragrant Bean Curd Skins",
+              "mode": "taxi",
+              "start_time": "10:05",
+              "end_time": "10:12",
+              "cost": 22.99,
+              "distance": 5.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.99
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Comrade Mao Zedong's Former Residence",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Delicious and Fragrant Bean Curd Skins",
+              "end": "Comrade Mao Zedong's Former Residence",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:05",
+              "cost": 17.62,
+              "distance": 3.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.62
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "train",
+          "start_time": "15:44",
+          "end_time": "19:45",
+          "start": "Wuhan Station",
+          "end": "Nanjing South Railway Station",
+          "price": 274.02,
+          "cost": 1096.08,
+          "transports": [
+            {
+              "start": "Comrade Mao Zedong's Former Residence",
+              "end": "Wuhan Station",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:11",
+              "cost": 31.3,
+              "distance": 7.6,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.3
+            }
+          ],
+          "tickets": 4,
+          "TrainID": "D3089",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 22.64929986000061,
+  "planner_version": "or_loop_v2"
+}

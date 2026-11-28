@@ -1,0 +1,197 @@
+{
+  "people_number": 3,
+  "start_city": "Suzhou",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:37",
+          "end_time": "03:05",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [],
+          "tickets": 3,
+          "TrainID": "K8362",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 11.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Nanjing Station",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "start_time": "03:05",
+              "end_time": "03:16",
+              "cost": 32.17,
+              "distance": 7.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.17
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:21",
+              "cost": 19.27,
+              "distance": 4.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.27
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Deji Art Museum",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Deji Art Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.0,
+              "distance": 1.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Presidential Palace",
+          "start_time": "15:34",
+          "end_time": "17:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Deji Art Museum",
+              "end": "Nanjing Presidential Palace",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:31",
+              "cost": 11.0,
+              "distance": 1.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Sichuan Flavor No. 1 Nostalgic Hot Pot (Jinmao Lanshow City Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 103.0,
+          "cost": 309.0,
+          "transports": [
+            {
+              "start": "Nanjing Presidential Palace",
+              "end": "Sichuan Flavor No. 1 Nostalgic Hot Pot (Jinmao Lanshow City Branch)",
+              "mode": "taxi",
+              "start_time": "17:04",
+              "end_time": "17:08",
+              "cost": 15.68,
+              "distance": 3.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.68
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 76.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Sichuan Flavor No. 1 Nostalgic Hot Pot (Jinmao Lanshow City Branch)",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:28",
+              "cost": 37.29,
+              "distance": 9.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.29
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:16",
+          "end_time": "03:25",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Nanjing Station",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "01:03",
+              "end_time": "01:16",
+              "price": 36.72,
+              "cost": 36.72,
+              "distance": 9.15,
+              "cars": 1
+            }
+          ],
+          "direction": "return",
+          "tickets": 3,
+          "TrainID": "K338"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 15.489025115966797,
+  "planner_version": "or_loop_v2"
+}

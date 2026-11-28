@@ -1,0 +1,323 @@
+{
+  "people_number": 2,
+  "start_city": "武汉",
+  "target_city": "杭州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "07:19",
+          "end_time": "12:54",
+          "start": "武汉站",
+          "end": "杭州西站",
+          "TrainID": "G3237",
+          "price": 365.22,
+          "cost": 730.44,
+          "tickets": 2,
+          "transports": []
+        },
+        {
+          "position": "西溪空中观光氦气球",
+          "type": "attraction",
+          "start_time": "13:30",
+          "end_time": "14:00",
+          "price": 159,
+          "cost": 318,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "杭州西站",
+              "end": "西溪空中观光氦气球",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:24",
+              "price": 3,
+              "cost": 6,
+              "distance": 8.22,
+              "tickets": 2
+            }
+          ]
+        },
+        {
+          "position": "西溪国家湿地公园",
+          "type": "attraction",
+          "start_time": "14:05",
+          "end_time": "14:30",
+          "price": 70,
+          "cost": 140,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "西溪空中观光氦气球",
+              "end": "西溪国家湿地公园",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.5,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "西溪梅墅",
+          "type": "attraction",
+          "start_time": "14:35",
+          "end_time": "15:25",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "西溪国家湿地公园",
+              "end": "西溪梅墅",
+              "mode": "taxi",
+              "start_time": "14:30",
+              "end_time": "14:31",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.5,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "高庄",
+          "type": "attraction",
+          "start_time": "15:35",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "西溪梅墅",
+              "end": "高庄",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:31",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.5,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "天目里美术馆",
+          "type": "attraction",
+          "start_time": "16:10",
+          "end_time": "17:00",
+          "price": 80,
+          "cost": 160,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "高庄",
+              "end": "天目里美术馆",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:03",
+              "price": 12,
+              "cost": 12,
+              "distance": 1.2,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "西溪湿地洪园",
+          "type": "attraction",
+          "start_time": "17:10",
+          "end_time": "18:20",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "天目里美术馆",
+              "end": "西溪湿地洪园",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:07",
+              "price": 21.45,
+              "cost": 21.45,
+              "distance": 3.5,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "百叶民宿(西湖店)",
+          "type": "accommodation",
+          "start_time": "18:42",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 149,
+          "cost": 298,
+          "transports": [
+            {
+              "start": "西溪湿地洪园",
+              "end": "百叶民宿(西湖店)",
+              "mode": "taxi",
+              "start_time": "18:30",
+              "end_time": "18:42",
+              "price": 34.08,
+              "cost": 34.08,
+              "distance": 6.8,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "北高峰",
+          "type": "attraction",
+          "start_time": "08:40",
+          "end_time": "10:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "北高峰",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "08:37",
+              "price": 21.51,
+              "cost": 21.51,
+              "distance": 4.2,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "松膳(虎跑店)",
+          "type": "lunch",
+          "start_time": "11:10",
+          "end_time": "12:40",
+          "price": 306,
+          "cost": 612,
+          "transports": [
+            {
+              "start": "北高峰",
+              "end": "松膳(虎跑店)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:07",
+              "price": 23.36,
+              "cost": 23.36,
+              "distance": 4.6,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "704工程林彪杭州别墅",
+          "type": "attraction",
+          "start_time": "13:10",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "松膳(虎跑店)",
+              "end": "704工程林彪杭州别墅",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "price": 15.45,
+              "cost": 15.45,
+              "distance": 2.8,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "四眼井",
+          "type": "attraction",
+          "start_time": "15:10",
+          "end_time": "17:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "704工程林彪杭州别墅",
+              "end": "四眼井",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:03",
+              "price": 12.43,
+              "cost": 12.43,
+              "distance": 2.1,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "百叶民宿(西湖店)",
+          "type": "accommodation",
+          "start_time": "17:01",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 149,
+          "cost": 298,
+          "transports": [
+            {
+              "start": "四眼井",
+              "end": "百叶民宿(西湖店)",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.5,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "18:01",
+          "end_time": "22:33",
+          "start": "杭州西站",
+          "end": "武汉站",
+          "TrainID": "G3246",
+          "price": 365.22,
+          "cost": 730.44,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "杭州西站",
+              "mode": "metro",
+              "start_time": "16:30",
+              "end_time": "17:35",
+              "price": 5,
+              "cost": 10,
+              "distance": 19.02,
+              "tickets": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

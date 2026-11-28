@@ -1,0 +1,456 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "22:37",
+          "end_time": "00:07",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 571.07,
+          "cost": 571.07,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL391",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Plum Blossom Mountain",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Lukou International Airport",
+              "end": "Plum Blossom Mountain",
+              "mode": "taxi",
+              "start_time": "00:07",
+              "end_time": "01:01",
+              "cost": 157.38,
+              "distance": 36.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 157.38
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Sun Yat-sen Mausoleum Scenic Area",
+          "start_time": "14:13",
+          "end_time": "15:43",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Plum Blossom Mountain",
+              "end": "Sun Yat-sen Mausoleum Scenic Area",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:32",
+              "cost": 11.0,
+              "distance": 1.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Kaitong Cafe & Book (Himalaya Branch)",
+          "start_time": "16:45",
+          "end_time": "17:45",
+          "price": 41.0,
+          "cost": 41.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Sun Yat-sen Mausoleum Scenic Area",
+              "end": "Kaitong Cafe & Book (Himalaya Branch)",
+              "mode": "taxi",
+              "start_time": "15:43",
+              "end_time": "16:00",
+              "cost": 47.61,
+              "distance": 11.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.61
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 76.0,
+          "cost": 76.0,
+          "transports": [
+            {
+              "start": "Kaitong Cafe & Book (Himalaya Branch)",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:15",
+              "cost": 87.05,
+              "distance": 20.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 87.05
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "UNIUNI (Catherine Square Branch)",
+          "start_time": "07:46",
+          "end_time": "08:31",
+          "price": 46.0,
+          "cost": 46.0,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "UNIUNI (Catherine Square Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:46",
+              "price": 43.33,
+              "cost": 43.33,
+              "distance": 10.81,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "UNIUNI (Catherine Square Branch)",
+              "end": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+              "mode": "taxi",
+              "start_time": "08:31",
+              "end_time": "08:37",
+              "cost": 19.46,
+              "distance": 4.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.46
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:34",
+              "cost": 14.34,
+              "distance": 2.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.34
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing City Wall",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Nanjing City Wall",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:21",
+              "cost": 59.36,
+              "distance": 14.37,
+              "type": "taxi",
+              "cars": 1,
+              "price": 59.36
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Egret Islet Park",
+          "start_time": "16:57",
+          "end_time": "17:57",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing City Wall",
+              "end": "Egret Islet Park",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:57",
+              "cost": 78.14,
+              "distance": 18.54,
+              "type": "taxi",
+              "cars": 1,
+              "price": 78.14
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+          "start_time": "18:20",
+          "end_time": "19:05",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Egret Islet Park",
+              "end": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "mode": "taxi",
+              "start_time": "17:57",
+              "end_time": "18:05",
+              "cost": 24.54,
+              "distance": 5.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.54
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Deji Art Museum",
+          "start_time": "19:15",
+          "end_time": "20:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "end": "Deji Art Museum",
+              "mode": "taxi",
+              "start_time": "19:05",
+              "end_time": "19:08",
+              "cost": 13.75,
+              "distance": 2.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.75
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "start_time": "20:32",
+          "end_time": "23:02",
+          "price": 76.0,
+          "cost": 76.0,
+          "transports": [
+            {
+              "start": "Deji Art Museum",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "20:15",
+              "end_time": "20:32",
+              "cost": 47.26,
+              "distance": 11.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.26
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:51",
+          "end_time": "08:36",
+          "price": 11.0,
+          "cost": 11.0,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:51",
+              "price": 60.01,
+              "cost": 60.01,
+              "distance": 14.51,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Museum",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Nanjing Museum",
+              "mode": "taxi",
+              "start_time": "08:36",
+              "end_time": "08:44",
+              "cost": 24.62,
+              "distance": 5.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.62
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Wang's Wonton (Jiqing Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "Nanjing Museum",
+              "end": "Wang's Wonton (Jiqing Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:09",
+              "cost": 26.28,
+              "distance": 6.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.28
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jiangsu Garden Expo Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Wonton (Jiqing Road Branch)",
+              "end": "Jiangsu Garden Expo Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:34",
+              "cost": 99.58,
+              "distance": 23.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 99.58
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Olympic Sports Center",
+          "start_time": "16:41",
+          "end_time": "18:41",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jiangsu Garden Expo Park",
+              "end": "Nanjing Olympic Sports Center",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:41",
+              "cost": 118.12,
+              "distance": 27.43,
+              "type": "taxi",
+              "cars": 1,
+              "price": 118.12
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "20:34",
+          "end_time": "22:04",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 577.68,
+          "cost": 577.68,
+          "transports": [
+            {
+              "start": "Nanjing Olympic Sports Center",
+              "end": "Nanjing Lukou International Airport",
+              "mode": "taxi",
+              "start_time": "18:41",
+              "end_time": "19:32",
+              "cost": 147.92,
+              "distance": 34.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 147.92
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL686",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 8.264678001403809,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,335 @@
+{
+  "people_number": 1,
+  "start_city": "Guangzhou",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:28",
+          "end_time": "00:31",
+          "start": "Guangzhou Baiyun International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 437.42,
+          "cost": 437.42,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL304",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Wuhan Tianhe International Airport",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "taxi",
+              "start_time": "00:31",
+              "end_time": "01:17",
+              "cost": 134.09,
+              "distance": 30.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 134.09
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Baotong Temple",
+          "start_time": "08:40",
+          "end_time": "10:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Baotong Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:18",
+              "cost": 12.72,
+              "distance": 2.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.72
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Feng's Fresh Fish Paste Noodle Soup",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Baotong Temple",
+              "end": "Feng's Fresh Fish Paste Noodle Soup",
+              "mode": "taxi",
+              "start_time": "10:10",
+              "end_time": "10:17",
+              "cost": 22.06,
+              "distance": 4.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.06
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "World City Optics Valley Pedestrian Street",
+          "start_time": "15:37",
+          "end_time": "17:07",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Feng's Fresh Fish Paste Noodle Soup",
+              "end": "World City Optics Valley Pedestrian Street",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:17",
+              "cost": 46.7,
+              "distance": 11.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 46.7
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Jiangnan Small Garden Restaurant (Wuhan University Branch)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 79.0,
+          "cost": 79.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "World City Optics Valley Pedestrian Street",
+              "end": "Jiangnan Small Garden Restaurant (Wuhan University Branch)",
+              "mode": "taxi",
+              "start_time": "17:07",
+              "end_time": "17:15",
+              "cost": 24.69,
+              "distance": 5.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.69
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "start_time": "21:29",
+          "end_time": "21:59",
+          "price": 37.0,
+          "cost": 37.0,
+          "transports": [
+            {
+              "start": "Jiangnan Small Garden Restaurant (Wuhan University Branch)",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:01",
+              "cost": 11.0,
+              "distance": 1.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Wuhan University",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Wuhan University",
+              "mode": "taxi",
+              "start_time": "06:30",
+              "end_time": "06:33",
+              "cost": 13.55,
+              "distance": 2.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.55
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chuwang Terrace",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Wuhan University",
+              "end": "Chuwang Terrace",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "08:38",
+              "cost": 23.96,
+              "distance": 5.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.96
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 11.0,
+          "transports": [
+            {
+              "start": "Chuwang Terrace",
+              "end": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:38",
+              "cost": 25.57,
+              "distance": 5.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.57
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Good Temple",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "end": "Good Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 23.79,
+              "distance": 5.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.79
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Sightseeing Cruise",
+          "start_time": "15:42",
+          "end_time": "17:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Good Temple",
+              "end": "Wuhan Sightseeing Cruise",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:41",
+              "cost": 30.49,
+              "distance": 7.37,
+              "type": "taxi",
+              "cars": 1,
+              "price": 30.49
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Luoyu Road Guanggu Square",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Sightseeing Cruise",
+              "end": "Luoyu Road Guanggu Square",
+              "mode": "taxi",
+              "start_time": "17:42",
+              "end_time": "18:00",
+              "cost": 49.93,
+              "distance": 12.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 49.93
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:09",
+          "end_time": "22:12",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 453.61,
+          "cost": 453.61,
+          "transports": [
+            {
+              "start": "Luoyu Road Guanggu Square",
+              "end": "Wuhan Tianhe International Airport",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:50",
+              "cost": 147.62,
+              "distance": 33.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 147.62
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL597",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 6.637770891189575,
+  "planner_version": "or_loop_v2"
+}

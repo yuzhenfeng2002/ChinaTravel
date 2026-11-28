@@ -1,0 +1,571 @@
+{
+  "people_number": 1,
+  "start_city": "Beijing",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "23:54",
+          "end_time": "04:40",
+          "start": "Beijing Fengtai Station",
+          "end": "Shenzhen East Station",
+          "price": 777.26,
+          "cost": 777.26,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 1,
+          "TrainID": "K105"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Shenzhen East Station",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "04:40",
+              "end_time": "04:51",
+              "cost": 31.53,
+              "distance": 7.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.53
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dafen Oil Painting Village",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Dafen Oil Painting Village",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:30",
+              "cost": 42.25,
+              "distance": 10.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 42.25
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Old Zhou's Shunde Double-Skin Milk",
+          "start_time": "12:10",
+          "end_time": "13:10",
+          "price": 20.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Dafen Oil Painting Village",
+              "end": "Old Zhou's Shunde Double-Skin Milk",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:46",
+              "cost": 42.81,
+              "distance": 10.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 42.81
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Old Zhou's Shunde Double-Skin Milk",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "taxi",
+              "start_time": "13:10",
+              "end_time": "13:19",
+              "cost": 26.46,
+              "distance": 6.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.46
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "16:20",
+          "end_time": "18:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:14",
+              "cost": 37.98,
+              "distance": 9.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.98
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Tempura Maehira",
+          "start_time": "18:31",
+          "end_time": "19:16",
+          "price": 1850.0,
+          "cost": 1850.0,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Tempura Maehira",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:30",
+              "cost": 29.79,
+              "distance": 7.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.79
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "North Station Central Park",
+          "start_time": "19:59",
+          "end_time": "21:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Tempura Maehira",
+              "end": "North Station Central Park",
+              "mode": "taxi",
+              "start_time": "19:16",
+              "end_time": "19:29",
+              "cost": 35.47,
+              "distance": 8.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.47
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Shenzhen Futian Shangsha Metro Station Qiuguo Hotel",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "22:38",
+          "end_time": "25:08",
+          "price": 434.0,
+          "cost": 434.0,
+          "transports": [
+            {
+              "start": "North Station Central Park",
+              "end": "Shenzhen Futian Shangsha Metro Station Qiuguo Hotel",
+              "mode": "taxi",
+              "start_time": "21:59",
+              "end_time": "22:13",
+              "cost": 39.38,
+              "distance": 9.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Shenzhen Futian Shangsha Metro Station Qiuguo Hotel",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 17.05,
+              "cost": 17.05,
+              "distance": 3.53,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "08:45",
+              "cost": 31.62,
+              "distance": 7.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.62
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "KUDDO COFFEE (G&G Creative Community Store)",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 31.0,
+          "cost": 31.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "KUDDO COFFEE (G&G Creative Community Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:39",
+              "cost": 27.05,
+              "distance": 6.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.05
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "13:43",
+              "cost": 29.78,
+              "distance": 7.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.78
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Window of the World",
+          "start_time": "17:14",
+          "end_time": "18:14",
+          "price": 115.0,
+          "cost": 115.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Window of the World",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:14",
+              "cost": 37.57,
+              "distance": 9.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.57
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Shenzhen Yitian Westin Hotel - The Westin Grill",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 400.0,
+          "cost": 400.0,
+          "transports": [
+            {
+              "start": "Window of the World",
+              "end": "Shenzhen Yitian Westin Hotel - The Westin Grill",
+              "mode": "taxi",
+              "start_time": "18:14",
+              "end_time": "18:14",
+              "cost": 11.0,
+              "distance": 0.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Library",
+          "start_time": "19:42",
+          "end_time": "20:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Yitian Westin Hotel - The Westin Grill",
+              "end": "Shenzhen Library",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:28",
+              "cost": 36.76,
+              "distance": 9.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.76
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Shenzhen Futian Shangsha Metro Station Qiuguo Hotel",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "21:15",
+          "end_time": "23:33",
+          "price": 434.0,
+          "cost": 434.0,
+          "transports": [
+            {
+              "start": "Shenzhen Library",
+              "end": "Shenzhen Futian Shangsha Metro Station Qiuguo Hotel",
+              "mode": "taxi",
+              "start_time": "20:42",
+              "end_time": "20:48",
+              "cost": 18.72,
+              "distance": 4.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "08:07",
+          "end_time": "08:52",
+          "price": 40.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Shenzhen Futian Shangsha Metro Station Qiuguo Hotel",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:56",
+              "price": 73.4,
+              "cost": 73.4,
+              "distance": 17.49,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "09:09",
+          "end_time": "10:09",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "08:52",
+              "end_time": "09:09",
+              "cost": 46.96,
+              "distance": 11.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 46.96
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Cloud Sea Cuisine (Nanshan Coastal City Store, Shenzhen)",
+          "start_time": "11:00",
+          "end_time": "11:50",
+          "price": 101.0,
+          "cost": 101.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Cloud Sea Cuisine (Nanshan Coastal City Store, Shenzhen)",
+              "mode": "taxi",
+              "start_time": "10:09",
+              "end_time": "10:16",
+              "cost": 21.9,
+              "distance": 4.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.9
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Sea World Culture and Arts Center",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Cloud Sea Cuisine (Nanshan Coastal City Store, Shenzhen)",
+              "end": "Sea World Culture and Arts Center",
+              "mode": "taxi",
+              "start_time": "11:50",
+              "end_time": "11:55",
+              "cost": 17.37,
+              "distance": 3.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.37
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shekou Industrial Zone",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sea World Culture and Arts Center",
+              "end": "Shekou Industrial Zone",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.36,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Shenzhen Penghui Raffles Hotel · Cloud View",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 1356.0,
+          "cost": 1356.0,
+          "transports": [
+            {
+              "start": "Shekou Industrial Zone",
+              "end": "Shenzhen Penghui Raffles Hotel · Cloud View",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:34",
+              "cost": 14.21,
+              "distance": 2.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.21
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "train",
+          "start_time": "19:34",
+          "end_time": "06:33",
+          "start": "Shenzhen North Railway Station",
+          "end": "Beijing West Railway Station",
+          "price": 1165.89,
+          "cost": 1165.89,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shenzhen Penghui Raffles Hotel · Cloud View",
+              "end": "Shenzhen North Railway Station",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:06",
+              "cost": 60.27,
+              "distance": 14.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.27
+            }
+          ],
+          "TrainID": "D902",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 17.80507779121399,
+  "planner_version": "or_loop_v2"
+}

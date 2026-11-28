@@ -1,0 +1,495 @@
+{
+  "people_number": 4,
+  "start_city": "重庆",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:52",
+          "end_time": "08:40",
+          "start": "重庆江北国际机场",
+          "end": "上海虹桥国际机场",
+          "FlightID": "FL327",
+          "price": 682.3,
+          "cost": 682.3,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "静安寺",
+          "start_time": "09:45",
+          "end_time": "10:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "静安寺",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.58
+            },
+            {
+              "start": "上海虹桥国际机场",
+              "end": "静安寺",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:41",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.55,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "张爱玲故居",
+          "start_time": "10:05",
+          "end_time": "10:55",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "静安寺",
+              "end": "张爱玲故居",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.27
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "静安公园",
+          "start_time": "11:05",
+          "end_time": "11:55",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "张爱玲故居",
+              "end": "静安公园",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "玉佛寺附近餐厅",
+          "start_time": "12:20",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "静安公园",
+              "end": "玉佛寺",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.31
+            },
+            {
+              "start": "静安公园",
+              "end": "玉佛寺",
+              "mode": "metro",
+              "start_time": "12:00",
+              "end_time": "12:19",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.2,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "玉佛寺",
+          "start_time": "13:00",
+          "end_time": "13:50",
+          "price": 10,
+          "cost": 10,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "消失的法老—胡夫金字塔沉浸式探索体验展",
+          "start_time": "14:15",
+          "end_time": "15:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "玉佛寺",
+              "end": "消失的法老—胡夫金字塔沉浸式探索体验展",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:14",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.04
+            },
+            {
+              "start": "玉佛寺",
+              "end": "消失的法老—胡夫金字塔沉浸式探索体验展",
+              "mode": "metro",
+              "start_time": "14:00",
+              "end_time": "14:14",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.58,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "生命纪元",
+          "start_time": "16:05",
+          "end_time": "19:00",
+          "price": 238,
+          "cost": 238,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "消失的法老—胡夫金字塔沉浸式探索体验展",
+              "end": "生命纪元",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.02
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "The Langham Cachet Restaurant",
+          "start_time": "19:15",
+          "end_time": "20:45",
+          "price": 280,
+          "cost": 280,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "生命纪元",
+              "end": "The Langham Cachet Restaurant",
+              "mode": "walk",
+              "start_time": "19:00",
+              "end_time": "19:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.67
+            },
+            {
+              "start": "生命纪元",
+              "end": "The Langham Cachet Restaurant",
+              "mode": "metro",
+              "start_time": "19:00",
+              "end_time": "19:10",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.67,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Pagoda Hotel Shanghai Baixia",
+          "start_time": "21:00",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 523,
+          "cost": 523,
+          "transports": [
+            {
+              "start": "The Langham Cachet Restaurant",
+              "end": "Pagoda Hotel Shanghai Baixia",
+              "mode": "walk",
+              "start_time": "21:00",
+              "end_time": "21:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.61
+            },
+            {
+              "start": "The Langham Cachet Restaurant",
+              "end": "Pagoda Hotel Shanghai Baixia",
+              "mode": "metro",
+              "start_time": "21:00",
+              "end_time": "21:23",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.09,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Pagoda Hotel Shanghai Baixia",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "城隍庙",
+          "start_time": "09:35",
+          "end_time": "10:55",
+          "price": 10,
+          "cost": 10,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Pagoda Hotel Shanghai Baixia",
+              "end": "城隍庙",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.11
+            },
+            {
+              "start": "Pagoda Hotel Shanghai Baixia",
+              "end": "城隍庙",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:33",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.01,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "人民广场",
+          "start_time": "11:05",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "城隍庙",
+              "end": "人民广场",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.64,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "人民广场附近餐厅",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "1933老场坊",
+          "start_time": "13:15",
+          "end_time": "15:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "人民广场",
+              "end": "1933老场坊",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.69
+            },
+            {
+              "start": "人民广场",
+              "end": "1933老场坊",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.95,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Pagoda Hotel Shanghai Baixia",
+          "start_time": "16:25",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 523,
+          "cost": 523,
+          "transports": [
+            {
+              "start": "1933老场坊",
+              "end": "Pagoda Hotel Shanghai Baixia",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:25",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.59
+            },
+            {
+              "start": "1933老场坊",
+              "end": "Pagoda Hotel Shanghai Baixia",
+              "mode": "metro",
+              "start_time": "16:00",
+              "end_time": "16:25",
+              "price": 4,
+              "cost": 4,
+              "distance": 9.5,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Pagoda Hotel Shanghai Baixia",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "徐家汇天主教堂",
+          "start_time": "09:15",
+          "end_time": "10:45",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Pagoda Hotel Shanghai Baixia",
+              "end": "徐家汇天主教堂",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:12",
+              "price": 33.47,
+              "cost": 33.47,
+              "distance": 8.22,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "马勒别墅",
+          "start_time": "11:10",
+          "end_time": "12:30",
+          "price": 80,
+          "cost": 80,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "徐家汇天主教堂",
+              "end": "马勒别墅",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:06",
+              "price": 18.72,
+              "cost": 18.72,
+              "distance": 4.01,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "马勒别墅附近餐厅",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:53",
+          "end_time": "21:41",
+          "start": "上海虹桥国际机场",
+          "end": "重庆江北国际机场",
+          "FlightID": "FL040",
+          "price": 671.85,
+          "cost": 671.85,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "马勒别墅",
+              "end": "上海虹桥国际机场",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:18",
+              "price": 49.45,
+              "cost": 49.45,
+              "distance": 12.17,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

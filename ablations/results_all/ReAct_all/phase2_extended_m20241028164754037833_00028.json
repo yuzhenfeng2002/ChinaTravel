@@ -1,0 +1,390 @@
+{
+  "people_number": 4,
+  "start_city": "南京",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:38",
+          "end_time": "06:26",
+          "start": "南京站",
+          "end": "上海南站",
+          "TrainID": "K5837",
+          "price": 107.86,
+          "cost": 107.86,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "金茂大厦云中漫步",
+          "type": "attraction",
+          "start_time": "08:30",
+          "end_time": "10:30",
+          "price": 298,
+          "cost": 298,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海南站",
+              "end": "金茂大厦云中漫步",
+              "mode": "metro",
+              "start_time": "06:30",
+              "end_time": "06:59",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.18,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "position": "城市观光巴士",
+          "type": "attraction",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 57,
+          "cost": 57,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "金茂大厦云中漫步",
+              "end": "城市观光巴士",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.63,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "陆家嘴",
+          "type": "attraction",
+          "start_time": "10:10",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "城市观光巴士",
+              "end": "陆家嘴",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.63,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "EILEEN(环球金融中心店)",
+          "type": "lunch",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 298,
+          "cost": 298,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "陆家嘴",
+              "end": "EILEEN(环球金融中心店)",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.77,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "上海环球金融中心",
+          "type": "attraction",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "price": 180,
+          "cost": 180,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "EILEEN(环球金融中心店)",
+              "end": "上海环球金融中心",
+              "mode": "taxi",
+              "start_time": "13:30",
+              "end_time": "13:31",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.84,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "上海中心大厦",
+          "type": "attraction",
+          "start_time": "15:30",
+          "end_time": "17:30",
+          "price": 180,
+          "cost": 180,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海环球金融中心",
+              "end": "上海中心大厦",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:30",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.25,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "蓝天宾馆",
+          "type": "accommodation",
+          "start_time": "18:15",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 613,
+          "cost": 613,
+          "transports": [
+            {
+              "start": "上海中心大厦",
+              "end": "蓝天宾馆",
+              "mode": "metro",
+              "start_time": "18:00",
+              "end_time": "18:15",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.6,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "喜马拉雅美术馆",
+          "type": "attraction",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "蓝天宾馆",
+              "end": "喜马拉雅美术馆",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:31",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.66,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "position": "Kebabs on the Grille Indian Restaurant",
+          "type": "lunch",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 103,
+          "cost": 103,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "喜马拉雅美术馆",
+              "end": "Kebabs on the Grille Indian Restaurant",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.53,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "上海漫画博物馆",
+          "type": "attraction",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Kebabs on the Grille Indian Restaurant",
+              "end": "上海漫画博物馆",
+              "mode": "metro",
+              "start_time": "13:30",
+              "end_time": "13:57",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.4,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "position": "世纪公园",
+          "type": "attraction",
+          "start_time": "16:30",
+          "end_time": "18:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海漫画博物馆",
+              "end": "世纪公园",
+              "mode": "metro",
+              "start_time": "16:00",
+              "end_time": "16:30",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.77,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "position": "蓝天宾馆",
+          "type": "accommodation",
+          "start_time": "18:58",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 613,
+          "cost": 613,
+          "transports": [
+            {
+              "start": "世纪公园",
+              "end": "蓝天宾馆",
+              "mode": "metro",
+              "start_time": "18:30",
+              "end_time": "18:58",
+              "price": 4,
+              "cost": 4,
+              "distance": 9.22,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "同济大学四平路校区",
+          "type": "attraction",
+          "start_time": "08:30",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "蓝天宾馆",
+              "end": "同济大学四平路校区",
+              "mode": "metro",
+              "start_time": "08:00",
+              "end_time": "08:04",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.07,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "position": "Palan Siam Cuisine(大学路店)",
+          "type": "lunch",
+          "start_time": "11:00",
+          "end_time": "12:00",
+          "price": 123,
+          "cost": 123,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "同济大学四平路校区",
+              "end": "Palan Siam Cuisine(大学路店)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.61,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "瀛东村",
+          "type": "attraction",
+          "start_time": "13:00",
+          "end_time": "15:00",
+          "price": 38,
+          "cost": 38,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Palan Siam Cuisine(大学路店)",
+              "end": "瀛东村",
+              "mode": "metro",
+              "start_time": "12:30",
+              "end_time": "12:56",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.65,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "18:00",
+          "end_time": "19:46",
+          "start": "上海站",
+          "end": "南京站",
+          "TrainID": "G7024",
+          "price": 175.28,
+          "cost": 175.28,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "瀛东村",
+              "end": "上海站",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:37",
+              "price": 5,
+              "cost": 5,
+              "distance": 15.87,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

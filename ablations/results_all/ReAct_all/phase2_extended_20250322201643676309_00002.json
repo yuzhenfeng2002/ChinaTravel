@@ -1,0 +1,272 @@
+{
+  "people_number": 1,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "03:17",
+          "end_time": "04:48",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 571.18,
+          "cost": 571.18,
+          "FlightID": "FL164",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "Kempinski The One Suites Hotel Shanghai Downtown",
+          "type": "accommodation",
+          "start_time": "05:00",
+          "end_time": "09:00",
+          "cost": 0,
+          "price": 0,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "mode": "metro",
+              "start_time": "05:00",
+              "end_time": "05:39",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Sinan Mansions",
+          "type": "attraction",
+          "start_time": "09:14",
+          "end_time": "10:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "end": "Sinan Mansions",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:14",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Sun Yat-sen Memorial House",
+          "type": "attraction",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "Fuxing Park",
+          "type": "attraction",
+          "start_time": "11:00",
+          "end_time": "12:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "De Da Western Restaurant",
+          "type": "lunch",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "cost": 124,
+          "price": 124,
+          "transports": []
+        },
+        {
+          "position": "Tianzifang",
+          "type": "attraction",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "Xintiandi",
+          "type": "attraction",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "Site of First National Congress",
+          "type": "attraction",
+          "start_time": "15:00",
+          "end_time": "16:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "Tianzifang Shikumen",
+          "type": "attraction",
+          "start_time": "16:00",
+          "end_time": "17:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "1Eins Bistro & Lounge",
+          "type": "dinner",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "cost": 108,
+          "price": 108,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "Site of Second National Congress Memorial Hall",
+          "type": "attraction",
+          "start_time": "09:11",
+          "end_time": "10:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "end": "Site of Second National Congress Memorial Hall",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:11",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Era of Life",
+          "type": "attraction",
+          "start_time": "13:36",
+          "end_time": "15:21",
+          "cost": 238,
+          "price": 238,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Site of Second National Congress Memorial Hall",
+              "end": "Era of Life",
+              "mode": "metro",
+              "start_time": "11:00",
+              "end_time": "11:08",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Jingyunhua Roast Duck",
+          "type": "lunch",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "cost": 107,
+          "price": 107,
+          "transports": []
+        },
+        {
+          "position": "J Prime Steak and Seafood Restaurant",
+          "type": "dinner",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "cost": 434,
+          "price": 434,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "J Prime Steak and Seafood Restaurant",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "price": 11,
+              "cost": 11,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Shanghai Library",
+          "type": "attraction",
+          "start_time": "19:41",
+          "end_time": "20:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "J Prime Steak and Seafood Restaurant",
+              "end": "Shanghai Library",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:05",
+              "price": 17.73,
+              "cost": 17.73,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "上海虹桥国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 598.43,
+          "cost": 598.43,
+          "FlightID": "FL017",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shanghai Library",
+              "end": "上海虹桥国际机场",
+              "mode": "taxi",
+              "start_time": "20:30",
+              "end_time": "20:46",
+              "price": 42.71,
+              "cost": 42.71,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

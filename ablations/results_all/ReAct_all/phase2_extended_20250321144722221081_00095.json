@@ -1,0 +1,558 @@
+{
+  "people_number": 1,
+  "start_city": "北京",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "12:45",
+          "end_time": "15:10",
+          "start": "北京首都国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 931.04,
+          "cost": 931.04,
+          "FlightID": "FL092",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "深圳华润大厦艺术中心",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "机场东",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            },
+            {
+              "start": "机场东",
+              "end": "科技园",
+              "mode": "metro",
+              "start_time": "15:35",
+              "end_time": "16:11",
+              "price": 5,
+              "cost": 5,
+              "distance": 18.38,
+              "tickets": 1
+            },
+            {
+              "start": "科技园",
+              "end": "深圳华润大厦艺术中心",
+              "mode": "walk",
+              "start_time": "16:11",
+              "end_time": "16:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.01
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "16:30",
+          "end_time": "18:20"
+        },
+        {
+          "position": "海上世界海滨小镇(海上世界汇港购物中心二期)",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "深圳华润大厦艺术中心",
+              "end": "科技园",
+              "mode": "walk",
+              "start_time": "18:30",
+              "end_time": "18:42",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.01
+            },
+            {
+              "start": "科技园",
+              "end": "水湾",
+              "mode": "metro",
+              "start_time": "18:42",
+              "end_time": "18:52",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.07,
+              "tickets": 1
+            },
+            {
+              "start": "水湾",
+              "end": "海上世界海滨小镇(海上世界汇港购物中心二期)",
+              "mode": "walk",
+              "start_time": "18:52",
+              "end_time": "18:56",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "19:00",
+          "end_time": "19:50"
+        },
+        {
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "海上世界海滨小镇(海上世界汇港购物中心二期)",
+              "end": "水湾",
+              "mode": "walk",
+              "start_time": "20:00",
+              "end_time": "20:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            },
+            {
+              "start": "水湾",
+              "end": "甘坑",
+              "mode": "metro",
+              "start_time": "20:04",
+              "end_time": "20:56",
+              "price": 6,
+              "cost": 6,
+              "distance": 26.04,
+              "tickets": 1
+            },
+            {
+              "start": "甘坑",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "walk",
+              "start_time": "20:56",
+              "end_time": "21:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            }
+          ],
+          "room_type": 1,
+          "rooms": 1,
+          "price": 231,
+          "cost": 231,
+          "start_time": "21:04",
+          "end_time": "24:00"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "type": "breakfast",
+          "transports": [],
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:40"
+        },
+        {
+          "position": "KUDDO COFFEE(G&G创意社区店)",
+          "type": "lunch",
+          "transports": [
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "甘坑",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            },
+            {
+              "start": "甘坑",
+              "end": "花果山",
+              "mode": "metro",
+              "start_time": "09:08",
+              "end_time": "09:59",
+              "price": 6,
+              "cost": 6,
+              "distance": 25.65,
+              "tickets": 1
+            },
+            {
+              "start": "花果山",
+              "end": "KUDDO COFFEE(G&G创意社区店)",
+              "mode": "walk",
+              "start_time": "09:59",
+              "end_time": "10:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ],
+          "price": 31,
+          "cost": 31,
+          "start_time": "10:05",
+          "end_time": "10:25"
+        },
+        {
+          "position": "甘坑古镇",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "KUDDO COFFEE(G&G创意社区店)",
+              "end": "花果山",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "花果山",
+              "end": "木古",
+              "mode": "metro",
+              "start_time": "10:33",
+              "end_time": "11:30",
+              "price": 7,
+              "cost": 7,
+              "distance": 28.52,
+              "tickets": 1
+            },
+            {
+              "start": "木古",
+              "end": "甘坑古镇",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            }
+          ],
+          "price": 26,
+          "cost": 26,
+          "tickets": 1,
+          "start_time": "11:50",
+          "end_time": "13:50"
+        },
+        {
+          "position": "观澜古墟",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "甘坑古镇",
+              "end": "木古",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            },
+            {
+              "start": "木古",
+              "end": "松元厦",
+              "mode": "metro",
+              "start_time": "14:17",
+              "end_time": "14:33",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.2,
+              "tickets": 1
+            },
+            {
+              "start": "松元厦",
+              "end": "观澜古墟",
+              "mode": "walk",
+              "start_time": "14:33",
+              "end_time": "14:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.66
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "14:40",
+          "end_time": "16:25"
+        },
+        {
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "观澜古墟",
+              "end": "松元厦",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:37",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.66
+            },
+            {
+              "start": "松元厦",
+              "end": "甘坑",
+              "mode": "metro",
+              "start_time": "16:37",
+              "end_time": "16:55",
+              "price": 4,
+              "cost": 4,
+              "distance": 9.09,
+              "tickets": 1
+            },
+            {
+              "start": "甘坑",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "walk",
+              "start_time": "16:55",
+              "end_time": "17:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            }
+          ],
+          "room_type": 1,
+          "rooms": 1,
+          "price": 231,
+          "cost": 231,
+          "start_time": "17:03",
+          "end_time": "24:00"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "type": "breakfast",
+          "transports": [],
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:40"
+        },
+        {
+          "position": "四海公园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "甘坑",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            },
+            {
+              "start": "甘坑",
+              "end": "海月",
+              "mode": "metro",
+              "start_time": "09:08",
+              "end_time": "09:55",
+              "price": 6,
+              "cost": 6,
+              "distance": 23.78,
+              "tickets": 1
+            },
+            {
+              "start": "海月",
+              "end": "四海公园",
+              "mode": "walk",
+              "start_time": "09:55",
+              "end_time": "10:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.46
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "10:00",
+          "end_time": "11:20"
+        },
+        {
+          "position": "凤凰客家餐厅(南香楼艺术酒店甘坑分店)",
+          "type": "lunch",
+          "transports": [
+            {
+              "start": "四海公园",
+              "end": "海月",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.46
+            },
+            {
+              "start": "海月",
+              "end": "甘坑",
+              "mode": "metro",
+              "start_time": "11:35",
+              "end_time": "12:22",
+              "price": 6,
+              "cost": 6,
+              "distance": 23.78,
+              "tickets": 1
+            },
+            {
+              "start": "甘坑",
+              "end": "凤凰客家餐厅(南香楼艺术酒店甘坑分店)",
+              "mode": "walk",
+              "start_time": "12:22",
+              "end_time": "12:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.11
+            }
+          ],
+          "price": 98,
+          "cost": 98,
+          "start_time": "12:40",
+          "end_time": "13:20"
+        },
+        {
+          "position": "深圳书城(中心城店)",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "凤凰客家餐厅(南香楼艺术酒店甘坑分店)",
+              "end": "甘坑",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:43",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.11
+            },
+            {
+              "start": "甘坑",
+              "end": "莲花村",
+              "mode": "metro",
+              "start_time": "13:43",
+              "end_time": "14:06",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.66,
+              "tickets": 1
+            },
+            {
+              "start": "莲花村",
+              "end": "深圳书城(中心城店)",
+              "mode": "walk",
+              "start_time": "14:06",
+              "end_time": "14:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.48
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "14:15",
+          "end_time": "15:15"
+        },
+        {
+          "position": "梅林水库",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "深圳书城(中心城店)",
+              "end": "莲花村",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.48
+            },
+            {
+              "start": "莲花村",
+              "end": "下梅林",
+              "mode": "metro",
+              "start_time": "15:35",
+              "end_time": "15:41",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.28,
+              "tickets": 1
+            },
+            {
+              "start": "下梅林",
+              "end": "梅林水库",
+              "mode": "walk",
+              "start_time": "15:41",
+              "end_time": "16:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.61
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "16:00",
+          "end_time": "17:00"
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:24",
+          "end_time": "01:49",
+          "start": "深圳宝安国际机场",
+          "end": "北京大兴国际机场",
+          "price": 1006.35,
+          "cost": 1006.35,
+          "FlightID": "FL174",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "梅林水库",
+              "end": "下梅林",
+              "mode": "walk",
+              "start_time": "20:00",
+              "end_time": "20:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.61
+            },
+            {
+              "start": "下梅林",
+              "end": "机场东",
+              "mode": "metro",
+              "start_time": "20:19",
+              "end_time": "21:07",
+              "price": 6,
+              "cost": 6,
+              "distance": 24.26,
+              "tickets": 1
+            },
+            {
+              "start": "机场东",
+              "end": "深圳宝安国际机场",
+              "mode": "walk",
+              "start_time": "21:07",
+              "end_time": "21:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

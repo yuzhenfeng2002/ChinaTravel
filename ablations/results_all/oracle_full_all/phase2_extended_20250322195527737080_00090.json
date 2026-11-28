@@ -1,0 +1,220 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "02:05",
+              "cost": 168.54,
+              "distance": 38.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 168.54
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:22",
+              "cost": 21.81,
+              "distance": 4.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.81
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Hoping Fat Tea Cafe (People's Square Branch)",
+          "start_time": "12:38",
+          "end_time": "13:38",
+          "price": 84.0,
+          "cost": 84.0,
+          "transports": [
+            {
+              "start": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+              "end": "Hoping Fat Tea Cafe (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:30",
+              "cost": 11.0,
+              "distance": 0.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum (East Hall)",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hoping Fat Tea Cafe (People's Square Branch)",
+              "end": "Shanghai Museum (East Hall)",
+              "mode": "taxi",
+              "start_time": "13:38",
+              "end_time": "13:47",
+              "cost": 27.17,
+              "distance": 6.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.17
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Gokurakuyu Hot Spring Hotel Shanghai Chuansha",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "20:50",
+          "end_time": "23:20",
+          "price": 335.0,
+          "cost": 335.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum (East Hall)",
+              "end": "Gokurakuyu Hot Spring Hotel Shanghai Chuansha",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:22",
+              "cost": 61.65,
+              "distance": 14.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 61.65
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:03",
+          "end_time": "08:48",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Gokurakuyu Hot Spring Hotel Shanghai Chuansha",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:03",
+              "price": 94.98,
+              "cost": 94.98,
+              "distance": 22.29,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Era of Life",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "price": 238.0,
+          "cost": 238.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Era of Life",
+              "mode": "taxi",
+              "start_time": "08:48",
+              "end_time": "08:50",
+              "cost": 11.45,
+              "distance": 1.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.45
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:48",
+          "end_time": "01:19",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 640.93,
+          "cost": 640.93,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:51",
+              "cost": 149.23,
+              "distance": 34.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 149.23
+            }
+          ],
+          "FlightID": "FL014",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.220813035964966,
+  "planner_version": "or_loop_v2"
+}

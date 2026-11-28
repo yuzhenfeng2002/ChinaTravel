@@ -1,0 +1,404 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "03:17",
+          "end_time": "04:48",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Hongqiao International Airport",
+          "price": 571.18,
+          "cost": 571.18,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 1,
+          "FlightID": "FL164"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Shanghai Hongqiao International Airport",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "04:48",
+              "end_time": "05:03",
+              "cost": 41.69,
+              "distance": 10.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 41.69
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:19",
+              "cost": 16.24,
+              "distance": 3.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.24
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:00",
+              "cost": 11.0,
+              "distance": 0.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+          "start_time": "14:14",
+          "end_time": "15:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:07",
+              "cost": 23.09,
+              "distance": 5.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.09
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "16:21",
+          "end_time": "17:21",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "15:14",
+              "end_time": "15:14",
+              "cost": 11.0,
+              "distance": 0.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Peace Hotel Museum",
+          "start_time": "17:40",
+          "end_time": "18:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Peace Hotel Museum",
+              "mode": "taxi",
+              "start_time": "17:21",
+              "end_time": "17:22",
+              "cost": 11.0,
+              "distance": 0.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "19:06",
+          "end_time": "19:51",
+          "price": 45.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Peace Hotel Museum",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "18:40",
+              "end_time": "18:43",
+              "cost": 12.54,
+              "distance": 2.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.54
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Jinglai Hotel·Selection (Shanghai Xujiahui Jiaotong University)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "20:40",
+          "end_time": "23:10",
+          "price": 340.0,
+          "cost": 340.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Jinglai Hotel·Selection (Shanghai Xujiahui Jiaotong University)",
+              "mode": "taxi",
+              "start_time": "19:51",
+              "end_time": "20:00",
+              "cost": 27.55,
+              "distance": 6.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Jinglai Hotel·Selection (Shanghai Xujiahui Jiaotong University)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:41",
+              "price": 32.39,
+              "cost": 32.39,
+              "distance": 7.91,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "1933 Old Millfun",
+          "start_time": "10:14",
+          "end_time": "11:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "1933 Old Millfun",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:52",
+              "cost": 13.63,
+              "distance": 2.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.63
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Jardine 1915 (Binjiang International Plaza Branch)",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 53.0,
+          "cost": 53.0,
+          "transports": [
+            {
+              "start": "1933 Old Millfun",
+              "end": "Jardine 1915 (Binjiang International Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "11:44",
+              "end_time": "11:48",
+              "cost": 15.93,
+              "distance": 3.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.93
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum (East Hall)",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jardine 1915 (Binjiang International Plaza Branch)",
+              "end": "Shanghai Museum (East Hall)",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:19",
+              "cost": 15.52,
+              "distance": 3.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.52
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Wishing Star Park",
+          "start_time": "16:27",
+          "end_time": "17:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum (East Hall)",
+              "end": "Wishing Star Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:22",
+              "cost": 62.45,
+              "distance": 15.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.45
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "TVB Garden Cafe",
+          "start_time": "17:48",
+          "end_time": "18:33",
+          "price": 107.0,
+          "cost": 107.0,
+          "transports": [
+            {
+              "start": "Wishing Star Park",
+              "end": "TVB Garden Cafe",
+              "mode": "taxi",
+              "start_time": "17:27",
+              "end_time": "17:45",
+              "cost": 51.37,
+              "distance": 12.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 51.37
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "18:54",
+          "end_time": "19:54",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "TVB Garden Cafe",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "18:33",
+              "end_time": "18:52",
+              "cost": 53.21,
+              "distance": 13.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 53.21
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:48",
+          "end_time": "01:19",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 640.93,
+          "cost": 640.93,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "taxi",
+              "start_time": "19:54",
+              "end_time": "20:14",
+              "cost": 56.87,
+              "distance": 13.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.87
+            }
+          ],
+          "direction": "return",
+          "tickets": 1,
+          "FlightID": "FL014"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 25.36718201637268,
+  "planner_version": "or_loop_v2"
+}

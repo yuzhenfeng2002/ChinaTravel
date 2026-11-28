@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250323023056756713_00079",
+  "start_city": "Guangzhou",
+  "target_city": "Hangzhou",
+  "days": 5,
+  "people_number": 2,
+  "nature_language": "We are 2 people traveling from Guangzhou to Hangzhou for 5 days.\nRequirements:\n1. The trip must last 5 days.\n2. The plan must be for 2 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 2 travelers.\n4. Do not include any of these attractions: Lingqi Cave and Lingyin Feilai Peak Scenic Area.\n5. Do not use walking as the primary mode of any in-city journey throughout the itinerary.\n6. Dine at Zhouping's Zongzi Shop before visiting Fuyang Dragon Scale Dam Scenic Area.\n7. Do not use airplane for the return intercity trip.\n8. Satisfy at least one of these two requirements (both are allowed): (A) Visit Encounter Museum · Hangzhou Pavilion exactly from 18:14 to 18:30. (B) Visit Encounter Museum · Hangzhou Pavilion on day 1.\n9. Keep the total walking distance within 32.1 kilometers.\n10. Visit Encounter Museum · Hangzhou Pavilion before dining at Octagonal Cup Coffee (Zhongshan North Road Branch).\n11. Visit exactly 1 attraction on day 2.\n12. Stay at Baiye Homestay (West Lake Branch) exactly from 08:30 to 24:00.\n13. Do not include any of these restaurants: Hangzhou Greentown Zunlan Qiantang River Luxury Collection Hotel · Lanting Chinese Restaurant.\n14. Visit Lingyin Temple before Encounter Museum · Hangzhou Pavilion.\n15. The return intercity trip must depart no earlier than 20:19.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==5)",
+    "result=(people_count(plan)==2)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=2: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=2: result=False",
+    "attraction_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_name_set.add(activity_position(activity))\nresult=not({\"Lingqi Cave\", \"Lingyin Feilai Peak Scenic Area\"}&attraction_name_set)",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=not({\"walk\"}&inner_city_transportation_set)",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Zhouping's Zongzi Shop\": first_activity_seen=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Fuyang Dragon Scale Dam Scenic Area\" and first_activity_seen: result=True",
+    "intercity_activities=[]\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']: intercity_activities.append(activity)\nresult=False\nfor activity in intercity_activities:\n  result=(intercity_transport_type(activity)!=\"airplane\")",
+    "result_list=[]\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Encounter Museum · Hangzhou Pavilion\":\n    if activity_start_time(activity)==\"18:14\" and activity_end_time(activity)==\"18:30\": result=True\nresult_list.append(result)\nday_attraction_name_set=set()\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Encounter Museum · Hangzhou Pavilion\"}<=day_attraction_name_set)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "total_walking_distance=0\nfor activity in allactivities(plan):\n  total_walking_distance+=innercity_transport_distance(activity_transports(activity), 'walk')\nresult=(total_walking_distance<=32.1)",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Encounter Museum · Hangzhou Pavilion\": first_activity_seen=True\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Octagonal Cup Coffee (Zhongshan North Road Branch)\" and first_activity_seen: result=True",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==1)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\":\n    if activity_start_time(activity)==\"08:30\" and activity_end_time(activity)==\"24:00\": result=True",
+    "restaurant_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_name_set.add(activity_position(activity))\nresult=not({\"Hangzhou Greentown Zunlan Qiantang River Luxury Collection Hotel · Lanting Chinese Restaurant\"}&restaurant_name_set)",
+    "seen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Lingyin Temple\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Encounter Museum · Hangzhou Pavilion\" and seen_first: result=True",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']:\n    result=(activity_start_time(activity)>=\"20:19\")"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 5 days.",
+    "The plan must be for 2 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 2 travelers.",
+    "Do not include any of these attractions: Lingqi Cave and Lingyin Feilai Peak Scenic Area.",
+    "Do not use walking as the primary mode of any in-city journey throughout the itinerary.",
+    "Dine at Zhouping's Zongzi Shop before visiting Fuyang Dragon Scale Dam Scenic Area.",
+    "Do not use airplane for the return intercity trip.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Visit Encounter Museum · Hangzhou Pavilion exactly from 18:14 to 18:30. (B) Visit Encounter Museum · Hangzhou Pavilion on day 1.",
+    "Keep the total walking distance within 32.1 kilometers.",
+    "Visit Encounter Museum · Hangzhou Pavilion before dining at Octagonal Cup Coffee (Zhongshan North Road Branch).",
+    "Visit exactly 1 attraction on day 2.",
+    "Stay at Baiye Homestay (West Lake Branch) exactly from 08:30 to 24:00.",
+    "Do not include any of these restaurants: Hangzhou Greentown Zunlan Qiantang River Luxury Collection Hotel · Lanting Chinese Restaurant.",
+    "Visit Lingyin Temple before Encounter Museum · Hangzhou Pavilion.",
+    "The return intercity trip must depart no earlier than 20:19."
+  ]
+}

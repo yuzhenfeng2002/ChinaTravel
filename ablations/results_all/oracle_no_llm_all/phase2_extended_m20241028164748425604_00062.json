@@ -1,0 +1,535 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:41",
+          "end_time": "10:52",
+          "start": "Chongqing North Railway Station",
+          "end": "Chengdu West Railway Station",
+          "price": 105.66,
+          "cost": 105.66,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 1,
+          "TrainID": "K502"
+        },
+        {
+          "type": "attraction",
+          "position": "Qingyang District Library",
+          "start_time": "11:05",
+          "end_time": "12:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu West Railway Station",
+              "end": "Qingyang District Library",
+              "mode": "taxi",
+              "start_time": "10:52",
+              "end_time": "10:56",
+              "cost": 14.59,
+              "distance": 2.83,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.59
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "NobleWELL Vegetarian Cuisine",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Qingyang District Library",
+              "end": "NobleWELL Vegetarian Cuisine",
+              "mode": "taxi",
+              "start_time": "12:05",
+              "end_time": "12:19",
+              "cost": 39.42,
+              "distance": 9.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.42
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Global Center",
+          "start_time": "14:05",
+          "end_time": "16:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "NobleWELL Vegetarian Cuisine",
+              "end": "Chengdu Global Center",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:05",
+              "cost": 17.93,
+              "distance": 3.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.93
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Qinglong Lake Wetland Park",
+          "start_time": "16:27",
+          "end_time": "17:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Global Center",
+              "end": "Qinglong Lake Wetland Park",
+              "mode": "taxi",
+              "start_time": "16:05",
+              "end_time": "16:13",
+              "cost": 24.47,
+              "distance": 5.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.47
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 23.0,
+          "cost": 23.0,
+          "transports": [
+            {
+              "start": "Qinglong Lake Wetland Park",
+              "end": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:27",
+              "end_time": "17:36",
+              "cost": 26.69,
+              "distance": 6.28,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.69
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "21:03",
+          "end_time": "23:09",
+          "price": 158.0,
+          "cost": 158.0,
+          "transports": [
+            {
+              "start": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:15",
+              "cost": 11.0,
+              "distance": 0.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:30",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.38,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Giant Panda Villa No. 1",
+          "start_time": "09:42",
+          "end_time": "11:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Giant Panda Villa No. 1",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "08:52",
+              "cost": 22.94,
+              "distance": 5.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.94
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 5.0,
+          "cost": 5.0,
+          "transports": [
+            {
+              "start": "Giant Panda Villa No. 1",
+              "end": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "mode": "taxi",
+              "start_time": "11:12",
+              "end_time": "11:21",
+              "cost": 27.47,
+              "distance": 6.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.47
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "14:10",
+          "end_time": "15:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:06",
+              "cost": 19.03,
+              "distance": 4.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.03
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shu Banquet Ode",
+          "start_time": "16:17",
+          "end_time": "18:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Shu Banquet Ode",
+              "mode": "taxi",
+              "start_time": "15:10",
+              "end_time": "15:17",
+              "cost": 21.31,
+              "distance": 4.74,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.31
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+          "start_time": "18:27",
+          "end_time": "19:12",
+          "price": 18.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Shu Banquet Ode",
+              "end": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "mode": "taxi",
+              "start_time": "18:17",
+              "end_time": "18:27",
+              "cost": 30.05,
+              "distance": 7.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 30.05
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Xi Lai Shu Yun Garden",
+          "start_time": "19:34",
+          "end_time": "21:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "end": "Xi Lai Shu Yun Garden",
+              "mode": "taxi",
+              "start_time": "19:12",
+              "end_time": "19:12",
+              "cost": 11.0,
+              "distance": 0.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "21:43",
+          "end_time": "24:13",
+          "price": 158.0,
+          "cost": 158.0,
+          "transports": [
+            {
+              "start": "Xi Lai Shu Yun Garden",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "21:34",
+              "end_time": "21:35",
+              "cost": 11.0,
+              "distance": 1.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Chengdu Yuehuimei Hotel",
+          "start_time": "07:00",
+          "end_time": "07:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu People's Park",
+          "start_time": "08:46",
+          "end_time": "10:46",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Chengdu People's Park",
+              "mode": "taxi",
+              "start_time": "07:45",
+              "end_time": "07:47",
+              "cost": 11.0,
+              "distance": 1.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Rongrong Peking University Bedspread Noodles (Main Store)",
+          "start_time": "11:15",
+          "end_time": "12:15",
+          "price": 17.0,
+          "cost": 17.0,
+          "transports": [
+            {
+              "start": "Chengdu People's Park",
+              "end": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "mode": "taxi",
+              "start_time": "10:46",
+              "end_time": "10:49",
+              "cost": 12.02,
+              "distance": 2.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.02
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Provincial Library",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "end": "Sichuan Provincial Library",
+              "mode": "taxi",
+              "start_time": "12:15",
+              "end_time": "12:17",
+              "cost": 11.0,
+              "distance": 1.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Yulei Pavilion",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sichuan Provincial Library",
+              "end": "Yulei Pavilion",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 1.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Leimen Ramen - Freshly Simmered Bone Broth (Silverstone Plaza Branch)",
+          "start_time": "17:45",
+          "end_time": "18:30",
+          "price": 55.0,
+          "cost": 55.0,
+          "transports": [
+            {
+              "start": "Yulei Pavilion",
+              "end": "Leimen Ramen - Freshly Simmered Bone Broth (Silverstone Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "cost": 11.0,
+              "distance": 0.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "18:54",
+          "end_time": "19:54",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Leimen Ramen - Freshly Simmered Bone Broth (Silverstone Plaza Branch)",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "18:30",
+              "end_time": "18:54",
+              "cost": 68.49,
+              "distance": 16.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.49
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:20",
+          "end_time": "22:39",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 279.92,
+          "cost": 279.92,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Chengdu Shuangliu International Airport",
+              "mode": "taxi",
+              "start_time": "19:54",
+              "end_time": "20:03",
+              "cost": 27.71,
+              "distance": 6.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.71
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL444",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.029428005218506,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,172 @@
+{
+  "people_number": 2,
+  "start_city": "Chengdu",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "20:38",
+          "end_time": "19:03",
+          "start": "Chengdu West Railway Station",
+          "end": "Shenzhen East Station",
+          "price": 667.34,
+          "cost": 1334.68,
+          "tickets": 2,
+          "transports": [],
+          "TrainID": "Z588",
+          "direction": "outbound"
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 462.0,
+          "transports": [
+            {
+              "start": "Shenzhen East Station",
+              "end": "Buji-Metro Station",
+              "mode": "walk",
+              "start_time": "19:03",
+              "end_time": "19:06",
+              "cost": 0.0,
+              "distance": 0.28,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Buji-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "19:06",
+              "end_time": "19:16",
+              "cost": 6.0,
+              "distance": 5.28,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "19:16",
+              "end_time": "19:24",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Dapeng Ancient City",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Dapeng Ancient City",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "09:04",
+              "cost": 188.2,
+              "distance": 43.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 188.2
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Fuxinji Pig Stomach Chicken (Dongmen Maoye Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 80.0,
+          "cost": 160.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Dapeng Ancient City",
+              "end": "Fuxinji Pig Stomach Chicken (Dongmen Maoye Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:32",
+              "cost": 181.21,
+              "distance": 41.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 181.21
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "20:58",
+          "end_time": "18:44",
+          "start": "Shenzhen East Station",
+          "end": "Chengdu West Railway Station",
+          "price": 667.34,
+          "cost": 1334.68,
+          "transports": [
+            {
+              "start": "Fuxinji Pig Stomach Chicken (Dongmen Maoye Branch)",
+              "end": "Shaibu-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 0.0,
+              "distance": 0.26,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Shaibu-Metro Station",
+              "end": "Buji-Metro Station",
+              "mode": "metro",
+              "start_time": "13:03",
+              "end_time": "13:14",
+              "cost": 6.0,
+              "distance": 5.88,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Buji-Metro Station",
+              "end": "Shenzhen East Station",
+              "mode": "walk",
+              "start_time": "13:14",
+              "end_time": "13:17",
+              "cost": 0.0,
+              "distance": 0.28,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "direction": "return",
+          "tickets": 2,
+          "TrainID": "Z586"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.999732971191406,
+  "planner_version": "or_loop_v2"
+}

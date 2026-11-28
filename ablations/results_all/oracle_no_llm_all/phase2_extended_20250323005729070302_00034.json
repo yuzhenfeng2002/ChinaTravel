@@ -1,0 +1,404 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:47",
+          "end_time": "07:21",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 460.75,
+          "cost": 1843.0,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL711",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+          "start_time": "07:53",
+          "end_time": "08:38",
+          "price": 5.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Wuhan Tianhe International Airport",
+              "end": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "07:21",
+              "end_time": "07:53",
+              "cost": 91.56,
+              "distance": 21.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.56
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "08:38",
+              "end_time": "08:43",
+              "cost": 17.5,
+              "distance": 3.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.5
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Night Tour of Qingchuan Pavilion (The Legend of Yu the Great at Qingchuan)",
+          "start_time": "11:30",
+          "end_time": "12:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "Night Tour of Qingchuan Pavilion (The Legend of Yu the Great at Qingchuan)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:30",
+              "cost": 11.0,
+              "distance": 0.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Wuyou Cafe (Yiyuan Road Branch)",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 23.0,
+          "cost": 92.0,
+          "transports": [
+            {
+              "start": "Night Tour of Qingchuan Pavilion (The Legend of Yu the Great at Qingchuan)",
+              "end": "Wuyou Cafe (Yiyuan Road Branch)",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:05",
+              "cost": 17.47,
+              "distance": 3.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.47
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Police Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Wuyou Cafe (Yiyuan Road Branch)",
+              "end": "Wuhan Police Museum",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:16",
+              "cost": 11.0,
+              "distance": 1.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan University",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Police Museum",
+              "end": "Wuhan University",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:12",
+              "cost": 34.74,
+              "distance": 8.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Shuita Li's Crispy Dumplings (Shuita Branch)",
+          "start_time": "18:13",
+          "end_time": "19:13",
+          "price": 7.0,
+          "cost": 28.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Wuhan University",
+              "end": "Shuita Li's Crispy Dumplings (Shuita Branch)",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:13",
+              "cost": 35.73,
+              "distance": 8.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.73
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "100 Inn Wuhan Hankou Railway Station Huanan Haixian Market",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 73.0,
+          "cost": 292.0,
+          "transports": [
+            {
+              "start": "Shuita Li's Crispy Dumplings (Shuita Branch)",
+              "end": "100 Inn Wuhan Hankou Railway Station Huanan Haixian Market",
+              "mode": "taxi",
+              "start_time": "19:13",
+              "end_time": "19:20",
+              "cost": 21.42,
+              "distance": 4.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.42
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+          "start_time": "07:35",
+          "end_time": "08:20",
+          "price": 8.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "100 Inn Wuhan Hankou Railway Station Huanan Haixian Market",
+              "end": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 18.22,
+              "cost": 18.22,
+              "distance": 3.86,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hubei Provincial Museum",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sister He's Glutinous Rice Wrapped Fried Dough Sticks (Xunlimen Branch)",
+              "end": "Hubei Provincial Museum",
+              "mode": "taxi",
+              "start_time": "08:20",
+              "end_time": "08:32",
+              "cost": 34.78,
+              "distance": 8.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.78
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Youth Palace Water World",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hubei Provincial Museum",
+              "end": "Wuhan Youth Palace Water World",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:13",
+              "cost": 35.05,
+              "distance": 8.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.05
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 44.0,
+          "transports": [
+            {
+              "start": "Wuhan Youth Palace Water World",
+              "end": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 11.88,
+              "distance": 2.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.88
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zhongshan Park",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "end": "Zhongshan Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.31,
+              "distance": 1.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.31
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan International Convention and Exhibition Center",
+          "start_time": "16:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhongshan Park",
+              "end": "Wuhan International Convention and Exhibition Center",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 0.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "McDonald's (Jiali Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 15.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Wuhan International Convention and Exhibition Center",
+              "end": "McDonald's (Jiali Branch)",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:01",
+              "cost": 11.0,
+              "distance": 1.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:17",
+          "end_time": "19:51",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 422.95,
+          "cost": 1691.8,
+          "transports": [
+            {
+              "start": "McDonald's (Jiali Branch)",
+              "end": "Wuhan Tianhe International Airport",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:48",
+              "cost": 96.32,
+              "distance": 22.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 96.32
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL637",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 7.764271259307861,
+  "planner_version": "or_loop_v2"
+}

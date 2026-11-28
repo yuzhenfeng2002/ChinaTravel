@@ -1,0 +1,521 @@
+{
+  "people_number": 4,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "FlightID": "FL165",
+          "price": 636.61,
+          "cost": 636.61,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "七宝老街",
+          "start_time": "09:00",
+          "end_time": "10:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "虹桥1号航站楼-地铁站",
+              "mode": "walk",
+              "start_time": "08:16",
+              "end_time": "08:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "虹桥1号航站楼-地铁站",
+              "end": "星中路-地铁站",
+              "mode": "metro",
+              "start_time": "08:30",
+              "end_time": "08:56",
+              "price": 3,
+              "cost": 3,
+              "distance": 4.22,
+              "tickets": 4
+            },
+            {
+              "start": "星中路-地铁站",
+              "end": "七宝老街",
+              "mode": "walk",
+              "start_time": "08:56",
+              "end_time": "09:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.76
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "七宝古镇",
+          "start_time": "10:30",
+          "end_time": "12:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "七宝老街",
+              "end": "七宝古镇",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.029
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "宝龙美术馆",
+          "start_time": "12:07",
+          "end_time": "14:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "七宝古镇",
+              "end": "宝龙美术馆",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.646
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "闵行博物馆",
+          "start_time": "14:03",
+          "end_time": "15:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "宝龙美术馆",
+              "end": "闵行博物馆",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.307
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "上海地铁博物馆",
+          "start_time": "15:44",
+          "end_time": "17:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "闵行博物馆",
+              "end": "上海地铁博物馆",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.205
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "老外街101",
+          "start_time": "17:35",
+          "end_time": "19:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海地铁博物馆",
+              "end": "老外街101",
+              "mode": "walk",
+              "start_time": "17:00",
+              "end_time": "17:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.987
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "start_time": "22:00",
+          "end_time": "24:00",
+          "cost": 836,
+          "price": 836,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "老外街101",
+              "end": "水城路-地铁站",
+              "mode": "walk",
+              "start_time": "19:30",
+              "end_time": "19:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "水城路-地铁站",
+              "end": "航中路-地铁站",
+              "mode": "metro",
+              "start_time": "19:45",
+              "end_time": "19:45",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.16,
+              "tickets": 4
+            },
+            {
+              "start": "航中路-地铁站",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "walk",
+              "start_time": "19:45",
+              "end_time": "19:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "上海体育场(上海大舞台)",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "航中路-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            },
+            {
+              "start": "航中路-地铁站",
+              "end": "上海体育场-地铁站",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:22",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.7,
+              "tickets": 4
+            },
+            {
+              "start": "上海体育场-地铁站",
+              "end": "上海体育场(上海大舞台)",
+              "mode": "walk",
+              "start_time": "09:22",
+              "end_time": "09:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.27
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "徐家汇书院",
+          "start_time": "11:50",
+          "end_time": "13:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海体育场(上海大舞台)",
+              "end": "上海体育场-地铁站",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.27
+            },
+            {
+              "start": "上海体育场-地铁站",
+              "end": "徐家汇-地铁站",
+              "mode": "metro",
+              "start_time": "11:30",
+              "end_time": "11:43",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.28,
+              "tickets": 4
+            },
+            {
+              "start": "徐家汇-地铁站",
+              "end": "徐家汇书院",
+              "mode": "walk",
+              "start_time": "11:43",
+              "end_time": "11:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.68
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "都市观光巴士",
+          "start_time": "14:20",
+          "end_time": "15:50",
+          "cost": 57,
+          "price": 57,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "徐家汇书院",
+              "end": "徐家汇-地铁站",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.68
+            },
+            {
+              "start": "徐家汇-地铁站",
+              "end": "浦东南路-地铁站",
+              "mode": "metro",
+              "start_time": "13:30",
+              "end_time": "14:05",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.66,
+              "tickets": 4
+            },
+            {
+              "start": "浦东南路-地铁站",
+              "end": "都市观光巴士",
+              "mode": "walk",
+              "start_time": "14:05",
+              "end_time": "14:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.84
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "start_time": "22:00",
+          "end_time": "24:00",
+          "cost": 836,
+          "price": 836,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "都市观光巴士",
+              "end": "浦东南路-地铁站",
+              "mode": "walk",
+              "start_time": "15:50",
+              "end_time": "16:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.84
+            },
+            {
+              "start": "浦东南路-地铁站",
+              "end": "航中路-地铁站",
+              "mode": "metro",
+              "start_time": "16:00",
+              "end_time": "16:46",
+              "price": 5,
+              "cost": 5,
+              "distance": 17.02,
+              "tickets": 4
+            },
+            {
+              "start": "航中路-地铁站",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "walk",
+              "start_time": "16:46",
+              "end_time": "16:46",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "外滩",
+          "start_time": "09:45",
+          "end_time": "11:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "航中路-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            },
+            {
+              "start": "航中路-地铁站",
+              "end": "陆家嘴-地铁站",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:42",
+              "price": 5,
+              "cost": 5,
+              "distance": 16.15,
+              "tickets": 4
+            },
+            {
+              "start": "陆家嘴-地铁站",
+              "end": "外滩",
+              "mode": "walk",
+              "start_time": "09:42",
+              "end_time": "09:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "豫园",
+          "start_time": "11:05",
+          "end_time": "13:30",
+          "cost": 40,
+          "price": 40,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "外滩",
+              "end": "豫园",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "南京路步行街",
+          "start_time": "13:35",
+          "end_time": "18:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "豫园",
+              "end": "南京路步行街",
+              "mode": "taxi",
+              "start_time": "13:30",
+              "end_time": "13:32",
+              "price": 11,
+              "cost": 11,
+              "distance": 0
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "上海虹桥国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL017",
+          "price": 598.43,
+          "cost": 598.43,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "南京路步行街",
+              "end": "天潼路-地铁站",
+              "mode": "walk",
+              "start_time": "18:30",
+              "end_time": "18:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.8
+            },
+            {
+              "start": "天潼路-地铁站",
+              "end": "虹桥1号航站楼-地铁站",
+              "mode": "metro",
+              "start_time": "18:30",
+              "end_time": "19:16",
+              "price": 5,
+              "cost": 5,
+              "distance": 14.11,
+              "tickets": 4
+            },
+            {
+              "start": "虹桥1号航站楼-地铁站",
+              "end": "上海虹桥国际机场",
+              "mode": "walk",
+              "start_time": "19:16",
+              "end_time": "19:16",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

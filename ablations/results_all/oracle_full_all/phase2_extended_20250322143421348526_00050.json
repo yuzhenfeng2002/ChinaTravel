@@ -1,0 +1,114 @@
+{
+  "people_number": 4,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "transports": [],
+          "tickets": 4,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "06:28",
+              "end_time": "06:36",
+              "cost": 23.75,
+              "distance": 5.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.75
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "17:55",
+          "end_time": "22:49",
+          "start": "Hangzhou South Railway Station",
+          "end": "Suzhou Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Hangzhou South Railway Station",
+              "mode": "taxi",
+              "start_time": "16:25",
+              "end_time": "16:49",
+              "cost": 67.26,
+              "distance": 16.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 67.26
+            }
+          ],
+          "tickets": 4,
+          "TrainID": "K336",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.948837995529175,
+  "planner_version": "or_loop_v2"
+}

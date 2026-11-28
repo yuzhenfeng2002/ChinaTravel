@@ -1,0 +1,203 @@
+{
+  "people_number": 5,
+  "start_city": "Chengdu",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "00:24",
+          "end_time": "02:19",
+          "start": "Chengdu Tianfu International Airport",
+          "end": "Hangzhou Xiaoshan International Airport",
+          "price": 730.91,
+          "cost": 3654.55,
+          "transports": [],
+          "tickets": 5,
+          "FlightID": "FL458",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Hangzhou Xiaoshan International Airport",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "02:19",
+              "end_time": "03:02",
+              "cost": 247.76,
+              "distance": 28.71,
+              "type": "taxi",
+              "cars": 2,
+              "price": 123.88
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Zhejiang's Authentic Jiangnan Flavors",
+          "start_time": "11:40",
+          "end_time": "12:40",
+          "price": 112.0,
+          "cost": 560.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Zhejiang's Authentic Jiangnan Flavors",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 22.0,
+              "distance": 0.77,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Zhejiang University (Zhijiang Campus)",
+          "start_time": "19:00",
+          "end_time": "21:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhejiang's Authentic Jiangnan Flavors",
+              "end": "Zhejiang University (Zhijiang Campus)",
+              "mode": "taxi",
+              "start_time": "12:40",
+              "end_time": "12:44",
+              "cost": 29.44,
+              "distance": 2.86,
+              "type": "taxi",
+              "cars": 2,
+              "price": 14.72
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 5,
+          "start_time": "21:33",
+          "end_time": "23:59",
+          "price": 149.0,
+          "cost": 745.0,
+          "transports": [
+            {
+              "start": "Zhejiang University (Zhijiang Campus)",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "21:30",
+              "end_time": "21:33",
+              "cost": 24.1,
+              "distance": 2.1,
+              "type": "taxi",
+              "cars": 2,
+              "price": 12.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "West Lake Longjing Tea Cultural Scenic Area",
+          "start_time": "08:00",
+          "end_time": "09:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "West Lake Longjing Tea Cultural Scenic Area",
+              "mode": "taxi",
+              "start_time": "06:30",
+              "end_time": "06:32",
+              "cost": 22.16,
+              "distance": 1.82,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.08
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 5,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 745.0,
+          "transports": [
+            {
+              "start": "West Lake Longjing Tea Cultural Scenic Area",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "cost": 22.16,
+              "distance": 1.82,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.08
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "22:23",
+          "end_time": "00:18",
+          "start": "Hangzhou Xiaoshan International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 728.38,
+          "cost": 3641.9,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Hangzhou Xiaoshan International Airport",
+              "mode": "taxi",
+              "start_time": "20:53",
+              "end_time": "21:36",
+              "cost": 247.76,
+              "distance": 28.71,
+              "type": "taxi",
+              "cars": 2,
+              "price": 123.88
+            }
+          ],
+          "tickets": 5,
+          "FlightID": "FL531",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.334446907043457,
+  "planner_version": "or_loop_v2"
+}

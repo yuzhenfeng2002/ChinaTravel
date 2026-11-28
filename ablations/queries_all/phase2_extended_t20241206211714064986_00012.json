@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_t20241206211714064986_00012",
+  "start_city": "Chongqing",
+  "target_city": "Nanjing",
+  "days": 3,
+  "people_number": 1,
+  "nature_language": "I am traveling from Chongqing to Nanjing for 3 days.\nRequirements:\n1. The trip must last 3 days.\n2. The plan must be for 1 traveler.\n3. Tickets for attractions, intercity transport, and metro rides must match 1 traveler.\n4. Dine at Kaitong Cafe & Book (Himalaya Branch) before visiting Nanjing Yangtze River Bridge.\n5. Include the following restaurant types: Bakery and Desserts.\n6. Spend at least 705 minutes in total visiting attractions.\n7. Day 2 must include breakfast, lunch, and dinner.\n8. Stay at Nanjing BuildHome Cinema apartment on day 2.\n9. Do not include any of these attractions: Nanjing Sun Yat-sen Botanical Garden, Nanjing Presidential Palace, and Nanjing Ming Palace Ruins Park.\n10. Dine at Nanjing Gunandu Bridge Hotel (Yuejianglou Scenic Area Branch) · Jiangsu Restaurant (Jianning Road Branch) exactly from 17:00 to 18:00.\n11. Dine at DQ (Aolin Plaza Nanjing Store) before staying at Nanjing BuildHome Cinema apartment.\n12. Keep all activity and transportation costs on day 1 within 970 CNY.\n13. Satisfy at least one of these two requirements (both are allowed): (A) Do not use metro as the primary mode of any in-city journey throughout the itinerary. (B) Visit Nanjing Yuhuatai Scenic Area - Meigang exactly from 19:37 to 21:07.\n14. Keep all activity and transportation costs on day 3 within 710 CNY.\n15. Satisfy at least one of these two requirements (both are allowed): (A) Include at least 7 free attractions. (B) Schedule the entire meal at Kaitong Cafe & Book (Himalaya Branch) within the time window from 16:45 to 18:05.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==1)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=1: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=1: result=False",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Kaitong Cafe & Book (Himalaya Branch)\": first_activity_seen=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Nanjing Yangtze River Bridge\" and first_activity_seen: result=True",
+    "restaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=({\"Bakery and Desserts\"}<=restaurant_type_set)",
+    "attraction_minutes=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_minutes+=activity_time(activity)\nresult=(attraction_minutes>=705)",
+    "day_meal_type_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_meal_type_set.add(activity_type(activity))\nresult=({\"breakfast\", \"lunch\", \"dinner\"}<=day_meal_type_set)",
+    "day_accommodation_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='accommodation': day_accommodation_name_set.add(activity_position(activity))\nresult=({\"Nanjing BuildHome Cinema apartment\"}<=day_accommodation_name_set)",
+    "attraction_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_name_set.add(activity_position(activity))\nresult=not({\"Nanjing Sun Yat-sen Botanical Garden\", \"Nanjing Presidential Palace\", \"Nanjing Ming Palace Ruins Park\"}&attraction_name_set)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Nanjing Gunandu Bridge Hotel (Yuejianglou Scenic Area Branch) · Jiangsu Restaurant (Jianning Road Branch)\":\n    if activity_start_time(activity)==\"17:00\" and activity_end_time(activity)==\"18:00\": result=True",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"DQ (Aolin Plaza Nanjing Store)\": first_activity_seen=True\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Nanjing BuildHome Cinema apartment\" and first_activity_seen: result=True",
+    "daily_cost=0\nfor activity in dayactivities(plan, 1):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=970)",
+    "result_list=[]\ninner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=not({\"metro\"}&inner_city_transportation_set)\nresult_list.append(result)\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Nanjing Yuhuatai Scenic Area - Meigang\":\n    if activity_start_time(activity)==\"19:37\" and activity_end_time(activity)==\"21:07\": result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "daily_cost=0\nfor activity in dayactivities(plan, 3):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=710)",
+    "result_list=[]\nfree_attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_cost(activity)==0: free_attraction_count+=1\nresult=(free_attraction_count>=7)\nresult_list.append(result)\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Kaitong Cafe & Book (Himalaya Branch)\":\n    if activity_start_time(activity)>=\"16:45\" and activity_end_time(activity)<=\"18:05\": result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 3 days.",
+    "The plan must be for 1 traveler.",
+    "Tickets for attractions, intercity transport, and metro rides must match 1 traveler.",
+    "Dine at Kaitong Cafe & Book (Himalaya Branch) before visiting Nanjing Yangtze River Bridge.",
+    "Include the following restaurant types: Bakery and Desserts.",
+    "Spend at least 705 minutes in total visiting attractions.",
+    "Day 2 must include breakfast, lunch, and dinner.",
+    "Stay at Nanjing BuildHome Cinema apartment on day 2.",
+    "Do not include any of these attractions: Nanjing Sun Yat-sen Botanical Garden, Nanjing Presidential Palace, and Nanjing Ming Palace Ruins Park.",
+    "Dine at Nanjing Gunandu Bridge Hotel (Yuejianglou Scenic Area Branch) · Jiangsu Restaurant (Jianning Road Branch) exactly from 17:00 to 18:00.",
+    "Dine at DQ (Aolin Plaza Nanjing Store) before staying at Nanjing BuildHome Cinema apartment.",
+    "Keep all activity and transportation costs on day 1 within 970 CNY.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Do not use metro as the primary mode of any in-city journey throughout the itinerary. (B) Visit Nanjing Yuhuatai Scenic Area - Meigang exactly from 19:37 to 21:07.",
+    "Keep all activity and transportation costs on day 3 within 710 CNY.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Include at least 7 free attractions. (B) Schedule the entire meal at Kaitong Cafe & Book (Himalaya Branch) within the time window from 16:45 to 18:05."
+  ]
+}

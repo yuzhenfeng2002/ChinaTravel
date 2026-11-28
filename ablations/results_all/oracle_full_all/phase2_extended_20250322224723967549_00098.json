@@ -1,0 +1,404 @@
+{
+  "people_number": 2,
+  "start_city": "Wuhan",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:02",
+          "end_time": "00:15",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 442.14,
+          "cost": 884.28,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL617",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Chengdu Yuehuimei Hotel",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "00:15",
+              "end_time": "01:39",
+              "cost": 247.25,
+              "distance": 56.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 247.25
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Art Museum",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Sichuan Art Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 11.0,
+              "distance": 1.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Museum",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sichuan Art Museum",
+              "end": "Chengdu Museum",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "cost": 11.0,
+              "distance": 0.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Century Shuangliu Old Mother Rabbit Head (Jinsi Street Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 41.0,
+          "cost": 82.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Chengdu Museum",
+              "end": "Century Shuangliu Old Mother Rabbit Head (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:31",
+              "cost": 11.0,
+              "distance": 0.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Panda Theme Post Office",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Century Shuangliu Old Mother Rabbit Head (Jinsi Street Branch)",
+              "end": "Panda Theme Post Office",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:01",
+              "cost": 11.0,
+              "distance": 0.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Provincial Library",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Panda Theme Post Office",
+              "end": "Sichuan Provincial Library",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 23.0,
+          "cost": 46.0,
+          "transports": [
+            {
+              "start": "Sichuan Provincial Library",
+              "end": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "cost": 11.0,
+              "distance": 1.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "start_time": "22:48",
+          "end_time": "23:16",
+          "price": 158.0,
+          "cost": 316.0,
+          "transports": [
+            {
+              "start": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:00",
+              "cost": 11.0,
+              "distance": 0.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "07:33",
+          "end_time": "08:18",
+          "price": 6.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:30",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.38,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "08:18",
+              "end_time": "08:42",
+              "cost": 68.61,
+              "distance": 16.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.61
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Chengdu Foodie (Kuixinglou Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 51.0,
+          "cost": 102.0,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Chengdu Foodie (Kuixinglou Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:52",
+              "cost": 61.21,
+              "distance": 14.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 61.21
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Temple",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Foodie (Kuixinglou Branch)",
+              "end": "Manjushri Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "cost": 14.26,
+              "distance": 2.73,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.26
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Music Flower Valley",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Manjushri Temple",
+              "end": "Music Flower Valley",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:49",
+              "cost": 54.37,
+              "distance": 13.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 54.37
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Chengdu Poly Park Crowne Plaza Hotel - Imperial Mansion Chinese Restaurant",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 148.0,
+          "cost": 296.0,
+          "transports": [
+            {
+              "start": "Music Flower Valley",
+              "end": "Chengdu Poly Park Crowne Plaza Hotel - Imperial Mansion Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "16:53",
+              "cost": 15.83,
+              "distance": 3.18,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.83
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Shu Banquet Ode",
+          "start_time": "19:34",
+          "end_time": "21:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Poly Park Crowne Plaza Hotel - Imperial Mansion Chinese Restaurant",
+              "end": "Shu Banquet Ode",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:28",
+              "cost": 35.73,
+              "distance": 8.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.73
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:35",
+          "end_time": "23:48",
+          "start": "Chengdu Tianfu International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 443.37,
+          "cost": 886.74,
+          "transports": [
+            {
+              "start": "Shu Banquet Ode",
+              "end": "Chengdu Tianfu International Airport",
+              "mode": "taxi",
+              "start_time": "21:04",
+              "end_time": "22:22",
+              "cost": 231.1,
+              "distance": 52.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 231.1
+            }
+          ],
+          "tickets": 2,
+          "FlightID": "FL466",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 18.51383137702942,
+  "planner_version": "or_loop_v2"
+}

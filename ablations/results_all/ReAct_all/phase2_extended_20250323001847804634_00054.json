@@ -1,0 +1,452 @@
+{
+  "people_number": 2,
+  "start_city": "南京",
+  "target_city": "苏州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "05:36",
+          "end_time": "07:01",
+          "start": "南京站",
+          "end": "苏州站",
+          "TrainID": "G7029",
+          "price": 122.9,
+          "cost": 245.8,
+          "tickets": 2,
+          "transports": []
+        },
+        {
+          "type": "breakfast",
+          "position": "苏州华美世居酒店(黑一吴江分店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "苏州站",
+              "end": "苏州火车站-地铁站",
+              "mode": "walk",
+              "start_time": "07:01",
+              "end_time": "07:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.13
+            },
+            {
+              "start": "苏州火车站-地铁站",
+              "end": "江兴西路-地铁站",
+              "mode": "metro",
+              "start_time": "07:03",
+              "end_time": "07:50",
+              "price": 5,
+              "cost": 10,
+              "distance": 18.01,
+              "tickets": 2
+            },
+            {
+              "start": "江兴西路-地铁站",
+              "end": "苏州华美世居酒店(黑一吴江分店)",
+              "mode": "walk",
+              "start_time": "07:50",
+              "end_time": "07:55",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "拙政园",
+          "start_time": "09:31",
+          "end_time": "11:31",
+          "cost": 160,
+          "price": 80,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "苏州华美世居酒店(黑一吴江分店)",
+              "end": "江兴西路-地铁站",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            },
+            {
+              "start": "江兴西路-地铁站",
+              "end": "梅巷-地铁站",
+              "mode": "metro",
+              "start_time": "08:35",
+              "end_time": "09:26",
+              "price": 5,
+              "cost": 10,
+              "distance": 18.4,
+              "tickets": 2
+            },
+            {
+              "start": "梅巷-地铁站",
+              "end": "拙政园",
+              "mode": "walk",
+              "start_time": "09:26",
+              "end_time": "09:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "狮子林",
+          "start_time": "11:35",
+          "end_time": "12:35",
+          "cost": 80,
+          "price": 40,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "拙政园",
+              "end": "狮子林",
+              "mode": "walk",
+              "start_time": "11:31",
+              "end_time": "11:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.35
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "吴门人家(狮子林店)",
+          "start_time": "12:44",
+          "end_time": "13:44",
+          "cost": 198,
+          "price": 99,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "狮子林",
+              "end": "吴门人家(狮子林店)",
+              "mode": "walk",
+              "start_time": "12:35",
+              "end_time": "12:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.82
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "苏州博物馆",
+          "start_time": "13:55",
+          "end_time": "15:55",
+          "cost": 0,
+          "price": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "吴门人家(狮子林店)",
+              "end": "苏州博物馆",
+              "mode": "walk",
+              "start_time": "13:44",
+              "end_time": "13:55",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.92
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "虎丘山风景名胜区",
+          "start_time": "16:24",
+          "end_time": "18:24",
+          "cost": 140,
+          "price": 70,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "苏州博物馆",
+              "end": "梅巷-地铁站",
+              "mode": "walk",
+              "start_time": "15:55",
+              "end_time": "16:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.79
+            },
+            {
+              "start": "梅巷-地铁站",
+              "end": "青山桥浜-地铁站",
+              "mode": "metro",
+              "start_time": "16:04",
+              "end_time": "16:19",
+              "price": 3,
+              "cost": 6,
+              "distance": 4.1,
+              "tickets": 2
+            },
+            {
+              "start": "青山桥浜-地铁站",
+              "end": "虎丘山风景名胜区",
+              "mode": "walk",
+              "start_time": "16:19",
+              "end_time": "16:24",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.03
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "苏州华美世居酒店(黑一吴江分店)",
+          "start_time": "21:06",
+          "end_time": "24:00",
+          "cost": 206,
+          "price": 206,
+          "room_type": 2,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "虎丘山风景名胜区",
+              "end": "青山桥浜-地铁站",
+              "mode": "walk",
+              "start_time": "18:24",
+              "end_time": "18:29",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.03
+            },
+            {
+              "start": "青山桥浜-地铁站",
+              "end": "江兴西路-地铁站",
+              "mode": "metro",
+              "start_time": "18:29",
+              "end_time": "19:25",
+              "price": 5,
+              "cost": 10,
+              "distance": 18.55,
+              "tickets": 2
+            },
+            {
+              "start": "江兴西路-地铁站",
+              "end": "苏州华美世居酒店(黑一吴江分店)",
+              "mode": "walk",
+              "start_time": "19:25",
+              "end_time": "19:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "寒山寺",
+          "start_time": "09:12",
+          "end_time": "10:12",
+          "cost": 36,
+          "price": 18,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "苏州华美世居酒店(黑一吴江分店)",
+              "end": "江兴西路-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            },
+            {
+              "start": "江兴西路-地铁站",
+              "end": "虎丘-地铁站",
+              "mode": "metro",
+              "start_time": "08:05",
+              "end_time": "08:57",
+              "price": 5,
+              "cost": 10,
+              "distance": 18.5,
+              "tickets": 2
+            },
+            {
+              "start": "虎丘-地铁站",
+              "end": "寒山寺",
+              "mode": "walk",
+              "start_time": "08:57",
+              "end_time": "09:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.57
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "枫桥景区",
+          "start_time": "10:13",
+          "end_time": "11:13",
+          "cost": 0,
+          "price": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "寒山寺",
+              "end": "枫桥景区",
+              "mode": "walk",
+              "start_time": "10:12",
+              "end_time": "10:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.16
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "留园",
+          "start_time": "11:42",
+          "end_time": "13:42",
+          "cost": 110,
+          "price": 55,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "枫桥景区",
+              "end": "西环路-地铁站",
+              "mode": "walk",
+              "start_time": "11:13",
+              "end_time": "11:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.61
+            },
+            {
+              "start": "西环路-地铁站",
+              "end": "山塘街-地铁站",
+              "mode": "metro",
+              "start_time": "11:33",
+              "end_time": "11:38",
+              "price": 2,
+              "cost": 4,
+              "distance": 3.1,
+              "tickets": 2
+            },
+            {
+              "start": "山塘街-地铁站",
+              "end": "留园",
+              "mode": "walk",
+              "start_time": "11:38",
+              "end_time": "11:42",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "松鹤楼(山塘街店)",
+          "start_time": "13:47",
+          "end_time": "14:47",
+          "cost": 296,
+          "price": 148,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "留园",
+              "end": "松鹤楼(山塘街店)",
+              "mode": "walk",
+              "start_time": "13:42",
+              "end_time": "13:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.43
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "西园寺",
+          "start_time": "14:56",
+          "end_time": "15:56",
+          "cost": 0,
+          "price": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "松鹤楼(山塘街店)",
+              "end": "西园寺",
+              "mode": "walk",
+              "start_time": "14:47",
+              "end_time": "14:56",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "18:15",
+          "end_time": "19:37",
+          "start": "苏州站",
+          "end": "南京站",
+          "TrainID": "G7056",
+          "price": 122.9,
+          "cost": 245.8,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "西园寺",
+              "end": "山塘街-地铁站",
+              "mode": "walk",
+              "start_time": "15:56",
+              "end_time": "16:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.8
+            },
+            {
+              "start": "山塘街-地铁站",
+              "end": "苏州火车站-地铁站",
+              "mode": "metro",
+              "start_time": "16:08",
+              "end_time": "16:14",
+              "price": 2,
+              "cost": 4,
+              "distance": 1.48,
+              "tickets": 2
+            },
+            {
+              "start": "苏州火车站-地铁站",
+              "end": "苏州站",
+              "mode": "walk",
+              "start_time": "16:14",
+              "end_time": "16:16",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

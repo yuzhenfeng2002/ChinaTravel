@@ -1,0 +1,237 @@
+{
+  "people_number": 2,
+  "start_city": "武汉",
+  "target_city": "成都",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:56",
+          "end_time": "03:09",
+          "start": "武汉天河国际机场",
+          "end": "成都天府国际机场",
+          "FlightID": "FL620",
+          "price": 522.72,
+          "cost": 522.72,
+          "tickets": 2,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "Dorsett Chengdu",
+          "start_time": "04:53",
+          "end_time": "11:00",
+          "room_type": 2,
+          "rooms": 1,
+          "price": 398,
+          "cost": 398,
+          "transports": [
+            {
+              "start": "成都天府国际机场",
+              "end": "Dorsett Chengdu",
+              "mode": "taxi",
+              "start_time": "03:30",
+              "end_time": "04:53",
+              "price": 244.62,
+              "cost": 244.62,
+              "distance": 55.54,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Chengdu Ritz-Carlton Hotel Fuli - 25th Floor Xianghui All-Day Dining Restaurant",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 252,
+          "cost": 252,
+          "transports": [
+            {
+              "start": "Dorsett Chengdu",
+              "end": "Chengdu Ritz-Carlton Hotel Fuli - 25th Floor Xianghui All-Day Dining Restaurant",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.48,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Lianhua Pear Garden Club - Chunxi Theater Sichuan Opera Face-Changing Show",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "price": 108,
+          "cost": 108,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Chengdu Ritz-Carlton Hotel Fuli - 25th Floor Xianghui All-Day Dining Restaurant",
+              "end": "Lianhua Pear Garden Club - Chunxi Theater Sichuan Opera Face-Changing Show",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.37,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Tianfu Square",
+          "start_time": "15:10",
+          "end_time": "16:40",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Lianhua Pear Garden Club - Chunxi Theater Sichuan Opera Face-Changing Show",
+              "end": "Tianfu Square",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.15,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Lane Manjushri Temple Historical and Cultural Protection Area",
+          "start_time": "17:10",
+          "end_time": "18:20",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Tianfu Square",
+              "end": "Manjushri Lane Manjushri Temple Historical and Cultural Protection Area",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.7,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Chengdu Yuehuimei Hotel",
+          "start_time": "18:40",
+          "end_time": "19:40",
+          "price": 158,
+          "cost": 158,
+          "transports": [
+            {
+              "start": "Manjushri Lane Manjushri Temple Historical and Cultural Protection Area",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "18:30",
+              "end_time": "18:30",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.63,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Dorsett Chengdu",
+          "start_time": "20:01",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 1,
+          "price": 398,
+          "cost": 398,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Dorsett Chengdu",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.93,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Dorsett Chengdu",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "lunch",
+          "position": "Century Shuangliu Old Mother Rabbit Head (Jinsi Street Branch)",
+          "start_time": "10:10",
+          "end_time": "11:10",
+          "price": 41,
+          "cost": 41,
+          "transports": [
+            {
+              "start": "Dorsett Chengdu",
+              "end": "Century Shuangliu Old Mother Rabbit Head (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.57,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "20:18",
+          "end_time": "21:31",
+          "start": "成都双流国际机场",
+          "end": "武汉天河国际机场",
+          "FlightID": "FL467",
+          "price": 447.72,
+          "cost": 447.72,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Century Shuangliu Old Mother Rabbit Head (Jinsi Street Branch)",
+              "end": "成都双流国际机场",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:25",
+              "price": 70.86,
+              "cost": 70.86,
+              "distance": 16.92,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

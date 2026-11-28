@@ -1,0 +1,350 @@
+{
+  "people_number": 1,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "03:17",
+          "end_time": "04:48",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 571.18,
+          "cost": 571.18,
+          "FlightID": "FL164",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "川沙古镇",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "川沙古镇",
+              "mode": "taxi",
+              "start_time": "05:00",
+              "end_time": "05:53",
+              "price": 153.85,
+              "cost": 153.85,
+              "distance": 35.37,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "05:53",
+          "end_time": "06:00"
+        },
+        {
+          "position": "川沙公园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "川沙古镇",
+              "end": "川沙公园",
+              "mode": "taxi",
+              "start_time": "06:00",
+              "end_time": "06:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.73,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "06:01",
+          "end_time": "08:00"
+        },
+        {
+          "position": "光明生态园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "川沙公园",
+              "end": "光明生态园",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:08",
+              "price": 24.45,
+              "cost": 24.45,
+              "distance": 5.64,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "08:08",
+          "end_time": "10:00"
+        },
+        {
+          "position": "上海薰衣草公园",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "光明生态园",
+              "end": "上海薰衣草公园",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.75,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "10:01",
+          "end_time": "12:00"
+        },
+        {
+          "position": "上海比斯特购物村",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "上海薰衣草公园",
+              "end": "上海比斯特购物村",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.51,
+              "tickets": 1
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "12:00",
+          "end_time": "14:00"
+        },
+        {
+          "position": "佳虹酒店",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "上海比斯特购物村",
+              "end": "迪士尼-地铁站",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:24",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.88
+            },
+            {
+              "start": "迪士尼-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "14:24",
+              "end_time": "14:32",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.81,
+              "tickets": 1
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "佳虹酒店",
+              "mode": "walk",
+              "start_time": "14:32",
+              "end_time": "14:37",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ],
+          "room_type": 1,
+          "rooms": 1,
+          "price": 303,
+          "cost": 303,
+          "start_time": "14:37",
+          "end_time": "24:00"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "皇家宴会厅",
+          "type": "lunch",
+          "transports": [
+            {
+              "start": "佳虹酒店",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "迪士尼-地铁站",
+              "mode": "metro",
+              "start_time": "10:05",
+              "end_time": "10:13",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.81,
+              "tickets": 1
+            },
+            {
+              "start": "迪士尼-地铁站",
+              "end": "皇家宴会厅",
+              "mode": "walk",
+              "start_time": "10:13",
+              "end_time": "10:24",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.83
+            }
+          ],
+          "price": 526,
+          "cost": 526,
+          "start_time": "11:30",
+          "end_time": "12:00"
+        },
+        {
+          "position": "喜玛拉雅美术馆",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "皇家宴会厅",
+              "end": "迪士尼-地铁站",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.83
+            },
+            {
+              "start": "迪士尼-地铁站",
+              "end": "花木路-地铁站",
+              "mode": "metro",
+              "start_time": "12:11",
+              "end_time": "12:31",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.68,
+              "tickets": 1
+            },
+            {
+              "start": "花木路-地铁站",
+              "end": "喜玛拉雅美术馆",
+              "mode": "walk",
+              "start_time": "12:31",
+              "end_time": "12:42",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.69
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "13:14",
+          "end_time": "15:04"
+        },
+        {
+          "position": "上海迪士尼乐园酒店·卢米亚厨房",
+          "type": "dinner",
+          "transports": [
+            {
+              "start": "喜玛拉雅美术馆",
+              "end": "花木路-地铁站",
+              "mode": "walk",
+              "start_time": "15:10",
+              "end_time": "15:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.69
+            },
+            {
+              "start": "花木路-地铁站",
+              "end": "迪士尼-地铁站",
+              "mode": "metro",
+              "start_time": "15:19",
+              "end_time": "15:39",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.68,
+              "tickets": 1
+            },
+            {
+              "start": "迪士尼-地铁站",
+              "end": "上海迪士尼乐园酒店·卢米亚厨房",
+              "mode": "walk",
+              "start_time": "15:39",
+              "end_time": "15:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.67
+            }
+          ],
+          "price": 402,
+          "cost": 402,
+          "start_time": "16:00",
+          "end_time": "16:30"
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "上海迪士尼乐园酒店·卢米亚厨房",
+              "end": "迪士尼-地铁站",
+              "mode": "walk",
+              "start_time": "15:55",
+              "end_time": "16:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.67
+            },
+            {
+              "start": "迪士尼-地铁站",
+              "end": "浦东机场-地铁站",
+              "mode": "metro",
+              "start_time": "16:02",
+              "end_time": "16:30",
+              "price": 4,
+              "cost": 4,
+              "distance": 13.17,
+              "tickets": 1
+            },
+            {
+              "start": "浦东机场-地铁站",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:43",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

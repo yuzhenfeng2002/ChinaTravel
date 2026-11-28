@@ -1,0 +1,761 @@
+{
+  "people_number": 4,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "transports": [],
+          "tickets": 4,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 8.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "taxi",
+              "start_time": "06:28",
+              "end_time": "06:31",
+              "cost": 11.77,
+              "distance": 2.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.77
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Lingyin Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Lingyin Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:23",
+              "cost": 23.67,
+              "distance": 5.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.67
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Follow Coffee",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 61.0,
+          "cost": 244.0,
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "Follow Coffee",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:08",
+              "cost": 24.96,
+              "distance": 5.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.96
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Leifeng Pagoda",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Follow Coffee",
+              "end": "Leifeng Pagoda",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.0,
+              "distance": 1.6,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Su Xiaoliu Handmade Dim Sum (West Lake Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 69.0,
+          "cost": 276.0,
+          "transports": [
+            {
+              "start": "Leifeng Pagoda",
+              "end": "Su Xiaoliu Handmade Dim Sum (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "cost": 11.56,
+              "distance": 1.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.56
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Qiantang River Night Cruise (Wulinmen Dock)",
+          "start_time": "19:45",
+          "end_time": "20:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Su Xiaoliu Handmade Dim Sum (West Lake Branch)",
+              "end": "Qiantang River Night Cruise (Wulinmen Dock)",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:19",
+              "cost": 15.36,
+              "distance": 3.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.36
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Merchant Marco Edgelake Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:56",
+          "end_time": "23:26",
+          "price": 232.0,
+          "cost": 928.0,
+          "transports": [
+            {
+              "start": "Qiantang River Night Cruise (Wulinmen Dock)",
+              "end": "Merchant Marco Edgelake Hotel",
+              "mode": "taxi",
+              "start_time": "20:45",
+              "end_time": "20:50",
+              "cost": 16.56,
+              "distance": 3.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.56
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Zhouping's Zongzi Shop",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 13.0,
+          "cost": 52.0,
+          "transports": [
+            {
+              "start": "Merchant Marco Edgelake Hotel",
+              "end": "Zhouping's Zongzi Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.62,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hangzhou Museum",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhouping's Zongzi Shop",
+              "end": "Hangzhou Museum",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "08:46",
+              "cost": 11.0,
+              "distance": 1.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Fang Lao Da Noodles",
+          "start_time": "11:00",
+          "end_time": "11:50",
+          "price": 55.0,
+          "cost": 220.0,
+          "transports": [
+            {
+              "start": "Hangzhou Museum",
+              "end": "Fang Lao Da Noodles",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:01",
+              "cost": 11.0,
+              "distance": 1.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hilton Water Park at Qiandao Lake",
+          "start_time": "14:59",
+          "end_time": "15:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Fang Lao Da Noodles",
+              "end": "Hilton Water Park at Qiandao Lake",
+              "mode": "taxi",
+              "start_time": "11:50",
+              "end_time": "14:59",
+              "cost": 562.94,
+              "distance": 126.28,
+              "type": "taxi",
+              "cars": 1,
+              "price": 562.94
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Hangzhou New New Hotel · 1913 Restaurant",
+          "start_time": "19:06",
+          "end_time": "19:51",
+          "price": 428.0,
+          "cost": 1712.0,
+          "transports": [
+            {
+              "start": "Hilton Water Park at Qiandao Lake",
+              "end": "Hangzhou New New Hotel · 1913 Restaurant",
+              "mode": "taxi",
+              "start_time": "15:59",
+              "end_time": "19:06",
+              "cost": 557.09,
+              "distance": 124.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 557.09
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Autumn Water Villa",
+          "start_time": "19:52",
+          "end_time": "20:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou New New Hotel · 1913 Restaurant",
+              "end": "Autumn Water Villa",
+              "mode": "taxi",
+              "start_time": "19:51",
+              "end_time": "19:52",
+              "cost": 11.0,
+              "distance": 0.83,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wushan Night Market",
+          "start_time": "20:55",
+          "end_time": "21:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Autumn Water Villa",
+              "end": "Wushan Night Market",
+              "mode": "taxi",
+              "start_time": "20:52",
+              "end_time": "20:55",
+              "cost": 13.61,
+              "distance": 2.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.61
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Merchant Marco Edgelake Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "22:04",
+          "end_time": "24:34",
+          "price": 232.0,
+          "cost": 928.0,
+          "transports": [
+            {
+              "start": "Wushan Night Market",
+              "end": "Merchant Marco Edgelake Hotel",
+              "mode": "taxi",
+              "start_time": "21:55",
+              "end_time": "21:57",
+              "cost": 11.0,
+              "distance": 1.38,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Grandma Sun's Scallion Pancake Rolls",
+          "start_time": "07:43",
+          "end_time": "08:28",
+          "price": 10.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Merchant Marco Edgelake Hotel",
+              "end": "Grandma Sun's Scallion Pancake Rolls",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.69,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zhejiang Provincial Museum (Zhijiang Branch)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Grandma Sun's Scallion Pancake Rolls",
+              "end": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "mode": "taxi",
+              "start_time": "08:28",
+              "end_time": "08:42",
+              "cost": 38.17,
+              "distance": 9.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.17
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Chef Hou's Stir-Fry (Hubin Intime Store)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 68.0,
+          "cost": 272.0,
+          "transports": [
+            {
+              "start": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "end": "Chef Hou's Stir-Fry (Hubin Intime Store)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:46",
+              "cost": 43.14,
+              "distance": 10.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 43.14
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Xiling Seal Engravers' Society",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chef Hou's Stir-Fry (Hubin Intime Store)",
+              "end": "Xiling Seal Engravers' Society",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.5,
+              "distance": 1.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.5
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Dreamlike Shangtang",
+          "start_time": "16:14",
+          "end_time": "17:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xiling Seal Engravers' Society",
+              "end": "Dreamlike Shangtang",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:13",
+              "cost": 35.07,
+              "distance": 8.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.07
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wulin Night Market",
+          "start_time": "17:25",
+          "end_time": "18:25",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dreamlike Shangtang",
+              "end": "Wulin Night Market",
+              "mode": "taxi",
+              "start_time": "17:14",
+              "end_time": "17:24",
+              "cost": 29.46,
+              "distance": 7.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.46
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Burger LAB (Zhongshan Middle Road Branch)",
+          "start_time": "18:38",
+          "end_time": "19:38",
+          "price": 57.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Wulin Night Market",
+              "end": "Burger LAB (Zhongshan Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:25",
+              "end_time": "18:26",
+              "cost": 11.0,
+              "distance": 1.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Merchant Marco Edgelake Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 232.0,
+          "cost": 928.0,
+          "transports": [
+            {
+              "start": "Burger LAB (Zhongshan Middle Road Branch)",
+              "end": "Merchant Marco Edgelake Hotel",
+              "mode": "taxi",
+              "start_time": "19:38",
+              "end_time": "19:39",
+              "cost": 11.0,
+              "distance": 0.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Bamboo Wisdom (Tianzhu Road Branch)",
+          "start_time": "07:38",
+          "end_time": "08:23",
+          "price": 58.0,
+          "cost": 232.0,
+          "transports": [
+            {
+              "start": "Merchant Marco Edgelake Hotel",
+              "end": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:38",
+              "price": 25.3,
+              "cost": 25.3,
+              "distance": 5.89,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Yongfu Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "end": "Yongfu Temple",
+              "mode": "taxi",
+              "start_time": "08:23",
+              "end_time": "08:24",
+              "cost": 11.0,
+              "distance": 0.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "704 Project (Lin Biao's Hangzhou Villa)",
+          "start_time": "10:33",
+          "end_time": "11:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yongfu Temple",
+              "end": "704 Project (Lin Biao's Hangzhou Villa)",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:04",
+              "cost": 14.1,
+              "distance": 2.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Vegetarian Canteen (Jiefang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 29.0,
+          "cost": 116.0,
+          "transports": [
+            {
+              "start": "704 Project (Lin Biao's Hangzhou Villa)",
+              "end": "Vegetarian Canteen (Jiefang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:33",
+              "end_time": "11:39",
+              "cost": 20.96,
+              "distance": 4.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.96
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Deshou Palace Ruins",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Vegetarian Canteen (Jiefang Road Branch)",
+              "end": "Deshou Palace Ruins",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:00",
+              "cost": 11.0,
+              "distance": 0.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Hangzhou Olympic Sports Center Gymnasium",
+          "start_time": "15:15",
+          "end_time": "17:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Deshou Palace Ruins",
+              "end": "Hangzhou Olympic Sports Center Gymnasium",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:08",
+              "cost": 24.73,
+              "distance": 5.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.73
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Sichuan Pepper Fish Delight (Qianjiang New City Branch)",
+          "start_time": "17:25",
+          "end_time": "18:10",
+          "price": 75.0,
+          "cost": 300.0,
+          "transports": [
+            {
+              "start": "Hangzhou Olympic Sports Center Gymnasium",
+              "end": "Sichuan Pepper Fish Delight (Qianjiang New City Branch)",
+              "mode": "taxi",
+              "start_time": "17:15",
+              "end_time": "17:19",
+              "cost": 15.53,
+              "distance": 3.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.53
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "train",
+          "start_time": "19:02",
+          "end_time": "23:11",
+          "start": "Hangzhou Railway Station",
+          "end": "Suzhou Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sichuan Pepper Fish Delight (Qianjiang New City Branch)",
+              "end": "Hangzhou Railway Station",
+              "mode": "taxi",
+              "start_time": "18:10",
+              "end_time": "18:13",
+              "cost": 13.05,
+              "distance": 2.38,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.05
+            }
+          ],
+          "TrainID": "K5838",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 25.958787202835083,
+  "planner_version": "or_loop_v2"
+}

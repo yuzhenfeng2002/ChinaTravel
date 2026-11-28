@@ -1,0 +1,381 @@
+{
+  "people_number": 2,
+  "start_city": "Chengdu",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:04",
+          "end_time": "02:44",
+          "start": "Chengdu Tianfu International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 639.2,
+          "cost": 1278.4,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL424",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "02:44",
+              "end_time": "03:15",
+              "cost": 90.54,
+              "distance": 21.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 90.54
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:13",
+              "cost": 36.04,
+              "distance": 8.95,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.04
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 40.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 14.03,
+              "distance": 2.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.03
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen University Town",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "Shenzhen University Town",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:31",
+              "cost": 44.43,
+              "distance": 11.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 44.43
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "North Station Central Park",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen University Town",
+              "end": "North Station Central Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:08",
+              "cost": 24.19,
+              "distance": 5.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.19
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "start_time": "22:15",
+          "end_time": "23:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "North Station Central Park",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:43",
+              "cost": 36.05,
+              "distance": 8.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.05
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "23:15",
+          "end_time": "25:45",
+          "price": 231.0,
+          "cost": 462.0,
+          "transports": [
+            {
+              "start": "Always Home Hakka Cuisine (Minkang Road Branch)",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:57",
+              "price": 32.95,
+              "cost": 32.95,
+              "distance": 8.07,
+              "cars": 1
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 24.0,
+          "cost": 48.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:46",
+              "price": 45.09,
+              "cost": 45.09,
+              "distance": 11.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Nan'ao First Beach",
+          "start_time": "09:40",
+          "end_time": "11:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Nan'ao First Beach",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "09:40",
+              "cost": 194.83,
+              "distance": 44.47,
+              "type": "taxi",
+              "cars": 1,
+              "price": 194.83
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Great Eagle Eco-Park Farmhouse",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 75.0,
+          "cost": 150.0,
+          "transports": [
+            {
+              "start": "Nan'ao First Beach",
+              "end": "Great Eagle Eco-Park Farmhouse",
+              "mode": "taxi",
+              "start_time": "11:40",
+              "end_time": "11:44",
+              "cost": 16.05,
+              "distance": 3.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.05
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "14:30",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Great Eagle Eco-Park Farmhouse",
+              "end": "Dameisha Seaside Park",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "13:58",
+              "cost": 71.87,
+              "distance": 17.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 71.87
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangdong Wutong Mountain National Forest Park",
+          "start_time": "16:11",
+          "end_time": "17:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "Guangdong Wutong Mountain National Forest Park",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:44",
+              "cost": 38.39,
+              "distance": 9.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.39
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Turtle Old Lucky Herbal Tea Shop (Fenghuang Road Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 16.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Guangdong Wutong Mountain National Forest Park",
+              "end": "Turtle Old Lucky Herbal Tea Shop (Fenghuang Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:11",
+              "end_time": "17:25",
+              "cost": 38.28,
+              "distance": 9.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.28
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "18:33",
+          "end_time": "20:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Turtle Old Lucky Herbal Tea Shop (Fenghuang Road Branch)",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:30",
+              "cost": 41.87,
+              "distance": 10.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 41.87
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "20:58",
+          "end_time": "18:44",
+          "start": "Shenzhen East Station",
+          "end": "Chengdu West Railway Station",
+          "price": 667.34,
+          "cost": 1334.68,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "Shenzhen East Station",
+              "mode": "taxi",
+              "start_time": "20:33",
+              "end_time": "20:52",
+              "cost": 54.69,
+              "distance": 13.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 54.69
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "Z586",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 10.841508865356445,
+  "planner_version": "or_loop_v2"
+}

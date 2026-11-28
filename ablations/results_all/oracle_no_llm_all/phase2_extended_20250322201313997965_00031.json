@@ -1,0 +1,905 @@
+{
+  "people_number": 5,
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "05:04",
+          "end_time": "05:23",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 290.94,
+          "cost": 1454.7,
+          "transports": [],
+          "tickets": 5,
+          "FlightID": "FL369",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "05:23",
+              "end_time": "06:33",
+              "cost": 412.08,
+              "distance": 46.97,
+              "type": "taxi",
+              "cars": 2,
+              "price": 206.04
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Jiuyanqiao Pier Historic Site",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Jiuyanqiao Pier Historic Site",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:31",
+              "cost": 87.2,
+              "distance": 10.87,
+              "type": "taxi",
+              "cars": 2,
+              "price": 43.6
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Grand Courtyard River · Immortal Fish Manor (Three Saints Flower Village Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 112.0,
+          "cost": 560.0,
+          "transports": [
+            {
+              "start": "Jiuyanqiao Pier Historic Site",
+              "end": "Grand Courtyard River · Immortal Fish Manor (Three Saints Flower Village Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:13",
+              "cost": 72.66,
+              "distance": 9.04,
+              "type": "taxi",
+              "cars": 2,
+              "price": 36.33
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Museum",
+          "start_time": "14:43",
+          "end_time": "15:43",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Grand Courtyard River · Immortal Fish Manor (Three Saints Flower Village Branch)",
+              "end": "Chengdu Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:18",
+              "cost": 97.42,
+              "distance": 12.0,
+              "type": "taxi",
+              "cars": 2,
+              "price": 48.71
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Liu Bei's Tomb",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Museum",
+              "end": "Liu Bei's Tomb",
+              "mode": "taxi",
+              "start_time": "15:43",
+              "end_time": "15:45",
+              "cost": 22.22,
+              "distance": 1.83,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.11
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Fourth Aunt Feng's Stewed Beef with Ox Feet · Intangible Cultural Heritage Designated Store",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 40.0,
+          "cost": 200.0,
+          "transports": [
+            {
+              "start": "Liu Bei's Tomb",
+              "end": "Fourth Aunt Feng's Stewed Beef with Ox Feet · Intangible Cultural Heritage Designated Store",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "16:53",
+              "cost": 31.84,
+              "distance": 3.2,
+              "type": "taxi",
+              "cars": 2,
+              "price": 15.92
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 589.0,
+          "cost": 1767.0,
+          "transports": [
+            {
+              "start": "Fourth Aunt Feng's Stewed Beef with Ox Feet · Intangible Cultural Heritage Designated Store",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:57",
+              "cost": 67.06,
+              "distance": 8.24,
+              "type": "taxi",
+              "cars": 2,
+              "price": 33.53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+          "start_time": "07:47",
+          "end_time": "08:32",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:47",
+              "price": 46.36,
+              "cost": 92.72,
+              "distance": 11.48,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Two Kings Temple",
+          "start_time": "09:59",
+          "end_time": "10:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "end": "Two Kings Temple",
+              "mode": "taxi",
+              "start_time": "08:32",
+              "end_time": "09:59",
+              "cost": 512.46,
+              "distance": 58.12,
+              "type": "taxi",
+              "cars": 2,
+              "price": 256.23
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "12:25",
+          "end_time": "13:25",
+          "price": 6.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Two Kings Temple",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "10:59",
+              "end_time": "12:25",
+              "cost": 507.0,
+              "distance": 57.51,
+              "type": "taxi",
+              "cars": 2,
+              "price": 253.5
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Ping'an Bridge Catholic Church",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Ping'an Bridge Catholic Church",
+              "mode": "taxi",
+              "start_time": "13:25",
+              "end_time": "13:25",
+              "cost": 22.0,
+              "distance": 0.42,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Three Saints Flower Village Tourist Area",
+          "start_time": "16:18",
+          "end_time": "16:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Ping'an Bridge Catholic Church",
+              "end": "Three Saints Flower Village Tourist Area",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:18",
+              "cost": 100.98,
+              "distance": 12.4,
+              "type": "taxi",
+              "cars": 2,
+              "price": 50.49
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Chengdu Raffles City Hyatt Hotel · Salon Lobby Bar",
+          "start_time": "17:03",
+          "end_time": "17:48",
+          "price": 137.0,
+          "cost": 685.0,
+          "transports": [
+            {
+              "start": "Three Saints Flower Village Tourist Area",
+              "end": "Chengdu Raffles City Hyatt Hotel · Salon Lobby Bar",
+              "mode": "taxi",
+              "start_time": "16:48",
+              "end_time": "17:03",
+              "cost": 83.92,
+              "distance": 10.5,
+              "type": "taxi",
+              "cars": 2,
+              "price": 41.96
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu People's Park",
+          "start_time": "19:06",
+          "end_time": "20:06",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Raffles City Hyatt Hotel · Salon Lobby Bar",
+              "end": "Chengdu People's Park",
+              "mode": "taxi",
+              "start_time": "17:48",
+              "end_time": "17:50",
+              "cost": 22.0,
+              "distance": 1.65,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 589.0,
+          "cost": 1767.0,
+          "transports": [
+            {
+              "start": "Chengdu People's Park",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "20:06",
+              "end_time": "20:24",
+              "cost": 99.78,
+              "distance": 12.26,
+              "type": "taxi",
+              "cars": 2,
+              "price": 49.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Rongrong Peking University Bedspread Noodles (Main Store)",
+          "start_time": "07:50",
+          "end_time": "08:35",
+          "price": 17.0,
+          "cost": 85.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:50",
+              "price": 57.03,
+              "cost": 114.06,
+              "distance": 13.85,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "end": "Manjushri Temple",
+              "mode": "taxi",
+              "start_time": "08:35",
+              "end_time": "08:35",
+              "cost": 22.0,
+              "distance": 0.5,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Lanxin Garden Sichuan Halal Restaurant (339 TV Tower Branch)",
+          "start_time": "11:00",
+          "end_time": "11:50",
+          "price": 63.0,
+          "cost": 315.0,
+          "transports": [
+            {
+              "start": "Manjushri Temple",
+              "end": "Lanxin Garden Sichuan Halal Restaurant (339 TV Tower Branch)",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:04",
+              "cost": 31.82,
+              "distance": 3.2,
+              "type": "taxi",
+              "cars": 2,
+              "price": 15.91
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Music Flower Valley",
+          "start_time": "14:20",
+          "end_time": "16:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lanxin Garden Sichuan Halal Restaurant (339 TV Tower Branch)",
+              "end": "Music Flower Valley",
+              "mode": "taxi",
+              "start_time": "11:50",
+              "end_time": "12:11",
+              "cost": 116.74,
+              "distance": 14.15,
+              "type": "taxi",
+              "cars": 2,
+              "price": 58.37
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "St. Regis Chengdu · Xiu Restaurant",
+          "start_time": "17:50",
+          "end_time": "18:35",
+          "price": 191.0,
+          "cost": 955.0,
+          "transports": [
+            {
+              "start": "Music Flower Valley",
+              "end": "St. Regis Chengdu · Xiu Restaurant",
+              "mode": "taxi",
+              "start_time": "16:20",
+              "end_time": "16:42",
+              "cost": 127.02,
+              "distance": 15.29,
+              "type": "taxi",
+              "cars": 2,
+              "price": 63.51
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Qinglong Lake Wetland Park",
+          "start_time": "19:23",
+          "end_time": "20:23",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "St. Regis Chengdu · Xiu Restaurant",
+              "end": "Qinglong Lake Wetland Park",
+              "mode": "taxi",
+              "start_time": "18:35",
+              "end_time": "18:42",
+              "cost": 44.28,
+              "distance": 4.98,
+              "type": "taxi",
+              "cars": 2,
+              "price": 22.14
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:38",
+          "end_time": "23:08",
+          "price": 589.0,
+          "cost": 1767.0,
+          "transports": [
+            {
+              "start": "Qinglong Lake Wetland Park",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "20:23",
+              "end_time": "20:34",
+              "cost": 64.44,
+              "distance": 7.86,
+              "type": "taxi",
+              "cars": 2,
+              "price": 32.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Pengzhen Guanyin Pavilion Old Teahouse",
+          "start_time": "08:11",
+          "end_time": "08:56",
+          "price": 13.0,
+          "cost": 65.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Pengzhen Guanyin Pavilion Old Teahouse",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:57",
+              "price": 77.56,
+              "cost": 155.12,
+              "distance": 18.41,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Guangyan Temple",
+          "start_time": "10:37",
+          "end_time": "11:37",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pengzhen Guanyin Pavilion Old Teahouse",
+              "end": "Guangyan Temple",
+              "mode": "taxi",
+              "start_time": "08:56",
+              "end_time": "09:58",
+              "cost": 365.76,
+              "distance": 41.82,
+              "type": "taxi",
+              "cars": 2,
+              "price": 182.88
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Gather 'Round: Round Table Coffee Bar",
+          "start_time": "12:56",
+          "end_time": "13:56",
+          "price": 27.0,
+          "cost": 135.0,
+          "transports": [
+            {
+              "start": "Guangyan Temple",
+              "end": "Gather 'Round: Round Table Coffee Bar",
+              "mode": "taxi",
+              "start_time": "11:37",
+              "end_time": "12:56",
+              "cost": 467.52,
+              "distance": 53.12,
+              "type": "taxi",
+              "cars": 2,
+              "price": 233.76
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "14:18",
+          "end_time": "15:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Gather 'Round: Round Table Coffee Bar",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "13:56",
+              "end_time": "14:18",
+              "cost": 126.1,
+              "distance": 15.19,
+              "type": "taxi",
+              "cars": 2,
+              "price": 63.05
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Global Center",
+          "start_time": "16:20",
+          "end_time": "18:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Chengdu Global Center",
+              "mode": "taxi",
+              "start_time": "15:48",
+              "end_time": "16:10",
+              "cost": 123.4,
+              "distance": 14.89,
+              "type": "taxi",
+              "cars": 2,
+              "price": 61.7
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Miaopin Bistro: Sichuan Cuisine and Wood-Fire Simmered Soup Restaurant (Fanyue International Branch)",
+          "start_time": "18:35",
+          "end_time": "19:20",
+          "price": 82.0,
+          "cost": 410.0,
+          "transports": [
+            {
+              "start": "Chengdu Global Center",
+              "end": "Miaopin Bistro: Sichuan Cuisine and Wood-Fire Simmered Soup Restaurant (Fanyue International Branch)",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:26",
+              "cost": 40.24,
+              "distance": 4.4,
+              "type": "taxi",
+              "cars": 2,
+              "price": 20.12
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 589.0,
+          "cost": 1767.0,
+          "transports": [
+            {
+              "start": "Miaopin Bistro: Sichuan Cuisine and Wood-Fire Simmered Soup Restaurant (Fanyue International Branch)",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "19:20",
+              "end_time": "19:30",
+              "cost": 57.74,
+              "distance": 6.91,
+              "type": "taxi",
+              "cars": 2,
+              "price": 28.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Chengdu Kempinski Hotel · Yi Shi German Western Restaurant",
+          "start_time": "07:44",
+          "end_time": "08:29",
+          "price": 146.0,
+          "cost": 730.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Chengdu Kempinski Hotel · Yi Shi German Western Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:40",
+              "price": 30.12,
+              "cost": 60.24,
+              "distance": 7.26,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Imperial City Mosque",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Kempinski Hotel · Yi Shi German Western Restaurant",
+              "end": "Imperial City Mosque",
+              "mode": "taxi",
+              "start_time": "08:29",
+              "end_time": "08:36",
+              "cost": 44.02,
+              "distance": 4.95,
+              "type": "taxi",
+              "cars": 2,
+              "price": 22.01
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Golden Jade River Roast Goose Restaurant (IFS Chunxi Road Branch)",
+          "start_time": "12:35",
+          "end_time": "13:35",
+          "price": 76.0,
+          "cost": 380.0,
+          "transports": [
+            {
+              "start": "Imperial City Mosque",
+              "end": "Golden Jade River Roast Goose Restaurant (IFS Chunxi Road Branch)",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:32",
+              "cost": 22.0,
+              "distance": 1.44,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Golden Dragon Great Wall",
+          "start_time": "14:40",
+          "end_time": "15:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Golden Jade River Roast Goose Restaurant (IFS Chunxi Road Branch)",
+              "end": "Golden Dragon Great Wall",
+              "mode": "taxi",
+              "start_time": "13:35",
+              "end_time": "14:40",
+              "cost": 380.44,
+              "distance": 43.45,
+              "type": "taxi",
+              "cars": 2,
+              "price": 190.22
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Stone Scripture Temple",
+          "start_time": "16:48",
+          "end_time": "17:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Golden Dragon Great Wall",
+              "end": "Stone Scripture Temple",
+              "mode": "taxi",
+              "start_time": "15:40",
+              "end_time": "16:48",
+              "cost": 402.06,
+              "distance": 45.85,
+              "type": "taxi",
+              "cars": 2,
+              "price": 201.03
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Flower Eater Spicy Hot Pot",
+          "start_time": "18:33",
+          "end_time": "19:18",
+          "price": 76.0,
+          "cost": 380.0,
+          "transports": [
+            {
+              "start": "Stone Scripture Temple",
+              "end": "Flower Eater Spicy Hot Pot",
+              "mode": "taxi",
+              "start_time": "17:48",
+              "end_time": "18:33",
+              "cost": 260.14,
+              "distance": 30.08,
+              "type": "taxi",
+              "cars": 2,
+              "price": 130.07
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "19:19",
+          "end_time": "21:19",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Flower Eater Spicy Hot Pot",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "19:18",
+              "end_time": "19:19",
+              "cost": 22.0,
+              "distance": 0.78,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:20",
+          "end_time": "22:39",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 279.92,
+          "cost": 1399.6,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Chengdu Shuangliu International Airport",
+              "mode": "taxi",
+              "start_time": "21:19",
+              "end_time": "21:43",
+              "cost": 138.08,
+              "distance": 16.52,
+              "type": "taxi",
+              "cars": 2,
+              "price": 69.04
+            }
+          ],
+          "tickets": 5,
+          "FlightID": "FL444",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 33.83190298080444,
+  "planner_version": "or_loop_v2"
+}

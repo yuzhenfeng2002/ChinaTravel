@@ -1,0 +1,559 @@
+{
+  "people_number": 1,
+  "start_city": "Guangzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "07:16",
+          "end_time": "04:24",
+          "start": "Guangzhou Station",
+          "end": "Hangzhou South Railway Station",
+          "price": 419.25,
+          "cost": 419.25,
+          "transports": [],
+          "tickets": 1,
+          "TrainID": "K512",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Hangzhou South Railway Station",
+              "end": "South Railway Station-Metro Station",
+              "mode": "walk",
+              "start_time": "04:24",
+              "end_time": "04:27",
+              "cost": 0.0,
+              "distance": 0.3,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "South Railway Station-Metro Station",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "04:27",
+              "end_time": "04:55",
+              "cost": 5.0,
+              "distance": 14.43,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 1
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "04:55",
+              "end_time": "05:21",
+              "cost": 0.0,
+              "distance": 2.22,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "China National Tea Museum",
+          "start_time": "09:32",
+          "end_time": "11:32",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:41",
+              "cost": 0.0,
+              "distance": 2.22,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Yellow Dragon Cave-Metro Station",
+              "mode": "metro",
+              "start_time": "08:41",
+              "end_time": "08:54",
+              "cost": 3.0,
+              "distance": 6.89,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 1
+            },
+            {
+              "start": "Yellow Dragon Cave-Metro Station",
+              "end": "China National Tea Museum",
+              "mode": "walk",
+              "start_time": "08:54",
+              "end_time": "09:32",
+              "cost": 0.0,
+              "distance": 3.21,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Bamboo Wisdom (Tianzhu Road Branch)",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 58.0,
+          "cost": 58.0,
+          "transports": [
+            {
+              "start": "China National Tea Museum",
+              "end": "Yellow Dragon Cave-Metro Station",
+              "mode": "walk",
+              "start_time": "11:32",
+              "end_time": "12:10",
+              "cost": 0.0,
+              "distance": 3.21,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Yellow Dragon Cave-Metro Station",
+              "end": "Gudun Road-Metro Station",
+              "mode": "metro",
+              "start_time": "12:10",
+              "end_time": "12:17",
+              "cost": 2.0,
+              "distance": 3.7,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 1
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "mode": "walk",
+              "start_time": "12:17",
+              "end_time": "12:52",
+              "cost": 0.0,
+              "distance": 2.94,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "704 Project (Lin Biao's Hangzhou Villa)",
+          "start_time": "16:45",
+          "end_time": "17:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "end": "Gudun Road-Metro Station",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:35",
+              "cost": 0.0,
+              "distance": 2.94,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Yellow Dragon Cave-Metro Station",
+              "mode": "metro",
+              "start_time": "14:35",
+              "end_time": "14:42",
+              "cost": 2.0,
+              "distance": 3.7,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 1
+            },
+            {
+              "start": "Yellow Dragon Cave-Metro Station",
+              "end": "704 Project (Lin Biao's Hangzhou Villa)",
+              "mode": "walk",
+              "start_time": "14:42",
+              "end_time": "15:18",
+              "cost": 0.0,
+              "distance": 3.0,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Autumn Water Villa",
+          "start_time": "17:55",
+          "end_time": "20:25",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "704 Project (Lin Biao's Hangzhou Villa)",
+              "end": "Autumn Water Villa",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:49",
+              "cost": 15.29,
+              "distance": 3.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.29
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 149.0,
+          "cost": 149.0,
+          "transports": [
+            {
+              "start": "Autumn Water Villa",
+              "end": "Yellow Dragon Cave-Metro Station",
+              "mode": "walk",
+              "start_time": "20:25",
+              "end_time": "20:36",
+              "cost": 0.0,
+              "distance": 0.96,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Yellow Dragon Cave-Metro Station",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "20:36",
+              "end_time": "20:49",
+              "cost": 3.0,
+              "distance": 6.89,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 1
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "20:49",
+              "end_time": "21:15",
+              "cost": 0.0,
+              "distance": 2.22,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Zhouping's Zongzi Shop",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 13.0,
+          "cost": 13.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Zhouping's Zongzi Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 18.47,
+              "cost": 18.47,
+              "distance": 3.94,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "West Lake Longjing Tea Cultural Scenic Area",
+          "start_time": "09:42",
+          "end_time": "10:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhouping's Zongzi Shop",
+              "end": "Jiangcheng Road-Metro Station",
+              "mode": "walk",
+              "start_time": "08:45",
+              "end_time": "08:55",
+              "cost": 0.0,
+              "distance": 0.84,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Jiangcheng Road-Metro Station",
+              "end": "Wushan Square-Metro Station",
+              "mode": "metro",
+              "start_time": "08:55",
+              "end_time": "08:57",
+              "cost": 2.0,
+              "distance": 1.45,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 1
+            },
+            {
+              "start": "Wushan Square-Metro Station",
+              "end": "West Lake Longjing Tea Cultural Scenic Area",
+              "mode": "walk",
+              "start_time": "08:57",
+              "end_time": "09:42",
+              "cost": 0.0,
+              "distance": 3.79,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Lakeside Tea House",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 305.0,
+          "cost": 305.0,
+          "transports": [
+            {
+              "start": "West Lake Longjing Tea Cultural Scenic Area",
+              "end": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Lakeside Tea House",
+              "mode": "walk",
+              "start_time": "10:42",
+              "end_time": "10:54",
+              "cost": 0.0,
+              "distance": 1.002004695730558,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Building 8 Cafe",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 287.0,
+          "cost": 287.0,
+          "transports": [
+            {
+              "start": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Lakeside Tea House",
+              "end": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Building 8 Cafe",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 0.0,
+              "distance": 0.19181263160209952,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "20:37",
+          "end_time": "23:07",
+          "price": 149.0,
+          "cost": 149.0,
+          "transports": [
+            {
+              "start": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Building 8 Cafe",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "19:00",
+              "end_time": "19:23",
+              "cost": 0.0,
+              "distance": 1.9406488073440613,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:37",
+          "end_time": "08:22",
+          "price": 8.0,
+          "cost": 8.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:37",
+              "price": 21.17,
+              "cost": 21.17,
+              "distance": 4.71,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Diandude (Hubei Yintai in77 Store)",
+          "start_time": "11:00",
+          "end_time": "11:50",
+          "price": 103.0,
+          "cost": 103.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Diandude (Hubei Yintai in77 Store)",
+              "mode": "walk",
+              "start_time": "08:22",
+              "end_time": "08:23",
+              "cost": 0.0,
+              "distance": 0.09093199666970965,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Grandma Sun's Scallion Pancake Rolls",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 10.0,
+          "cost": 10.0,
+          "transports": [
+            {
+              "start": "Diandude (Hubei Yintai in77 Store)",
+              "end": "Longxiang Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "11:50",
+              "end_time": "11:53",
+              "cost": 0.0,
+              "distance": 0.26,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Longxiang Bridge-Metro Station",
+              "end": "Jiangcheng Road-Metro Station",
+              "mode": "metro",
+              "start_time": "11:53",
+              "end_time": "11:57",
+              "cost": 2.0,
+              "distance": 2.24,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 1
+            },
+            {
+              "start": "Jiangcheng Road-Metro Station",
+              "end": "Grandma Sun's Scallion Pancake Rolls",
+              "mode": "walk",
+              "start_time": "11:57",
+              "end_time": "12:07",
+              "cost": 0.0,
+              "distance": 0.86,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "train",
+          "start_time": "19:49",
+          "end_time": "15:04",
+          "start": "Hangzhou South Railway Station",
+          "end": "Guangzhou Station",
+          "price": 419.25,
+          "cost": 419.25,
+          "transports": [
+            {
+              "start": "Grandma Sun's Scallion Pancake Rolls",
+              "end": "Jiangcheng Road-Metro Station",
+              "mode": "walk",
+              "start_time": "17:45",
+              "end_time": "17:55",
+              "cost": 0.0,
+              "distance": 0.86,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Jiangcheng Road-Metro Station",
+              "end": "South Railway Station-Metro Station",
+              "mode": "metro",
+              "start_time": "17:55",
+              "end_time": "18:22",
+              "cost": 4.0,
+              "distance": 13.6,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 1
+            },
+            {
+              "start": "South Railway Station-Metro Station",
+              "end": "Hangzhou South Railway Station",
+              "mode": "walk",
+              "start_time": "18:22",
+              "end_time": "18:25",
+              "cost": 0.0,
+              "distance": 0.3,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "direction": "return",
+          "tickets": 1,
+          "TrainID": "K511"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.230268001556396,
+  "planner_version": "or_loop_v2"
+}

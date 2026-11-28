@@ -1,0 +1,177 @@
+{
+  "people_number": 5,
+  "start_city": "重庆",
+  "target_city": "苏州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:21",
+          "end_time": "17:45",
+          "start": "重庆北站",
+          "end": "苏州站",
+          "TrainID": "D3074",
+          "price": 814.87,
+          "cost": 814.87,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "吴江宾馆",
+          "start_time": "18:14",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 444,
+          "cost": 444,
+          "transports": [
+            {
+              "start": "苏州站",
+              "end": "吴江宾馆",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:14",
+              "price": 82.2,
+              "cost": 82.2,
+              "distance": 19.44,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "吴江宾馆",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "巴斯水疗韩式汗蒸",
+          "start_time": "11:45",
+          "end_time": "13:40",
+          "price": 29.9,
+          "cost": 29.9,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "吴江宾馆",
+              "end": "巴斯水疗韩式汗蒸",
+              "mode": "taxi",
+              "start_time": "11:45",
+              "end_time": "11:49",
+              "price": 14.54,
+              "cost": 14.54,
+              "distance": 2.81,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "北疆饭店(吴江店)",
+          "start_time": "13:40",
+          "end_time": "14:40",
+          "price": 71,
+          "cost": 71,
+          "transports": [
+            {
+              "start": "巴斯水疗韩式汗蒸",
+              "end": "北疆饭店(吴江店)",
+              "mode": "taxi",
+              "start_time": "13:40",
+              "end_time": "13:40",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.64,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "鼎记嘉年华酒店(吴江店)",
+          "start_time": "18:04",
+          "end_time": "19:04",
+          "price": 261,
+          "cost": 261,
+          "transports": [
+            {
+              "start": "北疆饭店(吴江店)",
+              "end": "鼎记嘉年华酒店(吴江店)",
+              "mode": "taxi",
+              "start_time": "17:50",
+              "end_time": "17:58",
+              "price": 23.77,
+              "cost": 23.77,
+              "distance": 5.45,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "吴江宾馆",
+          "start_time": "19:11",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 444,
+          "cost": 444,
+          "transports": [
+            {
+              "start": "鼎记嘉年华酒店(吴江店)",
+              "end": "吴江宾馆",
+              "mode": "taxi",
+              "start_time": "19:04",
+              "end_time": "19:11",
+              "price": 22.37,
+              "cost": 22.37,
+              "distance": 5.05,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:49",
+          "end_time": "18:09",
+          "start": "苏州站",
+          "end": "重庆北站",
+          "TrainID": "D353",
+          "price": 814.87,
+          "cost": 814.87,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "吴江宾馆",
+              "end": "苏州站",
+              "mode": "taxi",
+              "start_time": "05:30",
+              "end_time": "05:59",
+              "price": 82.2,
+              "cost": 82.2,
+              "distance": 19.44,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "people_number": 4,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "外滩",
+          "type": "attraction",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "虹桥T1",
+              "mode": "walk",
+              "start_time": "08:16",
+              "end_time": "08:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "虹桥T1",
+              "end": "陆家嘴",
+              "mode": "metro",
+              "start_time": "08:30",
+              "end_time": "09:18",
+              "price": 5,
+              "cost": 5,
+              "distance": 18.5,
+              "tickets": 4
+            },
+            {
+              "start": "陆家嘴",
+              "end": "外滩",
+              "mode": "walk",
+              "start_time": "09:18",
+              "end_time": "09:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            }
+          ]
+        },
+        {
+          "position": "外滩建筑群",
+          "type": "attraction",
+          "start_time": "10:40",
+          "end_time": "11:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "外滩",
+              "end": "外滩建筑群",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:37",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            }
+          ]
+        },
+        {
+          "position": "南京路步行街",
+          "type": "attraction",
+          "start_time": "11:40",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "外滩建筑群",
+              "end": "南京路步行街",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:37",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            }
+          ]
+        },
+        {
+          "position": "上海博物馆",
+          "type": "attraction",
+          "start_time": "12:20",
+          "end_time": "13:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "南京路步行街",
+              "end": "上海博物馆",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.0
+            }
+          ]
+        },
+        {
+          "position": "大壶春(四川中路店)",
+          "type": "lunch",
+          "start_time": "13:40",
+          "end_time": "14:00",
+          "price": 29,
+          "cost": 29,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海博物馆",
+              "end": "大壶春(四川中路店)",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.7
+            }
+          ]
+        },
+        {
+          "position": "豫园",
+          "type": "attraction",
+          "start_time": "14:20",
+          "end_time": "15:20",
+          "price": 40,
+          "cost": 40,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "大壶春(四川中路店)",
+              "end": "豫园",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.2
+            }
+          ]
+        },
+        {
+          "position": "城隍庙",
+          "type": "attraction",
+          "start_time": "15:31",
+          "end_time": "15:45",
+          "price": 10,
+          "cost": 10,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "豫园",
+              "end": "城隍庙",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            }
+          ]
+        },
+        {
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "type": "accommodation",
+          "start_time": "16:36",
+          "end_time": "24:00",
+          "price": 836,
+          "cost": 836,
+          "room_type": 2,
+          "rooms": 2,
+          "transports": [
+            {
+              "start": "城隍庙",
+              "end": "豫园",
+              "mode": "walk",
+              "start_time": "15:45",
+              "end_time": "15:46",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            },
+            {
+              "start": "豫园",
+              "end": "虹桥",
+              "mode": "metro",
+              "start_time": "15:46",
+              "end_time": "16:28",
+              "price": 5,
+              "cost": 5,
+              "distance": 15.0,
+              "tickets": 4
+            },
+            {
+              "start": "虹桥",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "walk",
+              "start_time": "16:28",
+              "end_time": "16:36",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "都市观光巴士",
+          "type": "attraction",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 57,
+          "cost": 57,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "虹桥",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            },
+            {
+              "start": "虹桥",
+              "end": "人民广场",
+              "mode": "metro",
+              "start_time": "09:05",
+              "end_time": "09:40",
+              "price": 5,
+              "cost": 5,
+              "distance": 12.0,
+              "tickets": 4
+            },
+            {
+              "start": "人民广场",
+              "end": "都市观光巴士",
+              "mode": "walk",
+              "start_time": "09:40",
+              "end_time": "09:46",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.84
+            }
+          ]
+        },
+        {
+          "position": "复星艺术中心",
+          "type": "attraction",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "都市观光巴士",
+              "end": "复星艺术中心",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:48",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.5
+            }
+          ]
+        },
+        {
+          "position": "东方明珠",
+          "type": "attraction",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 199,
+          "cost": 199,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "复星艺术中心",
+              "end": "东方明珠",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:48",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.5
+            }
+          ]
+        },
+        {
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "type": "accommodation",
+          "start_time": "17:44",
+          "end_time": "24:00",
+          "price": 836,
+          "cost": 836,
+          "room_type": 2,
+          "rooms": 2,
+          "transports": [
+            {
+              "start": "东方明珠",
+              "end": "陆家嘴",
+              "mode": "walk",
+              "start_time": "17:00",
+              "end_time": "17:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            },
+            {
+              "start": "陆家嘴",
+              "end": "虹桥",
+              "mode": "metro",
+              "start_time": "17:05",
+              "end_time": "17:40",
+              "price": 5,
+              "cost": 5,
+              "distance": 18.0,
+              "tickets": 4
+            },
+            {
+              "start": "虹桥",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "walk",
+              "start_time": "17:40",
+              "end_time": "17:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "七宝古镇",
+          "type": "attraction",
+          "start_time": "09:30",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "虹桥",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.24
+            },
+            {
+              "start": "虹桥",
+              "end": "七宝",
+              "mode": "metro",
+              "start_time": "09:05",
+              "end_time": "09:13",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "七宝",
+              "end": "七宝古镇",
+              "mode": "walk",
+              "start_time": "09:13",
+              "end_time": "09:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            }
+          ]
+        },
+        {
+          "position": "上海浦东国际机场",
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "七宝古镇",
+              "end": "七宝",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            },
+            {
+              "start": "七宝",
+              "end": "浦东机场",
+              "mode": "metro",
+              "start_time": "15:15",
+              "end_time": "16:46",
+              "price": 8,
+              "cost": 8,
+              "distance": 35.0,
+              "tickets": 4
+            },
+            {
+              "start": "浦东机场",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "16:46",
+              "end_time": "16:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

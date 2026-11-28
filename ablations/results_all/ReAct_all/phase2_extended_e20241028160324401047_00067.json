@@ -1,0 +1,257 @@
+{
+  "people_number": 1,
+  "start_city": "杭州",
+  "target_city": "广州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "04:23",
+          "end_time": "05:41",
+          "start": "杭州萧山国际机场",
+          "end": "广州白云国际机场",
+          "price": 484.32,
+          "cost": 484.32,
+          "FlightID": "FL515",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "广州长隆度假区",
+          "type": "attraction",
+          "start_time": "07:25",
+          "end_time": "09:10",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州白云国际机场",
+              "end": "机场南(1号航站楼)-地铁站",
+              "mode": "walk",
+              "start_time": "05:41",
+              "end_time": "05:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            },
+            {
+              "start": "机场南(1号航站楼)-地铁站",
+              "end": "汉溪长隆-地铁站",
+              "mode": "metro",
+              "start_time": "05:41",
+              "end_time": "07:08",
+              "price": 8,
+              "cost": 8,
+              "distance": 43.69,
+              "tickets": 1
+            },
+            {
+              "start": "汉溪长隆-地铁站",
+              "end": "广州长隆度假区",
+              "mode": "walk",
+              "start_time": "07:08",
+              "end_time": "07:25",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.49
+            }
+          ]
+        },
+        {
+          "position": "沙面岛-滨江广场",
+          "type": "attraction",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州长隆度假区",
+              "end": "汉溪长隆-地铁站",
+              "mode": "walk",
+              "start_time": "09:10",
+              "end_time": "09:27",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.49
+            },
+            {
+              "start": "汉溪长隆-地铁站",
+              "end": "文化公园-地铁站",
+              "mode": "metro",
+              "start_time": "09:27",
+              "end_time": "09:57",
+              "price": 5,
+              "cost": 5,
+              "distance": 15.33,
+              "tickets": 1
+            },
+            {
+              "start": "文化公园-地铁站",
+              "end": "沙面岛-滨江广场",
+              "mode": "walk",
+              "start_time": "09:57",
+              "end_time": "10:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.29
+            }
+          ]
+        },
+        {
+          "position": "党公甜品店(鹭江分店)",
+          "type": "lunch",
+          "start_time": "11:32",
+          "end_time": "12:32",
+          "price": 11,
+          "cost": 11,
+          "transports": [
+            {
+              "start": "沙面岛-滨江广场",
+              "end": "文化公园-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.29
+            },
+            {
+              "start": "文化公园-地铁站",
+              "end": "鹭江-地铁站",
+              "mode": "metro",
+              "start_time": "11:03",
+              "end_time": "11:15",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.26,
+              "tickets": 1
+            },
+            {
+              "start": "鹭江-地铁站",
+              "end": "党公甜品店(鹭江分店)",
+              "mode": "walk",
+              "start_time": "11:15",
+              "end_time": "11:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.18
+            }
+          ]
+        },
+        {
+          "position": "广州起义烈士陵园",
+          "type": "attraction",
+          "start_time": "12:39",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "党公甜品店(鹭江分店)",
+              "end": "广州起义烈士陵园",
+              "mode": "taxi",
+              "start_time": "12:32",
+              "end_time": "12:39",
+              "price": 21.15,
+              "cost": 21.15,
+              "distance": 4.7,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "广州民俗博物馆",
+          "type": "attraction",
+          "start_time": "14:23",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州起义烈士陵园",
+              "end": "区庄-地铁站",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.48
+            },
+            {
+              "start": "区庄-地铁站",
+              "end": "广州北站-地铁站",
+              "mode": "metro",
+              "start_time": "13:05",
+              "end_time": "14:02",
+              "price": 7,
+              "cost": 7,
+              "distance": 28.51,
+              "tickets": 1
+            },
+            {
+              "start": "广州北站-地铁站",
+              "end": "广州民俗博物馆",
+              "mode": "walk",
+              "start_time": "14:02",
+              "end_time": "14:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.82
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:43",
+          "end_time": "21:01",
+          "start": "广州白云国际机场",
+          "end": "杭州萧山国际机场",
+          "price": 499.2,
+          "cost": 499.2,
+          "FlightID": "FL291",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州民俗博物馆",
+              "end": "广州北站-地铁站",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.82
+            },
+            {
+              "start": "广州北站-地铁站",
+              "end": "机场南(1号航站楼)-地铁站",
+              "mode": "metro",
+              "start_time": "15:21",
+              "end_time": "15:41",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.44,
+              "tickets": 1
+            },
+            {
+              "start": "机场南(1号航站楼)-地铁站",
+              "end": "广州白云国际机场",
+              "mode": "walk",
+              "start_time": "15:41",
+              "end_time": "15:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

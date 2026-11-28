@@ -1,0 +1,319 @@
+{
+  "people_number": 4,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "Rainbow Bridge Libao Plaza",
+          "type": "attraction",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "Rainbow Bridge Libao Plaza",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:03",
+              "price": 13.06,
+              "cost": 13.06,
+              "distance": 2.39,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Dream Back to the Tang Dynasty Immersive Ancient-Style Theme Park",
+          "type": "attraction",
+          "start_time": "13:00",
+          "end_time": "15:00",
+          "price": 468,
+          "cost": 468,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Rainbow Bridge Libao Plaza",
+              "end": "Dream Back to the Tang Dynasty Immersive Ancient-Style Theme Park",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.16
+            }
+          ]
+        },
+        {
+          "position": "The Langham, Shanghai Xintiandi · Cachet Restaurant",
+          "type": "lunch",
+          "start_time": "15:30",
+          "end_time": "17:00",
+          "price": 280,
+          "cost": 280,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Dream Back to the Tang Dynasty Immersive Ancient-Style Theme Park",
+              "end": "The Langham, Shanghai Xintiandi · Cachet Restaurant",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:22",
+              "price": 62.84,
+              "cost": 62.84,
+              "distance": 15.14,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Shanghai Baoan Hotel",
+          "type": "accommodation",
+          "start_time": "17:07",
+          "end_time": "24:00",
+          "price": 531,
+          "cost": 531,
+          "room_type": 2,
+          "rooms": 2,
+          "transports": [
+            {
+              "start": "The Langham, Shanghai Xintiandi · Cachet Restaurant",
+              "end": "Shanghai Baoan Hotel",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:07",
+              "price": 21.4,
+              "cost": 21.4,
+              "distance": 4.77,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "Shanghai Baoan Hotel",
+          "type": "breakfast",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "Tribute to the Master: Picasso Art Center",
+          "type": "attraction",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shanghai Baoan Hotel",
+              "end": "Tribute to the Master: Picasso Art Center",
+              "mode": "taxi",
+              "start_time": "09:30",
+              "end_time": "09:39",
+              "price": 27.74,
+              "cost": 27.74,
+              "distance": 6.58,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "BELLOCO (Jing'an Branch)",
+          "type": "lunch",
+          "start_time": "12:10",
+          "end_time": "13:20",
+          "price": 149,
+          "cost": 149,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Tribute to the Master: Picasso Art Center",
+              "end": "BELLOCO (Jing'an Branch)",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.39
+            }
+          ]
+        },
+        {
+          "position": "COMMUNE Illusionist (Jiangning Road Branch)",
+          "type": "dinner",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 259,
+          "cost": 259,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "BELLOCO (Jing'an Branch)",
+              "end": "COMMUNE Illusionist (Jiangning Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:30",
+              "end_time": "17:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.79,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Shanghai Baoan Hotel",
+          "type": "accommodation",
+          "start_time": "19:10",
+          "end_time": "24:00",
+          "price": 531,
+          "cost": 531,
+          "room_type": 2,
+          "rooms": 2,
+          "transports": [
+            {
+              "start": "COMMUNE Illusionist (Jiangning Road Branch)",
+              "end": "Shanghai Baoan Hotel",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:10",
+              "price": 29.19,
+              "cost": 29.19,
+              "distance": 7.0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "Shanghai Baoan Hotel",
+          "type": "breakfast",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "Sinan Mansions",
+          "type": "attraction",
+          "start_time": "09:10",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shanghai Baoan Hotel",
+              "end": "Sinan Mansions",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:07",
+              "price": 21.14,
+              "cost": 21.14,
+              "distance": 4.7,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "Site of the Second National Congress of the CPC Memorial Hall",
+          "type": "attraction",
+          "start_time": "11:10",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sinan Mansions",
+              "end": "Site of the Second National Congress of the CPC Memorial Hall",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.13,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "De Da Western Restaurant",
+          "type": "lunch",
+          "start_time": "12:50",
+          "end_time": "13:40",
+          "price": 124,
+          "cost": 124,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Site of the Second National Congress of the CPC Memorial Hall",
+              "end": "De Da Western Restaurant",
+              "mode": "walk",
+              "start_time": "12:40",
+              "end_time": "12:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "De Da Western Restaurant",
+              "end": "上海浦东国际机场",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:51",
+              "price": 149.3,
+              "cost": 149.3,
+              "distance": 34.36,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

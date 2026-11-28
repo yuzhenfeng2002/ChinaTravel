@@ -1,0 +1,269 @@
+{
+  "people_number": 4,
+  "start_city": "南京",
+  "target_city": "武汉",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:55",
+          "end_time": "09:25",
+          "start": "南京南站",
+          "end": "武汉站",
+          "TrainID": "G3591",
+          "price": 296.86,
+          "cost": 296.86,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "Sweet Hotel",
+          "start_time": "09:58",
+          "end_time": "10:30",
+          "cost": 88,
+          "price": 88,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "武汉站",
+              "end": "Sweet Hotel",
+              "mode": "metro",
+              "start_time": "09:30",
+              "end_time": "09:58",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.62,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Yellow Crane Tower",
+          "start_time": "11:10",
+          "end_time": "12:30",
+          "cost": 65,
+          "price": 65,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Yellow Crane Tower",
+              "mode": "metro",
+              "start_time": "10:30",
+              "end_time": "11:03",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.58,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Grandma Xiong's Original Soup Dumplings",
+          "start_time": "12:40",
+          "end_time": "13:00",
+          "cost": 14,
+          "price": 14,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "13:10",
+          "end_time": "15:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Yellow Crane Tower",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "price": 12.02,
+              "cost": 12.02,
+              "distance": 2.09,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "One Lamp Optics Valley",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "cost": 78,
+          "price": 78,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "Sweet Hotel",
+              "mode": "metro",
+              "start_time": "16:30",
+              "end_time": "17:15",
+              "price": 4,
+              "cost": 4,
+              "distance": 13.57,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sweet Hotel",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "cost": 0,
+          "price": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Aquatic Life Museum",
+          "start_time": "13:47",
+          "end_time": "15:42",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Aquatic Life Museum",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:28",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.89,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Hubei Provincial Museum",
+          "start_time": "16:10",
+          "end_time": "17:20",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Aquatic Life Museum",
+              "end": "Hubei Provincial Museum",
+              "mode": "metro",
+              "start_time": "15:45",
+              "end_time": "16:04",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.69,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Nanjing Grand Stage",
+          "start_time": "18:30",
+          "end_time": "19:30",
+          "cost": 69,
+          "price": 69,
+          "transports": [
+            {
+              "start": "Hubei Provincial Museum",
+              "end": "Sweet Hotel",
+              "mode": "metro",
+              "start_time": "17:30",
+              "end_time": "17:57",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.97,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sweet Hotel",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "cost": 0,
+          "price": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Hankou Riverside Park",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Hankou Riverside Park",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:47",
+              "price": 5,
+              "cost": 5,
+              "distance": 16.96,
+              "tickets": 4
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Little Hu Duck",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "cost": 31,
+          "price": 31,
+          "transports": []
+        },
+        {
+          "type": "train",
+          "start_time": "18:25",
+          "end_time": "21:26",
+          "start": "武汉站",
+          "end": "南京南站",
+          "TrainID": "G1542",
+          "price": 296.86,
+          "cost": 296.86,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Hankou Riverside Park",
+              "end": "武汉站",
+              "mode": "metro",
+              "start_time": "16:30",
+              "end_time": "17:05",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.13,
+              "tickets": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

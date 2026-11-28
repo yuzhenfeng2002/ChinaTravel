@@ -1,0 +1,604 @@
+{
+  "people_number": 5,
+  "start_city": "重庆",
+  "target_city": "成都",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "11:45",
+          "end_time": "12:04",
+          "start": "重庆江北国际机场",
+          "end": "成都天府国际机场",
+          "FlightID": "FL362",
+          "price": 248.46,
+          "cost": 248.46,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "position": "四川美术馆",
+          "type": "attraction",
+          "start_time": "15:00",
+          "end_time": "17:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都天府国际机场",
+              "end": "天府机场1号2号航站楼-地铁站",
+              "mode": "walk",
+              "start_time": "12:04",
+              "end_time": "12:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "天府机场1号2号航站楼-地铁站",
+              "end": "骡马市-地铁站",
+              "mode": "metro",
+              "start_time": "12:10",
+              "end_time": "14:30",
+              "price": 9,
+              "cost": 9,
+              "distance": 53.61,
+              "tickets": 5
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "四川美术馆",
+              "mode": "walk",
+              "start_time": "14:30",
+              "end_time": "14:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "accommodation",
+          "start_time": "17:47",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 589,
+          "cost": 589,
+          "transports": [
+            {
+              "start": "四川美术馆",
+              "end": "骡马市-地铁站",
+              "mode": "walk",
+              "start_time": "17:10",
+              "end_time": "17:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "世纪城-地铁站",
+              "mode": "metro",
+              "start_time": "17:17",
+              "end_time": "17:40",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.38,
+              "tickets": 5
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "成都高新中心假日酒店(四点数酒店)",
+              "mode": "walk",
+              "start_time": "17:40",
+              "end_time": "17:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "breakfast",
+          "start_time": "08:00",
+          "end_time": "08:40",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "position": "三圣花乡旅游区",
+          "type": "attraction",
+          "start_time": "10:01",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都高新中心假日酒店(四点数酒店)",
+              "end": "世纪城-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "洪河-地铁站",
+              "mode": "metro",
+              "start_time": "09:11",
+              "end_time": "09:35",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.15,
+              "tickets": 5
+            },
+            {
+              "start": "洪河-地铁站",
+              "end": "三圣花乡旅游区",
+              "mode": "walk",
+              "start_time": "09:35",
+              "end_time": "10:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.65
+            }
+          ]
+        },
+        {
+          "position": "大院河·仙鱼庄(三圣花乡店)",
+          "type": "lunch",
+          "start_time": "13:11",
+          "end_time": "14:30",
+          "price": 112,
+          "cost": 112,
+          "transports": [
+            {
+              "start": "三圣花乡旅游区",
+              "end": "大院河·仙鱼庄(三圣花乡店)",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.99
+            }
+          ]
+        },
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "dinner",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 0,
+          "cost": 0,
+          "transports": [
+            {
+              "start": "大院河·仙鱼庄(三圣花乡店)",
+              "end": "成都行政学院-地铁站",
+              "mode": "walk",
+              "start_time": "14:30",
+              "end_time": "14:52",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.74
+            },
+            {
+              "start": "成都行政学院-地铁站",
+              "end": "世纪城-地铁站",
+              "mode": "metro",
+              "start_time": "14:52",
+              "end_time": "15:10",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.84,
+              "tickets": 5
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "成都高新中心假日酒店(四点数酒店)",
+              "mode": "walk",
+              "start_time": "15:10",
+              "end_time": "15:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "breakfast",
+          "start_time": "08:00",
+          "end_time": "08:40",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "position": "九眼桥码头旧址",
+          "type": "attraction",
+          "start_time": "09:31",
+          "end_time": "11:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都高新中心假日酒店(四点数酒店)",
+              "end": "世纪城-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "牛王庙-地铁站",
+              "mode": "metro",
+              "start_time": "09:11",
+              "end_time": "09:28",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.29,
+              "tickets": 5
+            },
+            {
+              "start": "牛王庙-地铁站",
+              "end": "九眼桥码头旧址",
+              "mode": "walk",
+              "start_time": "09:28",
+              "end_time": "09:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.15
+            }
+          ]
+        },
+        {
+          "position": "刘湘墓",
+          "type": "attraction",
+          "start_time": "11:45",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "九眼桥码头旧址",
+              "end": "牛王庙-地铁站",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.15
+            },
+            {
+              "start": "牛王庙-地铁站",
+              "end": "人民公园-地铁站",
+              "mode": "metro",
+              "start_time": "11:33",
+              "end_time": "11:40",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.95,
+              "tickets": 5
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "刘湘墓",
+              "mode": "walk",
+              "start_time": "11:40",
+              "end_time": "11:45",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.61
+            }
+          ]
+        },
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "dinner",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "transports": [
+            {
+              "start": "刘湘墓",
+              "end": "人民公园-地铁站",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.61
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "世纪城-地铁站",
+              "mode": "metro",
+              "start_time": "13:05",
+              "end_time": "13:35",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.64,
+              "tickets": 5
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "成都高新中心假日酒店(四点数酒店)",
+              "mode": "walk",
+              "start_time": "13:35",
+              "end_time": "13:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "breakfast",
+          "start_time": "07:00",
+          "end_time": "07:40",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "position": "成都大熊猫繁育研究基地",
+          "type": "attraction",
+          "start_time": "09:32",
+          "end_time": "11:32",
+          "price": 55,
+          "cost": 55,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都高新中心假日酒店(四点数酒店)",
+              "end": "世纪城-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "植物园-地铁站",
+              "mode": "metro",
+              "start_time": "08:11",
+              "end_time": "08:55",
+              "price": 6,
+              "cost": 6,
+              "distance": 23.65,
+              "tickets": 5
+            },
+            {
+              "start": "植物园-地铁站",
+              "end": "成都大熊猫繁育研究基地",
+              "mode": "walk",
+              "start_time": "08:55",
+              "end_time": "09:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.95
+            }
+          ]
+        },
+        {
+          "position": "武侯祠",
+          "type": "attraction",
+          "start_time": "12:41",
+          "end_time": "15:11",
+          "price": 50,
+          "cost": 50,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都大熊猫繁育研究基地",
+              "end": "植物园-地铁站",
+              "mode": "walk",
+              "start_time": "11:32",
+              "end_time": "12:09",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.95
+            },
+            {
+              "start": "植物园-地铁站",
+              "end": "人民公园-地铁站",
+              "mode": "metro",
+              "start_time": "12:09",
+              "end_time": "12:32",
+              "price": 4,
+              "cost": 4,
+              "distance": 13.09,
+              "tickets": 5
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "武侯祠",
+              "mode": "walk",
+              "start_time": "12:32",
+              "end_time": "12:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            }
+          ]
+        },
+        {
+          "position": "成都博物馆",
+          "type": "attraction",
+          "start_time": "15:27",
+          "end_time": "16:57",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "武侯祠",
+              "end": "人民公园-地铁站",
+              "mode": "walk",
+              "start_time": "15:11",
+              "end_time": "15:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "骡马市-地铁站",
+              "mode": "metro",
+              "start_time": "15:20",
+              "end_time": "15:23",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.16,
+              "tickets": 5
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "成都博物馆",
+              "mode": "walk",
+              "start_time": "15:23",
+              "end_time": "15:27",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.56
+            }
+          ]
+        },
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "dinner",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 0,
+          "cost": 0,
+          "transports": [
+            {
+              "start": "成都博物馆",
+              "end": "骡马市-地铁站",
+              "mode": "walk",
+              "start_time": "17:00",
+              "end_time": "17:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.56
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "世纪城-地铁站",
+              "mode": "metro",
+              "start_time": "17:04",
+              "end_time": "17:27",
+              "price": 4,
+              "cost": 4,
+              "distance": 12.38,
+              "tickets": 5
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "成都高新中心假日酒店(四点数酒店)",
+              "mode": "walk",
+              "start_time": "17:27",
+              "end_time": "17:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "position": "成都高新中心假日酒店(四点数酒店)",
+          "type": "breakfast",
+          "start_time": "08:00",
+          "end_time": "08:40",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "train",
+          "start_time": "17:25",
+          "end_time": "18:59",
+          "start": "成都东站",
+          "end": "重庆北站",
+          "TrainID": "G8717",
+          "price": 171.7,
+          "cost": 171.7,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都高新中心假日酒店(四点数酒店)",
+              "end": "世纪城-地铁站",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "成都东客站-地铁站",
+              "mode": "metro",
+              "start_time": "15:41",
+              "end_time": "16:01",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.7,
+              "tickets": 5
+            },
+            {
+              "start": "成都东客站-地铁站",
+              "end": "成都东站",
+              "mode": "walk",
+              "start_time": "16:01",
+              "end_time": "16:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:59",
+              "cost": 150.52,
+              "distance": 34.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.52
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:18",
+              "cost": 12.25,
+              "distance": 2.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.25
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Hoping Fat Tea Cafe (People's Square Branch)",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 84.0,
+          "cost": 84.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Hoping Fat Tea Cafe (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:00",
+              "cost": 11.0,
+              "distance": 0.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Children's Museum",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hoping Fat Tea Cafe (People's Square Branch)",
+              "end": "Shanghai Children's Museum",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "13:43",
+              "cost": 28.27,
+              "distance": 6.74,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.27
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Peace Hotel Museum",
+          "start_time": "16:13",
+          "end_time": "17:13",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Children's Museum",
+              "end": "Peace Hotel Museum",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:13",
+              "cost": 35.6,
+              "distance": 8.83,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.6
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+          "start_time": "19:01",
+          "end_time": "20:01",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Peace Hotel Museum",
+              "end": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+              "mode": "taxi",
+              "start_time": "17:13",
+              "end_time": "17:17",
+              "cost": 14.35,
+              "distance": 2.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.35
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Gokurakuyu Hot Spring Hotel Shanghai Chuansha",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "23:30",
+          "end_time": "23:59",
+          "price": 335.0,
+          "cost": 335.0,
+          "transports": [
+            {
+              "start": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+              "end": "Gokurakuyu Hot Spring Hotel Shanghai Chuansha",
+              "mode": "taxi",
+              "start_time": "20:01",
+              "end_time": "20:33",
+              "cost": 93.32,
+              "distance": 21.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xi Yue Xuan (No. 9 Mall Branch)",
+          "start_time": "08:01",
+          "end_time": "08:46",
+          "price": 307.0,
+          "cost": 307.0,
+          "transports": [
+            {
+              "start": "Gokurakuyu Hot Spring Hotel Shanghai Chuansha",
+              "end": "Xi Yue Xuan (No. 9 Mall Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:01",
+              "price": 88.15,
+              "cost": 88.15,
+              "distance": 20.77,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "People's Park",
+          "start_time": "10:45",
+          "end_time": "11:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Xi Yue Xuan (No. 9 Mall Branch)",
+              "end": "People's Park",
+              "mode": "taxi",
+              "start_time": "08:46",
+              "end_time": "08:48",
+              "cost": 11.24,
+              "distance": 1.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.24
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Era of Life",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 238.0,
+          "cost": 238.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "People's Park",
+              "end": "Era of Life",
+              "mode": "taxi",
+              "start_time": "11:45",
+              "end_time": "11:46",
+              "cost": 11.0,
+              "distance": 1.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+          "start_time": "15:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Paper-Thin Building",
+          "start_time": "16:45",
+          "end_time": "17:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Site of the Second National Congress of the Communist Party of China Memorial Hall",
+              "end": "Paper-Thin Building",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:02",
+              "cost": 11.53,
+              "distance": 1.95,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.53
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Lai Lai Soup Dumplings · Qiao Ai",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 69.0,
+          "cost": 69.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Paper-Thin Building",
+              "end": "Lai Lai Soup Dumplings · Qiao Ai",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:46",
+              "cost": 11.0,
+              "distance": 1.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Lai Lai Soup Dumplings · Qiao Ai",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:20",
+              "cost": 56.35,
+              "distance": 13.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.35
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 11.291748046875,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,594 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "22:46",
+          "end_time": "00:13",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 586.82,
+          "cost": 2347.28,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL667",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 96.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "00:13",
+              "end_time": "00:51",
+              "cost": 110.35,
+              "distance": 25.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 110.35
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:29",
+              "cost": 39.46,
+              "distance": 9.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.46
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Courtyard Delight Restaurant (Overseas Chinese Town Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 84.0,
+          "cost": 336.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Courtyard Delight Restaurant (Overseas Chinese Town Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:32",
+              "cost": 11.65,
+              "distance": 1.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.65
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Courtyard Delight Restaurant (Overseas Chinese Town Branch)",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 13.16,
+              "distance": 2.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.16
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Nick Playtime Park",
+          "start_time": "16:20",
+          "end_time": "18:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Nick Playtime Park",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:01",
+              "cost": 11.0,
+              "distance": 0.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Shenzhen Shenzhen Airlines International Hotel · Café Wings · Coffee Shop",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 144.0,
+          "cost": 576.0,
+          "transports": [
+            {
+              "start": "Nick Playtime Park",
+              "end": "Shenzhen Shenzhen Airlines International Hotel · Café Wings · Coffee Shop",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:23",
+              "cost": 12.4,
+              "distance": 2.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.4
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Universiade Center Stadium",
+          "start_time": "20:20",
+          "end_time": "22:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Shenzhen Airlines International Hotel · Café Wings · Coffee Shop",
+              "end": "Universiade Center Stadium",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:57",
+              "cost": 121.44,
+              "distance": 28.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 121.44
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Dalden Meijin Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "23:13",
+          "end_time": "25:43",
+          "price": 331.0,
+          "cost": 1324.0,
+          "transports": [
+            {
+              "start": "Universiade Center Stadium",
+              "end": "Dalden Meijin Hotel",
+              "mode": "taxi",
+              "start_time": "22:20",
+              "end_time": "23:06",
+              "cost": 133.86,
+              "distance": 30.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 133.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 28.0,
+          "cost": 112.0,
+          "transports": [
+            {
+              "start": "Dalden Meijin Hotel",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:43",
+              "price": 36.14,
+              "cost": 36.14,
+              "distance": 8.98,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shekou Industrial Zone",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Shekou Industrial Zone",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "08:54",
+              "cost": 56.83,
+              "distance": 13.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.83
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "KUDDO COFFEE (G&G Creative Community Store)",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 31.0,
+          "cost": 124.0,
+          "transports": [
+            {
+              "start": "Shekou Industrial Zone",
+              "end": "KUDDO COFFEE (G&G Creative Community Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:30",
+              "cost": 11.0,
+              "distance": 0.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "13:35",
+              "cost": 11.32,
+              "distance": 1.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.32
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Splendid China",
+          "start_time": "17:16",
+          "end_time": "18:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Splendid China",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:16",
+              "cost": 42.75,
+              "distance": 10.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 42.75
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Shenzhen Yitian Westin Hotel - The Westin Grill",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 400.0,
+          "cost": 1600.0,
+          "transports": [
+            {
+              "start": "Splendid China",
+              "end": "Shenzhen Yitian Westin Hotel - The Westin Grill",
+              "mode": "taxi",
+              "start_time": "18:16",
+              "end_time": "18:19",
+              "cost": 12.32,
+              "distance": 2.18,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.32
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "19:42",
+          "end_time": "20:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Yitian Westin Hotel - The Westin Grill",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:28",
+              "cost": 36.51,
+              "distance": 9.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.51
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Dalden Meijin Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "21:15",
+          "end_time": "23:33",
+          "price": 331.0,
+          "cost": 1324.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Dalden Meijin Hotel",
+              "mode": "taxi",
+              "start_time": "20:42",
+              "end_time": "20:53",
+              "cost": 31.05,
+              "distance": 7.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "08:07",
+          "end_time": "08:52",
+          "price": 40.0,
+          "cost": 160.0,
+          "transports": [
+            {
+              "start": "Dalden Meijin Hotel",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:41",
+              "price": 32.51,
+              "cost": 32.51,
+              "distance": 7.95,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "08:52",
+              "end_time": "08:59",
+              "cost": 21.63,
+              "distance": 4.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.63
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Miao's Sichuan Cuisine (Tairan Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 73.0,
+          "cost": 292.0,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Miao's Sichuan Cuisine (Tairan Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:46",
+              "cost": 45.61,
+              "distance": 11.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 45.61
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Library",
+          "start_time": "14:22",
+          "end_time": "16:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Miao's Sichuan Cuisine (Tairan Branch)",
+              "end": "Shenzhen Library",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 19.85,
+              "distance": 4.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.85
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Library",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "16:22",
+              "end_time": "16:48",
+              "cost": 75.58,
+              "distance": 17.97,
+              "type": "taxi",
+              "cars": 1,
+              "price": 75.58
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Always Home Hakka Cuisine (Minkang Road Branch)",
+          "start_time": "18:32",
+          "end_time": "19:17",
+          "price": 66.0,
+          "cost": 264.0,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "Always Home Hakka Cuisine (Minkang Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:32",
+              "cost": 91.5,
+              "distance": 21.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.5
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "North Station Central Park",
+          "start_time": "19:55",
+          "end_time": "21:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Always Home Hakka Cuisine (Minkang Road Branch)",
+              "end": "North Station Central Park",
+              "mode": "taxi",
+              "start_time": "19:17",
+              "end_time": "19:18",
+              "cost": 11.0,
+              "distance": 0.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:20",
+          "end_time": "00:47",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 576.88,
+          "cost": 2307.52,
+          "transports": [
+            {
+              "start": "North Station Central Park",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "21:55",
+              "end_time": "22:27",
+              "cost": 93.43,
+              "distance": 21.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.43
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL232",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.703590869903564,
+  "planner_version": "or_loop_v2"
+}

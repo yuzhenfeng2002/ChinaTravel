@@ -1,0 +1,346 @@
+{
+  "people_number": 4,
+  "start_city": "Chongqing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:52",
+          "end_time": "08:40",
+          "cost": 682.3,
+          "price": 682.3,
+          "tickets": 4,
+          "FlightID": "FL327",
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Park",
+          "start_time": "09:30",
+          "end_time": "09:33",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shanghai Hongqiao International Airport",
+              "end": "Hongqiao Terminal 1-Metro Station",
+              "mode": "walk",
+              "start_time": "08:40",
+              "end_time": "08:49",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "Hongqiao Terminal 1-Metro Station",
+              "end": "West Nanjing Road-Metro Station",
+              "mode": "metro",
+              "start_time": "08:49",
+              "end_time": "09:12",
+              "cost": 4,
+              "price": 4,
+              "distance": 11.55,
+              "tickets": 4
+            },
+            {
+              "start": "West Nanjing Road-Metro Station",
+              "end": "Jing'an Park",
+              "mode": "walk",
+              "start_time": "09:12",
+              "end_time": "09:20",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.67
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Jade Buddha Temple",
+          "start_time": "09:40",
+          "end_time": "12:00",
+          "cost": 10,
+          "price": 10,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jing'an Park",
+              "end": "Jade Buddha Temple",
+              "mode": "taxi",
+              "start_time": "09:33",
+              "end_time": "09:36",
+              "cost": 12.21,
+              "price": 12.21,
+              "distance": 2.15
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Park",
+          "start_time": "13:30",
+          "end_time": "15:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jade Buddha Temple",
+              "end": "Jing'an Park",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 12.21,
+              "price": 12.21,
+              "distance": 2.15
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Leisure Lounge",
+          "start_time": "15:10",
+          "end_time": "16:30",
+          "cost": 286,
+          "price": 286,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jing'an Park",
+              "end": "Leisure Lounge",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "price": 11.0,
+              "distance": 0.4
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Atour X Hotel Jing'an Temple Huanghai Middle Road Shanghai",
+          "start_time": "16:30",
+          "end_time": "23:59",
+          "cost": 684,
+          "price": 684,
+          "room_type": 2,
+          "rooms": 2,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "hotel",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "The Vanishing Pharaoh Exhibition",
+          "start_time": "10:10",
+          "end_time": "13:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jing'an Park",
+              "end": "The Vanishing Pharaoh Exhibition",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:02",
+              "cost": 11.0,
+              "price": 11.0,
+              "distance": 1.71
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "The Langham Cachet Restaurant",
+          "start_time": "12:10",
+          "end_time": "13:00",
+          "cost": 280,
+          "price": 280,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "The Vanishing Pharaoh Exhibition",
+              "end": "Sinan Mansions",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:02",
+              "cost": 11.0,
+              "price": 11.0,
+              "distance": 1.7
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Sinan Mansions",
+          "start_time": "13:10",
+          "end_time": "14:10",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Fuxing Park",
+          "start_time": "14:20",
+          "end_time": "18:20",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Sinan Mansions",
+              "end": "Fuxing Park",
+              "mode": "walk",
+              "start_time": "14:10",
+              "end_time": "14:20",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.29
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Shi Lu Hongqiao Nanfeng",
+          "start_time": "17:20",
+          "end_time": "18:30",
+          "cost": 272,
+          "price": 272,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Fuxing Park",
+              "end": "Shi Lu Hongqiao Nanfeng",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:10",
+              "cost": 28.16,
+              "price": 28.16,
+              "distance": 6.7
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Atour X Hotel Jing'an Temple Huanghai Middle Road Shanghai",
+          "start_time": "18:30",
+          "end_time": "23:59",
+          "cost": 684,
+          "price": 684,
+          "room_type": 2,
+          "rooms": 2,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "hotel",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "09:00",
+          "end_time": "11:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jing'an Park",
+              "end": "Jing'an Temple",
+              "mode": "walk",
+              "start_time": "08:50",
+              "end_time": "09:00",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Eileen Chang's Former Residence",
+          "start_time": "11:40",
+          "end_time": "14:10",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Eileen Chang's Former Residence",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:40",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "nearby",
+          "start_time": "14:20",
+          "end_time": "15:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:53",
+          "end_time": "21:41",
+          "cost": 671.85,
+          "price": 671.85,
+          "tickets": 4,
+          "FlightID": "FL040",
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:16",
+              "cost": 45.02,
+              "price": 45.02,
+              "distance": 11.18
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

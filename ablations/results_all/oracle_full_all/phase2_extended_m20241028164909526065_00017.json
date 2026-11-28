@@ -1,0 +1,514 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "22:52",
+          "end_time": "00:19",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 556.34,
+          "cost": 2225.36,
+          "tickets": 4,
+          "transports": [],
+          "FlightID": "FL661",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Airport East-Metro Station",
+              "mode": "walk",
+              "start_time": "00:19",
+              "end_time": "00:24",
+              "cost": 0.0,
+              "distance": 0.45,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Airport East-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "00:24",
+              "end_time": "01:22",
+              "cost": 28.0,
+              "distance": 29.11,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 4
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "01:22",
+              "end_time": "01:30",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Qinghui Garden · Kung Fu Roast and Shunde Cuisine (Mission Hills MHmall Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 87.0,
+          "cost": 348.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Gankeng-Metro Station",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:23",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Mission Hills-Metro Station",
+              "mode": "metro",
+              "start_time": "08:23",
+              "end_time": "08:40",
+              "cost": 12.0,
+              "distance": 8.72,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Mission Hills-Metro Station",
+              "end": "Qinghui Garden · Kung Fu Roast and Shunde Cuisine (Mission Hills MHmall Branch)",
+              "mode": "walk",
+              "start_time": "08:40",
+              "end_time": "08:41",
+              "cost": 0.0,
+              "distance": 0.15,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Lotus Hill Park",
+          "start_time": "15:09",
+          "end_time": "16:09",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qinghui Garden · Kung Fu Roast and Shunde Cuisine (Mission Hills MHmall Branch)",
+              "end": "Mission Hills-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:01",
+              "cost": 0.0,
+              "distance": 0.15,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Mission Hills-Metro Station",
+              "end": "Donggualing-Metro Station",
+              "mode": "metro",
+              "start_time": "13:01",
+              "end_time": "13:36",
+              "cost": 20.0,
+              "distance": 17.87,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 4
+            },
+            {
+              "start": "Donggualing-Metro Station",
+              "end": "Lotus Hill Park",
+              "mode": "walk",
+              "start_time": "13:36",
+              "end_time": "13:39",
+              "cost": 0.0,
+              "distance": 0.28,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "LONFOOD Farm-to-Table (Zhuoyue Center Branch)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 123.0,
+          "cost": 492.0,
+          "transports": [
+            {
+              "start": "Lotus Hill Park",
+              "end": "Donggualing-Metro Station",
+              "mode": "walk",
+              "start_time": "16:09",
+              "end_time": "16:12",
+              "cost": 0.0,
+              "distance": 0.28,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Donggualing-Metro Station",
+              "end": "Gangxia-Metro Station",
+              "mode": "metro",
+              "start_time": "16:12",
+              "end_time": "16:17",
+              "cost": 8.0,
+              "distance": 2.83,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 4
+            },
+            {
+              "start": "Gangxia-Metro Station",
+              "end": "LONFOOD Farm-to-Table (Zhuoyue Center Branch)",
+              "mode": "walk",
+              "start_time": "16:17",
+              "end_time": "16:18",
+              "cost": 0.0,
+              "distance": 0.16,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 924.0,
+          "transports": [
+            {
+              "start": "LONFOOD Farm-to-Table (Zhuoyue Center Branch)",
+              "end": "Gangxia-Metro Station",
+              "mode": "walk",
+              "start_time": "19:00",
+              "end_time": "19:01",
+              "cost": 0.0,
+              "distance": 0.16,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gangxia-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "19:01",
+              "end_time": "19:27",
+              "cost": 16.0,
+              "distance": 13.1,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 4
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "19:27",
+              "end_time": "19:35",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "08:08",
+          "end_time": "08:53",
+          "price": 28.0,
+          "cost": 112.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Gankeng-Metro Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "07:30",
+              "end_time": "07:38",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.75
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Xiangmei North-Metro Station",
+              "mode": "metro",
+              "type": "metro",
+              "start_time": "07:38",
+              "end_time": "08:03",
+              "price": 4.0,
+              "cost": 16.0,
+              "distance": 12.84,
+              "tickets": 4
+            },
+            {
+              "start": "Xiangmei North-Metro Station",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "08:03",
+              "end_time": "08:08",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.43
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Gankeng Ancient Town",
+          "start_time": "09:46",
+          "end_time": "10:16",
+          "price": 26.0,
+          "cost": 104.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Xiangmei North-Metro Station",
+              "mode": "walk",
+              "start_time": "08:53",
+              "end_time": "08:58",
+              "cost": 0.0,
+              "distance": 0.43,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Xiangmei North-Metro Station",
+              "end": "Mugu-Metro Station",
+              "mode": "metro",
+              "start_time": "08:58",
+              "end_time": "09:29",
+              "cost": 20.0,
+              "distance": 15.77,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 4
+            },
+            {
+              "start": "Mugu-Metro Station",
+              "end": "Gankeng Ancient Town",
+              "mode": "walk",
+              "start_time": "09:29",
+              "end_time": "09:46",
+              "cost": 0.0,
+              "distance": 1.47,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "14:12",
+          "end_time": "16:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Gankeng Ancient Town",
+              "end": "Mugu-Metro Station",
+              "mode": "walk",
+              "start_time": "10:16",
+              "end_time": "10:33",
+              "cost": 0.0,
+              "distance": 1.47,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Mugu-Metro Station",
+              "end": "Shekou Port-Metro Station",
+              "mode": "metro",
+              "start_time": "10:33",
+              "end_time": "11:33",
+              "cost": 28.0,
+              "distance": 30.37,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 4
+            },
+            {
+              "start": "Shekou Port-Metro Station",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "walk",
+              "start_time": "11:33",
+              "end_time": "11:42",
+              "cost": 0.0,
+              "distance": 0.82,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shekou Industrial Zone",
+          "start_time": "16:31",
+          "end_time": "18:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Shekou Industrial Zone",
+              "mode": "walk",
+              "start_time": "16:12",
+              "end_time": "16:31",
+              "cost": 0.0,
+              "distance": 1.64727178686883,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 924.0,
+          "transports": [
+            {
+              "start": "Shekou Industrial Zone",
+              "end": "Shui Wan-Metro Station",
+              "mode": "walk",
+              "start_time": "18:31",
+              "end_time": "18:34",
+              "cost": 0.0,
+              "distance": 0.33,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Shui Wan-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "18:34",
+              "end_time": "19:26",
+              "cost": 24.0,
+              "distance": 26.04,
+              "type": "metro",
+              "price": 6.0,
+              "tickets": 4
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "19:26",
+              "end_time": "19:34",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "12:16",
+          "end_time": "09:25",
+          "start": "Shenzhen Station",
+          "end": "Nanjing Station",
+          "price": 462.73,
+          "cost": 1850.92,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Gankeng-Metro Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "07:30",
+              "end_time": "07:38",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.75
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Luohu-Metro Station",
+              "mode": "metro",
+              "type": "metro",
+              "start_time": "07:38",
+              "end_time": "08:03",
+              "price": 4.0,
+              "cost": 16.0,
+              "distance": 12.89,
+              "tickets": 4
+            },
+            {
+              "start": "Luohu-Metro Station",
+              "end": "Shenzhen Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "08:03",
+              "end_time": "08:05",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.17
+            }
+          ],
+          "direction": "return",
+          "tickets": 4,
+          "TrainID": "K34"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 13.969093084335327,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,451 @@
+{
+  "people_number": 4,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "position": "上海国际灯光节",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "虹桥T1-地铁站",
+              "mode": "walk",
+              "start_time": "08:16",
+              "end_time": "08:26",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "虹桥T1-地铁站",
+              "end": "龙柏新村-地铁站",
+              "mode": "metro",
+              "start_time": "08:26",
+              "end_time": "09:18",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.73,
+              "tickets": 4
+            },
+            {
+              "start": "龙柏新村-地铁站",
+              "end": "上海国际灯光节",
+              "mode": "walk",
+              "start_time": "09:18",
+              "end_time": "09:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "09:23",
+          "end_time": "12:00"
+        },
+        {
+          "position": "观光夜市(威尼斯水城之夜)",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "上海国际灯光节",
+              "end": "龙柏新村-地铁站",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            },
+            {
+              "start": "龙柏新村-地铁站",
+              "end": "真北路-地铁站",
+              "mode": "metro",
+              "start_time": "12:05",
+              "end_time": "12:18",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.23,
+              "tickets": 4
+            },
+            {
+              "start": "真北路-地铁站",
+              "end": "观光夜市(威尼斯水城之夜)",
+              "mode": "walk",
+              "start_time": "12:18",
+              "end_time": "12:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.59
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "12:23",
+          "end_time": "18:00"
+        },
+        {
+          "position": "佳虹酒店",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "观光夜市(威尼斯水城之夜)",
+              "end": "真北路-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.59
+            },
+            {
+              "start": "真北路-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "18:05",
+              "end_time": "18:56",
+              "price": 7,
+              "cost": 7,
+              "distance": 30.56,
+              "tickets": 4
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "佳虹酒店",
+              "mode": "walk",
+              "start_time": "18:56",
+              "end_time": "19:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ],
+          "room_type": 2,
+          "price": 303,
+          "cost": 303,
+          "start_time": "19:01",
+          "end_time": "24:00",
+          "rooms": 2
+        },
+        {
+          "position": "佳虹酒店餐厅",
+          "type": "dinner",
+          "transports": [],
+          "price": 0,
+          "cost": 0,
+          "start_time": "19:10",
+          "end_time": "20:00"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "佳虹酒店",
+          "type": "breakfast",
+          "transports": [],
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:30"
+        },
+        {
+          "position": "同济大学(四平路校区)",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "佳虹酒店",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "11:31",
+              "end_time": "11:36",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "国权路-地铁站",
+              "mode": "metro",
+              "start_time": "11:36",
+              "end_time": "12:17",
+              "price": 6,
+              "cost": 6,
+              "distance": 21.23,
+              "tickets": 4
+            },
+            {
+              "start": "国权路-地铁站",
+              "end": "同济大学(四平路校区)",
+              "mode": "walk",
+              "start_time": "12:17",
+              "end_time": "12:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "12:17",
+          "end_time": "13:47"
+        },
+        {
+          "position": "上海漫画博物馆",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "同济大学(四平路校区)",
+              "end": "国权路-地铁站",
+              "mode": "walk",
+              "start_time": "13:47",
+              "end_time": "13:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            },
+            {
+              "start": "国权路-地铁站",
+              "end": "广兰路-地铁站",
+              "mode": "metro",
+              "start_time": "13:47",
+              "end_time": "14:22",
+              "price": 4,
+              "cost": 4,
+              "distance": 13.68,
+              "tickets": 4
+            },
+            {
+              "start": "广兰路-地铁站",
+              "end": "上海漫画博物馆",
+              "mode": "walk",
+              "start_time": "14:22",
+              "end_time": "14:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.81
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "14:23",
+          "end_time": "15:45"
+        },
+        {
+          "position": "喜玛拉雅美术馆",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "上海漫画博物馆",
+              "end": "广兰路-地铁站",
+              "mode": "walk",
+              "start_time": "15:45",
+              "end_time": "15:46",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.81
+            },
+            {
+              "start": "广兰路-地铁站",
+              "end": "花木路-地铁站",
+              "mode": "metro",
+              "start_time": "15:46",
+              "end_time": "15:52",
+              "price": 3,
+              "cost": 3,
+              "distance": 5.56,
+              "tickets": 4
+            },
+            {
+              "start": "花木路-地铁站",
+              "end": "喜玛拉雅美术馆",
+              "mode": "walk",
+              "start_time": "15:52",
+              "end_time": "16:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.69
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "start_time": "16:13",
+          "end_time": "16:30"
+        },
+        {
+          "position": "COLCA秘鲁西班牙餐厅(衡山路店)",
+          "type": "dinner",
+          "transports": [
+            {
+              "start": "喜玛拉雅美术馆",
+              "end": "花木路-地铁站",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.69
+            },
+            {
+              "start": "花木路-地铁站",
+              "end": "衡山路-地铁站",
+              "mode": "metro",
+              "start_time": "16:31",
+              "end_time": "16:59",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.11,
+              "tickets": 4
+            },
+            {
+              "start": "衡山路-地铁站",
+              "end": "COLCA秘鲁西班牙餐厅(衡山路店)",
+              "mode": "walk",
+              "start_time": "16:59",
+              "end_time": "17:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.08
+            }
+          ],
+          "price": 293,
+          "cost": 293,
+          "start_time": "17:00",
+          "end_time": "18:00"
+        },
+        {
+          "position": "佳虹酒店",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "COLCA秘鲁西班牙餐厅(衡山路店)",
+              "end": "衡山路-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.08
+            },
+            {
+              "start": "衡山路-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "18:01",
+              "end_time": "18:51",
+              "price": 6,
+              "cost": 6,
+              "distance": 24.08,
+              "tickets": 4
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "佳虹酒店",
+              "mode": "walk",
+              "start_time": "18:51",
+              "end_time": "18:52",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ],
+          "room_type": 2,
+          "price": 303,
+          "cost": 303,
+          "start_time": "18:52",
+          "end_time": "24:00",
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "佳虹酒店",
+          "type": "breakfast",
+          "transports": [],
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:30"
+        },
+        {
+          "position": "紫阳花园大酒店",
+          "type": "lunch",
+          "transports": [],
+          "price": 164,
+          "cost": 164,
+          "start_time": "11:30",
+          "end_time": "12:30"
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "佳虹酒店",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "浦东国际机场-地铁站",
+              "mode": "metro",
+              "start_time": "16:31",
+              "end_time": "16:59",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.98,
+              "tickets": 4
+            },
+            {
+              "start": "浦东国际机场-地铁站",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "16:59",
+              "end_time": "17:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

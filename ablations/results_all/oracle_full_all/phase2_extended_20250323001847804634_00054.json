@@ -1,0 +1,92 @@
+{
+  "people_number": 2,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 151.26,
+          "transports": [],
+          "tickets": 2,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "03:47",
+              "cost": 79.31,
+              "distance": 18.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 79.31
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 206.0,
+          "cost": 206.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "10:13",
+          "end_time": "12:46",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 151.26,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "08:43",
+              "end_time": "09:11",
+              "cost": 79.31,
+              "distance": 18.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 79.31
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "K290",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 24.072043895721436,
+  "planner_version": "or_loop_v2"
+}

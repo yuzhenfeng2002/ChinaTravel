@@ -1,0 +1,381 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "03:17",
+          "end_time": "04:48",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Hongqiao International Airport",
+          "price": 571.18,
+          "cost": 571.18,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 1,
+          "FlightID": "FL164"
+        },
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "06:30",
+          "end_time": "07:15",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Shanghai Hongqiao International Airport",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "start_time": "04:48",
+              "end_time": "05:09",
+              "cost": 57.9,
+              "distance": 14.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.9
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chuansha Ancient Town",
+          "start_time": "07:50",
+          "end_time": "08:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Chuansha Ancient Town",
+              "mode": "taxi",
+              "start_time": "07:15",
+              "end_time": "07:50",
+              "cost": 100.04,
+              "distance": 23.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 100.04
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 402.0,
+          "cost": 402.0,
+          "transports": [
+            {
+              "start": "Chuansha Ancient Town",
+              "end": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "mode": "taxi",
+              "start_time": "08:20",
+              "end_time": "08:32",
+              "cost": 34.89,
+              "distance": 8.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.89
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Character Meet and Greet",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "end": "Disney Character Meet and Greet",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.0,
+              "distance": 1.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "15:28",
+          "end_time": "17:28",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Character Meet and Greet",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+          "start_time": "17:56",
+          "end_time": "18:41",
+          "price": 103.0,
+          "cost": 103.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "17:28",
+              "end_time": "17:56",
+              "cost": 80.84,
+              "distance": 19.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 80.84
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "19:11",
+          "end_time": "21:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "18:41",
+              "end_time": "19:11",
+              "cost": 86.94,
+              "distance": 20.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 86.94
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "21:38",
+          "end_time": "23:36",
+          "price": 303.0,
+          "cost": 303.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "21:11",
+              "end_time": "21:17",
+              "cost": 20.38,
+              "distance": 4.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "08:05",
+          "end_time": "08:50",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:05",
+              "price": 101.62,
+              "cost": 101.62,
+              "distance": 23.76,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:22",
+          "end_time": "10:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:50",
+              "end_time": "08:53",
+              "cost": 14.02,
+              "distance": 2.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.02
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "10:52",
+          "end_time": "12:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "10:22",
+              "end_time": "10:52",
+              "cost": 85.81,
+              "distance": 20.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 85.81
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Himalaya Art Museum",
+          "start_time": "14:04",
+          "end_time": "15:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Himalaya Art Museum",
+              "mode": "taxi",
+              "start_time": "12:22",
+              "end_time": "12:40",
+              "cost": 49.77,
+              "distance": 12.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 49.77
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "16:27",
+          "end_time": "17:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Himalaya Art Museum",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "15:04",
+              "end_time": "15:05",
+              "cost": 11.0,
+              "distance": 1.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Nanxiang Steamed Bun Restaurant (Yuyuan Branch)",
+          "start_time": "18:24",
+          "end_time": "19:24",
+          "price": 103.0,
+          "cost": 103.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Nanxiang Steamed Bun Restaurant (Yuyuan Branch)",
+              "mode": "taxi",
+              "start_time": "17:27",
+              "end_time": "17:36",
+              "cost": 27.05,
+              "distance": 6.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.05
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Nanxiang Steamed Bun Restaurant (Yuyuan Branch)",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:24",
+              "end_time": "19:46",
+              "cost": 60.96,
+              "distance": 14.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.96
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.319164752960205,
+  "planner_version": "or_loop_v2"
+}

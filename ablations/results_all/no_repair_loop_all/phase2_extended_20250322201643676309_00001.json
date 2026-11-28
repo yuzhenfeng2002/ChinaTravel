@@ -1,0 +1,312 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 108.0,
+          "cost": 108.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "02:00",
+              "cost": 150.73,
+              "distance": 34.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.73
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Tribute to the Master: Picasso Art Center",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Tribute to the Master: Picasso Art Center",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 11.0,
+              "distance": 0.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "J Prime Steak and Seafood Restaurant (People's Square Branch)",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 434.0,
+          "cost": 434.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Tribute to the Master: Picasso Art Center",
+              "end": "J Prime Steak and Seafood Restaurant (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:03",
+              "cost": 13.23,
+              "distance": 2.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.23
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "J Prime Steak and Seafood Restaurant (People's Square Branch)",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "13:18",
+              "cost": 139.8,
+              "distance": 32.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 139.8
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Wishing Star Park",
+          "start_time": "16:07",
+          "end_time": "17:37",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Wishing Star Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "16:07",
+              "cost": 198.05,
+              "distance": 45.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 198.05
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Kempinski The One Suites Hotel Shanghai Downtown",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 1092.0,
+          "cost": 1092.0,
+          "transports": [
+            {
+              "start": "Wishing Star Park",
+              "end": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "mode": "taxi",
+              "start_time": "17:37",
+              "end_time": "18:09",
+              "cost": 93.24,
+              "distance": 21.9,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.24
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "start_time": "06:34",
+              "end_time": "06:37",
+              "cost": 12.85,
+              "distance": 2.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.85
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Planetarium",
+          "start_time": "10:14",
+          "end_time": "11:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai Planetarium",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "10:14",
+              "cost": 252.65,
+              "distance": 57.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 252.65
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Cafe del Volcan (Yongkang Road Branch)",
+          "start_time": "12:37",
+          "end_time": "13:37",
+          "price": 37.0,
+          "cost": 37.0,
+          "transports": [
+            {
+              "start": "Shanghai Planetarium",
+              "end": "Cafe del Volcan (Yongkang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:14",
+              "end_time": "12:37",
+              "cost": 245.36,
+              "distance": 55.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 245.36
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "16:26",
+          "end_time": "17:56",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Cafe del Volcan (Yongkang Road Branch)",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "13:37",
+              "end_time": "14:35",
+              "cost": 171.66,
+              "distance": 39.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 171.66
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "19:23",
+          "end_time": "20:23",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "17:56",
+              "end_time": "19:23",
+              "cost": 256.06,
+              "distance": 58.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 256.06
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "20:23",
+              "end_time": "21:10",
+              "cost": 137.27,
+              "distance": 31.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 137.27
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.871381998062134,
+  "planner_version": "or_loop_v2"
+}

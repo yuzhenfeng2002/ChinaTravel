@@ -1,0 +1,738 @@
+{
+  "people_number": 3,
+  "start_city": "Shanghai",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "02:56",
+          "end_time": "04:27",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 565.32,
+          "cost": 1695.96,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 3,
+          "FlightID": "FL020"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "04:27",
+              "end_time": "05:05",
+              "cost": 110.35,
+              "distance": 25.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 110.35
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:43",
+              "cost": 79.55,
+              "distance": 18.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 79.55
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Miao's Sichuan Cuisine (Tairan Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 73.0,
+          "cost": 219.0,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "Miao's Sichuan Cuisine (Tairan Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:32",
+              "cost": 93.3,
+              "distance": 21.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.3
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Miao's Sichuan Cuisine (Tairan Branch)",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.6,
+              "distance": 1.97,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.6
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "17:18",
+          "end_time": "18:18",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:18",
+              "cost": 50.76,
+              "distance": 12.46,
+              "type": "taxi",
+              "cars": 1,
+              "price": 50.76
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Courtyard Delight Restaurant (Overseas Chinese Town Branch)",
+          "start_time": "18:52",
+          "end_time": "19:37",
+          "price": 84.0,
+          "cost": 252.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Courtyard Delight Restaurant (Overseas Chinese Town Branch)",
+              "mode": "taxi",
+              "start_time": "18:18",
+              "end_time": "18:33",
+              "cost": 39.92,
+              "distance": 10.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.92
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 486.0,
+          "cost": 1458.0,
+          "transports": [
+            {
+              "start": "Courtyard Delight Restaurant (Overseas Chinese Town Branch)",
+              "end": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+              "mode": "taxi",
+              "start_time": "19:37",
+              "end_time": "19:47",
+              "cost": 28.72,
+              "distance": 6.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 28.0,
+          "cost": 84.0,
+          "transports": [
+            {
+              "start": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 18.27,
+              "cost": 18.27,
+              "distance": 3.88,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen University Town",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Shenzhen University Town",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "08:44",
+              "cost": 28.46,
+              "distance": 6.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.46
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Old Zhou's Shunde Double-Skin Milk",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 20.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Shenzhen University Town",
+              "end": "Old Zhou's Shunde Double-Skin Milk",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:41",
+              "cost": 31.78,
+              "distance": 7.74,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.78
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "14:23",
+          "end_time": "15:23",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Old Zhou's Shunde Double-Skin Milk",
+              "end": "Dameisha Seaside Park",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "14:13",
+              "cost": 116.33,
+              "distance": 27.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 116.33
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Beach",
+          "start_time": "16:16",
+          "end_time": "18:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "Dameisha Beach",
+              "mode": "taxi",
+              "start_time": "15:23",
+              "end_time": "15:23",
+              "cost": 11.0,
+              "distance": 0.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Wu Zhuang (Longgang COCO Park Branch)",
+          "start_time": "19:05",
+          "end_time": "19:50",
+          "price": 73.0,
+          "cost": 219.0,
+          "transports": [
+            {
+              "start": "Dameisha Beach",
+              "end": "Wu Zhuang (Longgang COCO Park Branch)",
+              "mode": "taxi",
+              "start_time": "18:16",
+              "end_time": "18:36",
+              "cost": 55.78,
+              "distance": 13.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 55.78
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Universiade Center Stadium",
+          "start_time": "20:22",
+          "end_time": "22:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wu Zhuang (Longgang COCO Park Branch)",
+              "end": "Universiade Center Stadium",
+              "mode": "taxi",
+              "start_time": "19:50",
+              "end_time": "19:52",
+              "cost": 11.0,
+              "distance": 1.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "23:02",
+          "end_time": "25:32",
+          "price": 486.0,
+          "cost": 1458.0,
+          "transports": [
+            {
+              "start": "Universiade Center Stadium",
+              "end": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+              "mode": "taxi",
+              "start_time": "22:22",
+              "end_time": "23:02",
+              "cost": 115.46,
+              "distance": 26.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 115.46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+          "start_time": "07:53",
+          "end_time": "08:38",
+          "price": 55.0,
+          "cost": 165.0,
+          "transports": [
+            {
+              "start": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+              "end": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.48,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "08:38",
+              "end_time": "09:01",
+              "cost": 64.83,
+              "distance": 15.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 64.83
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "More Than Cuisine (Seaworld Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 68.0,
+          "cost": 204.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "More Than Cuisine (Seaworld Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:32",
+              "cost": 11.0,
+              "distance": 1.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "14:18",
+          "end_time": "16:18",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "More Than Cuisine (Seaworld Branch)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:10",
+              "cost": 28.83,
+              "distance": 6.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.83
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Sea World Culture and Arts Center",
+          "start_time": "16:45",
+          "end_time": "17:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Sea World Culture and Arts Center",
+              "mode": "taxi",
+              "start_time": "16:18",
+              "end_time": "16:27",
+              "cost": 27.18,
+              "distance": 6.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.18
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "KUDDO COFFEE (G&G Creative Community Store)",
+          "start_time": "18:01",
+          "end_time": "18:46",
+          "price": 31.0,
+          "cost": 93.0,
+          "transports": [
+            {
+              "start": "Sea World Culture and Arts Center",
+              "end": "KUDDO COFFEE (G&G Creative Community Store)",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:46",
+              "cost": 11.0,
+              "distance": 0.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Splendid China",
+          "start_time": "19:22",
+          "end_time": "20:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "Splendid China",
+              "mode": "taxi",
+              "start_time": "18:46",
+              "end_time": "19:00",
+              "cost": 38.44,
+              "distance": 9.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.44
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:51",
+          "end_time": "23:21",
+          "price": 486.0,
+          "cost": 1458.0,
+          "transports": [
+            {
+              "start": "Splendid China",
+              "end": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+              "mode": "taxi",
+              "start_time": "20:22",
+              "end_time": "20:30",
+              "cost": 24.91,
+              "distance": 5.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "08:07",
+          "end_time": "08:52",
+          "price": 40.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Eeril hotel (Shenzhen Futian Convention and Exhibition Center Branch)",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:57",
+              "price": 78.48,
+              "cost": 78.48,
+              "distance": 18.62,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "North Station Central Park",
+          "start_time": "09:38",
+          "end_time": "11:38",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "North Station Central Park",
+              "mode": "taxi",
+              "start_time": "08:52",
+              "end_time": "09:16",
+              "cost": 68.91,
+              "distance": 16.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.91
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "SAANCI Mountain Pool Coffee (Zhuoyue Center Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 49.0,
+          "cost": 147.0,
+          "transports": [
+            {
+              "start": "North Station Central Park",
+              "end": "SAANCI Mountain Pool Coffee (Zhuoyue Center Branch)",
+              "mode": "taxi",
+              "start_time": "11:38",
+              "end_time": "11:51",
+              "cost": 35.82,
+              "distance": 8.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.82
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Museum",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "SAANCI Mountain Pool Coffee (Zhuoyue Center Branch)",
+              "end": "Shenzhen Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:01",
+              "cost": 11.0,
+              "distance": 1.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "JW Marriott Hotel Shenzhen JINMAO - Marriott Chinese Restaurant",
+          "start_time": "17:40",
+          "end_time": "18:25",
+          "price": 500.0,
+          "cost": 1500.0,
+          "transports": [
+            {
+              "start": "Shenzhen Museum",
+              "end": "JW Marriott Hotel Shenzhen JINMAO - Marriott Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:05",
+              "cost": 18.58,
+              "distance": 3.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.58
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "19:11",
+          "end_time": "20:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "JW Marriott Hotel Shenzhen JINMAO - Marriott Chinese Restaurant",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "18:25",
+              "end_time": "18:42",
+              "cost": 48.08,
+              "distance": 11.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.08
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 1718.4,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "20:11",
+              "end_time": "20:32",
+              "cost": 59.54,
+              "distance": 14.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 59.54
+            }
+          ],
+          "tickets": 3,
+          "FlightID": "FL166",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 22.634140968322754,
+  "planner_version": "or_loop_v2"
+}

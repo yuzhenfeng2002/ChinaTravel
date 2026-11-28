@@ -1,0 +1,220 @@
+{
+  "people_number": 3,
+  "start_city": "Suzhou",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:37",
+          "end_time": "03:05",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [],
+          "tickets": 3,
+          "TrainID": "K8362",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 11.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Nanjing Station",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "start_time": "03:05",
+              "end_time": "03:16",
+              "cost": 32.17,
+              "distance": 7.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.17
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Intangible Cultural Heritage Hall · Nanjing Intangible Cultural Heritage Experience Center",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Intangible Cultural Heritage Hall · Nanjing Intangible Cultural Heritage Experience Center",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:17",
+              "cost": 11.0,
+              "distance": 1.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Intangible Cultural Heritage Hall · Nanjing Intangible Cultural Heritage Experience Center",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:05",
+              "cost": 18.26,
+              "distance": 3.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.26
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Nanjing Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 23.93,
+              "distance": 5.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.93
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Ming Palace Ruins Park",
+          "start_time": "15:08",
+          "end_time": "18:08",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Museum",
+              "end": "Nanjing Ming Palace Ruins Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 0.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Olympic Sports Center",
+          "start_time": "18:33",
+          "end_time": "21:03",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Ming Palace Ruins Park",
+              "end": "Nanjing Olympic Sports Center",
+              "mode": "taxi",
+              "start_time": "18:08",
+              "end_time": "18:22",
+              "cost": 38.1,
+              "distance": 9.54,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "start_time": "21:23",
+          "end_time": "23:20",
+          "price": 76.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Nanjing Olympic Sports Center",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "21:03",
+              "end_time": "21:23",
+              "cost": 56.45,
+              "distance": 13.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.45
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:30",
+          "end_time": "04:02",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Nanjing Station",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "01:17",
+              "end_time": "01:30",
+              "price": 36.72,
+              "cost": 36.72,
+              "distance": 9.15,
+              "cars": 1
+            }
+          ],
+          "tickets": 3,
+          "TrainID": "K1555",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 6.084875822067261,
+  "planner_version": "or_loop_v2"
+}

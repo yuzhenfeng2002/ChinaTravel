@@ -1,0 +1,266 @@
+{
+  "people_number": 2,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 96.8,
+          "transports": [],
+          "tickets": 2,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 8.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "taxi",
+              "start_time": "06:28",
+              "end_time": "06:31",
+              "cost": 11.77,
+              "distance": 2.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.77
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Lingyin Temple",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Lingyin Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:23",
+              "cost": 23.67,
+              "distance": 5.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.67
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Grandma Sun's Scallion Pancake Rolls",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 10.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "Grandma Sun's Scallion Pancake Rolls",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:39",
+              "cost": 26.36,
+              "distance": 6.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.36
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Leifeng Pagoda",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Grandma Sun's Scallion Pancake Rolls",
+              "end": "Leifeng Pagoda",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.0,
+              "distance": 1.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Qiantang River Night Cruise (Wulinmen Dock)",
+          "start_time": "18:06",
+          "end_time": "20:36",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Leifeng Pagoda",
+              "end": "Qiantang River Night Cruise (Wulinmen Dock)",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:07",
+              "cost": 21.95,
+              "distance": 4.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.95
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "20:47",
+          "end_time": "23:17",
+          "price": 149.0,
+          "cost": 298.0,
+          "transports": [
+            {
+              "start": "Qiantang River Night Cruise (Wulinmen Dock)",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "20:36",
+              "end_time": "20:47",
+              "cost": 31.44,
+              "distance": 7.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.44
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Zhouping's Zongzi Shop",
+          "start_time": "07:38",
+          "end_time": "08:23",
+          "price": 13.0,
+          "cost": 26.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Zhouping's Zongzi Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 18.47,
+              "cost": 18.47,
+              "distance": 3.94,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Zhejiang Provincial Museum (Zhijiang Branch)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Zhouping's Zongzi Shop",
+              "end": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "mode": "taxi",
+              "start_time": "08:23",
+              "end_time": "08:37",
+              "cost": 38.33,
+              "distance": 9.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.33
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Plum Peak Island",
+          "start_time": "13:45",
+          "end_time": "14:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "end": "Plum Peak Island",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "13:45",
+              "cost": 581.77,
+              "distance": 130.46,
+              "type": "taxi",
+              "cars": 1,
+              "price": 581.77
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "20:43",
+          "end_time": "22:07",
+          "start": "Hangzhou East Railway Station",
+          "end": "Suzhou Station",
+          "price": 78.65,
+          "cost": 157.3,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Plum Peak Island",
+              "end": "Hangzhou East Railway Station",
+              "mode": "taxi",
+              "start_time": "14:45",
+              "end_time": "18:25",
+              "cost": 655.87,
+              "distance": 146.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 655.87
+            }
+          ],
+          "TrainID": "G7350",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 15.007397174835205,
+  "planner_version": "or_loop_v2"
+}

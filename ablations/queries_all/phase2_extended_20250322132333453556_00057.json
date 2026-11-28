@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250322132333453556_00057",
+  "start_city": "Shanghai",
+  "target_city": "Shenzhen",
+  "days": 4,
+  "people_number": 3,
+  "nature_language": "We are 3 people traveling from Shanghai to Shenzhen for 4 days.\nRequirements:\n1. The trip must last 4 days.\n2. The plan must be for 3 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 3 travelers.\n4. Visit Shenzhen Women and Children's Building - Children's Discovery Museum before dining at Zunbao Pizza (Shangsha Branch).\n5. Do not include any of these attraction types: University campus.\n6. Satisfy at least one of these two requirements (both are allowed): (A) Include the following attraction types: park. (B) Stay at Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel) exactly from 20:59 to 24:00.\n7. Visit both Hongyuan Temple and Portrait of Deng Xiaoping on day 2.\n8. Keep all activity and transportation costs on day 1 within 2944 CNY.\n9. Day 1 must include breakfast, lunch, and dinner.\n10. Do not include any of these restaurant types: Sichuan cuisine and Jiangsu-Zhejiang cuisine.\n11. Keep all activity and transportation costs on day 2 within 1217 CNY.\n12. The return intercity trip must depart no earlier than 23:22.\n13. Keep the total duration of all in-city transport segments within 746 minutes.\n14. Use metro as the primary mode for exactly 14 in-city journeys.\n15. Dine at Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel) on day 1.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==4)",
+    "result=(people_count(plan)==3)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=3: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=3: result=False",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Shenzhen Women and Children's Building - Children's Discovery Museum\": first_activity_seen=True\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Zunbao Pizza (Shangsha Branch)\" and first_activity_seen: result=True",
+    "attraction_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_type_set.add(attraction_type(activity, target_city(plan)))\nresult=not({\"University campus\"}&attraction_type_set)",
+    "result_list=[]\nattraction_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_type_set.add(attraction_type(activity, target_city(plan)))\nresult=({\"park\"}<=attraction_type_set)\nresult_list.append(result)\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)\":\n    if activity_start_time(activity)==\"20:59\" and activity_end_time(activity)==\"24:00\": result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "day_attraction_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Hongyuan Temple\", \"Portrait of Deng Xiaoping\"}<=day_attraction_name_set)",
+    "daily_cost=0\nfor activity in dayactivities(plan, 1):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=2944)",
+    "day_meal_type_set=set()\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_meal_type_set.add(activity_type(activity))\nresult=({\"breakfast\", \"lunch\", \"dinner\"}<=day_meal_type_set)",
+    "restaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=not({\"Sichuan cuisine\", \"Jiangsu-Zhejiang cuisine\"}&restaurant_type_set)",
+    "daily_cost=0\nfor activity in dayactivities(plan, 2):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=1217)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']:\n    result=(activity_start_time(activity)>=\"23:22\")",
+    "innercity_travel_minutes=0\nfor activity in allactivities(plan):\n  innercity_travel_minutes+=innercity_transport_time(activity_transports(activity))\nresult=(innercity_travel_minutes<=746)",
+    "transport_journey_count=0\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))==\"metro\": transport_journey_count+=1\nresult=(transport_journey_count==14)",
+    "day_restaurant_name_set=set()\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_restaurant_name_set.add(activity_position(activity))\nresult=({\"Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel)\"}<=day_restaurant_name_set)"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 4 days.",
+    "The plan must be for 3 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 3 travelers.",
+    "Visit Shenzhen Women and Children's Building - Children's Discovery Museum before dining at Zunbao Pizza (Shangsha Branch).",
+    "Do not include any of these attraction types: University campus.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Include the following attraction types: park. (B) Stay at Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel) exactly from 20:59 to 24:00.",
+    "Visit both Hongyuan Temple and Portrait of Deng Xiaoping on day 2.",
+    "Keep all activity and transportation costs on day 1 within 2944 CNY.",
+    "Day 1 must include breakfast, lunch, and dinner.",
+    "Do not include any of these restaurant types: Sichuan cuisine and Jiangsu-Zhejiang cuisine.",
+    "Keep all activity and transportation costs on day 2 within 1217 CNY.",
+    "The return intercity trip must depart no earlier than 23:22.",
+    "Keep the total duration of all in-city transport segments within 746 minutes.",
+    "Use metro as the primary mode for exactly 14 in-city journeys.",
+    "Dine at Vienna International Hotel (Shenzhen Qianhai Happy Bay Hotel) on day 1."
+  ]
+}

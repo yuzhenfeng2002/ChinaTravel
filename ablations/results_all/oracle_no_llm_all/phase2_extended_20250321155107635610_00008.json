@@ -1,0 +1,548 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 2291.2,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Quay Riverside Restaurant at Hotel Indigo Shanghai on the Bund",
+          "start_time": "07:00",
+          "end_time": "07:45",
+          "price": 213.0,
+          "cost": 852.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Quay Riverside Restaurant at Hotel Indigo Shanghai on the Bund",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:54",
+              "cost": 135.48,
+              "distance": 31.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 135.48
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Himalaya Art Museum",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Quay Riverside Restaurant at Hotel Indigo Shanghai on the Bund",
+              "end": "Himalaya Art Museum",
+              "mode": "taxi",
+              "start_time": "07:45",
+              "end_time": "07:54",
+              "cost": 27.88,
+              "distance": 6.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.88
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Sightseeing Night Market (Venice Water City Night)",
+          "start_time": "11:26",
+          "end_time": "11:56",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Himalaya Art Museum",
+              "end": "Sightseeing Night Market (Venice Water City Night)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:26",
+              "cost": 74.38,
+              "distance": 17.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 74.38
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "12:06",
+          "end_time": "13:06",
+          "price": 28.0,
+          "cost": 112.0,
+          "transports": [
+            {
+              "start": "Sightseeing Night Market (Venice Water City Night)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:56",
+              "end_time": "12:06",
+              "cost": 29.11,
+              "distance": 6.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.11
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "13:41",
+          "end_time": "14:41",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "13:06",
+              "end_time": "13:41",
+              "cost": 101.62,
+              "distance": 23.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 101.62
+            }
+          ],
+          "rooms": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "15:20",
+          "end_time": "17:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "14:41",
+              "end_time": "14:47",
+              "cost": 20.38,
+              "distance": 4.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.38
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Wangchi Sichuan Delicacies (Century Link Mall Branch)",
+          "start_time": "17:46",
+          "end_time": "18:31",
+          "price": 128.0,
+          "cost": 512.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Wangchi Sichuan Delicacies (Century Link Mall Branch)",
+              "mode": "taxi",
+              "start_time": "17:20",
+              "end_time": "17:46",
+              "cost": 74.74,
+              "distance": 17.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 74.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "19:56",
+          "end_time": "20:56",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wangchi Sichuan Delicacies (Century Link Mall Branch)",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "18:31",
+              "end_time": "18:35",
+              "cost": 14.24,
+              "distance": 2.73,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.24
+            }
+          ],
+          "tickets": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:34",
+              "price": 16.02,
+              "cost": 16.02,
+              "distance": 3.24,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Fudan University",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Fudan University",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:58",
+              "cost": 27.1,
+              "distance": 6.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Four Springs Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Fudan University",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:43",
+              "cost": 36.92,
+              "distance": 9.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.92
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai International Light Festival",
+          "start_time": "13:14",
+          "end_time": "13:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai International Light Festival",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:14",
+              "cost": 39.65,
+              "distance": 9.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.65
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tongji University (Siping Road Campus)",
+          "start_time": "15:25",
+          "end_time": "16:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai International Light Festival",
+              "end": "Tongji University (Siping Road Campus)",
+              "mode": "taxi",
+              "start_time": "13:44",
+              "end_time": "14:11",
+              "cost": 76.09,
+              "distance": 18.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 76.09
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Crazy Ones Spanish Paella (Metro City Branch)",
+          "start_time": "17:13",
+          "end_time": "17:58",
+          "price": 105.0,
+          "cost": 420.0,
+          "transports": [
+            {
+              "start": "Tongji University (Siping Road Campus)",
+              "end": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "mode": "taxi",
+              "start_time": "16:55",
+              "end_time": "17:13",
+              "cost": 51.69,
+              "distance": 12.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 51.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "19:17",
+          "end_time": "20:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "17:58",
+              "end_time": "18:31",
+              "cost": 95.73,
+              "distance": 22.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 95.73
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:17",
+              "end_time": "20:24",
+              "cost": 23.22,
+              "distance": 5.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.22
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 163.0,
+          "cost": 652.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:00",
+              "price": 87.02,
+              "cost": 87.02,
+              "distance": 20.52,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Comics Museum",
+          "start_time": "10:00",
+          "end_time": "13:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "end": "Shanghai Comics Museum",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "09:03",
+              "cost": 48.99,
+              "distance": 12.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.99
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+          "start_time": "13:08",
+          "end_time": "13:58",
+          "price": 103.0,
+          "cost": 412.0,
+          "transports": [
+            {
+              "start": "Shanghai Comics Museum",
+              "end": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 24.59,
+              "distance": 5.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.59
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Jiao Tong University",
+          "start_time": "14:15",
+          "end_time": "15:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+              "end": "Shanghai Jiao Tong University",
+              "mode": "taxi",
+              "start_time": "13:58",
+              "end_time": "14:15",
+              "cost": 46.16,
+              "distance": 11.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 46.16
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Lotus Restaurant · Hubei Cuisine (Zhongshan Park Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 122.0,
+          "cost": 488.0,
+          "transports": [
+            {
+              "start": "Shanghai Jiao Tong University",
+              "end": "Lotus Restaurant · Hubei Cuisine (Zhongshan Park Branch)",
+              "mode": "taxi",
+              "start_time": "15:15",
+              "end_time": "15:18",
+              "cost": 13.18,
+              "distance": 2.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.18
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Lotus Restaurant · Hubei Cuisine (Zhongshan Park Branch)",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:27",
+              "cost": 33.88,
+              "distance": 8.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.88
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 12.046105861663818,
+  "planner_version": "or_loop_v2"
+}

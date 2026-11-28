@@ -1,0 +1,289 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "16:16",
+          "end_time": "17:47",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Hongqiao International Airport",
+          "price": 559.04,
+          "cost": 2236.16,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 4,
+          "FlightID": "FL162"
+        },
+        {
+          "type": "accommodation",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "21:02",
+          "end_time": "23:32",
+          "price": 836.0,
+          "cost": 3344.0,
+          "transports": [
+            {
+              "start": "Shanghai Hongqiao International Airport",
+              "end": "Hongqiao Terminal 1-Metro Station",
+              "mode": "walk",
+              "start_time": "17:47",
+              "end_time": "17:56",
+              "cost": 0.0,
+              "distance": 0.78,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Hongqiao Terminal 1-Metro Station",
+              "end": "Hangzhong Road-Metro Station",
+              "mode": "metro",
+              "start_time": "17:56",
+              "end_time": "18:01",
+              "cost": 8.0,
+              "distance": 2.98,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 4
+            },
+            {
+              "start": "Hangzhong Road-Metro Station",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "walk",
+              "start_time": "18:01",
+              "end_time": "18:03",
+              "cost": 0.0,
+              "distance": 0.24,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "City Sightseeing Bus",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 57.0,
+          "cost": 228.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "Hangzhong Road-Metro Station",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:02",
+              "cost": 0.0,
+              "distance": 0.24,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Hangzhong Road-Metro Station",
+              "end": "Pudong South Road-Metro Station",
+              "mode": "metro",
+              "start_time": "08:02",
+              "end_time": "08:36",
+              "cost": 20.0,
+              "distance": 17.02,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 4
+            },
+            {
+              "start": "Pudong South Road-Metro Station",
+              "end": "City Sightseeing Bus",
+              "mode": "walk",
+              "start_time": "08:36",
+              "end_time": "08:46",
+              "cost": 0.0,
+              "distance": 0.84,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Fosun Foundation Center",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "City Sightseeing Bus",
+              "end": "Fosun Foundation Center",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:48",
+              "cost": 0.0,
+              "distance": 1.5178441570221917,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 836.0,
+          "cost": 3344.0,
+          "transports": [
+            {
+              "start": "Fosun Foundation Center",
+              "end": "Lujiazui-Metro Station",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:09",
+              "cost": 0.0,
+              "distance": 0.77,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Lujiazui-Metro Station",
+              "end": "Hangzhong Road-Metro Station",
+              "mode": "metro",
+              "start_time": "15:09",
+              "end_time": "15:41",
+              "cost": 20.0,
+              "distance": 16.15,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 4
+            },
+            {
+              "start": "Hangzhong Road-Metro Station",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "walk",
+              "start_time": "15:41",
+              "end_time": "15:43",
+              "cost": 0.0,
+              "distance": 0.24,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "lunch",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "Hangzhong Road-Metro Station",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:32",
+              "cost": 0.0,
+              "distance": 0.24,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Hangzhong Road-Metro Station",
+              "end": "Baoshan Road-Metro Station",
+              "mode": "metro",
+              "start_time": "10:32",
+              "end_time": "11:01",
+              "cost": 20.0,
+              "distance": 14.97,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 4
+            },
+            {
+              "start": "Baoshan Road-Metro Station",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "walk",
+              "start_time": "11:01",
+              "end_time": "11:04",
+              "cost": 0.0,
+              "distance": 0.29,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "16:36",
+          "end_time": "18:07",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 576.24,
+          "cost": 2304.96,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Baoshan Road-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 0.0,
+              "distance": 0.29,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Baoshan Road-Metro Station",
+              "end": "Pudong International Airport-Metro Station",
+              "mode": "metro",
+              "start_time": "13:03",
+              "end_time": "14:09",
+              "cost": 28.0,
+              "distance": 33.3,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 4
+            },
+            {
+              "start": "Pudong International Airport-Metro Station",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "walk",
+              "start_time": "14:09",
+              "end_time": "14:24",
+              "cost": 0.0,
+              "distance": 1.27,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "FlightID": "FL016",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.6281890869140625,
+  "planner_version": "or_loop_v2"
+}

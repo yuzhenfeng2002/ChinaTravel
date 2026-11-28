@@ -1,0 +1,284 @@
+{
+  "people_number": 2,
+  "start_city": "成都",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:04",
+          "end_time": "02:44",
+          "start": "成都天府国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL424",
+          "price": 639.2,
+          "cost": 639.2,
+          "tickets": 2,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "甘坑古镇",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 26,
+          "cost": 52,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "甘坑古镇",
+              "mode": "taxi",
+              "start_time": "03:00",
+              "end_time": "03:44",
+              "price": 128.7,
+              "cost": 128.7,
+              "distance": 29.78
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "小凉帽农场",
+          "start_time": "10:00",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "甘坑古镇",
+              "end": "小凉帽农场",
+              "mode": "walk",
+              "start_time": "09:02",
+              "end_time": "09:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.23
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "二十四史书院",
+          "start_time": "10:33",
+          "end_time": "12:00",
+          "price": 39,
+          "cost": 78,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "小凉帽农场",
+              "end": "二十四史书院",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.33
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "观澜古墟",
+          "start_time": "14:11",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "二十四史书院",
+              "end": "观澜古墟",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:11",
+              "price": 32.67,
+              "cost": 32.67,
+              "distance": 7.99
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "上围艺术村",
+          "start_time": "16:07",
+          "end_time": "18:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "观澜古墟",
+              "end": "上围艺术村",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:07",
+              "price": 22.84,
+              "cost": 22.84,
+              "distance": 5.18
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "start_time": "22:30",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 2,
+          "price": 231,
+          "cost": 462,
+          "transports": [
+            {
+              "start": "上围艺术村",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:05",
+              "price": 18.39,
+              "cost": 18.39,
+              "distance": 3.91
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "钱江艺术中心",
+          "start_time": "08:06",
+          "end_time": "10:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "钱江艺术中心",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:06",
+              "price": 19.56,
+              "cost": 19.56,
+              "distance": 4.24
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "大芬油画村",
+          "start_time": "10:03",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "钱江艺术中心",
+              "end": "大芬油画村",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:03",
+              "price": 12.44,
+              "cost": 12.44,
+              "distance": 2.21
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "深圳珠宝博物馆",
+          "start_time": "12:36",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "大芬油画村",
+              "end": "深圳珠宝博物馆",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:36",
+              "price": 20.54,
+              "cost": 20.54,
+              "distance": 4.53
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "洪湖公园",
+          "start_time": "16:10",
+          "end_time": "16:40",
+          "price": 0,
+          "cost": 0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "深圳珠宝博物馆",
+              "end": "洪湖公园",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.85
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "福鑫记猪肚鸡(东门茂业店)",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 80,
+          "cost": 160,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "洪湖公园",
+              "end": "福鑫记猪肚鸡(东门茂业店)",
+              "mode": "taxi",
+              "start_time": "16:40",
+              "end_time": "16:44",
+              "price": 14.54,
+              "cost": 14.54,
+              "distance": 2.81
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "20:58",
+          "end_time": "18:44",
+          "start": "深圳东站",
+          "end": "成都西站",
+          "TrainID": "Z586",
+          "price": 667.34,
+          "cost": 667.34,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "福鑫记猪肚鸡(东门茂业店)",
+              "end": "深圳东站",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:08",
+              "price": 25.1,
+              "cost": 25.1,
+              "distance": 5.83
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

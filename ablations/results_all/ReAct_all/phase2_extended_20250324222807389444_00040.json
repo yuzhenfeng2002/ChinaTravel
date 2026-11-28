@@ -1,0 +1,358 @@
+{
+  "people_number": 1,
+  "start_city": "北京",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "12:07",
+          "end_time": "14:32",
+          "start": "北京首都国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL096",
+          "price": 949.32,
+          "cost": 949.32,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "小凉帽农场",
+          "type": "attraction",
+          "start_time": "16:10",
+          "end_time": "17:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "机场东-地铁站",
+              "mode": "walk",
+              "start_time": "14:45",
+              "end_time": "14:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            },
+            {
+              "start": "机场东-地铁站",
+              "end": "木古-地铁站",
+              "mode": "metro",
+              "start_time": "14:50",
+              "end_time": "15:51",
+              "price": 7,
+              "cost": 7,
+              "distance": 30.92,
+              "tickets": 1
+            },
+            {
+              "start": "木古-地铁站",
+              "end": "小凉帽农场",
+              "mode": "walk",
+              "start_time": "15:51",
+              "end_time": "16:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.64
+            }
+          ]
+        },
+        {
+          "position": "观澜古墟",
+          "type": "attraction",
+          "start_time": "17:42",
+          "end_time": "20:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "小凉帽农场",
+              "end": "观澜古墟",
+              "mode": "taxi",
+              "start_time": "17:30",
+              "end_time": "17:42",
+              "price": 33.57,
+              "cost": 33.57,
+              "distance": 8.25,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "凤凰客家餐厅(南香楼艺术酒店观澜湖甘坑古镇店)",
+          "type": "dinner",
+          "start_time": "20:15",
+          "end_time": "22:00",
+          "price": 98,
+          "cost": 98,
+          "transports": [
+            {
+              "start": "观澜古墟",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:13",
+              "price": 36.47,
+              "cost": 36.47,
+              "distance": 9.08,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "type": "accommodation",
+          "start_time": "22:15",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 1,
+          "price": 231,
+          "cost": 231,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "凤凰客家餐厅(南香楼艺术酒店观澜湖甘坑古镇店)",
+          "type": "breakfast",
+          "start_time": "07:30",
+          "end_time": "08:30",
+          "price": 98,
+          "cost": 98,
+          "transports": []
+        },
+        {
+          "position": "深圳珠宝博物馆",
+          "type": "attraction",
+          "start_time": "10:30",
+          "end_time": "13:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "甘坑-地铁站",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            },
+            {
+              "start": "甘坑-地铁站",
+              "end": "泰安-地铁站",
+              "mode": "metro",
+              "start_time": "10:08",
+              "end_time": "10:25",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.84,
+              "tickets": 1
+            },
+            {
+              "start": "泰安-地铁站",
+              "end": "深圳珠宝博物馆",
+              "mode": "walk",
+              "start_time": "10:25",
+              "end_time": "10:29",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            }
+          ]
+        },
+        {
+          "position": "坪山公园",
+          "type": "attraction",
+          "start_time": "14:11",
+          "end_time": "15:52",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "深圳珠宝博物馆",
+              "end": "泰安-地铁站",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:34",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            },
+            {
+              "start": "泰安-地铁站",
+              "end": "木古-地铁站",
+              "mode": "metro",
+              "start_time": "13:34",
+              "end_time": "13:55",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.72,
+              "tickets": 1
+            },
+            {
+              "start": "木古-地铁站",
+              "end": "坪山公园",
+              "mode": "walk",
+              "start_time": "13:55",
+              "end_time": "14:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.36
+            }
+          ]
+        },
+        {
+          "position": "凤凰客家餐厅(南香楼艺术酒店观澜湖甘坑古镇店)",
+          "type": "dinner",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 98,
+          "cost": 98,
+          "transports": [
+            {
+              "start": "坪山公园",
+              "end": "木古-地铁站",
+              "mode": "walk",
+              "start_time": "15:52",
+              "end_time": "16:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.36
+            },
+            {
+              "start": "木古-地铁站",
+              "end": "甘坑-地铁站",
+              "mode": "metro",
+              "start_time": "16:08",
+              "end_time": "16:13",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.93,
+              "tickets": 1
+            },
+            {
+              "start": "甘坑-地铁站",
+              "end": "华侨城南洋客栈(甘坑古镇店)",
+              "mode": "walk",
+              "start_time": "16:13",
+              "end_time": "16:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.75
+            }
+          ]
+        },
+        {
+          "position": "华侨城南洋客栈(甘坑古镇店)",
+          "type": "accommodation",
+          "start_time": "22:15",
+          "end_time": "24:00",
+          "room_type": 1,
+          "rooms": 1,
+          "price": 231,
+          "cost": 231,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "凤凰客家餐厅(南香楼艺术酒店观澜湖甘坑古镇店)",
+          "type": "breakfast",
+          "start_time": "07:30",
+          "end_time": "08:30",
+          "price": 98,
+          "cost": 98,
+          "transports": []
+        },
+        {
+          "position": "甘坑古镇",
+          "type": "attraction",
+          "start_time": "09:13",
+          "end_time": "12:13",
+          "price": 26,
+          "cost": 26,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "华侨城南洋客栈(甘坑古镇店)",
+              "end": "甘坑古镇",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.09
+            }
+          ]
+        },
+        {
+          "position": "回家客家乡菜",
+          "type": "lunch",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 66,
+          "cost": 66,
+          "transports": [
+            {
+              "start": "甘坑古镇",
+              "end": "木古-地铁站",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.47
+            },
+            {
+              "start": "木古-地铁站",
+              "end": "深圳北站-地铁站",
+              "mode": "metro",
+              "start_time": "13:17",
+              "end_time": "13:40",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.5,
+              "tickets": 1
+            },
+            {
+              "start": "深圳北站-地铁站",
+              "end": "深圳北站",
+              "mode": "walk",
+              "start_time": "13:40",
+              "end_time": "13:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.15
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "19:34",
+          "end_time": "06:33",
+          "start": "深圳北站",
+          "end": "北京西站",
+          "TrainID": "D902",
+          "price": 1165.89,
+          "cost": 1165.89,
+          "tickets": 1,
+          "transports": []
+        }
+      ]
+    }
+  ]
+}

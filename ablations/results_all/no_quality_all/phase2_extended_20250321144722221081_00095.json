@@ -1,0 +1,525 @@
+{
+  "people_number": 1,
+  "start_city": "Beijing",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "21:35",
+          "end_time": "00:00",
+          "start": "Beijing Daxing International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 944.96,
+          "cost": 944.96,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL099",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "00:00",
+              "end_time": "00:38",
+              "cost": 110.35,
+              "distance": 25.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 110.35
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:40",
+              "cost": 72.42,
+              "distance": 17.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 72.42
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Old Zhou's Shunde Double-Skin Milk",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 20.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Old Zhou's Shunde Double-Skin Milk",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:55",
+              "cost": 71.36,
+              "distance": 17.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 71.36
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Old Zhou's Shunde Double-Skin Milk",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "cost": 26.46,
+              "distance": 6.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.46
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Library",
+          "start_time": "17:35",
+          "end_time": "19:35",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Shenzhen Library",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:09",
+              "cost": 26.59,
+              "distance": 6.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.59
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shekou Industrial Zone",
+          "start_time": "19:59",
+          "end_time": "21:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Library",
+              "end": "Shekou Industrial Zone",
+              "mode": "taxi",
+              "start_time": "19:35",
+              "end_time": "19:59",
+              "cost": 66.97,
+              "distance": 16.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 66.97
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "22:38",
+          "end_time": "25:08",
+          "price": 231.0,
+          "cost": 231.0,
+          "transports": [
+            {
+              "start": "Shekou Industrial Zone",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "21:59",
+              "end_time": "22:38",
+              "cost": 112.91,
+              "distance": 26.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 112.91
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:49",
+              "price": 53.7,
+              "cost": 53.7,
+              "distance": 13.11,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Dameisha Seaside Park",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "09:17",
+              "cost": 124.8,
+              "distance": 28.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 124.8
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "KUDDO COFFEE (G&G Creative Community Store)",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 31.0,
+          "cost": 31.0,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "KUDDO COFFEE (G&G Creative Community Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "12:33",
+              "cost": 185.24,
+              "distance": 42.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 185.24
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "13:42",
+              "cost": 27.05,
+              "distance": 6.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.05
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Splendid China",
+          "start_time": "17:24",
+          "end_time": "19:24",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Splendid China",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:04",
+              "cost": 16.12,
+              "distance": 3.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.12
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "19:42",
+          "end_time": "20:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Splendid China",
+              "end": "Dutch Flower Town",
+              "mode": "taxi",
+              "start_time": "19:24",
+              "end_time": "19:36",
+              "cost": 33.52,
+              "distance": 8.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.52
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "21:15",
+          "end_time": "23:33",
+          "price": 231.0,
+          "cost": 231.0,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "taxi",
+              "start_time": "20:42",
+              "end_time": "21:15",
+              "cost": 96.2,
+              "distance": 22.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 96.2
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "New West Garden Restaurant (Jinshuo Road Branch)",
+          "start_time": "08:07",
+          "end_time": "08:52",
+          "price": 40.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:07",
+              "price": 108.28,
+              "cost": 108.28,
+              "distance": 25.24,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "New West Garden Restaurant (Jinshuo Road Branch)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "08:52",
+              "end_time": "09:09",
+              "cost": 46.96,
+              "distance": 11.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 46.96
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Zunbao Pizza (Shangsha Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 34.0,
+          "cost": 34.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "Zunbao Pizza (Shangsha Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:48",
+              "cost": 50.14,
+              "distance": 12.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 50.14
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jujiao Beach",
+          "start_time": "14:22",
+          "end_time": "16:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zunbao Pizza (Shangsha Branch)",
+              "end": "Jujiao Beach",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "14:22",
+              "cost": 242.74,
+              "distance": 55.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 242.74
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "17:11",
+          "end_time": "19:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jujiao Beach",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "16:22",
+              "end_time": "17:11",
+              "cost": 144.67,
+              "distance": 33.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 144.67
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Beach",
+          "start_time": "19:37",
+          "end_time": "21:37",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "Dameisha Beach",
+              "mode": "taxi",
+              "start_time": "19:11",
+              "end_time": "19:25",
+              "cost": 37.99,
+              "distance": 9.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.99
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:24",
+          "end_time": "01:49",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Beijing Daxing International Airport",
+          "price": 1006.35,
+          "cost": 1006.35,
+          "transports": [
+            {
+              "start": "Dameisha Beach",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "21:37",
+              "end_time": "22:53",
+              "cost": 224.83,
+              "distance": 51.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 224.83
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL174",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 7.793916940689087,
+  "planner_version": "or_loop_v2"
+}

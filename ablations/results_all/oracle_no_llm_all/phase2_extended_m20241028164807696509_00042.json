@@ -1,0 +1,850 @@
+{
+  "people_number": 2,
+  "start_city": "Chengdu",
+  "target_city": "Guangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "05:18",
+          "end_time": "06:50",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 603.42,
+          "cost": 1206.84,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 2,
+          "FlightID": "FL431"
+        },
+        {
+          "type": "breakfast",
+          "position": "Pearl Mediterranean Hotel · Fortune Tower",
+          "start_time": "07:50",
+          "end_time": "08:35",
+          "price": 77.0,
+          "cost": 154.0,
+          "transports": [
+            {
+              "start": "Guangzhou Baiyun International Airport",
+              "end": "Airport South (Terminal 1)-Metro Station",
+              "mode": "walk",
+              "start_time": "06:50",
+              "end_time": "06:50",
+              "cost": 0.0,
+              "distance": 0.05,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Airport South (Terminal 1)-Metro Station",
+              "end": "Gangding-Metro Station",
+              "mode": "metro",
+              "start_time": "06:50",
+              "end_time": "07:46",
+              "cost": 14.0,
+              "distance": 28.13,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 2
+            },
+            {
+              "start": "Gangding-Metro Station",
+              "end": "Pearl Mediterranean Hotel · Fortune Tower",
+              "mode": "walk",
+              "start_time": "07:46",
+              "end_time": "07:50",
+              "cost": 0.0,
+              "distance": 0.37,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sun Yat-sen University (South Campus)",
+          "start_time": "09:00",
+          "end_time": "12:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pearl Mediterranean Hotel · Fortune Tower",
+              "end": "Gangding-Metro Station",
+              "mode": "walk",
+              "start_time": "08:35",
+              "end_time": "08:39",
+              "cost": 0.0,
+              "distance": 0.37,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gangding-Metro Station",
+              "end": "Lujiang-Metro Station",
+              "mode": "metro",
+              "start_time": "08:39",
+              "end_time": "08:49",
+              "cost": 6.0,
+              "distance": 5.43,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Lujiang-Metro Station",
+              "end": "Sun Yat-sen University (South Campus)",
+              "mode": "walk",
+              "start_time": "08:49",
+              "end_time": "08:59",
+              "cost": 0.0,
+              "distance": 0.91,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Danggong Dessert Shop (Lujiang Branch)",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 11.0,
+          "cost": 22.0,
+          "transports": [
+            {
+              "start": "Sun Yat-sen University (South Campus)",
+              "end": "Danggong Dessert Shop (Lujiang Branch)",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:10",
+              "cost": 0.0,
+              "distance": 0.8456944304297667,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Urban Double-Decker Sightseeing Bus (Yuet Tao Ba)",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Danggong Dessert Shop (Lujiang Branch)",
+              "end": "Lujiang-Metro Station",
+              "mode": "walk",
+              "start_time": "13:15",
+              "end_time": "13:17",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Lujiang-Metro Station",
+              "end": "Wuyangcun-Metro Station",
+              "mode": "metro",
+              "start_time": "13:17",
+              "end_time": "13:22",
+              "cost": 4.0,
+              "distance": 2.78,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 2
+            },
+            {
+              "start": "Wuyangcun-Metro Station",
+              "end": "Guangzhou Urban Double-Decker Sightseeing Bus (Yuet Tao Ba)",
+              "mode": "walk",
+              "start_time": "13:22",
+              "end_time": "13:30",
+              "cost": 0.0,
+              "distance": 0.7,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Haixinsha Asian Games Park",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangzhou Urban Double-Decker Sightseeing Bus (Yuet Tao Ba)",
+              "end": "Haixinsha Asian Games Park",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:19",
+              "cost": 0.0,
+              "distance": 1.5967948709897326,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Apricot Bliss Desserts",
+          "start_time": "17:15",
+          "end_time": "18:00",
+          "price": 23.0,
+          "cost": 46.0,
+          "transports": [
+            {
+              "start": "Haixinsha Asian Games Park",
+              "end": "Liede-Metro Station",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Liede-Metro Station",
+              "end": "Jiangtai Road-Metro Station",
+              "mode": "metro",
+              "start_time": "16:32",
+              "end_time": "16:45",
+              "cost": 6.0,
+              "distance": 6.64,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Jiangtai Road-Metro Station",
+              "end": "Apricot Bliss Desserts",
+              "mode": "walk",
+              "start_time": "16:45",
+              "end_time": "16:47",
+              "cost": 0.0,
+              "distance": 0.17,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Pearl River Night Cruise: Canton Tower to Sun Yat-sen University Pier",
+          "start_time": "18:29",
+          "end_time": "19:29",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Apricot Bliss Desserts",
+              "end": "Jiangtai Road-Metro Station",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:02",
+              "cost": 0.0,
+              "distance": 0.17,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Jiangtai Road-Metro Station",
+              "end": "Wuyangcun-Metro Station",
+              "mode": "metro",
+              "start_time": "18:02",
+              "end_time": "18:12",
+              "cost": 6.0,
+              "distance": 5.41,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Wuyangcun-Metro Station",
+              "end": "Pearl River Night Cruise: Canton Tower to Sun Yat-sen University Pier",
+              "mode": "walk",
+              "start_time": "18:12",
+              "end_time": "18:29",
+              "cost": 0.0,
+              "distance": 1.42,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Atour X Hotel, Wanbo Center, Guangzhou",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "22:40",
+          "end_time": "23:11",
+          "price": 588.0,
+          "cost": 588.0,
+          "transports": [
+            {
+              "start": "Pearl River Night Cruise: Canton Tower to Sun Yat-sen University Pier",
+              "end": "Wuyangcun-Metro Station",
+              "mode": "walk",
+              "start_time": "19:29",
+              "end_time": "19:46",
+              "cost": 0.0,
+              "distance": 1.42,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Wuyangcun-Metro Station",
+              "end": "Nancun Wanbo-Metro Station",
+              "mode": "metro",
+              "start_time": "19:46",
+              "end_time": "20:12",
+              "cost": 8.0,
+              "distance": 13.19,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 2
+            },
+            {
+              "start": "Nancun Wanbo-Metro Station",
+              "end": "Atour X Hotel, Wanbo Center, Guangzhou",
+              "mode": "walk",
+              "start_time": "20:12",
+              "end_time": "20:23",
+              "cost": 0.0,
+              "distance": 0.97,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Pazhou Pagoda",
+          "start_time": "07:30",
+          "end_time": "08:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Atour X Hotel, Wanbo Center, Guangzhou",
+              "end": "Pazhou Pagoda",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:30",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.33,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Diandude (Changling Branch)",
+          "start_time": "11:00",
+          "end_time": "11:50",
+          "price": 100.0,
+          "cost": 200.0,
+          "transports": [
+            {
+              "start": "Pazhou Pagoda",
+              "end": "Diandude (Changling Branch)",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:22",
+              "cost": 0.0,
+              "distance": 1.8988340875451895,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Crazy Magic (Guangzhou Experience Hall)",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Diandude (Changling Branch)",
+              "end": "Hanxi Changlong-Metro Station",
+              "mode": "walk",
+              "start_time": "11:50",
+              "end_time": "11:55",
+              "cost": 0.0,
+              "distance": 0.42,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Hanxi Changlong-Metro Station",
+              "end": "Zhongcun-Metro Station",
+              "mode": "metro",
+              "start_time": "11:55",
+              "end_time": "11:58",
+              "cost": 4.0,
+              "distance": 1.53,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 2
+            },
+            {
+              "start": "Zhongcun-Metro Station",
+              "end": "Crazy Magic (Guangzhou Experience Hall)",
+              "mode": "walk",
+              "start_time": "11:58",
+              "end_time": "12:14",
+              "cost": 0.0,
+              "distance": 1.39,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Haixin Bridge",
+          "start_time": "15:47",
+          "end_time": "16:47",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crazy Magic (Guangzhou Experience Hall)",
+              "end": "Zhongcun-Metro Station",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:16",
+              "cost": 0.0,
+              "distance": 1.39,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Zhongcun-Metro Station",
+              "end": "Grand Theater-Metro Station",
+              "mode": "metro",
+              "start_time": "15:16",
+              "end_time": "15:44",
+              "cost": 10.0,
+              "distance": 14.38,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 2
+            },
+            {
+              "start": "Grand Theater-Metro Station",
+              "end": "Haixin Bridge",
+              "mode": "walk",
+              "start_time": "15:44",
+              "end_time": "15:47",
+              "cost": 0.0,
+              "distance": 0.26,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Espresso Club Coffee Shop",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 39.0,
+          "cost": 78.0,
+          "transports": [
+            {
+              "start": "Haixin Bridge",
+              "end": "Grand Theater-Metro Station",
+              "mode": "walk",
+              "start_time": "16:47",
+              "end_time": "16:50",
+              "cost": 0.0,
+              "distance": 0.26,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Grand Theater-Metro Station",
+              "end": "Nanzhou-Metro Station",
+              "mode": "metro",
+              "start_time": "16:50",
+              "end_time": "17:02",
+              "cost": 6.0,
+              "distance": 6.33,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Nanzhou-Metro Station",
+              "end": "Espresso Club Coffee Shop",
+              "mode": "walk",
+              "start_time": "17:02",
+              "end_time": "17:04",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Atour X Hotel, Wanbo Center, Guangzhou",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "21:59",
+          "end_time": "23:38",
+          "price": 588.0,
+          "cost": 588.0,
+          "transports": [
+            {
+              "start": "Espresso Club Coffee Shop",
+              "end": "Nanzhou-Metro Station",
+              "mode": "walk",
+              "start_time": "19:00",
+              "end_time": "19:02",
+              "cost": 0.0,
+              "distance": 0.18,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Nanzhou-Metro Station",
+              "end": "Nancun Wanbo-Metro Station",
+              "mode": "metro",
+              "start_time": "19:02",
+              "end_time": "19:18",
+              "cost": 6.0,
+              "distance": 8.4,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Nancun Wanbo-Metro Station",
+              "end": "Atour X Hotel, Wanbo Center, Guangzhou",
+              "mode": "walk",
+              "start_time": "19:18",
+              "end_time": "19:29",
+              "cost": 0.0,
+              "distance": 0.97,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Minghua Bakery",
+          "start_time": "07:51",
+          "end_time": "08:36",
+          "price": 26.0,
+          "cost": 52.0,
+          "transports": [
+            {
+              "start": "Atour X Hotel, Wanbo Center, Guangzhou",
+              "end": "Minghua Bakery",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:51",
+              "price": 58.69,
+              "cost": 58.69,
+              "distance": 14.22,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Central Performance Plaza",
+          "start_time": "09:21",
+          "end_time": "09:51",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Minghua Bakery",
+              "end": "Haizhu Square-Metro Station",
+              "mode": "walk",
+              "start_time": "08:36",
+              "end_time": "08:40",
+              "cost": 0.0,
+              "distance": 0.41,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Haizhu Square-Metro Station",
+              "end": "Nancun Wanbo-Metro Station",
+              "mode": "metro",
+              "start_time": "08:40",
+              "end_time": "09:09",
+              "cost": 10.0,
+              "distance": 14.81,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 2
+            },
+            {
+              "start": "Nancun Wanbo-Metro Station",
+              "end": "Central Performance Plaza",
+              "mode": "walk",
+              "start_time": "09:09",
+              "end_time": "09:21",
+              "cost": 0.0,
+              "distance": 1.03,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Rong's Braised Pork Knuckle in Ginger and Vinegar",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Central Performance Plaza",
+              "end": "Nancun Wanbo-Metro Station",
+              "mode": "walk",
+              "start_time": "09:51",
+              "end_time": "10:03",
+              "cost": 0.0,
+              "distance": 1.03,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Nancun Wanbo-Metro Station",
+              "end": "Peasant Movement Institute-Metro Station",
+              "mode": "metro",
+              "start_time": "10:03",
+              "end_time": "10:33",
+              "cost": 10.0,
+              "distance": 15.38,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 2
+            },
+            {
+              "start": "Peasant Movement Institute-Metro Station",
+              "end": "Rong's Braised Pork Knuckle in Ginger and Vinegar",
+              "mode": "walk",
+              "start_time": "10:33",
+              "end_time": "10:34",
+              "cost": 0.0,
+              "distance": 0.1,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangxiao Temple",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rong's Braised Pork Knuckle in Ginger and Vinegar",
+              "end": "Guangxiao Temple",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:19",
+              "cost": 0.0,
+              "distance": 1.6446730570896144,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Great Buddha Ancient Temple",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangxiao Temple",
+              "end": "Great Buddha Ancient Temple",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:46",
+              "cost": 0.0,
+              "distance": 1.365595778672867,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Chao Kee Claypot Rice (Zhuguang Road Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 28.0,
+          "cost": 56.0,
+          "transports": [
+            {
+              "start": "Great Buddha Ancient Temple",
+              "end": "Chao Kee Claypot Rice (Zhuguang Road Branch)",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:15",
+              "cost": 0.0,
+              "distance": 1.2622007344707258,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Zhengjia Plaza Commercial and Tourism Zone",
+          "start_time": "19:35",
+          "end_time": "20:35",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chao Kee Claypot Rice (Zhuguang Road Branch)",
+              "end": "Beijing Road-Metro Station",
+              "mode": "walk",
+              "start_time": "19:15",
+              "end_time": "19:16",
+              "cost": 0.0,
+              "distance": 0.1,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Beijing Road-Metro Station",
+              "end": "Shipaiqiao-Metro Station",
+              "mode": "metro",
+              "start_time": "19:16",
+              "end_time": "19:29",
+              "cost": 6.0,
+              "distance": 6.53,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Shipaiqiao-Metro Station",
+              "end": "Zhengjia Plaza Commercial and Tourism Zone",
+              "mode": "walk",
+              "start_time": "19:29",
+              "end_time": "19:35",
+              "cost": 0.0,
+              "distance": 0.54,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "22:45",
+          "end_time": "18:44",
+          "start": "Guangzhou North Railway Station",
+          "end": "Chengdu West Railway Station",
+          "price": 615.47,
+          "cost": 1230.94,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Zhengjia Plaza Commercial and Tourism Zone",
+              "end": "Shipaiqiao-Metro Station",
+              "mode": "walk",
+              "start_time": "20:35",
+              "end_time": "20:41",
+              "cost": 0.0,
+              "distance": 0.54,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Shipaiqiao-Metro Station",
+              "end": "Guangzhou North Railway Station-Metro Station",
+              "mode": "metro",
+              "start_time": "20:41",
+              "end_time": "21:41",
+              "cost": 14.0,
+              "distance": 30.07,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 2
+            },
+            {
+              "start": "Guangzhou North Railway Station-Metro Station",
+              "end": "Guangzhou North Railway Station",
+              "mode": "walk",
+              "start_time": "21:41",
+              "end_time": "21:44",
+              "cost": 0.0,
+              "distance": 0.25,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "TrainID": "Z586",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.313715934753418,
+  "planner_version": "or_loop_v2"
+}

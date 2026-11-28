@@ -1,0 +1,548 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "05:04",
+          "end_time": "05:23",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 290.94,
+          "cost": 290.94,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL369",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Chengdu Yuehuimei Hotel",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "05:23",
+              "end_time": "06:47",
+              "cost": 247.25,
+              "distance": 56.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 247.25
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Chengdu Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:17",
+              "cost": 11.0,
+              "distance": 1.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Crane's Call Tea House (People's Park Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 45.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Chengdu Museum",
+              "end": "Crane's Call Tea House (People's Park Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:31",
+              "cost": 11.0,
+              "distance": 1.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Temple",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crane's Call Tea House (People's Park Branch)",
+              "end": "Manjushri Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "cost": 16.39,
+              "distance": 3.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.39
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Global Center",
+          "start_time": "15:47",
+          "end_time": "17:47",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Manjushri Temple",
+              "end": "Chengdu Global Center",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:47",
+              "cost": 48.05,
+              "distance": 11.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.05
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Qinglong Lake Wetland Park",
+          "start_time": "18:22",
+          "end_time": "20:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Global Center",
+              "end": "Qinglong Lake Wetland Park",
+              "mode": "taxi",
+              "start_time": "17:47",
+              "end_time": "17:55",
+              "cost": 24.47,
+              "distance": 5.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.47
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "start_time": "20:43",
+          "end_time": "23:13",
+          "price": 158.0,
+          "cost": 158.0,
+          "transports": [
+            {
+              "start": "Qinglong Lake Wetland Park",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "20:22",
+              "end_time": "20:31",
+              "cost": 26.48,
+              "distance": 6.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.48
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+          "start_time": "07:33",
+          "end_time": "08:18",
+          "price": 9.0,
+          "cost": 9.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 12.4,
+              "cost": 12.4,
+              "distance": 2.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Lidui Park",
+          "start_time": "09:43",
+          "end_time": "10:43",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "end": "Lidui Park",
+              "mode": "taxi",
+              "start_time": "08:18",
+              "end_time": "09:43",
+              "cost": 252.04,
+              "distance": 57.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 252.04
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Pengzhen Guanyin Pavilion Old Teahouse",
+          "start_time": "12:01",
+          "end_time": "13:01",
+          "price": 13.0,
+          "cost": 13.0,
+          "transports": [
+            {
+              "start": "Lidui Park",
+              "end": "Pengzhen Guanyin Pavilion Old Teahouse",
+              "mode": "taxi",
+              "start_time": "10:43",
+              "end_time": "12:01",
+              "cost": 230.29,
+              "distance": 52.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 230.29
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pengzhen Guanyin Pavilion Old Teahouse",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "13:01",
+              "end_time": "13:34",
+              "cost": 94.47,
+              "distance": 22.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 94.47
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Qingyang District Library",
+          "start_time": "17:56",
+          "end_time": "19:26",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Qingyang District Library",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:13",
+              "cost": 35.07,
+              "distance": 8.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.07
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "20:14",
+          "end_time": "21:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qingyang District Library",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "19:26",
+              "end_time": "19:42",
+              "cost": 43.6,
+              "distance": 10.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 43.6
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "start_time": "21:38",
+          "end_time": "23:24",
+          "price": 158.0,
+          "cost": 158.0,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "21:14",
+              "end_time": "21:38",
+              "cost": 68.47,
+              "distance": 16.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.47
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Rongrong Peking University Bedspread Noodles (Main Store)",
+          "start_time": "07:31",
+          "end_time": "08:16",
+          "price": 17.0,
+          "cost": 17.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 0.94,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Panda Valley",
+          "start_time": "09:40",
+          "end_time": "11:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "end": "Panda Valley",
+              "mode": "taxi",
+              "start_time": "08:16",
+              "end_time": "09:40",
+              "cost": 248.15,
+              "distance": 56.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 248.15
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+          "start_time": "12:32",
+          "end_time": "13:32",
+          "price": 18.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Panda Valley",
+              "end": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "mode": "taxi",
+              "start_time": "11:10",
+              "end_time": "12:32",
+              "cost": 242.01,
+              "distance": 54.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 242.01
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Happy Valley Ultraman Theme Pavilion",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "end": "Chengdu Happy Valley Ultraman Theme Pavilion",
+              "mode": "taxi",
+              "start_time": "13:32",
+              "end_time": "13:42",
+              "cost": 29.28,
+              "distance": 7.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.28
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu People's Park",
+          "start_time": "15:22",
+          "end_time": "16:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Happy Valley Ultraman Theme Pavilion",
+              "end": "Chengdu People's Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:11",
+              "cost": 31.97,
+              "distance": 7.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.97
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shu Banquet Ode",
+          "start_time": "16:31",
+          "end_time": "18:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu People's Park",
+              "end": "Shu Banquet Ode",
+              "mode": "taxi",
+              "start_time": "16:22",
+              "end_time": "16:31",
+              "cost": 27.13,
+              "distance": 6.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.13
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Gather 'Round: Round Table Coffee Bar",
+          "start_time": "18:41",
+          "end_time": "19:41",
+          "price": 27.0,
+          "cost": 27.0,
+          "transports": [
+            {
+              "start": "Shu Banquet Ode",
+              "end": "Gather 'Round: Round Table Coffee Bar",
+              "mode": "taxi",
+              "start_time": "18:31",
+              "end_time": "18:41",
+              "cost": 28.49,
+              "distance": 6.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.49
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:20",
+          "end_time": "22:39",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 279.92,
+          "cost": 279.92,
+          "transports": [
+            {
+              "start": "Gather 'Round: Round Table Coffee Bar",
+              "end": "Chengdu Shuangliu International Airport",
+              "mode": "taxi",
+              "start_time": "19:41",
+              "end_time": "20:05",
+              "cost": 66.76,
+              "distance": 16.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 66.76
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL444",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 18.106854915618896,
+  "planner_version": "or_loop_v2"
+}

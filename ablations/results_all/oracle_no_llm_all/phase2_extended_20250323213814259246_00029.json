@@ -1,0 +1,535 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "03:17",
+          "end_time": "04:48",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Hongqiao International Airport",
+          "price": 571.18,
+          "cost": 2284.72,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 4,
+          "FlightID": "FL164"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Shanghai Hongqiao International Airport",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "04:48",
+              "end_time": "05:03",
+              "cost": 41.69,
+              "distance": 10.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 41.69
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:53",
+              "cost": 111.18,
+              "distance": 25.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 111.18
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 64.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:29",
+              "cost": 82.97,
+              "distance": 19.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 82.97
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:29",
+              "cost": 82.94,
+              "distance": 19.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 82.94
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "16:07",
+          "end_time": "18:37",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:02",
+              "cost": 11.0,
+              "distance": 1.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+          "start_time": "19:03",
+          "end_time": "19:48",
+          "price": 103.0,
+          "cost": 412.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "18:37",
+              "end_time": "18:59",
+              "cost": 62.53,
+              "distance": 15.07,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.53
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "19:52",
+          "end_time": "21:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Kebabs on the Grille Indian Restaurant (Thumbs Up Plaza Branch)",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "19:48",
+              "end_time": "19:48",
+              "cost": 11.0,
+              "distance": 0.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 836.0,
+          "cost": 3344.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "taxi",
+              "start_time": "21:52",
+              "end_time": "22:22",
+              "cost": 86.28,
+              "distance": 20.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 86.28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Catholic Church",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "Xujiahui Catholic Church",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:28",
+              "cost": 36.56,
+              "distance": 9.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.56
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Lotus Eatery: Yunnan Ethnic Cuisine (Dingxi Road Branch)",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 110.0,
+          "cost": 440.0,
+          "transports": [
+            {
+              "start": "Xujiahui Catholic Church",
+              "end": "Lotus Eatery: Yunnan Ethnic Cuisine (Dingxi Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 13.26,
+              "distance": 2.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.26
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "National Exhibition and Convention Center (Shanghai)",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lotus Eatery: Yunnan Ethnic Cuisine (Dingxi Road Branch)",
+              "end": "National Exhibition and Convention Center (Shanghai)",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:31",
+              "cost": 44.57,
+              "distance": 11.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 44.57
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 18.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "National Exhibition and Convention Center (Shanghai)",
+              "end": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:10",
+              "cost": 28.04,
+              "distance": 6.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.04
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "MaxX by Steigenberger Shanghai, Hongqiao",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:43",
+          "end_time": "23:13",
+          "price": 836.0,
+          "cost": 3344.0,
+          "transports": [
+            {
+              "start": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+              "end": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:16",
+              "cost": 11.0,
+              "distance": 1.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "07:52",
+          "end_time": "08:37",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "MaxX by Steigenberger Shanghai, Hongqiao",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:52",
+              "price": 61.75,
+              "cost": 61.75,
+              "distance": 14.9,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:37",
+              "end_time": "08:40",
+              "cost": 12.25,
+              "distance": 2.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.25
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 71.0,
+          "cost": 284.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:31",
+              "cost": 11.0,
+              "distance": 1.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.49,
+              "distance": 1.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.49
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum of Contemporary Art",
+          "start_time": "15:34",
+          "end_time": "17:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Shanghai Museum of Contemporary Art",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:04",
+              "cost": 14.41,
+              "distance": 2.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.41
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+          "start_time": "18:20",
+          "end_time": "19:05",
+          "price": 103.0,
+          "cost": 412.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum of Contemporary Art",
+              "end": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "17:34",
+              "end_time": "17:36",
+              "cost": 11.55,
+              "distance": 1.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.55
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "19:15",
+          "end_time": "20:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yelixiali (Lujiazui Zhengda Plaza Branch)",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "19:05",
+              "end_time": "19:06",
+              "cost": 11.0,
+              "distance": 1.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "20:15",
+              "end_time": "20:40",
+              "cost": 69.74,
+              "distance": 16.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 69.74
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 14.92429518699646,
+  "planner_version": "or_loop_v2"
+}

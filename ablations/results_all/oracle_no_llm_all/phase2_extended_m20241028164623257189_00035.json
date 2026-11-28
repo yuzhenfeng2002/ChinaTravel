@@ -1,0 +1,548 @@
+{
+  "people_number": 2,
+  "start_city": "Wuhan",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:55",
+          "end_time": "00:37",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Hangzhou Xiaoshan International Airport",
+          "price": 271.04,
+          "cost": 542.08,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL627",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 8.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Hangzhou Xiaoshan International Airport",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "taxi",
+              "start_time": "00:37",
+              "end_time": "01:15",
+              "cost": 111.33,
+              "distance": 25.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 111.33
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Xixi National Wetland Park",
+          "start_time": "10:11",
+          "end_time": "11:11",
+          "price": 70.0,
+          "cost": 140.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Xixi National Wetland Park",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:28",
+              "cost": 36.87,
+              "distance": 9.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.87
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Grandma Sun's Scallion Pancake Rolls",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 10.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Xixi National Wetland Park",
+              "end": "Grandma Sun's Scallion Pancake Rolls",
+              "mode": "taxi",
+              "start_time": "11:11",
+              "end_time": "11:26",
+              "cost": 41.64,
+              "distance": 10.43,
+              "type": "taxi",
+              "cars": 1,
+              "price": 41.64
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Lingyin Temple",
+          "start_time": "16:28",
+          "end_time": "17:28",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Grandma Sun's Scallion Pancake Rolls",
+              "end": "Lingyin Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "cost": 26.36,
+              "distance": 6.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.36
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Lakeside Tea House",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 305.0,
+          "cost": 610.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Lakeside Tea House",
+              "mode": "taxi",
+              "start_time": "17:28",
+              "end_time": "17:32",
+              "cost": 14.23,
+              "distance": 2.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.23
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Wulin Night Market",
+          "start_time": "21:56",
+          "end_time": "22:56",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou West Lake State Guesthouse · West Lake's Premier Garden · Lakeside Tea House",
+              "end": "Wulin Night Market",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:07",
+              "cost": 21.11,
+              "distance": 4.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.11
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Hangzhou Linjian Residential Dormitory (Zhejiang University Yuquan Branch)",
+          "room_type": 1,
+          "start_time": "23:03",
+          "end_time": "25:33",
+          "price": 199.0,
+          "cost": 398.0,
+          "transports": [
+            {
+              "start": "Wulin Night Market",
+              "end": "Hangzhou Linjian Residential Dormitory (Zhejiang University Yuquan Branch)",
+              "mode": "taxi",
+              "start_time": "22:56",
+              "end_time": "23:03",
+              "cost": 21.47,
+              "distance": 4.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.47
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Hangzhou Xixi Shili Fangfei Resort Village - Fangfei Dining Hall",
+          "start_time": "07:38",
+          "end_time": "08:23",
+          "price": 149.0,
+          "cost": 298.0,
+          "transports": [
+            {
+              "start": "Hangzhou Linjian Residential Dormitory (Zhejiang University Yuquan Branch)",
+              "end": "Hangzhou Xixi Shili Fangfei Resort Village - Fangfei Dining Hall",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:38",
+              "price": 24.5,
+              "cost": 24.5,
+              "distance": 5.66,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Leifeng Pagoda",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou Xixi Shili Fangfei Resort Village - Fangfei Dining Hall",
+              "end": "Leifeng Pagoda",
+              "mode": "taxi",
+              "start_time": "08:23",
+              "end_time": "08:37",
+              "cost": 38.67,
+              "distance": 9.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.67
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Runhexiang Small Pot Sweet Fermented Rice",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 22.0,
+          "transports": [
+            {
+              "start": "Leifeng Pagoda",
+              "end": "Runhexiang Small Pot Sweet Fermented Rice",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:43",
+              "cost": 35.72,
+              "distance": 8.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.72
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "North Peak Cable Car",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Runhexiang Small Pot Sweet Fermented Rice",
+              "end": "North Peak Cable Car",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:11",
+              "cost": 31.7,
+              "distance": 7.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.7
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Feilai Peak",
+          "start_time": "15:01",
+          "end_time": "17:01",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "North Peak Cable Car",
+              "end": "Feilai Peak",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 0.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "CoCo Fresh Tea & Juice (Hangzhou Wulin D11 Store)",
+          "start_time": "19:00",
+          "end_time": "20:00",
+          "price": 14.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Feilai Peak",
+              "end": "CoCo Fresh Tea & Juice (Hangzhou Wulin D11 Store)",
+              "mode": "taxi",
+              "start_time": "17:01",
+              "end_time": "17:09",
+              "cost": 25.14,
+              "distance": 5.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.14
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Hangzhou Olympic Sports Center Gymnasium",
+          "start_time": "20:34",
+          "end_time": "21:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "CoCo Fresh Tea & Juice (Hangzhou Wulin D11 Store)",
+              "end": "Hangzhou Olympic Sports Center Gymnasium",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:12",
+              "cost": 33.39,
+              "distance": 8.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.39
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Hangzhou Linjian Residential Dormitory (Zhejiang University Yuquan Branch)",
+          "room_type": 1,
+          "start_time": "21:51",
+          "end_time": "24:21",
+          "price": 199.0,
+          "cost": 398.0,
+          "transports": [
+            {
+              "start": "Hangzhou Olympic Sports Center Gymnasium",
+              "end": "Hangzhou Linjian Residential Dormitory (Zhejiang University Yuquan Branch)",
+              "mode": "taxi",
+              "start_time": "21:34",
+              "end_time": "21:51",
+              "cost": 48.07,
+              "distance": 11.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.07
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Bamboo Wisdom (Tianzhu Road Branch)",
+          "start_time": "07:37",
+          "end_time": "08:22",
+          "price": 58.0,
+          "cost": 116.0,
+          "transports": [
+            {
+              "start": "Hangzhou Linjian Residential Dormitory (Zhejiang University Yuquan Branch)",
+              "end": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 13.26,
+              "cost": 13.26,
+              "distance": 2.45,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Zhejiang Provincial Museum (Zhijiang Branch)",
+          "start_time": "09:30",
+          "end_time": "12:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "end": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "mode": "taxi",
+              "start_time": "08:22",
+              "end_time": "08:33",
+              "cost": 32.64,
+              "distance": 7.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.64
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Mr. Zhou's Noodle House",
+          "start_time": "12:18",
+          "end_time": "13:18",
+          "price": 20.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "end": "Mr. Zhou's Noodle House",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:18",
+              "cost": 48.92,
+              "distance": 12.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.92
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Hangzhou Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mr. Zhou's Noodle House",
+              "end": "Hangzhou Museum",
+              "mode": "taxi",
+              "start_time": "13:18",
+              "end_time": "13:21",
+              "cost": 11.71,
+              "distance": 2.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.71
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Dreamlike Shangtang",
+          "start_time": "15:14",
+          "end_time": "18:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou Museum",
+              "end": "Dreamlike Shangtang",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:14",
+              "cost": 38.34,
+              "distance": 9.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.34
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Fuchangdong (Yaqi Branch)",
+          "start_time": "18:38",
+          "end_time": "19:38",
+          "price": 27.0,
+          "cost": 54.0,
+          "transports": [
+            {
+              "start": "Dreamlike Shangtang",
+              "end": "Fuchangdong (Yaqi Branch)",
+              "mode": "taxi",
+              "start_time": "18:14",
+              "end_time": "18:38",
+              "cost": 67.87,
+              "distance": 16.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 67.87
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "airplane",
+          "start_time": "20:58",
+          "end_time": "21:40",
+          "start": "Hangzhou Xiaoshan International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 261.24,
+          "cost": 522.48,
+          "transports": [
+            {
+              "start": "Fuchangdong (Yaqi Branch)",
+              "end": "Hangzhou Xiaoshan International Airport",
+              "mode": "taxi",
+              "start_time": "19:38",
+              "end_time": "20:17",
+              "cost": 114.41,
+              "distance": 26.6,
+              "type": "taxi",
+              "cars": 1,
+              "price": 114.41
+            }
+          ],
+          "tickets": 2,
+          "FlightID": "FL546",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 12.882120847702026,
+  "planner_version": "or_loop_v2"
+}

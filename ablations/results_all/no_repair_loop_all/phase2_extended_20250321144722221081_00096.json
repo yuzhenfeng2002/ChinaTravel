@@ -1,0 +1,402 @@
+{
+  "people_number": 1,
+  "start_city": "Beijing",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "21:35",
+          "end_time": "00:00",
+          "start": "Beijing Daxing International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 944.96,
+          "cost": 944.96,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL099",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Airport East-Metro Station",
+              "mode": "walk",
+              "start_time": "00:00",
+              "end_time": "00:05",
+              "cost": 0.0,
+              "distance": 0.45,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Airport East-Metro Station",
+              "end": "Meicun-Metro Station",
+              "mode": "metro",
+              "start_time": "00:05",
+              "end_time": "00:55",
+              "cost": 6.0,
+              "distance": 25.18,
+              "type": "metro",
+              "price": 6.0,
+              "tickets": 1
+            },
+            {
+              "start": "Meicun-Metro Station",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "walk",
+              "start_time": "00:55",
+              "end_time": "01:01",
+              "cost": 0.0,
+              "distance": 0.53,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "23:30",
+          "end_time": "23:59",
+          "price": 231.0,
+          "cost": 231.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Meicun-Metro Station",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:21",
+              "cost": 0.0,
+              "distance": 0.53,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Meicun-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "08:21",
+              "end_time": "08:41",
+              "cost": 4.0,
+              "distance": 10.36,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 1
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "08:41",
+              "end_time": "08:49",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 231.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "Flower and Fruit Mountain-Metro Station",
+              "mode": "walk",
+              "start_time": "19:22",
+              "end_time": "19:25",
+              "cost": 0.0,
+              "distance": 0.3,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Flower and Fruit Mountain-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "19:25",
+              "end_time": "20:16",
+              "cost": 6.0,
+              "distance": 25.65,
+              "type": "metro",
+              "price": 6.0,
+              "tickets": 1
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "20:16",
+              "end_time": "20:24",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Meilin Reservoir",
+          "start_time": "08:31",
+          "end_time": "09:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Gankeng-Metro Station",
+              "mode": "walk",
+              "start_time": "07:01",
+              "end_time": "07:09",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Xiameilin-Metro Station",
+              "mode": "metro",
+              "start_time": "07:09",
+              "end_time": "07:31",
+              "cost": 4.0,
+              "distance": 11.23,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 1
+            },
+            {
+              "start": "Xiameilin-Metro Station",
+              "end": "Meilin Reservoir",
+              "mode": "walk",
+              "start_time": "07:31",
+              "end_time": "07:50",
+              "cost": 0.0,
+              "distance": 1.61,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Zunbao Pizza (Shangsha Branch)",
+          "start_time": "12:14",
+          "end_time": "13:14",
+          "price": 34.0,
+          "cost": 34.0,
+          "transports": [
+            {
+              "start": "Meilin Reservoir",
+              "end": "Xiameilin-Metro Station",
+              "mode": "walk",
+              "start_time": "09:31",
+              "end_time": "09:50",
+              "cost": 0.0,
+              "distance": 1.61,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Xiameilin-Metro Station",
+              "end": "Shangsha-Metro Station",
+              "mode": "metro",
+              "start_time": "09:50",
+              "end_time": "09:59",
+              "cost": 3.0,
+              "distance": 4.59,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 1
+            },
+            {
+              "start": "Shangsha-Metro Station",
+              "end": "Zunbao Pizza (Shangsha Branch)",
+              "mode": "walk",
+              "start_time": "09:59",
+              "end_time": "10:08",
+              "cost": 0.0,
+              "distance": 0.8,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Mangrove Seaside Ecological Park",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zunbao Pizza (Shangsha Branch)",
+              "end": "Shangsha-Metro Station",
+              "mode": "walk",
+              "start_time": "13:14",
+              "end_time": "13:23",
+              "cost": 0.0,
+              "distance": 0.8,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Shangsha-Metro Station",
+              "end": "Bamboo Forest-Metro Station",
+              "mode": "metro",
+              "start_time": "13:23",
+              "end_time": "13:27",
+              "cost": 2.0,
+              "distance": 2.42,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 1
+            },
+            {
+              "start": "Bamboo Forest-Metro Station",
+              "end": "Mangrove Seaside Ecological Park",
+              "mode": "walk",
+              "start_time": "13:27",
+              "end_time": "13:36",
+              "cost": 0.0,
+              "distance": 0.76,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dutch Flower Town",
+          "start_time": "17:25",
+          "end_time": "19:25",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mangrove Seaside Ecological Park",
+              "end": "Bamboo Forest-Metro Station",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:09",
+              "cost": 0.0,
+              "distance": 0.76,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Bamboo Forest-Metro Station",
+              "end": "Zhongshan Park-Metro Station",
+              "mode": "metro",
+              "start_time": "16:09",
+              "end_time": "16:27",
+              "cost": 4.0,
+              "distance": 9.45,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 1
+            },
+            {
+              "start": "Zhongshan Park-Metro Station",
+              "end": "Dutch Flower Town",
+              "mode": "walk",
+              "start_time": "16:27",
+              "end_time": "16:34",
+              "cost": 0.0,
+              "distance": 0.63,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:24",
+          "end_time": "01:49",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Beijing Daxing International Airport",
+          "price": 1006.35,
+          "cost": 1006.35,
+          "transports": [
+            {
+              "start": "Dutch Flower Town",
+              "end": "Zhongshan Park-Metro Station",
+              "mode": "walk",
+              "start_time": "19:25",
+              "end_time": "19:32",
+              "cost": 0.0,
+              "distance": 0.63,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Zhongshan Park-Metro Station",
+              "end": "Airport East-Metro Station",
+              "mode": "metro",
+              "start_time": "19:32",
+              "end_time": "20:02",
+              "cost": 5.0,
+              "distance": 15.15,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 1
+            },
+            {
+              "start": "Airport East-Metro Station",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "walk",
+              "start_time": "20:02",
+              "end_time": "20:07",
+              "cost": 0.0,
+              "distance": 0.45,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL174",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 7.152393817901611,
+  "planner_version": "or_loop_v2"
+}

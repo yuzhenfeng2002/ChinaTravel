@@ -1,0 +1,464 @@
+{
+  "people_number": 1,
+  "start_city": "广州",
+  "target_city": "杭州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "07:25",
+          "end_time": "08:43",
+          "start": "广州白云国际机场",
+          "end": "杭州萧山国际机场",
+          "FlightID": "FL292",
+          "price": 524.97,
+          "cost": 524.97,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "breakfast",
+          "position": "Baiye Homestay (West Lake Branch)附近",
+          "start_time": "10:04",
+          "end_time": "10:30",
+          "cost": 30,
+          "price": 30,
+          "transports": [
+            {
+              "start": "杭州萧山国际机场",
+              "end": "萧山国际机场-地铁站",
+              "mode": "walk",
+              "start_time": "08:43",
+              "end_time": "08:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.12
+            },
+            {
+              "start": "萧山国际机场-地铁站",
+              "end": "水澄桥-地铁站",
+              "mode": "metro",
+              "start_time": "08:44",
+              "end_time": "09:38",
+              "price": 6,
+              "cost": 6,
+              "distance": 27.29,
+              "tickets": 1
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "09:38",
+              "end_time": "10:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "中国茶叶博物馆",
+          "start_time": "13:00",
+          "end_time": "13:30",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "水澄桥-地铁站",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:56",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "黄龙洞-地铁站",
+              "mode": "metro",
+              "start_time": "10:56",
+              "end_time": "11:09",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.89,
+              "tickets": 1
+            },
+            {
+              "start": "黄龙洞-地铁站",
+              "end": "中国茶叶博物馆",
+              "mode": "walk",
+              "start_time": "11:09",
+              "end_time": "11:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 3.21
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Alley House (West Lake Longjing Tea Shop)",
+          "start_time": "11:47",
+          "end_time": "13:00",
+          "cost": 76,
+          "price": 76,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "西湖龙井茶文化景区",
+          "start_time": "13:39",
+          "end_time": "16:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "中国茶叶博物馆",
+              "end": "西湖龙井茶文化景区",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:39",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.82
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "Green Tea Restaurant (Longjing Road Branch)",
+          "start_time": "16:01",
+          "end_time": "18:00",
+          "cost": 104,
+          "price": 104,
+          "transports": [
+            {
+              "start": "西湖龙井茶文化景区",
+              "end": "Green Tea Restaurant (Longjing Road Branch)",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.12
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "start_time": "19:20",
+          "end_time": "24:00",
+          "cost": 149,
+          "price": 149,
+          "rooms": 1,
+          "room_type": 2,
+          "transports": [
+            {
+              "start": "Green Tea Restaurant (Longjing Road Branch)",
+              "end": "吴山广场-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:46",
+              "price": 0,
+              "cost": 0,
+              "distance": 3.87
+            },
+            {
+              "start": "吴山广场-地铁站",
+              "end": "水澄桥-地铁站",
+              "mode": "metro",
+              "start_time": "18:46",
+              "end_time": "18:54",
+              "price": 3,
+              "cost": 3,
+              "distance": 4.11,
+              "tickets": 1
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "18:54",
+              "end_time": "19:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "于谦祠",
+          "start_time": "10:02",
+          "end_time": "11:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "水澄桥-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:26",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "吴山广场-地铁站",
+              "mode": "metro",
+              "start_time": "09:26",
+              "end_time": "09:34",
+              "price": 3,
+              "cost": 3,
+              "distance": 4.11,
+              "tickets": 1
+            },
+            {
+              "start": "吴山广场-地铁站",
+              "end": "于谦祠",
+              "mode": "walk",
+              "start_time": "09:34",
+              "end_time": "10:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.41
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "苏堤春晓碑亭",
+          "start_time": "11:19",
+          "end_time": "12:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "于谦祠",
+              "end": "苏堤春晓碑亭",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.66
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "杭州西湖国宾馆·西湖第一名园·8号楼咖啡厅",
+          "start_time": "12:23",
+          "end_time": "14:00",
+          "cost": 287,
+          "price": 287,
+          "transports": [
+            {
+              "start": "苏堤春晓碑亭",
+              "end": "杭州西湖国宾馆·西湖第一名园·8号楼咖啡厅",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.96
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "704工程(林彪杭州行宫)",
+          "start_time": "16:45",
+          "end_time": "18:15",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "杭州西湖国宾馆·西湖第一名园·8号楼咖啡厅",
+              "end": "704工程(林彪杭州行宫)",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.53
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "start_time": "19:30",
+          "end_time": "24:00",
+          "cost": 149,
+          "price": 149,
+          "rooms": 1,
+          "room_type": 2,
+          "transports": [
+            {
+              "start": "704工程(林彪杭州行宫)",
+              "end": "黄龙洞-地铁站",
+              "mode": "walk",
+              "start_time": "18:15",
+              "end_time": "18:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 3.0
+            },
+            {
+              "start": "黄龙洞-地铁站",
+              "end": "水澄桥-地铁站",
+              "mode": "metro",
+              "start_time": "18:51",
+              "end_time": "19:04",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.89,
+              "tickets": 1
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "19:04",
+              "end_time": "19:30",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "西湖风景名胜区",
+          "start_time": "09:02",
+          "end_time": "11:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "西湖风景名胜区",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.43,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "苏堤",
+          "start_time": "11:27",
+          "end_time": "12:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "西湖风景名胜区",
+              "end": "苏堤",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:27",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.28
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "杭州西湖国宾馆·西湖第一名园·湖畔茶舍",
+          "start_time": "12:18",
+          "end_time": "14:00",
+          "cost": 305,
+          "price": 305,
+          "transports": [
+            {
+              "start": "苏堤",
+              "end": "杭州西湖国宾馆·西湖第一名园·湖畔茶舍",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:18",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.5
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "17:12",
+          "end_time": "18:30",
+          "start": "杭州萧山国际机场",
+          "end": "广州白云国际机场",
+          "FlightID": "FL512",
+          "price": 491.36,
+          "cost": 491.36,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "杭州西湖国宾馆·西湖第一名园·湖畔茶舍",
+              "end": "吴山广场-地铁站",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:34",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.88
+            },
+            {
+              "start": "吴山广场-地铁站",
+              "end": "萧山国际机场-地铁站",
+              "mode": "metro",
+              "start_time": "14:34",
+              "end_time": "15:25",
+              "price": 6,
+              "cost": 6,
+              "distance": 25.98,
+              "tickets": 1
+            },
+            {
+              "start": "萧山国际机场-地铁站",
+              "end": "杭州萧山国际机场",
+              "mode": "walk",
+              "start_time": "15:25",
+              "end_time": "15:26",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Sinan Mansions",
+          "start_time": "08:34",
+          "end_time": "09:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Sinan Mansions",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:58",
+              "cost": 144.98,
+              "distance": 33.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 144.98
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Tribute to the Master: Picasso Art Center",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Sinan Mansions",
+              "end": "Tribute to the Master: Picasso Art Center",
+              "mode": "taxi",
+              "start_time": "09:34",
+              "end_time": "09:37",
+              "cost": 13.27,
+              "distance": 2.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.27
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Kempinski The One Suites Hotel Shanghai Downtown",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 1092.0,
+          "cost": 1092.0,
+          "transports": [
+            {
+              "start": "Tribute to the Master: Picasso Art Center",
+              "end": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "cost": 11.0,
+              "distance": 0.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "08:34",
+          "end_time": "10:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Kempinski The One Suites Hotel Shanghai Downtown",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.31,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Character Meet and Greet",
+          "start_time": "11:07",
+          "end_time": "12:07",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Disney Character Meet and Greet",
+              "mode": "taxi",
+              "start_time": "10:34",
+              "end_time": "11:07",
+              "cost": 96.3,
+              "distance": 22.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 96.3
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:48",
+          "end_time": "01:19",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 640.93,
+          "cost": 640.93,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Disney Character Meet and Greet",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "taxi",
+              "start_time": "12:07",
+              "end_time": "12:27",
+              "cost": 56.88,
+              "distance": 13.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.88
+            }
+          ],
+          "FlightID": "FL014",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 37.62350296974182,
+  "planner_version": "or_loop_v2"
+}

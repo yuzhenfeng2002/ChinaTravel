@@ -1,0 +1,404 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 402.0,
+          "cost": 402.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:29",
+              "cost": 57.85,
+              "distance": 14.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.85
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 29.8,
+          "cost": 29.8,
+          "transports": [
+            {
+              "start": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "end": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:20",
+              "cost": 17.27,
+              "distance": 3.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.27
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Royal Banquet Hall",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 526.0,
+          "cost": 526.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+              "end": "Royal Banquet Hall",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:05",
+              "cost": 17.21,
+              "distance": 3.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.21
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Royal Banquet Hall",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 13.83,
+              "distance": 2.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.83
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "15:48",
+          "end_time": "16:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:02",
+              "cost": 11.0,
+              "distance": 1.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "17:40",
+          "end_time": "18:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "16:48",
+              "end_time": "17:08",
+              "cost": 55.72,
+              "distance": 13.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 55.72
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Imperial Court Courtyard (Lujiabang Road Branch)",
+          "start_time": "19:13",
+          "end_time": "19:58",
+          "price": 80.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Imperial Court Courtyard (Lujiabang Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:40",
+              "end_time": "18:49",
+              "cost": 28.0,
+              "distance": 6.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Wanhe Zhizhen Hotel (Shanghai Sun Moonlight Dapuqiao Subway Station)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "20:39",
+          "end_time": "23:09",
+          "price": 378.0,
+          "cost": 378.0,
+          "transports": [
+            {
+              "start": "Imperial Court Courtyard (Lujiabang Road Branch)",
+              "end": "Wanhe Zhizhen Hotel (Shanghai Sun Moonlight Dapuqiao Subway Station)",
+              "mode": "taxi",
+              "start_time": "19:58",
+              "end_time": "20:01",
+              "cost": 12.07,
+              "distance": 2.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Wanhe Zhizhen Hotel (Shanghai Sun Moonlight Dapuqiao Subway Station)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 13.71,
+              "cost": 13.71,
+              "distance": 2.57,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Longhua Temple",
+          "start_time": "10:14",
+          "end_time": "11:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Longhua Temple",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:56",
+              "cost": 21.76,
+              "distance": 4.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.76
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "12:54",
+          "end_time": "13:44",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Longhua Temple",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "start_time": "11:44",
+              "end_time": "11:55",
+              "cost": 32.46,
+              "distance": 7.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.46
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "1933 Old Millfun",
+          "start_time": "14:16",
+          "end_time": "15:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "1933 Old Millfun",
+              "mode": "taxi",
+              "start_time": "13:44",
+              "end_time": "13:47",
+              "cost": 13.63,
+              "distance": 2.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.63
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "16:43",
+          "end_time": "17:43",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "1933 Old Millfun",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "15:16",
+              "end_time": "15:18",
+              "cost": 11.02,
+              "distance": 1.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.02
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Dahuchun (Sichuan Middle Road Branch)",
+          "start_time": "18:25",
+          "end_time": "19:10",
+          "price": 29.0,
+          "cost": 29.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Dahuchun (Sichuan Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:43",
+              "end_time": "17:46",
+              "cost": 11.74,
+              "distance": 2.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.74
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Library",
+          "start_time": "19:52",
+          "end_time": "20:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dahuchun (Sichuan Middle Road Branch)",
+              "end": "Xujiahui Library",
+              "mode": "taxi",
+              "start_time": "19:10",
+              "end_time": "19:19",
+              "cost": 25.85,
+              "distance": 6.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.85
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Xujiahui Library",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "20:52",
+              "end_time": "21:06",
+              "cost": 38.86,
+              "distance": 9.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 38.86
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 22.423964977264404,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,289 @@
+{
+  "people_number": 2,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 151.26,
+          "transports": [],
+          "tickets": 2,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 9.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "03:24",
+              "cost": 16.9,
+              "distance": 3.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.9
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "City God Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "City God Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:17",
+              "cost": 11.0,
+              "distance": 1.54,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 24.0,
+          "transports": [
+            {
+              "start": "City God Temple",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:03",
+              "cost": 13.21,
+              "distance": 2.43,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.21
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Loyal Prince's Mansion of the Taiping Heavenly Kingdom",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "end": "Loyal Prince's Mansion of the Taiping Heavenly Kingdom",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "cost": 17.92,
+              "distance": 3.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.92
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Museum",
+          "start_time": "15:14",
+          "end_time": "16:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Loyal Prince's Mansion of the Taiping Heavenly Kingdom",
+              "end": "Suzhou Museum",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+          "start_time": "16:36",
+          "end_time": "19:06",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Museum",
+              "end": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "16:14",
+              "end_time": "16:15",
+              "cost": 11.0,
+              "distance": 0.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Dududud Sweet Congee (Shiquan Street Branch)",
+          "start_time": "19:15",
+          "end_time": "20:00",
+          "price": 13.0,
+          "cost": 26.0,
+          "transports": [
+            {
+              "start": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "end": "Dududud Sweet Congee (Shiquan Street Branch)",
+              "mode": "taxi",
+              "start_time": "19:06",
+              "end_time": "19:10",
+              "cost": 14.2,
+              "distance": 2.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.2
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 206.0,
+          "cost": 206.0,
+          "transports": [
+            {
+              "start": "Dududud Sweet Congee (Shiquan Street Branch)",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:22",
+              "cost": 62.88,
+              "distance": 15.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.88
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Madongpei Shaomai (Guangji Road Branch)",
+          "start_time": "07:56",
+          "end_time": "08:41",
+          "price": 14.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Madongpei Shaomai (Guangji Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:56",
+              "price": 74.75,
+              "cost": 74.75,
+              "distance": 17.79,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "West Garden Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Madongpei Shaomai (Guangji Road Branch)",
+              "end": "West Garden Temple",
+              "mode": "taxi",
+              "start_time": "08:41",
+              "end_time": "08:42",
+              "cost": 11.0,
+              "distance": 0.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "10:13",
+          "end_time": "12:46",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 151.26,
+          "transports": [
+            {
+              "start": "West Garden Temple",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:02",
+              "cost": 11.32,
+              "distance": 1.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.32
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "K290",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.51511001586914,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,381 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 402.0,
+          "cost": 402.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:29",
+              "cost": 57.85,
+              "distance": 14.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.85
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:49",
+              "cost": 98.1,
+              "distance": 22.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 98.1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Royal Banquet Hall",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 526.0,
+          "cost": 526.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Royal Banquet Hall",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:33",
+              "cost": 93.83,
+              "distance": 22.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 93.83
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "14:06",
+          "end_time": "15:36",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Royal Banquet Hall",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "14:06",
+              "cost": 193.94,
+              "distance": 44.28,
+              "type": "taxi",
+              "cars": 1,
+              "price": 193.94
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "16:24",
+          "end_time": "17:24",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "15:36",
+              "end_time": "15:57",
+              "cost": 60.57,
+              "distance": 14.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.57
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+          "start_time": "18:26",
+          "end_time": "19:11",
+          "price": 104.0,
+          "cost": 104.0,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "mode": "taxi",
+              "start_time": "17:24",
+              "end_time": "18:26",
+              "cost": 183.66,
+              "distance": 41.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 183.66
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "19:35",
+          "end_time": "20:35",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "19:11",
+              "end_time": "19:35",
+              "cost": 68.73,
+              "distance": 16.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.73
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "20:59",
+          "end_time": "23:29",
+          "price": 303.0,
+          "cost": 303.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:35",
+              "end_time": "20:42",
+              "cost": 21.78,
+              "distance": 4.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.78
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "08:05",
+          "end_time": "08:50",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:05",
+              "price": 101.62,
+              "cost": 101.62,
+              "distance": 23.76,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 29.8,
+          "cost": 29.8,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+              "mode": "taxi",
+              "start_time": "08:50",
+              "end_time": "09:25",
+              "cost": 101.74,
+              "distance": 23.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 101.74
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:00",
+              "cost": 85.39,
+              "distance": 20.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 85.39
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Planetarium",
+          "start_time": "14:22",
+          "end_time": "15:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Shanghai Planetarium",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "14:22",
+              "cost": 242.84,
+              "distance": 55.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 242.84
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "16:45",
+          "end_time": "17:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Planetarium",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "15:52",
+              "end_time": "16:45",
+              "cost": 155.13,
+              "distance": 35.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 155.13
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+          "start_time": "18:29",
+          "end_time": "19:29",
+          "price": 18.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:29",
+              "cost": 129.06,
+              "distance": 29.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 129.06
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Shunchang Renshou Stuffed Egg (Qibao Old Street Branch)",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:29",
+              "end_time": "19:36",
+              "cost": 22.59,
+              "distance": 5.11,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.59
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 15.729249000549316,
+  "planner_version": "or_loop_v2"
+}

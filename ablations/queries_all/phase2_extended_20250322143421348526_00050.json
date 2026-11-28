@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250322143421348526_00050",
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "days": 4,
+  "people_number": 4,
+  "nature_language": "We are 4 people traveling from Suzhou to Hangzhou for 4 days.\nRequirements:\n1. The trip must last 4 days.\n2. The plan must be for 4 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 4 travelers.\n4. Satisfy at least one of these two requirements (both are allowed): (A) Do not include any of these attractions: Chuiyun Tongtian River and Thousand Island Lake Tianyu Scenic Area. (B) Each accommodation stay must reserve 4 rooms.\n5. Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary.\n6. Visit White Pagoda Park before staying at Baiye Homestay (West Lake Branch).\n7. Use metro as the primary mode for exactly 10 in-city journeys.\n8. Visit exactly 1 attraction on day 2.\n9. Day 2 must include breakfast and lunch.\n10. Day 1 must include lunch and dinner.\n11. Do not use walking as the primary mode of any in-city journey throughout the itinerary.\n12. Visit Laxi Street Food Plaza before Fuyang Dragon Scale Dam Scenic Area.\n13. Visit Lingyin Temple before Spring Dawn at Su Causeway Stele Pavilion.\n14. Keep the total accommodation cost within 1801 CNY.\n15. Do not include any of these hotels: Haiwaihai Crown Hotel.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==4)",
+    "result=(people_count(plan)==4)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=4: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=4: result=False",
+    "result_list=[]\nattraction_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_name_set.add(activity_position(activity))\nresult=not({\"Chuiyun Tongtian River\", \"Thousand Island Lake Tianyu Scenic Area\"}&attraction_name_set)\nresult_list.append(result)\nresult=True\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and room_count(activity)!=4: result=False\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=(inner_city_transportation_set<={\"metro\", \"taxi\"})",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"White Pagoda Park\": first_activity_seen=True\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\" and first_activity_seen: result=True",
+    "transport_journey_count=0\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))==\"metro\": transport_journey_count+=1\nresult=(transport_journey_count==10)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==1)",
+    "day_meal_type_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_meal_type_set.add(activity_type(activity))\nresult=({\"breakfast\", \"lunch\"}<=day_meal_type_set)",
+    "day_meal_type_set=set()\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_meal_type_set.add(activity_type(activity))\nresult=({\"lunch\", \"dinner\"}<=day_meal_type_set)",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=not({\"walk\"}&inner_city_transportation_set)",
+    "seen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Laxi Street Food Plaza\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Fuyang Dragon Scale Dam Scenic Area\" and seen_first: result=True",
+    "seen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Lingyin Temple\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Spring Dawn at Su Causeway Stele Pavilion\" and seen_first: result=True",
+    "accommodation_cost=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_cost+=activity_cost(activity)\nresult=(accommodation_cost<=1801)",
+    "accommodation_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_name_set.add(activity_position(activity))\nresult=not({\"Haiwaihai Crown Hotel\"}&accommodation_name_set)"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 4 days.",
+    "The plan must be for 4 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 4 travelers.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Do not include any of these attractions: Chuiyun Tongtian River and Thousand Island Lake Tianyu Scenic Area. (B) Each accommodation stay must reserve 4 rooms.",
+    "Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary.",
+    "Visit White Pagoda Park before staying at Baiye Homestay (West Lake Branch).",
+    "Use metro as the primary mode for exactly 10 in-city journeys.",
+    "Visit exactly 1 attraction on day 2.",
+    "Day 2 must include breakfast and lunch.",
+    "Day 1 must include lunch and dinner.",
+    "Do not use walking as the primary mode of any in-city journey throughout the itinerary.",
+    "Visit Laxi Street Food Plaza before Fuyang Dragon Scale Dam Scenic Area.",
+    "Visit Lingyin Temple before Spring Dawn at Su Causeway Stele Pavilion.",
+    "Keep the total accommodation cost within 1801 CNY.",
+    "Do not include any of these hotels: Haiwaihai Crown Hotel."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "people_number": 1,
+  "start_city": "重庆",
+  "target_city": "苏州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "07:28",
+          "end_time": "09:41",
+          "start": "重庆西站",
+          "end": "苏州站",
+          "TrainID": "T238",
+          "cost": 679.06,
+          "price": 679.06,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "山塘街",
+          "start_time": "10:02",
+          "end_time": "10:40",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "苏州站",
+              "end": "苏州火车站-地铁站",
+              "mode": "walk",
+              "start_time": "09:50",
+              "end_time": "09:51",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.13
+            },
+            {
+              "start": "苏州火车站-地铁站",
+              "end": "山塘街-地铁站",
+              "mode": "metro",
+              "start_time": "09:51",
+              "end_time": "09:53",
+              "cost": 2,
+              "price": 2,
+              "distance": 1.48,
+              "tickets": 1
+            },
+            {
+              "start": "山塘街-地铁站",
+              "end": "山塘街",
+              "mode": "walk",
+              "start_time": "09:53",
+              "end_time": "10:02",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.82
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "马栋佩烧卖（广济路店）",
+          "start_time": "10:40",
+          "end_time": "11:00",
+          "cost": 14,
+          "price": 14,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "train",
+          "start_time": "11:40",
+          "end_time": "14:08",
+          "start": "苏州站",
+          "end": "重庆西站",
+          "TrainID": "T237",
+          "cost": 679.06,
+          "price": 679.06,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "山塘街",
+              "end": "山塘街-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:09",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.82
+            },
+            {
+              "start": "山塘街-地铁站",
+              "end": "苏州火车站-地铁站",
+              "mode": "metro",
+              "start_time": "11:09",
+              "end_time": "11:11",
+              "cost": 2,
+              "price": 2,
+              "distance": 1.48,
+              "tickets": 1
+            },
+            {
+              "start": "苏州火车站-地铁站",
+              "end": "苏州站",
+              "mode": "walk",
+              "start_time": "11:11",
+              "end_time": "11:12",
+              "cost": 0,
+              "price": 0,
+              "distance": 0.13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

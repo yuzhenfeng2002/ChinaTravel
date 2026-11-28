@@ -1,0 +1,306 @@
+{
+  "people_number": 4,
+  "start_city": "杭州",
+  "target_city": "北京",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "04:53",
+          "end_time": "06:17",
+          "start": "杭州萧山国际机场",
+          "end": "北京首都国际机场",
+          "price": 524.92,
+          "cost": 524.92,
+          "tickets": 4,
+          "FlightID": "FL497",
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "北京朗湾国际酒店(首都机场新国展店)",
+          "start_time": "06:30",
+          "end_time": "09:00",
+          "price": 269,
+          "cost": 269,
+          "rooms": 2,
+          "room_type": 2,
+          "transports": [
+            {
+              "start": "北京首都国际机场",
+              "end": "北京朗湾国际酒店(首都机场新国展店)",
+              "mode": "taxi",
+              "start_time": "06:30",
+              "end_time": "06:34",
+              "price": 16.3,
+              "cost": 16.3,
+              "distance": 3.31,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "望京SOHO",
+          "start_time": "09:38",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "北京朗湾国际酒店(首都机场新国展店)",
+              "end": "望京SOHO",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.65
+            },
+            {
+              "start": "北京朗湾国际酒店(首都机场新国展店)",
+              "end": "望京SOHO",
+              "mode": "metro",
+              "start_time": "09:19",
+              "end_time": "09:37",
+              "price": 4,
+              "cost": 4,
+              "distance": 9.42,
+              "tickets": 4
+            },
+            {
+              "start": "北京朗湾国际酒店(首都机场新国展店)",
+              "end": "望京SOHO",
+              "mode": "walk",
+              "start_time": "09:37",
+              "end_time": "09:38",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.11
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+          "start_time": "11:31",
+          "end_time": "13:00",
+          "price": 522,
+          "cost": 522,
+          "transports": [
+            {
+              "start": "望京SOHO",
+              "end": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.11
+            },
+            {
+              "start": "望京SOHO",
+              "end": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+              "mode": "metro",
+              "start_time": "11:01",
+              "end_time": "11:22",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.58,
+              "tickets": 4
+            },
+            {
+              "start": "望京SOHO",
+              "end": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+              "mode": "walk",
+              "start_time": "11:22",
+              "end_time": "11:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.83
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "北京朗湾国际酒店(首都机场新国展店)",
+          "start_time": "14:06",
+          "end_time": "24:00",
+          "price": 269,
+          "cost": 269,
+          "rooms": 2,
+          "room_type": 2,
+          "transports": [
+            {
+              "start": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+              "end": "北京朗湾国际酒店(首都机场新国展店)",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.83
+            },
+            {
+              "start": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+              "end": "北京朗湾国际酒店(首都机场新国展店)",
+              "mode": "metro",
+              "start_time": "13:09",
+              "end_time": "13:47",
+              "price": 5,
+              "cost": 5,
+              "distance": 19.2,
+              "tickets": 4
+            },
+            {
+              "start": "酷湘·江南庭院餐厅·士大夫湘菜(国贸店)",
+              "end": "北京朗湾国际酒店(首都机场新国展店)",
+              "mode": "walk",
+              "start_time": "13:47",
+              "end_time": "14:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.65
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "护国寺小吃",
+          "start_time": "09:04",
+          "end_time": "10:00",
+          "price": 32,
+          "cost": 32,
+          "transports": [
+            {
+              "start": "北京朗湾国际酒店(首都机场新国展店)",
+              "end": "护国寺小吃",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.65
+            },
+            {
+              "start": "北京朗湾国际酒店(首都机场新国展店)",
+              "end": "护国寺小吃",
+              "mode": "metro",
+              "start_time": "08:19",
+              "end_time": "09:02",
+              "price": 6,
+              "cost": 6,
+              "distance": 21.69,
+              "tickets": 4
+            },
+            {
+              "start": "北京朗湾国际酒店(首都机场新国展店)",
+              "end": "护国寺小吃",
+              "mode": "walk",
+              "start_time": "09:02",
+              "end_time": "09:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.21
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "白塔寺",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "护国寺小吃",
+              "end": "白塔寺",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.64,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "杏园餐厅",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 59,
+          "cost": 59,
+          "transports": [
+            {
+              "start": "白塔寺",
+              "end": "杏园餐厅",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:00",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.3,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:21",
+          "end_time": "23:45",
+          "start": "北京首都国际机场",
+          "end": "杭州萧山国际机场",
+          "price": 518.45,
+          "cost": 518.45,
+          "tickets": 4,
+          "FlightID": "FL131",
+          "transports": [
+            {
+              "start": "杏园餐厅",
+              "end": "北京首都国际机场",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.27
+            },
+            {
+              "start": "杏园餐厅",
+              "end": "北京首都国际机场",
+              "mode": "metro",
+              "start_time": "13:03",
+              "end_time": "13:52",
+              "price": 6,
+              "cost": 6,
+              "distance": 24.76,
+              "tickets": 4
+            },
+            {
+              "start": "杏园餐厅",
+              "end": "北京首都国际机场",
+              "mode": "walk",
+              "start_time": "13:52",
+              "end_time": "14:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.88
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "people_number": 3,
+  "start_city": "Suzhou",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:37",
+          "end_time": "03:05",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [],
+          "tickets": 3,
+          "TrainID": "K8362",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 11.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Nanjing Station",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "start_time": "03:05",
+              "end_time": "03:16",
+              "cost": 32.17,
+              "distance": 7.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.17
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Sun Yat-sen Mausoleum Scenic Area",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Sun Yat-sen Mausoleum Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:28",
+              "cost": 35.62,
+              "distance": 8.83,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.62
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Sun Yat-sen Mausoleum Scenic Area",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:42",
+              "cost": 33.49,
+              "distance": 8.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.49
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Museum",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Nanjing Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 23.93,
+              "distance": 5.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.93
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Presidential Palace",
+          "start_time": "15:34",
+          "end_time": "17:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Museum",
+              "end": "Nanjing Presidential Palace",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:33",
+              "cost": 14.0,
+              "distance": 2.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Ming Palace Ruins Park",
+          "start_time": "17:12",
+          "end_time": "19:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Presidential Palace",
+              "end": "Nanjing Ming Palace Ruins Park",
+              "mode": "taxi",
+              "start_time": "17:04",
+              "end_time": "17:06",
+              "cost": 11.59,
+              "distance": 1.97,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.59
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 76.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Nanjing Ming Palace Ruins Park",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "19:12",
+              "end_time": "19:32",
+              "cost": 57.61,
+              "distance": 13.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.61
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:30",
+          "end_time": "04:02",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Nanjing Station",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "01:17",
+              "end_time": "01:30",
+              "price": 36.72,
+              "cost": 36.72,
+              "distance": 9.15,
+              "cars": 1
+            }
+          ],
+          "tickets": 3,
+          "TrainID": "K1555",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 6.118115186691284,
+  "planner_version": "or_loop_v2"
+}

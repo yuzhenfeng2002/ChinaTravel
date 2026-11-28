@@ -1,0 +1,594 @@
+{
+  "people_number": 4,
+  "start_city": "Chongqing",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "00:09",
+          "end_time": "01:57",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 709.87,
+          "cost": 2839.48,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL328",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "01:57",
+              "end_time": "02:54",
+              "cost": 168.54,
+              "distance": 38.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 168.54
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Gongqing Forest Park",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai Gongqing Forest Park",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:36",
+              "cost": 60.63,
+              "distance": 14.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.63
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 64.0,
+          "transports": [
+            {
+              "start": "Shanghai Gongqing Forest Park",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:06",
+              "cost": 20.35,
+              "distance": 4.47,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.35
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:29",
+              "cost": 82.94,
+              "distance": 19.61,
+              "type": "taxi",
+              "cars": 1,
+              "price": 82.94
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "15:45",
+          "end_time": "17:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.43,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Le Xin Dynasty (Shanghai Tower Branch)",
+          "start_time": "18:12",
+          "end_time": "18:57",
+          "price": 116.0,
+          "cost": 464.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Le Xin Dynasty (Shanghai Tower Branch)",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:12",
+              "cost": 78.08,
+              "distance": 18.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 78.08
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "19:45",
+          "end_time": "21:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Le Xin Dynasty (Shanghai Tower Branch)",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "18:57",
+              "end_time": "19:04",
+              "cost": 23.02,
+              "distance": 5.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.02
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street shop)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "22:06",
+          "end_time": "23:21",
+          "price": 523.0,
+          "cost": 2092.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street shop)",
+              "mode": "taxi",
+              "start_time": "21:45",
+              "end_time": "21:56",
+              "cost": 32.01,
+              "distance": 7.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street shop)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.16,
+              "cost": 11.16,
+              "distance": 1.85,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Brightness Ecological Park",
+          "start_time": "10:14",
+          "end_time": "11:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Brightness Ecological Park",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "09:22",
+              "cost": 95.17,
+              "distance": 22.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 95.17
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "TVB Garden Cafe",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 107.0,
+          "cost": 428.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Brightness Ecological Park",
+              "end": "TVB Garden Cafe",
+              "mode": "taxi",
+              "start_time": "11:44",
+              "end_time": "12:04",
+              "cost": 55.49,
+              "distance": 13.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 55.49
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Pujiang Country Park",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "TVB Garden Cafe",
+              "end": "Pujiang Country Park",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:44",
+              "cost": 81.96,
+              "distance": 19.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 81.96
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "16:27",
+          "end_time": "17:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pujiang Country Park",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "16:05",
+              "cost": 191.98,
+              "distance": 43.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 191.98
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+          "start_time": "18:29",
+          "end_time": "19:14",
+          "price": 104.0,
+          "cost": 416.0,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "mode": "taxi",
+              "start_time": "17:27",
+              "end_time": "18:29",
+              "cost": 183.66,
+              "distance": 41.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 183.66
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "19:40",
+          "end_time": "20:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "19:14",
+              "end_time": "19:32",
+              "cost": 48.71,
+              "distance": 12.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.71
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street shop)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "21:13",
+          "end_time": "23:43",
+          "price": 523.0,
+          "cost": 2092.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street shop)",
+              "mode": "taxi",
+              "start_time": "20:40",
+              "end_time": "20:44",
+              "cost": 14.86,
+              "distance": 2.9,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 108.0,
+          "cost": 432.0,
+          "transports": [
+            {
+              "start": "Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street shop)",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.29,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:51",
+              "cost": 11.0,
+              "distance": 1.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:31",
+              "cost": 11.0,
+              "distance": 0.8,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 12.74,
+              "distance": 2.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+          "start_time": "15:34",
+          "end_time": "17:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:08",
+              "cost": 23.93,
+              "distance": 5.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.93
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Dongchang Road Ferry",
+          "start_time": "18:02",
+          "end_time": "19:02",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Oriental Pearl Tower 259-Meter Fully Transparent Suspended Sightseeing Corridor",
+              "end": "Dongchang Road Ferry",
+              "mode": "taxi",
+              "start_time": "17:34",
+              "end_time": "17:35",
+              "cost": 11.0,
+              "distance": 1.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Oriental Pearl Coca-Cola Happy Restaurant",
+          "start_time": "19:10",
+          "end_time": "19:55",
+          "price": 195.0,
+          "cost": 780.0,
+          "transports": [
+            {
+              "start": "Dongchang Road Ferry",
+              "end": "Oriental Pearl Coca-Cola Happy Restaurant",
+              "mode": "taxi",
+              "start_time": "19:02",
+              "end_time": "19:03",
+              "cost": 11.0,
+              "distance": 1.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:23",
+          "end_time": "01:11",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 764.48,
+          "cost": 3057.92,
+          "transports": [
+            {
+              "start": "Oriental Pearl Coca-Cola Happy Restaurant",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:55",
+              "end_time": "20:18",
+              "cost": 66.19,
+              "distance": 15.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 66.19
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL034",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.76257824897766,
+  "planner_version": "or_loop_v2"
+}

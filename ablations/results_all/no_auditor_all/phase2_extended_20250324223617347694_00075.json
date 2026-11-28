@@ -1,0 +1,433 @@
+{
+  "people_number": 5,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [],
+          "tickets": 5,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "03:24",
+              "cost": 33.8,
+              "distance": 3.49,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.9
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Jinxi Ancient Town",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "Jinxi Ancient Town",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:58",
+              "cost": 253.22,
+              "distance": 29.31,
+              "type": "taxi",
+              "cars": 2,
+              "price": 126.61
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 55.0,
+          "transports": [
+            {
+              "start": "Jinxi Ancient Town",
+              "end": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:15",
+              "cost": 263.46,
+              "distance": 30.45,
+              "type": "taxi",
+              "cars": 2,
+              "price": 131.73
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Yuantong Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "end": "Yuantong Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:20",
+              "cost": 112.72,
+              "distance": 13.7,
+              "type": "taxi",
+              "cars": 2,
+              "price": 56.36
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "West Garden Temple",
+          "start_time": "15:28",
+          "end_time": "16:58",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yuantong Temple",
+              "end": "West Garden Temple",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:28",
+              "cost": 161.3,
+              "distance": 19.1,
+              "type": "taxi",
+              "cars": 2,
+              "price": 80.65
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Eslite Bookstore (Eslite Life Suzhou Store)",
+          "start_time": "17:15",
+          "end_time": "18:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "West Garden Temple",
+              "end": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "mode": "taxi",
+              "start_time": "16:58",
+              "end_time": "17:15",
+              "cost": 94.78,
+              "distance": 11.71,
+              "type": "taxi",
+              "cars": 2,
+              "price": 47.39
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+          "start_time": "18:31",
+          "end_time": "19:31",
+          "price": 12.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:31",
+              "cost": 90.12,
+              "distance": 11.19,
+              "type": "taxi",
+              "cars": 2,
+              "price": 45.06
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 206.0,
+          "cost": 618.0,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "19:31",
+              "end_time": "19:56",
+              "cost": 142.26,
+              "distance": 16.98,
+              "type": "taxi",
+              "cars": 2,
+              "price": 71.13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Madongpei Shaomai (Guangji Road Branch)",
+          "start_time": "07:56",
+          "end_time": "08:41",
+          "price": 14.0,
+          "cost": 70.0,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Madongpei Shaomai (Guangji Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:56",
+              "price": 74.75,
+              "cost": 149.5,
+              "distance": 17.79,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Culture and Arts Centre",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Madongpei Shaomai (Guangji Road Branch)",
+              "end": "Suzhou Culture and Arts Centre",
+              "mode": "taxi",
+              "start_time": "08:41",
+              "end_time": "08:56",
+              "cost": 81.1,
+              "distance": 10.19,
+              "type": "taxi",
+              "cars": 2,
+              "price": 40.55
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Suzhou Culture and Arts Centre",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:45",
+              "cost": 83.72,
+              "distance": 10.48,
+              "type": "taxi",
+              "cars": 2,
+              "price": 41.86
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Maple Bridge Scenic Area",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "end": "Maple Bridge Scenic Area",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 27.56,
+              "distance": 2.59,
+              "type": "taxi",
+              "cars": 2,
+              "price": 13.78
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Museum",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Maple Bridge Scenic Area",
+              "end": "Suzhou Museum",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:38",
+              "cost": 51.22,
+              "distance": 5.97,
+              "type": "taxi",
+              "cars": 2,
+              "price": 25.61
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Water Tour",
+          "start_time": "17:55",
+          "end_time": "19:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Museum",
+              "end": "Suzhou Water Tour",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "16:54",
+              "cost": 36.3,
+              "distance": 3.84,
+              "type": "taxi",
+              "cars": 2,
+              "price": 18.15
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "21:19",
+          "end_time": "23:49",
+          "price": 206.0,
+          "cost": 618.0,
+          "transports": [
+            {
+              "start": "Suzhou Water Tour",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "19:55",
+              "end_time": "20:17",
+              "cost": 125.74,
+              "distance": 15.15,
+              "type": "taxi",
+              "cars": 2,
+              "price": 62.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xiyuan Temple Vegetarian Restaurant (Liuyuan Road Branch)",
+          "start_time": "07:56",
+          "end_time": "08:41",
+          "price": 19.0,
+          "cost": 95.0,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Xiyuan Temple Vegetarian Restaurant (Liuyuan Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:56",
+              "price": 74.38,
+              "cost": 148.76,
+              "distance": 17.71,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "train",
+          "start_time": "10:13",
+          "end_time": "12:46",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [
+            {
+              "start": "Xiyuan Temple Vegetarian Restaurant (Liuyuan Road Branch)",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "08:41",
+              "end_time": "08:45",
+              "cost": 29.16,
+              "distance": 2.82,
+              "type": "taxi",
+              "cars": 2,
+              "price": 14.58
+            }
+          ],
+          "tickets": 5,
+          "TrainID": "K290",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 12.965956687927246,
+  "planner_version": "or_loop_v2"
+}

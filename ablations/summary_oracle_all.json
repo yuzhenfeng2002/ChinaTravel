@@ -1,0 +1,82 @@
+{
+  "full_all": {
+    "MicEPR": 100.0,
+    "MacEPR": 100.0,
+    "C-LPR": 60.509090909090915,
+    "FPR": 2.0,
+    "DAV": 0.0,
+    "ATT": 0.0,
+    "DDR": 0.0,
+    "Overall": 35.92727272727272,
+    "n_pass": 2,
+    "mean_s": 24.577630000000003,
+    "max_s": 42.554,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 331,
+    "llm_err": 0,
+    "n": 100
+  },
+  "no_llm_all": {
+    "MicEPR": 100.0,
+    "MacEPR": 100.0,
+    "C-LPR": 59.85454545454545,
+    "FPR": 1.0,
+    "DAV": 0.25,
+    "ATT": 1.0,
+    "DDR": 0.0,
+    "Overall": 35.42613636363636,
+    "n_pass": 1,
+    "mean_s": 14.876940000000005,
+    "max_s": 31.593,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 0,
+    "llm_err": 0,
+    "n": 100
+  },
+  "oracle_full_all": {
+    "MicEPR": 99.4074074074074,
+    "MacEPR": 98.0,
+    "C-LPR": 66.10909090909091,
+    "FPR": 2.0,
+    "DAV": 0.25,
+    "ATT": 1.0,
+    "DDR": 0.0,
+    "Overall": 37.13051346801346,
+    "n_pass": 2,
+    "mean_s": 23.336299999999998,
+    "max_s": 51.932,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 295,
+    "llm_err": 0,
+    "n": 100
+  },
+  "oracle_no_llm_all": {
+    "MicEPR": 99.4074074074074,
+    "MacEPR": 98.0,
+    "C-LPR": 66.03636363636363,
+    "FPR": 2.0,
+    "DAV": 0.25,
+    "ATT": 1.0,
+    "DDR": 0.0,
+    "Overall": 37.112331649831646,
+    "n_pass": 2,
+    "mean_s": 13.17119,
+    "max_s": 46.149,
+    "fallbacks": 0,
+    "statuses": [
+      "ok"
+    ],
+    "llm_ok": 0,
+    "llm_err": 0,
+    "n": 100
+  }
+}

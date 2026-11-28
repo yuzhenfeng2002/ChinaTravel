@@ -1,0 +1,335 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 402.0,
+          "cost": 402.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:29",
+              "cost": 57.85,
+              "distance": 14.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.85
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Maglev Train",
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 50.0,
+          "cost": 50.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shanghai Disneyland Hotel · Lumiere's Kitchen",
+              "end": "Maglev Train",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:33",
+              "cost": 50.45,
+              "distance": 12.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 50.45
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Guangfulin Cultural Site",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Maglev Train",
+              "end": "Guangfulin Cultural Site",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "13:27",
+              "cost": 165.81,
+              "distance": 38.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 165.81
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "16:18",
+          "end_time": "17:18",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangfulin Cultural Site",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:51",
+              "cost": 60.57,
+              "distance": 14.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.57
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Royal Banquet Hall",
+          "start_time": "18:43",
+          "end_time": "19:43",
+          "price": 526.0,
+          "cost": 526.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "Royal Banquet Hall",
+              "mode": "taxi",
+              "start_time": "17:18",
+              "end_time": "18:43",
+              "cost": 252.29,
+              "distance": 57.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 252.29
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "20:53",
+          "end_time": "23:23",
+          "price": 303.0,
+          "cost": 303.0,
+          "transports": [
+            {
+              "start": "Royal Banquet Hall",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "19:43",
+              "end_time": "19:52",
+              "cost": 25.75,
+              "distance": 6.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.75
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:04",
+              "price": 97.97,
+              "cost": 97.97,
+              "distance": 22.95,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 29.8,
+          "cost": 29.8,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "09:24",
+              "cost": 100.0,
+              "distance": 23.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 100.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Four Springs Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 33.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Dongba Donbar (Lujiazui Tourist Loop Line)",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:10",
+              "cost": 117.43,
+              "distance": 27.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 117.43
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Planetarium",
+          "start_time": "14:30",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai Planetarium",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "14:30",
+              "cost": 267.62,
+              "distance": 60.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 267.62
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "16:53",
+          "end_time": "17:53",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Planetarium",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:53",
+              "cost": 155.13,
+              "distance": 35.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 155.13
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "18:24",
+          "end_time": "19:24",
+          "price": 45.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "17:53",
+              "end_time": "18:24",
+              "cost": 89.35,
+              "distance": 21.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 89.35
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:24",
+              "end_time": "19:44",
+              "cost": 55.36,
+              "distance": 13.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 55.36
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.345473051071167,
+  "planner_version": "or_loop_v2"
+}

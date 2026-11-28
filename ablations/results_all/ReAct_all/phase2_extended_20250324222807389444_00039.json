@@ -1,0 +1,351 @@
+{
+  "people_number": 1,
+  "start_city": "北京",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:11",
+          "end_time": "03:36",
+          "start": "北京首都国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 923.58,
+          "cost": 923.58,
+          "FlightID": "FL095",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "上围艺术村",
+          "type": "attraction",
+          "start_time": "04:41",
+          "end_time": "07:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "上围艺术村",
+              "mode": "taxi",
+              "start_time": "04:00",
+              "end_time": "04:41",
+              "price": 120.51,
+              "cost": 120.51,
+              "distance": 27.96
+            }
+          ]
+        },
+        {
+          "position": "观澜古墟",
+          "type": "attraction",
+          "start_time": "07:07",
+          "end_time": "10:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "上围艺术村",
+              "end": "观澜古墟",
+              "mode": "taxi",
+              "start_time": "07:00",
+              "end_time": "07:07",
+              "price": 22.84,
+              "cost": 22.84,
+              "distance": 5.18
+            }
+          ]
+        },
+        {
+          "position": "达尔登美锦酒店",
+          "type": "accommodation",
+          "start_time": "10:28",
+          "end_time": "24:00",
+          "cost": 331,
+          "price": 331,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "观澜古墟",
+              "end": "达尔登美锦酒店",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:28",
+              "price": 81.62,
+              "cost": 81.62,
+              "distance": 19.32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "大梅沙海滨公园",
+          "type": "attraction",
+          "start_time": "10:23",
+          "end_time": "13:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "达尔登美锦酒店",
+              "end": "西丽",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.07
+            },
+            {
+              "start": "西丽",
+              "end": "大梅沙",
+              "mode": "metro",
+              "start_time": "09:07",
+              "end_time": "10:23",
+              "price": 7,
+              "cost": 7,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "福鑫记猪肚鸡(东门茂业店)",
+          "type": "lunch",
+          "start_time": "13:53",
+          "end_time": "15:00",
+          "cost": 80,
+          "price": 80,
+          "transports": [
+            {
+              "start": "大梅沙",
+              "end": "沙布",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:53",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 1
+            },
+            {
+              "start": "沙布",
+              "end": "福鑫记猪肚鸡(东门茂业店)",
+              "mode": "walk",
+              "start_time": "13:53",
+              "end_time": "13:53",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.26
+            }
+          ]
+        },
+        {
+          "position": "达尔登美锦酒店",
+          "type": "accommodation",
+          "start_time": "15:38",
+          "end_time": "24:00",
+          "cost": 331,
+          "price": 331,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "福鑫记猪肚鸡(东门茂业店)",
+              "end": "沙布",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.26
+            },
+            {
+              "start": "沙布",
+              "end": "西丽",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:38",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 1
+            },
+            {
+              "start": "西丽",
+              "end": "达尔登美锦酒店",
+              "mode": "walk",
+              "start_time": "15:38",
+              "end_time": "15:38",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "喜悦荟(景田店)",
+          "type": "breakfast",
+          "start_time": "07:52",
+          "end_time": "09:00",
+          "cost": 28,
+          "price": 28,
+          "transports": [
+            {
+              "start": "达尔登美锦酒店",
+              "end": "西丽",
+              "mode": "walk",
+              "start_time": "07:30",
+              "end_time": "07:37",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.07
+            },
+            {
+              "start": "西丽",
+              "end": "香蜜北",
+              "mode": "metro",
+              "start_time": "07:37",
+              "end_time": "07:52",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 1
+            },
+            {
+              "start": "香蜜北",
+              "end": "喜悦荟(景田店)",
+              "mode": "walk",
+              "start_time": "07:52",
+              "end_time": "07:52",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.43
+            }
+          ]
+        },
+        {
+          "position": "gaga(欢乐海岸城店)",
+          "type": "lunch",
+          "start_time": "09:32",
+          "end_time": "11:00",
+          "cost": 80,
+          "price": 80,
+          "transports": [
+            {
+              "start": "喜悦荟(景田店)",
+              "end": "香蜜北",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.43
+            },
+            {
+              "start": "香蜜北",
+              "end": "泰安",
+              "mode": "metro",
+              "start_time": "09:00",
+              "end_time": "09:32",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 1
+            },
+            {
+              "start": "泰安",
+              "end": "gaga(欢乐海岸城店)",
+              "mode": "walk",
+              "start_time": "09:32",
+              "end_time": "09:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.57
+            }
+          ]
+        },
+        {
+          "position": "深圳珠宝博物馆",
+          "type": "attraction",
+          "start_time": "11:01",
+          "end_time": "17:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "gaga(欢乐海岸城店)",
+              "end": "深圳珠宝博物馆",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.92
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:24",
+          "end_time": "01:49",
+          "start": "深圳宝安国际机场",
+          "end": "北京大兴国际机场",
+          "price": 1006.35,
+          "cost": 1006.35,
+          "FlightID": "FL174",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "深圳珠宝博物馆",
+              "end": "泰安",
+              "mode": "walk",
+              "start_time": "17:00",
+              "end_time": "17:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            },
+            {
+              "start": "泰安",
+              "end": "机场东",
+              "mode": "metro",
+              "start_time": "17:00",
+              "end_time": "18:15",
+              "price": 7,
+              "cost": 7,
+              "distance": 0,
+              "tickets": 1
+            },
+            {
+              "start": "机场东",
+              "end": "深圳宝安国际机场",
+              "mode": "walk",
+              "start_time": "18:15",
+              "end_time": "18:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

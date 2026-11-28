@@ -1,0 +1,15 @@
+{
+  "search_time_sec": 100.99947810173035,
+  "llm_inference_time_sec": 90.42645263671875,
+  "input_token_count": 249876,
+  "output_token_count": 15009,
+  "input_token_maxx": 7466,
+  "llm_rec_count": 35,
+  "llm_rec_format_error_count": 1,
+  "search_nodes": 347628,
+  "backtrack_count": 346656,
+  "constraints_validation_count": 0,
+  "commonsense_pass_count": 0,
+  "logical_pass_count": 0,
+  "all_constraints_pass": 0
+}

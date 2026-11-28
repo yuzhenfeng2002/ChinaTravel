@@ -1,0 +1,548 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 2291.2,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:59",
+              "cost": 150.52,
+              "distance": 34.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.52
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai International Light Festival",
+          "start_time": "08:34",
+          "end_time": "09:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai International Light Festival",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:34",
+              "cost": 51.81,
+              "distance": 12.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 51.81
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Le Caisa Pizza (Jing'an Joy City Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 76.0,
+          "cost": 304.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shanghai International Light Festival",
+              "end": "Le Caisa Pizza (Jing'an Joy City Branch)",
+              "mode": "taxi",
+              "start_time": "09:04",
+              "end_time": "09:22",
+              "cost": 48.89,
+              "distance": 12.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.89
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Lu Xun Park",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Le Caisa Pizza (Jing'an Joy City Branch)",
+              "end": "Lu Xun Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 18.85,
+              "distance": 4.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.85
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Gucun Park",
+          "start_time": "16:03",
+          "end_time": "17:03",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lu Xun Park",
+              "end": "Gucun Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:19",
+              "cost": 54.24,
+              "distance": 13.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 54.24
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Xiaojiang Mountain · Exquisite Xinjiang Cuisine (Magnolia Plaza Branch)",
+          "start_time": "17:58",
+          "end_time": "18:43",
+          "price": 97.0,
+          "cost": 388.0,
+          "transports": [
+            {
+              "start": "Gucun Park",
+              "end": "Xiaojiang Mountain · Exquisite Xinjiang Cuisine (Magnolia Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "17:03",
+              "end_time": "17:26",
+              "cost": 65.73,
+              "distance": 15.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 65.73
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "19:17",
+          "end_time": "20:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xiaojiang Mountain · Exquisite Xinjiang Cuisine (Magnolia Plaza Branch)",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "18:43",
+              "end_time": "19:12",
+              "cost": 84.7,
+              "distance": 20.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 84.7
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "20:53",
+          "end_time": "23:23",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:17",
+              "end_time": "20:24",
+              "cost": 21.78,
+              "distance": 4.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.78
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "08:05",
+          "end_time": "08:50",
+          "price": 28.0,
+          "cost": 112.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:05",
+              "price": 101.62,
+              "cost": 101.62,
+              "distance": 23.76,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Sightseeing Night Market (Venice Water City Night)",
+          "start_time": "09:00",
+          "end_time": "09:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Sightseeing Night Market (Venice Water City Night)",
+              "mode": "taxi",
+              "start_time": "08:50",
+              "end_time": "09:00",
+              "cost": 29.11,
+              "distance": 6.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.11
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Cafe del Volcan (Yongkang Road Branch)",
+          "start_time": "12:14",
+          "end_time": "13:14",
+          "price": 37.0,
+          "cost": 148.0,
+          "transports": [
+            {
+              "start": "Sightseeing Night Market (Venice Water City Night)",
+              "end": "Cafe del Volcan (Yongkang Road Branch)",
+              "mode": "taxi",
+              "start_time": "09:30",
+              "end_time": "09:41",
+              "cost": 31.22,
+              "distance": 7.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.22
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Cafe del Volcan (Yongkang Road Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "13:14",
+              "end_time": "13:45",
+              "cost": 90.68,
+              "distance": 21.33,
+              "type": "taxi",
+              "cars": 1,
+              "price": 90.68
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wishing Star Park",
+          "start_time": "15:33",
+          "end_time": "17:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Wishing Star Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "18:07",
+          "end_time": "19:07",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wishing Star Park",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "17:33",
+              "end_time": "17:53",
+              "cost": 56.76,
+              "distance": 13.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.76
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Oriental Pearl Coca-Cola Happy Restaurant",
+          "start_time": "19:15",
+          "end_time": "20:00",
+          "price": 195.0,
+          "cost": 780.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Oriental Pearl Coca-Cola Happy Restaurant",
+              "mode": "taxi",
+              "start_time": "19:07",
+              "end_time": "19:15",
+              "cost": 25.41,
+              "distance": 5.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.41
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Oriental Pearl Coca-Cola Happy Restaurant",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:30",
+              "cost": 85.27,
+              "distance": 20.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 85.27
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 163.0,
+          "cost": 652.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:00",
+              "price": 87.02,
+              "cost": 87.02,
+              "distance": 20.52,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "08:47",
+              "cost": 11.66,
+              "distance": 1.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.66
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Imperial Banquet Chinese Restaurant",
+          "start_time": "11:15",
+          "end_time": "12:15",
+          "price": 433.0,
+          "cost": 1732.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Imperial Banquet Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:25",
+              "cost": 72.59,
+              "distance": 17.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 72.59
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "14:06",
+          "end_time": "16:36",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Imperial Banquet Chinese Restaurant",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "12:15",
+              "end_time": "12:43",
+              "cost": 81.14,
+              "distance": 19.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 81.14
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Past Progressive Dining: 90s Memory Museum",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 100.0,
+          "cost": 400.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Past Progressive Dining: 90s Memory Museum",
+              "mode": "taxi",
+              "start_time": "16:36",
+              "end_time": "16:41",
+              "cost": 17.45,
+              "distance": 3.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.45
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Past Progressive Dining: 90s Memory Museum",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:33",
+              "cost": 51.35,
+              "distance": 12.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 51.35
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.8354709148407,
+  "planner_version": "or_loop_v2"
+}

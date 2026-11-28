@@ -1,0 +1,153 @@
+{
+  "people_number": 2,
+  "start_city": "Guangzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "07:16",
+          "end_time": "04:24",
+          "start": "Guangzhou Station",
+          "end": "Hangzhou South Railway Station",
+          "price": 419.25,
+          "cost": 838.5,
+          "tickets": 2,
+          "transports": [],
+          "TrainID": "K512",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Laxi Street Food Plaza",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou South Railway Station",
+              "end": "Laxi Street Food Plaza",
+              "mode": "taxi",
+              "start_time": "04:24",
+              "end_time": "04:38",
+              "cost": 39.1,
+              "distance": 9.83,
+              "type": "taxi",
+              "cars": 1,
+              "price": 39.1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 298.0,
+          "transports": [
+            {
+              "start": "Laxi Street Food Plaza",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:46",
+              "cost": 43.68,
+              "distance": 10.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 43.68
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 298.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 298.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 298.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "19:49",
+          "end_time": "15:04",
+          "start": "Hangzhou South Railway Station",
+          "end": "Guangzhou Station",
+          "price": 419.25,
+          "cost": 838.5,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Hangzhou South Railway Station",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:54",
+              "price": 67.26,
+              "cost": 67.26,
+              "distance": 16.13,
+              "cars": 1
+            }
+          ],
+          "direction": "return",
+          "tickets": 2,
+          "TrainID": "K511"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 18.242183923721313,
+  "planner_version": "or_loop_v2"
+}

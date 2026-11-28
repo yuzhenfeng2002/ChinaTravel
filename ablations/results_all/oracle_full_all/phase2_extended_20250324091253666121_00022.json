@@ -1,0 +1,961 @@
+{
+  "people_number": 5,
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "05:04",
+          "end_time": "05:23",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 290.94,
+          "cost": 1454.7,
+          "transports": [],
+          "tickets": 5,
+          "FlightID": "FL369",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 6.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "05:23",
+              "end_time": "06:46",
+              "cost": 491.14,
+              "distance": 55.75,
+              "type": "taxi",
+              "cars": 2,
+              "price": 245.57
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "China Shadow Puppet Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "China Shadow Puppet Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 22.0,
+              "distance": 1.11,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 5.0,
+          "cost": 25.0,
+          "transports": [
+            {
+              "start": "China Shadow Puppet Museum",
+              "end": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:32",
+              "cost": 22.0,
+              "distance": 1.61,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "end": "Chengdu Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 22.0,
+              "distance": 1.57,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Music Flower Valley",
+          "start_time": "15:48",
+          "end_time": "17:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Museum",
+              "end": "Music Flower Valley",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:22",
+              "cost": 127.32,
+              "distance": 15.33,
+              "type": "taxi",
+              "cars": 2,
+              "price": 63.66
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Big Pear Roast Duck (Longhu Xingyuehui Branch)",
+          "start_time": "18:24",
+          "end_time": "19:09",
+          "price": 124.0,
+          "cost": 620.0,
+          "transports": [
+            {
+              "start": "Music Flower Valley",
+              "end": "Big Pear Roast Duck (Longhu Xingyuehui Branch)",
+              "mode": "taxi",
+              "start_time": "17:48",
+              "end_time": "18:24",
+              "cost": 209.14,
+              "distance": 24.41,
+              "type": "taxi",
+              "cars": 2,
+              "price": 104.57
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Huanhua Creek Park",
+          "start_time": "19:19",
+          "end_time": "20:19",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Big Pear Roast Duck (Longhu Xingyuehui Branch)",
+              "end": "Huanhua Creek Park",
+              "mode": "taxi",
+              "start_time": "19:09",
+              "end_time": "19:19",
+              "cost": 57.52,
+              "distance": 6.87,
+              "type": "taxi",
+              "cars": 2,
+              "price": 28.76
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "rooms": 5,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 158.0,
+          "cost": 790.0,
+          "transports": [
+            {
+              "start": "Huanhua Creek Park",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "20:19",
+              "end_time": "20:24",
+              "cost": 33.88,
+              "distance": 3.5,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+          "start_time": "07:33",
+          "end_time": "08:18",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 12.4,
+              "cost": 24.8,
+              "distance": 2.2,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Du Fu Thatched Cottage Museum",
+          "start_time": "09:42",
+          "end_time": "11:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "end": "Du Fu Thatched Cottage Museum",
+              "mode": "taxi",
+              "start_time": "08:18",
+              "end_time": "09:35",
+              "cost": 451.72,
+              "distance": 51.37,
+              "type": "taxi",
+              "cars": 2,
+              "price": 225.86
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Qingcheng Banquet · Local Cuisine",
+          "start_time": "12:57",
+          "end_time": "13:57",
+          "price": 66.0,
+          "cost": 330.0,
+          "transports": [
+            {
+              "start": "Du Fu Thatched Cottage Museum",
+              "end": "Qingcheng Banquet · Local Cuisine",
+              "mode": "taxi",
+              "start_time": "11:42",
+              "end_time": "11:43",
+              "cost": 22.0,
+              "distance": 1.31,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Sichuan Cuisine Museum",
+          "start_time": "14:46",
+          "end_time": "15:46",
+          "price": 58.5,
+          "cost": 292.5,
+          "transports": [
+            {
+              "start": "Qingcheng Banquet · Local Cuisine",
+              "end": "Chengdu Sichuan Cuisine Museum",
+              "mode": "taxi",
+              "start_time": "13:57",
+              "end_time": "14:46",
+              "cost": 285.6,
+              "distance": 32.91,
+              "type": "taxi",
+              "cars": 2,
+              "price": 142.8
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Yiyuan Garden Art Museum",
+          "start_time": "16:17",
+          "end_time": "17:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Sichuan Cuisine Museum",
+              "end": "Yiyuan Garden Art Museum",
+              "mode": "taxi",
+              "start_time": "15:46",
+              "end_time": "16:17",
+              "cost": 180.76,
+              "distance": 21.26,
+              "type": "taxi",
+              "cars": 2,
+              "price": 90.38
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Cooking Fire (Xiaotong Alley Branch)",
+          "start_time": "17:27",
+          "end_time": "18:12",
+          "price": 65.0,
+          "cost": 325.0,
+          "transports": [
+            {
+              "start": "Yiyuan Garden Art Museum",
+              "end": "Cooking Fire (Xiaotong Alley Branch)",
+              "mode": "taxi",
+              "start_time": "17:17",
+              "end_time": "17:27",
+              "cost": 58.42,
+              "distance": 7.0,
+              "type": "taxi",
+              "cars": 2,
+              "price": 29.21
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Global Center",
+          "start_time": "19:29",
+          "end_time": "21:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Cooking Fire (Xiaotong Alley Branch)",
+              "end": "Chengdu Global Center",
+              "mode": "taxi",
+              "start_time": "18:12",
+              "end_time": "18:27",
+              "cost": 82.28,
+              "distance": 10.32,
+              "type": "taxi",
+              "cars": 2,
+              "price": 41.14
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "rooms": 5,
+          "start_time": "22:15",
+          "end_time": "24:45",
+          "price": 158.0,
+          "cost": 790.0,
+          "transports": [
+            {
+              "start": "Chengdu Global Center",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "21:59",
+              "end_time": "22:15",
+              "cost": 89.88,
+              "distance": 11.16,
+              "type": "taxi",
+              "cars": 2,
+              "price": 44.94
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "St. Regis Chengdu · Xiu Restaurant",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 191.0,
+          "cost": 955.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "St. Regis Chengdu · Xiu Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 22.0,
+              "distance": 1.69,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Provincial Library",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "St. Regis Chengdu · Xiu Restaurant",
+              "end": "Sichuan Provincial Library",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "08:17",
+              "cost": 22.0,
+              "distance": 0.63,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+          "start_time": "12:32",
+          "end_time": "13:32",
+          "price": 18.0,
+          "cost": 90.0,
+          "transports": [
+            {
+              "start": "Sichuan Provincial Library",
+              "end": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:32",
+              "cost": 22.0,
+              "distance": 1.54,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Library",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "end": "Chengdu Library",
+              "mode": "taxi",
+              "start_time": "13:32",
+              "end_time": "13:34",
+              "cost": 22.0,
+              "distance": 1.61,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Yongling Museum",
+          "start_time": "15:34",
+          "end_time": "16:34",
+          "price": 20.0,
+          "cost": 100.0,
+          "transports": [
+            {
+              "start": "Chengdu Library",
+              "end": "Chengdu Yongling Museum",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:34",
+              "cost": 28.68,
+              "distance": 2.75,
+              "type": "taxi",
+              "cars": 2,
+              "price": 14.34
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Live Insect Museum",
+          "start_time": "16:56",
+          "end_time": "17:56",
+          "price": 78.0,
+          "cost": 390.0,
+          "transports": [
+            {
+              "start": "Chengdu Yongling Museum",
+              "end": "Sichuan Live Insect Museum",
+              "mode": "taxi",
+              "start_time": "16:34",
+              "end_time": "16:56",
+              "cost": 125.24,
+              "distance": 15.09,
+              "type": "taxi",
+              "cars": 2,
+              "price": 62.62
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Gather 'Round: Round Table Coffee Bar",
+          "start_time": "18:19",
+          "end_time": "19:19",
+          "price": 27.0,
+          "cost": 135.0,
+          "transports": [
+            {
+              "start": "Sichuan Live Insect Museum",
+              "end": "Gather 'Round: Round Table Coffee Bar",
+              "mode": "taxi",
+              "start_time": "17:56",
+              "end_time": "18:19",
+              "cost": 131.0,
+              "distance": 15.73,
+              "type": "taxi",
+              "cars": 2,
+              "price": 65.5
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "rooms": 5,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 158.0,
+          "cost": 790.0,
+          "transports": [
+            {
+              "start": "Gather 'Round: Round Table Coffee Bar",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "19:19",
+              "end_time": "19:20",
+              "cost": 22.0,
+              "distance": 1.21,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Chengdu W Hotel · ZING All-Day Dining Restaurant",
+          "start_time": "07:45",
+          "end_time": "08:30",
+          "price": 156.0,
+          "cost": 780.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Chengdu W Hotel · ZING All-Day Dining Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:45",
+              "price": 41.4,
+              "cost": 82.8,
+              "distance": 10.38,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Large Aircraft Science Museum",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu W Hotel · ZING All-Day Dining Restaurant",
+              "end": "Sichuan Large Aircraft Science Museum",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "08:46",
+              "cost": 87.44,
+              "distance": 10.89,
+              "type": "taxi",
+              "cars": 2,
+              "price": 43.72
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "NobleWELL Vegetarian Cuisine",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 28.0,
+          "cost": 140.0,
+          "transports": [
+            {
+              "start": "Sichuan Large Aircraft Science Museum",
+              "end": "NobleWELL Vegetarian Cuisine",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:50",
+              "cost": 113.32,
+              "distance": 13.77,
+              "type": "taxi",
+              "cars": 2,
+              "price": 56.66
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Cat Museum",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "NobleWELL Vegetarian Cuisine",
+              "end": "Cat Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:18",
+              "cost": 100.38,
+              "distance": 12.33,
+              "type": "taxi",
+              "cars": 2,
+              "price": 50.19
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Heartbreak Museum (Chunxi Road Flagship Store)",
+          "start_time": "17:15",
+          "end_time": "18:15",
+          "price": 39.9,
+          "cost": 199.5,
+          "transports": [
+            {
+              "start": "Cat Museum",
+              "end": "Chengdu Heartbreak Museum (Chunxi Road Flagship Store)",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:15",
+              "cost": 82.7,
+              "distance": 10.37,
+              "type": "taxi",
+              "cars": 2,
+              "price": 41.35
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 23.0,
+          "cost": 115.0,
+          "transports": [
+            {
+              "start": "Chengdu Heartbreak Museum (Chunxi Road Flagship Store)",
+              "end": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:17",
+              "cost": 23.14,
+              "distance": 1.96,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.57
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Mysteries of Life Museum",
+          "start_time": "19:17",
+          "end_time": "20:17",
+          "price": 89.0,
+          "cost": 445.0,
+          "transports": [
+            {
+              "start": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "end": "Mysteries of Life Museum",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:17",
+              "cost": 22.0,
+              "distance": 1.34,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "rooms": 5,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 158.0,
+          "cost": 790.0,
+          "transports": [
+            {
+              "start": "Mysteries of Life Museum",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "20:17",
+              "end_time": "20:19",
+              "cost": 22.0,
+              "distance": 1.35,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Chengdu Yuehuimei Hotel",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Manjushri Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 22.0,
+              "distance": 1.11,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Natural History Museum",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 20.0,
+          "cost": 100.0,
+          "transports": [
+            {
+              "start": "Manjushri Temple",
+              "end": "Chengdu Natural History Museum",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:10",
+              "cost": 57.76,
+              "distance": 6.91,
+              "type": "taxi",
+              "cars": 2,
+              "price": 28.88
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Rongrong Peking University Bedspread Noodles (Main Store)",
+          "start_time": "12:58",
+          "end_time": "13:58",
+          "price": 17.0,
+          "cost": 85.0,
+          "transports": [
+            {
+              "start": "Chengdu Natural History Museum",
+              "end": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:40",
+              "cost": 57.94,
+              "distance": 6.93,
+              "type": "taxi",
+              "cars": 2,
+              "price": 28.97
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Panda Science Exploration Museum",
+          "start_time": "14:13",
+          "end_time": "15:13",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rongrong Peking University Bedspread Noodles (Main Store)",
+              "end": "Panda Science Exploration Museum",
+              "mode": "taxi",
+              "start_time": "13:58",
+              "end_time": "14:12",
+              "cost": 78.1,
+              "distance": 9.81,
+              "type": "taxi",
+              "cars": 2,
+              "price": 39.05
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "15:30",
+          "end_time": "18:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Panda Science Exploration Museum",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "15:13",
+              "end_time": "15:30",
+              "cost": 95.44,
+              "distance": 11.78,
+              "type": "taxi",
+              "cars": 2,
+              "price": 47.72
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Chengdu Foodie (Kuixinglou Branch)",
+          "start_time": "18:35",
+          "end_time": "19:35",
+          "price": 51.0,
+          "cost": 255.0,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Chengdu Foodie (Kuixinglou Branch)",
+              "mode": "taxi",
+              "start_time": "18:30",
+              "end_time": "18:35",
+              "cost": 37.24,
+              "distance": 3.98,
+              "type": "taxi",
+              "cars": 2,
+              "price": 18.62
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:20",
+          "end_time": "22:39",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 279.92,
+          "cost": 1399.6,
+          "transports": [
+            {
+              "start": "Chengdu Foodie (Kuixinglou Branch)",
+              "end": "Chengdu Shuangliu International Airport",
+              "mode": "taxi",
+              "start_time": "19:35",
+              "end_time": "19:58",
+              "cost": 129.98,
+              "distance": 15.62,
+              "type": "taxi",
+              "cars": 2,
+              "price": 64.99
+            }
+          ],
+          "tickets": 5,
+          "FlightID": "FL444",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.599467992782593,
+  "planner_version": "or_loop_v2"
+}

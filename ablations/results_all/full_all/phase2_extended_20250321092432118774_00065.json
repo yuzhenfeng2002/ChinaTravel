@@ -1,0 +1,479 @@
+{
+  "people_number": 5,
+  "start_city": "Chongqing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "07:28",
+          "end_time": "09:41",
+          "start": "Chongqing West Railway Station",
+          "end": "Suzhou Station",
+          "price": 679.06,
+          "cost": 3395.3,
+          "transports": [],
+          "tickets": 5,
+          "TrainID": "T238",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Water Tour",
+          "start_time": "09:46",
+          "end_time": "11:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Suzhou Water Tour",
+              "mode": "taxi",
+              "start_time": "09:41",
+              "end_time": "09:46",
+              "cost": 34.98,
+              "distance": 3.65,
+              "type": "taxi",
+              "cars": 2,
+              "price": 17.49
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Dududud Sweet Congee (Shiquan Street Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 13.0,
+          "cost": 65.0,
+          "transports": [
+            {
+              "start": "Suzhou Water Tour",
+              "end": "Dududud Sweet Congee (Shiquan Street Branch)",
+              "mode": "taxi",
+              "start_time": "11:16",
+              "end_time": "11:18",
+              "cost": 22.0,
+              "distance": 1.43,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Tongli National Wetland Park",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dududud Sweet Congee (Shiquan Street Branch)",
+              "end": "Tongli National Wetland Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:35",
+              "cost": 199.8,
+              "distance": 23.38,
+              "type": "taxi",
+              "cars": 2,
+              "price": 99.9
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Twin Bridges",
+          "start_time": "16:06",
+          "end_time": "18:06",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Tongli National Wetland Park",
+              "end": "Twin Bridges",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:39",
+              "cost": 52.34,
+              "distance": 6.13,
+              "type": "taxi",
+              "cars": 2,
+              "price": 26.17
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Shimi Boundless Cuisine",
+          "start_time": "18:45",
+          "end_time": "19:30",
+          "price": 33.0,
+          "cost": 165.0,
+          "transports": [
+            {
+              "start": "Twin Bridges",
+              "end": "Shimi Boundless Cuisine",
+              "mode": "taxi",
+              "start_time": "18:06",
+              "end_time": "18:45",
+              "cost": 225.68,
+              "distance": 26.25,
+              "type": "taxi",
+              "cars": 2,
+              "price": 112.84
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Eslite Bookstore (Eslite Life Suzhou Store)",
+          "start_time": "19:36",
+          "end_time": "20:36",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shimi Boundless Cuisine",
+              "end": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "mode": "taxi",
+              "start_time": "19:30",
+              "end_time": "19:30",
+              "cost": 22.0,
+              "distance": 0.54,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "start_time": "21:05",
+          "end_time": "23:35",
+          "price": 206.0,
+          "cost": 618.0,
+          "transports": [
+            {
+              "start": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "20:36",
+              "end_time": "21:05",
+              "cost": 164.5,
+              "distance": 19.45,
+              "type": "taxi",
+              "cars": 2,
+              "price": 82.25
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Madongpei Shaomai (Guangji Road Branch)",
+          "start_time": "07:56",
+          "end_time": "08:41",
+          "price": 14.0,
+          "cost": 70.0,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Madongpei Shaomai (Guangji Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:56",
+              "price": 74.75,
+              "cost": 149.5,
+              "distance": 17.79,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "West Garden Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Madongpei Shaomai (Guangji Road Branch)",
+              "end": "West Garden Temple",
+              "mode": "taxi",
+              "start_time": "08:41",
+              "end_time": "08:42",
+              "cost": 22.0,
+              "distance": 0.88,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Willow Lane (Jianxin Alley Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 18.0,
+          "cost": 90.0,
+          "transports": [
+            {
+              "start": "West Garden Temple",
+              "end": "Willow Lane (Jianxin Alley Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:05",
+              "cost": 36.42,
+              "distance": 3.86,
+              "type": "taxi",
+              "cars": 2,
+              "price": 18.21
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Willow Lane (Jianxin Alley Branch)",
+              "end": "Suzhou Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 24.64,
+              "distance": 2.18,
+              "type": "taxi",
+              "cars": 2,
+              "price": 12.32
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+          "start_time": "15:41",
+          "end_time": "16:41",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Museum",
+              "end": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 22.0,
+              "distance": 0.87,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Ancient Canal Cruise (New City Bridge Pier)",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "end": "Suzhou Ancient Canal Cruise (New City Bridge Pier)",
+              "mode": "taxi",
+              "start_time": "16:41",
+              "end_time": "16:46",
+              "cost": 33.88,
+              "distance": 3.5,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.94
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Sparrow Coffee",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 32.0,
+          "cost": 160.0,
+          "transports": [
+            {
+              "start": "Suzhou Ancient Canal Cruise (New City Bridge Pier)",
+              "end": "Sparrow Coffee",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:01",
+              "cost": 22.0,
+              "distance": 1.14,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 206.0,
+          "cost": 618.0,
+          "transports": [
+            {
+              "start": "Sparrow Coffee",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:37",
+              "cost": 125.4,
+              "distance": 15.11,
+              "type": "taxi",
+              "cars": 2,
+              "price": 62.7
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:54",
+          "end_time": "08:39",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:53",
+              "price": 66.41,
+              "cost": 132.82,
+              "distance": 15.93,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "City God Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "City God Temple",
+              "mode": "taxi",
+              "start_time": "08:39",
+              "end_time": "08:41",
+              "cost": 22.0,
+              "distance": 1.54,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Qu Garden of Suzhou",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "City God Temple",
+              "end": "Qu Garden of Suzhou",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "cost": 22.0,
+              "distance": 0.2,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "train",
+          "start_time": "11:40",
+          "end_time": "14:08",
+          "start": "Suzhou Station",
+          "end": "Chongqing West Railway Station",
+          "price": 679.06,
+          "cost": 3395.3,
+          "transports": [
+            {
+              "start": "Qu Garden of Suzhou",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 23.88,
+              "distance": 2.07,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.94
+            }
+          ],
+          "tickets": 5,
+          "TrainID": "T237",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 29.961402893066406,
+  "planner_version": "or_loop_v2"
+}

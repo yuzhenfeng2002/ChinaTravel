@@ -1,0 +1,381 @@
+{
+  "people_number": 2,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 96.8,
+          "transports": [],
+          "tickets": 2,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 8.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "taxi",
+              "start_time": "06:28",
+              "end_time": "06:31",
+              "cost": 11.77,
+              "distance": 2.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.77
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Lingyin Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Lingyin Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:23",
+              "cost": 23.67,
+              "distance": 5.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.67
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Grandma Sun's Scallion Pancake Rolls",
+          "start_time": "12:08",
+          "end_time": "13:08",
+          "price": 10.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "Grandma Sun's Scallion Pancake Rolls",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:09",
+              "cost": 26.36,
+              "distance": 6.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.36
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Autumn Water Villa",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Grandma Sun's Scallion Pancake Rolls",
+              "end": "Autumn Water Villa",
+              "mode": "taxi",
+              "start_time": "13:08",
+              "end_time": "13:13",
+              "cost": 17.43,
+              "distance": 3.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.43
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Dreamlike Shangtang",
+          "start_time": "16:20",
+          "end_time": "18:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Autumn Water Villa",
+              "end": "Dreamlike Shangtang",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:12",
+              "cost": 32.96,
+              "distance": 8.07,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.96
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Vegetarian Canteen (Jiefang Road Branch)",
+          "start_time": "18:37",
+          "end_time": "19:22",
+          "price": 29.0,
+          "cost": 58.0,
+          "transports": [
+            {
+              "start": "Dreamlike Shangtang",
+              "end": "Vegetarian Canteen (Jiefang Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:33",
+              "cost": 36.42,
+              "distance": 9.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.42
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Pullman Hotel (Hangzhou Qianjiang New Town store)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "20:47",
+          "end_time": "23:17",
+          "price": 222.0,
+          "cost": 222.0,
+          "transports": [
+            {
+              "start": "Vegetarian Canteen (Jiefang Road Branch)",
+              "end": "Pullman Hotel (Hangzhou Qianjiang New Town store)",
+              "mode": "taxi",
+              "start_time": "19:22",
+              "end_time": "19:26",
+              "cost": 15.3,
+              "distance": 3.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Zhouping's Zongzi Shop",
+          "start_time": "07:38",
+          "end_time": "08:23",
+          "price": 13.0,
+          "cost": 26.0,
+          "transports": [
+            {
+              "start": "Pullman Hotel (Hangzhou Qianjiang New Town store)",
+              "end": "Zhouping's Zongzi Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 17.04,
+              "cost": 17.04,
+              "distance": 3.53,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Zhejiang Art Museum",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhouping's Zongzi Shop",
+              "end": "Zhejiang Art Museum",
+              "mode": "taxi",
+              "start_time": "08:23",
+              "end_time": "08:24",
+              "cost": 11.0,
+              "distance": 0.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Chef Hou's Stir-Fry (Hubin Intime Store)",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 68.0,
+          "cost": 136.0,
+          "transports": [
+            {
+              "start": "Zhejiang Art Museum",
+              "end": "Chef Hou's Stir-Fry (Hubin Intime Store)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:32",
+              "cost": 11.0,
+              "distance": 1.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Deshou Palace Ruins",
+          "start_time": "14:02",
+          "end_time": "15:02",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chef Hou's Stir-Fry (Hubin Intime Store)",
+              "end": "Deshou Palace Ruins",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:02",
+              "cost": 11.0,
+              "distance": 1.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Hangzhou Museum",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Deshou Palace Ruins",
+              "end": "Hangzhou Museum",
+              "mode": "taxi",
+              "start_time": "15:02",
+              "end_time": "15:03",
+              "cost": 11.0,
+              "distance": 0.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Leifeng Pagoda",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou Museum",
+              "end": "Leifeng Pagoda",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "cost": 11.35,
+              "distance": 1.9,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.35
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Fang Lao Da Noodles",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 55.0,
+          "cost": 110.0,
+          "transports": [
+            {
+              "start": "Leifeng Pagoda",
+              "end": "Fang Lao Da Noodles",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:03",
+              "cost": 11.71,
+              "distance": 2.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.71
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "20:43",
+          "end_time": "22:07",
+          "start": "Hangzhou East Railway Station",
+          "end": "Suzhou Station",
+          "price": 78.65,
+          "cost": 157.3,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Fang Lao Da Noodles",
+              "end": "Hangzhou East Railway Station",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:26",
+              "cost": 32.66,
+              "distance": 7.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.66
+            }
+          ],
+          "TrainID": "G7350",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 18.4970600605011,
+  "planner_version": "or_loop_v2"
+}

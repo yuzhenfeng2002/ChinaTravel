@@ -1,0 +1,558 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:47",
+          "end_time": "07:21",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 460.75,
+          "cost": 1843.0,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL711",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Zhou Enlai's Former Residence",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Tianhe International Airport",
+              "end": "Zhou Enlai's Former Residence",
+              "mode": "taxi",
+              "start_time": "07:21",
+              "end_time": "08:05",
+              "cost": 129.3,
+              "distance": 29.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 129.3
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 319.0,
+          "cost": 1276.0,
+          "transports": [
+            {
+              "start": "Zhou Enlai's Former Residence",
+              "end": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:38",
+              "cost": 24.4,
+              "distance": 5.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.4
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hubei Provincial Museum",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wuhan Optics Valley Hyatt Hotel · Fortune 1077 Chinese Restaurant",
+              "end": "Hubei Provincial Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "cost": 33.74,
+              "distance": 8.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "East Lake Sand Beach Scenic Area",
+          "start_time": "16:14",
+          "end_time": "17:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hubei Provincial Museum",
+              "end": "East Lake Sand Beach Scenic Area",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:04",
+              "cost": 14.19,
+              "distance": 2.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.19
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "World City Optics Valley Pedestrian Street",
+          "start_time": "18:07",
+          "end_time": "19:07",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "East Lake Sand Beach Scenic Area",
+              "end": "World City Optics Valley Pedestrian Street",
+              "mode": "taxi",
+              "start_time": "17:44",
+              "end_time": "17:54",
+              "cost": 29.52,
+              "distance": 7.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.52
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Flavor Hall (Luoyu Road Branch)",
+          "start_time": "19:15",
+          "end_time": "20:00",
+          "price": 135.0,
+          "cost": 540.0,
+          "transports": [
+            {
+              "start": "World City Optics Valley Pedestrian Street",
+              "end": "Flavor Hall (Luoyu Road Branch)",
+              "mode": "taxi",
+              "start_time": "19:07",
+              "end_time": "19:10",
+              "cost": 13.98,
+              "distance": 2.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.98
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Sweet Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 88.0,
+          "cost": 352.0,
+          "transports": [
+            {
+              "start": "Flavor Hall (Luoyu Road Branch)",
+              "end": "Sweet Hotel",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:04",
+              "cost": 14.44,
+              "distance": 2.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sweet Hotel",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Baotong Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Baotong Temple",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:25",
+              "cost": 29.11,
+              "distance": 6.97,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.11
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Super Bird Bureau",
+          "start_time": "10:03",
+          "end_time": "13:03",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Baotong Temple",
+              "end": "Super Bird Bureau",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "cost": 11.0,
+              "distance": 0.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Nanjing Grand Restaurant (CapitaMall 1818 Branch)",
+          "start_time": "13:10",
+          "end_time": "14:00",
+          "price": 67.0,
+          "cost": 268.0,
+          "transports": [
+            {
+              "start": "Super Bird Bureau",
+              "end": "Nanjing Grand Restaurant (CapitaMall 1818 Branch)",
+              "mode": "taxi",
+              "start_time": "13:03",
+              "end_time": "13:06",
+              "cost": 12.14,
+              "distance": 2.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.14
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tanhualin Historical and Cultural Street",
+          "start_time": "14:04",
+          "end_time": "15:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Grand Restaurant (CapitaMall 1818 Branch)",
+              "end": "Tanhualin Historical and Cultural Street",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:04",
+              "cost": 14.25,
+              "distance": 2.73,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.25
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan Sightseeing Cruise",
+          "start_time": "15:42",
+          "end_time": "17:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Tanhualin Historical and Cultural Street",
+              "end": "Wuhan Sightseeing Cruise",
+              "mode": "taxi",
+              "start_time": "15:04",
+              "end_time": "15:07",
+              "cost": 12.27,
+              "distance": 2.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.27
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 11.0,
+          "cost": 44.0,
+          "transports": [
+            {
+              "start": "Wuhan Sightseeing Cruise",
+              "end": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "mode": "taxi",
+              "start_time": "17:42",
+              "end_time": "17:45",
+              "cost": 11.92,
+              "distance": 2.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.92
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Sweet Hotel",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 88.0,
+          "cost": 352.0,
+          "transports": [
+            {
+              "start": "First Generation Roasted Chicken Wing King (Dahankou Branch)",
+              "end": "Sweet Hotel",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:36",
+              "cost": 57.81,
+              "distance": 14.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Delicious and Fragrant Bean Curd Skins",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 11.0,
+          "cost": 44.0,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Delicious and Fragrant Bean Curd Skins",
+              "mode": "taxi",
+              "start_time": "06:00",
+              "end_time": "06:07",
+              "cost": 22.18,
+              "distance": 4.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.18
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Italian Style Street",
+          "start_time": "09:05",
+          "end_time": "10:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Delicious and Fragrant Bean Curd Skins",
+              "end": "Italian Style Street",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:22",
+              "cost": 22.99,
+              "distance": 5.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.99
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Luoyu Road Guanggu Square",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Italian Style Street",
+              "end": "Luoyu Road Guanggu Square",
+              "mode": "taxi",
+              "start_time": "10:05",
+              "end_time": "10:06",
+              "cost": 11.0,
+              "distance": 0.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Lakeside Inn (East Lake Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 387.0,
+          "cost": 1548.0,
+          "transports": [
+            {
+              "start": "Luoyu Road Guanggu Square",
+              "end": "Lakeside Inn (East Lake Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:39",
+              "cost": 25.79,
+              "distance": 6.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.79
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Qingchuan Pavilion",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lakeside Inn (East Lake Branch)",
+              "end": "Qingchuan Pavilion",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "cost": 33.01,
+              "distance": 8.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.01
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wuhan University",
+          "start_time": "15:52",
+          "end_time": "16:52",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qingchuan Pavilion",
+              "end": "Wuhan University",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:41",
+              "cost": 32.64,
+              "distance": 7.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.64
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 20.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Wuhan University",
+              "end": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "16:52",
+              "end_time": "16:59",
+              "cost": 23.22,
+              "distance": 5.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.22
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:17",
+          "end_time": "19:51",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 422.95,
+          "cost": 1691.8,
+          "transports": [
+            {
+              "start": "Wagon Coffee (Optics Valley World City Plaza Branch)",
+              "end": "Wuhan Tianhe International Airport",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:36",
+              "cost": 150.01,
+              "distance": 34.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.01
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL637",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.254374742507935,
+  "planner_version": "or_loop_v2"
+}

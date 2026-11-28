@@ -1,0 +1,512 @@
+{
+  "people_number": 2,
+  "start_city": "Chengdu",
+  "target_city": "Guangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "02:00",
+          "end_time": "03:32",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 636.71,
+          "cost": 1273.42,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL436",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+          "start_time": "07:00",
+          "end_time": "07:45",
+          "price": 20.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Guangzhou Baiyun International Airport",
+              "end": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+              "mode": "taxi",
+              "start_time": "03:32",
+              "end_time": "04:17",
+              "cost": 131.66,
+              "distance": 30.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 131.66
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sun Yat-sen University (South Campus)",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+              "end": "Sun Yat-sen University (South Campus)",
+              "mode": "taxi",
+              "start_time": "07:45",
+              "end_time": "07:53",
+              "cost": 24.6,
+              "distance": 5.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.6
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Old Sparrow · New Hunan Cuisine (Gaode Zhidi Spring Plaza Branch)",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 86.0,
+          "cost": 172.0,
+          "transports": [
+            {
+              "start": "Sun Yat-sen University (South Campus)",
+              "end": "Old Sparrow · New Hunan Cuisine (Gaode Zhidi Spring Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:33",
+              "cost": 13.85,
+              "distance": 2.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.85
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Library",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Old Sparrow · New Hunan Cuisine (Gaode Zhidi Spring Plaza Branch)",
+              "end": "Guangzhou Library",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:01",
+              "cost": 11.0,
+              "distance": 1.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Guangzhou Yuehai Sheraton Hotel · &More Lobby Lounge",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 107.0,
+          "cost": 214.0,
+          "transports": [
+            {
+              "start": "Guangzhou Library",
+              "end": "Guangzhou Yuehai Sheraton Hotel · &More Lobby Lounge",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "cost": 11.0,
+              "distance": 1.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "23:30",
+          "end_time": "23:59",
+          "price": 235.0,
+          "cost": 235.0,
+          "transports": [
+            {
+              "start": "Guangzhou Yuehai Sheraton Hotel · &More Lobby Lounge",
+              "end": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "18:33",
+              "cost": 141.56,
+              "distance": 32.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 141.56
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+          "start_time": "06:30",
+          "end_time": "07:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 2,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Xinghai Concert Hall",
+          "start_time": "08:22",
+          "end_time": "09:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+              "end": "Xinghai Concert Hall",
+              "mode": "taxi",
+              "start_time": "07:15",
+              "end_time": "08:07",
+              "cost": 150.81,
+              "distance": 34.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.81
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Australian-Thai Cuisine (Dongshan Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 90.0,
+          "transports": [
+            {
+              "start": "Xinghai Concert Hall",
+              "end": "Australian-Thai Cuisine (Dongshan Branch)",
+              "mode": "taxi",
+              "start_time": "09:22",
+              "end_time": "09:24",
+              "cost": 11.22,
+              "distance": 1.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.22
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Urban Double-Decker Sightseeing Bus (Yuet Tao Ba)",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Australian-Thai Cuisine (Dongshan Branch)",
+              "end": "Guangzhou Urban Double-Decker Sightseeing Bus (Yuet Tao Ba)",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:03",
+              "cost": 12.49,
+              "distance": 2.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.49
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Zhengjia Plaza Commercial and Tourism Zone",
+          "start_time": "15:20",
+          "end_time": "17:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangzhou Urban Double-Decker Sightseeing Bus (Yuet Tao Ba)",
+              "end": "Zhengjia Plaza Commercial and Tourism Zone",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:04",
+              "cost": 15.96,
+              "distance": 3.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.96
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Eggy Egg Cuisine Eatery",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 40.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Zhengjia Plaza Commercial and Tourism Zone",
+              "end": "Eggy Egg Cuisine Eatery",
+              "mode": "taxi",
+              "start_time": "17:20",
+              "end_time": "17:21",
+              "cost": 11.0,
+              "distance": 1.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Haixinsha Asian Games Park",
+          "start_time": "18:22",
+          "end_time": "19:22",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Eggy Egg Cuisine Eatery",
+              "end": "Haixinsha Asian Games Park",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:17",
+              "cost": 11.0,
+              "distance": 1.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 235.0,
+          "cost": 235.0,
+          "transports": [
+            {
+              "start": "Haixinsha Asian Games Park",
+              "end": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+              "mode": "taxi",
+              "start_time": "19:22",
+              "end_time": "20:13",
+              "cost": 149.41,
+              "distance": 34.38,
+              "type": "taxi",
+              "cars": 1,
+              "price": 149.41
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Sacred Heart Cathedral of Guangzhou",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "SkyBird Hotel (Guangzhou Baiyun International Airport Terminal)",
+              "end": "Sacred Heart Cathedral of Guangzhou",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:21",
+              "price": 148.66,
+              "cost": 148.66,
+              "distance": 34.21,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Minghua Bakery",
+          "start_time": "11:30",
+          "end_time": "12:15",
+          "price": 26.0,
+          "cost": 52.0,
+          "transports": [
+            {
+              "start": "Sacred Heart Cathedral of Guangzhou",
+              "end": "Minghua Bakery",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:00",
+              "cost": 11.0,
+              "distance": 0.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Canton Customs Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Minghua Bakery",
+              "end": "Canton Customs Museum",
+              "mode": "taxi",
+              "start_time": "12:15",
+              "end_time": "12:16",
+              "cost": 11.0,
+              "distance": 0.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Water Bus",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Canton Customs Museum",
+              "end": "Guangzhou Water Bus",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 1.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Cantonese Opera Art Museum",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangzhou Water Bus",
+              "end": "Cantonese Opera Art Museum",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "cost": 11.0,
+              "distance": 1.02,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Xia Nü Delicacies",
+          "start_time": "19:00",
+          "end_time": "20:00",
+          "price": 21.0,
+          "cost": 42.0,
+          "transports": [
+            {
+              "start": "Cantonese Opera Art Museum",
+              "end": "Xia Nü Delicacies",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:04",
+              "cost": 14.23,
+              "distance": 2.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.23
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "22:45",
+          "end_time": "18:44",
+          "start": "Guangzhou North Railway Station",
+          "end": "Chengdu West Railway Station",
+          "price": 615.47,
+          "cost": 1230.94,
+          "transports": [
+            {
+              "start": "Xia Nü Delicacies",
+              "end": "Guangzhou North Railway Station",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:45",
+              "cost": 130.83,
+              "distance": 30.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 130.83
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "Z586",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.31138825416565,
+  "planner_version": "or_loop_v2"
+}

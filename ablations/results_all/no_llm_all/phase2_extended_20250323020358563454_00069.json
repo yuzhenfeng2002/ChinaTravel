@@ -1,0 +1,479 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 2291.2,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Four Springs Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "02:05",
+              "cost": 168.54,
+              "distance": 38.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 168.54
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Planetarium",
+          "start_time": "09:45",
+          "end_time": "11:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai Planetarium",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "09:45",
+              "cost": 267.62,
+              "distance": 60.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 267.62
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:37",
+          "end_time": "13:37",
+          "price": 16.0,
+          "cost": 64.0,
+          "transports": [
+            {
+              "start": "Shanghai Planetarium",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:15",
+              "end_time": "12:37",
+              "cost": 242.84,
+              "distance": 55.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 242.84
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum (East Hall)",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Shanghai Museum (East Hall)",
+              "mode": "taxi",
+              "start_time": "13:37",
+              "end_time": "13:47",
+              "cost": 28.44,
+              "distance": 6.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.44
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tribute to the Master: Picasso Art Center",
+          "start_time": "16:12",
+          "end_time": "19:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum (East Hall)",
+              "end": "Tribute to the Master: Picasso Art Center",
+              "mode": "taxi",
+              "start_time": "16:00",
+              "end_time": "16:12",
+              "cost": 34.71,
+              "distance": 8.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.71
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+          "start_time": "19:14",
+          "end_time": "20:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Tribute to the Master: Picasso Art Center",
+              "end": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+              "mode": "taxi",
+              "start_time": "19:12",
+              "end_time": "19:14",
+              "cost": 11.0,
+              "distance": 1.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "20:46",
+          "end_time": "23:05",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "The Vanishing Pharaoh—Immersive Exploration Experience of the Khufu Pyramid Exhibition",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "20:44",
+              "end_time": "20:46",
+              "cost": 11.0,
+              "distance": 1.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Eileen Chang's Former Residence",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Eileen Chang's Former Residence",
+              "mode": "taxi",
+              "start_time": "08:00",
+              "end_time": "08:01",
+              "cost": 11.0,
+              "distance": 1.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Eileen Chang's Former Residence",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "cost": 11.83,
+              "distance": 2.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.83
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "cost": 15.89,
+              "distance": 3.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.89
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum of Contemporary Art",
+          "start_time": "15:04",
+          "end_time": "16:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Shanghai Museum of Contemporary Art",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:04",
+              "cost": 14.22,
+              "distance": 2.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.22
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Cloudrise Art Museum",
+          "start_time": "17:20",
+          "end_time": "18:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum of Contemporary Art",
+              "end": "Cloudrise Art Museum",
+              "mode": "taxi",
+              "start_time": "16:34",
+              "end_time": "16:38",
+              "cost": 16.23,
+              "distance": 3.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.23
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "Cloudrise Art Museum",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "18:20",
+              "end_time": "18:22",
+              "cost": 11.0,
+              "distance": 1.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 108.0,
+          "cost": 432.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.25,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Sihang Warehouse Anti-Japanese War Memorial Hall",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Shanghai Sihang Warehouse Anti-Japanese War Memorial Hall",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "08:19",
+              "cost": 11.56,
+              "distance": 1.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.56
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Jardine 1915 (Binjiang International Plaza Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 53.0,
+          "cost": 212.0,
+          "transports": [
+            {
+              "start": "Shanghai Sihang Warehouse Anti-Japanese War Memorial Hall",
+              "end": "Jardine 1915 (Binjiang International Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:37",
+              "cost": 22.17,
+              "distance": 4.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.17
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "China Art Museum",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jardine 1915 (Binjiang International Plaza Branch)",
+              "end": "China Art Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:10",
+              "cost": 29.99,
+              "distance": 7.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.99
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Library East Branch",
+          "start_time": "17:11",
+          "end_time": "20:11",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "China Art Museum",
+              "end": "Shanghai Library East Branch",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:09",
+              "cost": 27.08,
+              "distance": 6.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.08
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Shanghai Library East Branch",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "20:11",
+              "end_time": "20:41",
+              "cost": 87.05,
+              "distance": 20.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 87.05
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.0695390701293945,
+  "planner_version": "or_loop_v2"
+}

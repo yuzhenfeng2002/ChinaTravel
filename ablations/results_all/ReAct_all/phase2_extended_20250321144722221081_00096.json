@@ -1,0 +1,280 @@
+{
+  "people_number": 1,
+  "start_city": "北京",
+  "target_city": "深圳",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:11",
+          "end_time": "03:36",
+          "start": "北京首都国际机场",
+          "end": "深圳宝安国际机场",
+          "FlightID": "FL095",
+          "price": 923.58,
+          "cost": 923.58,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "type": "accommodation",
+          "position": "Metropark Hotel Shenzhen",
+          "start_time": "04:49",
+          "end_time": "09:30",
+          "room_type": 2,
+          "rooms": 1,
+          "price": 387,
+          "cost": 387,
+          "transports": [
+            {
+              "start": "深圳宝安国际机场",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "taxi",
+              "start_time": "04:00",
+              "end_time": "04:49",
+              "price": 142.3,
+              "cost": 142.3,
+              "distance": 32.8,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Window of the World",
+          "start_time": "10:08",
+          "end_time": "13:00",
+          "price": 115,
+          "cost": 115,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Window of the World",
+              "mode": "metro",
+              "start_time": "09:30",
+              "end_time": "10:08",
+              "price": 5,
+              "cost": 5,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Happy Valley",
+          "start_time": "13:46",
+          "end_time": "18:00",
+          "price": 130,
+          "cost": 130,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Window of the World",
+              "end": "Shenzhen Happy Valley",
+              "mode": "metro",
+              "start_time": "13:30",
+              "end_time": "13:46",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Metropark Hotel Shenzhen",
+          "start_time": "18:32",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 1,
+          "price": 387,
+          "cost": 387,
+          "transports": [
+            {
+              "start": "Shenzhen Happy Valley",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "metro",
+              "start_time": "18:00",
+              "end_time": "18:32",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Ping An Finance Centre Sky-High Observation Deck",
+          "start_time": "10:16",
+          "end_time": "12:00",
+          "price": 180,
+          "cost": 180,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Ping An Finance Centre Sky-High Observation Deck",
+              "mode": "metro",
+              "start_time": "10:00",
+              "end_time": "10:16",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Splendid China Folk Village",
+          "start_time": "12:23",
+          "end_time": "17:00",
+          "price": 69,
+          "cost": 69,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Ping An Finance Centre Sky-High Observation Deck",
+              "end": "Splendid China Folk Village",
+              "mode": "metro",
+              "start_time": "12:00",
+              "end_time": "12:23",
+              "price": 3,
+              "cost": 3,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Metropark Hotel Shenzhen",
+          "start_time": "17:32",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 1,
+          "price": 387,
+          "cost": 387,
+          "transports": [
+            {
+              "start": "Splendid China Folk Village",
+              "end": "Metropark Hotel Shenzhen",
+              "mode": "metro",
+              "start_time": "17:00",
+              "end_time": "17:32",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Nanxianglou Art Hotel (Overseas Chinese Town Gankeng Ancient Town Branch) · Phoenix Hakka Restaurant",
+          "start_time": "08:35",
+          "end_time": "10:00",
+          "price": 98,
+          "cost": 98,
+          "transports": [
+            {
+              "start": "Metropark Hotel Shenzhen",
+              "end": "Nanxianglou Art Hotel (Overseas Chinese Town Gankeng Ancient Town Branch) · Phoenix Hakka Restaurant",
+              "mode": "metro",
+              "start_time": "08:00",
+              "end_time": "08:35",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Meilin Reservoir",
+          "start_time": "10:54",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Nanxianglou Art Hotel (Overseas Chinese Town Gankeng Ancient Town Branch) · Phoenix Hakka Restaurant",
+              "end": "Meilin Reservoir",
+              "mode": "metro",
+              "start_time": "10:00",
+              "end_time": "10:54",
+              "price": 4,
+              "cost": 4,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Book City (Central City Branch)",
+          "start_time": "13:30",
+          "end_time": "15:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Meilin Reservoir",
+              "end": "Shenzhen Book City (Central City Branch)",
+              "mode": "metro",
+              "start_time": "13:00",
+              "end_time": "13:30",
+              "price": 2,
+              "cost": 2,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:52",
+          "end_time": "21:17",
+          "start": "深圳宝安国际机场",
+          "end": "北京大兴国际机场",
+          "FlightID": "FL177",
+          "price": 935.69,
+          "cost": 935.69,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Shenzhen Book City (Central City Branch)",
+              "end": "深圳宝安国际机场",
+              "mode": "metro",
+              "start_time": "15:30",
+              "end_time": "16:34",
+              "price": 6,
+              "cost": 6,
+              "distance": 0,
+              "tickets": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

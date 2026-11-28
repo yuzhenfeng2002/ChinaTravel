@@ -1,0 +1,695 @@
+{
+  "people_number": 4,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "start_time": "18:25",
+          "end_time": "19:43",
+          "start": "Suzhou North Station",
+          "end": "Hangzhou East Railway Station",
+          "price": 78.65,
+          "cost": 314.6,
+          "tickets": 4,
+          "transports": [],
+          "TrainID": "G1226",
+          "type": "train"
+        },
+        {
+          "position": "Junfu Charcoal Grill (Lakeside Branch)",
+          "type": "dinner",
+          "price": 150,
+          "cost": 600,
+          "start_time": "19:53",
+          "end_time": "20:53",
+          "transports": [
+            {
+              "start": "Hangzhou East Railway Station",
+              "end": "Junfu Charcoal Grill (Lakeside Branch)",
+              "mode": "taxi",
+              "start_time": "19:43",
+              "end_time": "19:53",
+              "cost": 30.26,
+              "distance": 7.3,
+              "price": 30.26,
+              "cars": 1
+            }
+          ]
+        },
+        {
+          "position": "West Lake Scenic Area",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "20:59",
+          "end_time": "22:29",
+          "transports": [
+            {
+              "start": "Junfu Charcoal Grill (Lakeside Branch)",
+              "end": "West Lake Scenic Area",
+              "mode": "taxi",
+              "start_time": "20:53",
+              "end_time": "20:59",
+              "cost": 19.89,
+              "distance": 4.34,
+              "price": 19.89,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Baiye Homestay (West Lake Branch)",
+          "type": "accommodation",
+          "price": 149,
+          "cost": 596,
+          "start_time": "22:31",
+          "end_time": "24:00",
+          "transports": [
+            {
+              "start": "West Lake Scenic Area",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "22:29",
+              "end_time": "22:31",
+              "cost": 11.0,
+              "distance": 1.43,
+              "price": 11.0,
+              "cars": 1
+            }
+          ],
+          "room_type": "1",
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "Baiye Homestay (West Lake Branch)",
+          "type": "breakfast",
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "transports": []
+        },
+        {
+          "position": "Runhexiang Small Pot Sweet Fermented Rice",
+          "type": "lunch",
+          "price": 11,
+          "cost": 44,
+          "start_time": "11:00",
+          "end_time": "12:00",
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:56",
+              "cost": 0,
+              "distance": 2.22,
+              "price": 0
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Grand Canal-Metro Station",
+              "mode": "metro",
+              "start_time": "08:56",
+              "end_time": "09:21",
+              "cost": 16,
+              "distance": 12.92,
+              "price": 4,
+              "tickets": 4
+            },
+            {
+              "start": "Grand Canal-Metro Station",
+              "end": "Runhexiang Small Pot Sweet Fermented Rice",
+              "mode": "walk",
+              "start_time": "09:21",
+              "end_time": "09:30",
+              "cost": 0,
+              "distance": 0.82,
+              "price": 0
+            }
+          ]
+        },
+        {
+          "position": "Lingyin Temple",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "12:47",
+          "end_time": "14:17",
+          "transports": [
+            {
+              "start": "Runhexiang Small Pot Sweet Fermented Rice",
+              "end": "Grand Canal-Metro Station",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:09",
+              "cost": 0,
+              "distance": 0.82,
+              "price": 0
+            },
+            {
+              "start": "Grand Canal-Metro Station",
+              "end": "Gudun Road-Metro Station",
+              "mode": "metro",
+              "start_time": "12:09",
+              "end_time": "12:22",
+              "cost": 12,
+              "distance": 6.61,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Lingyin Temple",
+              "mode": "walk",
+              "start_time": "12:22",
+              "end_time": "12:47",
+              "cost": 0,
+              "distance": 2.12,
+              "price": 0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Laxi Street Food Plaza",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "15:19",
+          "end_time": "16:49",
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "Gudun Road-Metro Station",
+              "mode": "walk",
+              "start_time": "14:17",
+              "end_time": "14:42",
+              "cost": 0,
+              "distance": 2.12,
+              "price": 0
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Fengbei-Metro Station",
+              "mode": "metro",
+              "start_time": "14:42",
+              "end_time": "15:10",
+              "cost": 20,
+              "distance": 14.37,
+              "price": 5,
+              "tickets": 4
+            },
+            {
+              "start": "Fengbei-Metro Station",
+              "end": "Laxi Street Food Plaza",
+              "mode": "walk",
+              "start_time": "15:10",
+              "end_time": "15:19",
+              "cost": 0,
+              "distance": 0.8,
+              "price": 0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Italian Pizza Restaurant",
+          "type": "dinner",
+          "price": 49,
+          "cost": 196,
+          "start_time": "17:28",
+          "end_time": "18:28",
+          "transports": [
+            {
+              "start": "Laxi Street Food Plaza",
+              "end": "Fengbei-Metro Station",
+              "mode": "walk",
+              "start_time": "16:49",
+              "end_time": "16:58",
+              "cost": 0,
+              "distance": 0.8,
+              "price": 0
+            },
+            {
+              "start": "Fengbei-Metro Station",
+              "end": "Gudang-Metro Station",
+              "mode": "metro",
+              "start_time": "16:58",
+              "end_time": "17:23",
+              "cost": 16,
+              "distance": 12.51,
+              "price": 4,
+              "tickets": 4
+            },
+            {
+              "start": "Gudang-Metro Station",
+              "end": "Italian Pizza Restaurant",
+              "mode": "walk",
+              "start_time": "17:23",
+              "end_time": "17:28",
+              "cost": 0,
+              "distance": 0.48,
+              "price": 0
+            }
+          ]
+        },
+        {
+          "position": "White Pagoda Park",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "18:54",
+          "end_time": "20:24",
+          "transports": [
+            {
+              "start": "Italian Pizza Restaurant",
+              "end": "Gudang-Metro Station",
+              "mode": "walk",
+              "start_time": "18:28",
+              "end_time": "18:33",
+              "cost": 0,
+              "distance": 0.48,
+              "price": 0
+            },
+            {
+              "start": "Gudang-Metro Station",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "18:33",
+              "end_time": "18:48",
+              "cost": 12,
+              "distance": 7.93,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "White Pagoda Park",
+              "mode": "walk",
+              "start_time": "18:48",
+              "end_time": "18:54",
+              "cost": 0,
+              "distance": 0.56,
+              "price": 0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Hangzhou Songcheng",
+          "type": "attraction",
+          "price": 300,
+          "cost": 1200,
+          "start_time": "20:31",
+          "end_time": "21:00",
+          "transports": [
+            {
+              "start": "White Pagoda Park",
+              "end": "Hangzhou Songcheng",
+              "mode": "taxi",
+              "start_time": "20:24",
+              "end_time": "20:31",
+              "cost": 22.53,
+              "distance": 5.1,
+              "price": 22.53,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Baiye Homestay (West Lake Branch)",
+          "type": "accommodation",
+          "price": 149,
+          "cost": 596,
+          "start_time": "22:02",
+          "end_time": "24:00",
+          "transports": [
+            {
+              "start": "Hangzhou Songcheng",
+              "end": "Zhijiang Cultural Center-Metro Station",
+              "mode": "walk",
+              "start_time": "21:00",
+              "end_time": "21:23",
+              "cost": 0,
+              "distance": 1.99,
+              "price": 0
+            },
+            {
+              "start": "Zhijiang Cultural Center-Metro Station",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "21:23",
+              "end_time": "21:36",
+              "cost": 12,
+              "distance": 6.65,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "21:36",
+              "end_time": "22:02",
+              "cost": 0,
+              "distance": 2.22,
+              "price": 0
+            }
+          ],
+          "room_type": "1",
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "position": "Baiye Homestay (West Lake Branch)",
+          "type": "breakfast",
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "transports": []
+        },
+        {
+          "position": "Fuyang Dragon Scale Dam Scenic Area",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "09:41",
+          "end_time": "11:11",
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Fuyang Dragon Scale Dam Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:30",
+              "end_time": "09:41",
+              "cost": 208.87,
+              "distance": 47.59,
+              "price": 208.87,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Tea Village: The Essence of Jiangnan",
+          "type": "lunch",
+          "price": 138,
+          "cost": 552,
+          "start_time": "12:23",
+          "end_time": "13:23",
+          "transports": [
+            {
+              "start": "Fuyang Dragon Scale Dam Scenic Area",
+              "end": "Tea Village: The Essence of Jiangnan",
+              "mode": "taxi",
+              "start_time": "11:11",
+              "end_time": "12:23",
+              "cost": 211.6,
+              "distance": 48.2,
+              "price": 211.6,
+              "cars": 1
+            }
+          ]
+        },
+        {
+          "position": "Feilaifeng Grottoes",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "14:54",
+          "end_time": "16:24",
+          "transports": [
+            {
+              "start": "Tea Village: The Essence of Jiangnan",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "13:23",
+              "end_time": "14:11",
+              "cost": 0,
+              "distance": 4.07,
+              "price": 0
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Gudun Road-Metro Station",
+              "mode": "metro",
+              "start_time": "14:11",
+              "end_time": "14:27",
+              "cost": 12,
+              "distance": 8.32,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Feilaifeng Grottoes",
+              "mode": "walk",
+              "start_time": "14:27",
+              "end_time": "14:54",
+              "cost": 0,
+              "distance": 2.29,
+              "price": 0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Hangzhou Junyue Hotel · Lakeside 28 Chinese Restaurant",
+          "type": "dinner",
+          "price": 498,
+          "cost": 1992,
+          "start_time": "17:05",
+          "end_time": "18:05",
+          "transports": [
+            {
+              "start": "Feilaifeng Grottoes",
+              "end": "Gudun Road-Metro Station",
+              "mode": "walk",
+              "start_time": "16:24",
+              "end_time": "16:51",
+              "cost": 0,
+              "distance": 2.29,
+              "price": 0
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Longxiang Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "16:51",
+              "end_time": "17:03",
+              "cost": 12,
+              "distance": 6.09,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "Longxiang Bridge-Metro Station",
+              "end": "Hangzhou Junyue Hotel · Lakeside 28 Chinese Restaurant",
+              "mode": "walk",
+              "start_time": "17:03",
+              "end_time": "17:05",
+              "cost": 0,
+              "distance": 0.21,
+              "price": 0
+            }
+          ]
+        },
+        {
+          "position": "West Lake Foreign Affairs Cruise",
+          "type": "attraction",
+          "price": 48,
+          "cost": 192,
+          "start_time": "18:06",
+          "end_time": "19:36",
+          "transports": [
+            {
+              "start": "Hangzhou Junyue Hotel · Lakeside 28 Chinese Restaurant",
+              "end": "West Lake Foreign Affairs Cruise",
+              "mode": "taxi",
+              "start_time": "18:05",
+              "end_time": "18:06",
+              "cost": 11.0,
+              "distance": 0.77,
+              "price": 11.0,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "position": "Baiye Homestay (West Lake Branch)",
+          "type": "accommodation",
+          "price": 149,
+          "cost": 596,
+          "start_time": "20:20",
+          "end_time": "24:00",
+          "transports": [
+            {
+              "start": "West Lake Foreign Affairs Cruise",
+              "end": "Longxiang Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "19:36",
+              "end_time": "19:43",
+              "cost": 0,
+              "distance": 0.59,
+              "price": 0
+            },
+            {
+              "start": "Longxiang Bridge-Metro Station",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "19:43",
+              "end_time": "19:54",
+              "cost": 12,
+              "distance": 5.73,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "walk",
+              "start_time": "19:54",
+              "end_time": "20:20",
+              "cost": 0,
+              "distance": 2.22,
+              "price": 0
+            }
+          ],
+          "room_type": "1",
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "position": "Baiye Homestay (West Lake Branch)",
+          "type": "breakfast",
+          "price": 0,
+          "cost": 0,
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "transports": []
+        },
+        {
+          "position": "Grand Canal Red Sandalwood Museum",
+          "type": "attraction",
+          "price": 0,
+          "cost": 0,
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Shuicheng Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:56",
+              "cost": 0,
+              "distance": 2.22,
+              "price": 0
+            },
+            {
+              "start": "Shuicheng Bridge-Metro Station",
+              "end": "Gongchen Bridge East-Metro Station",
+              "mode": "metro",
+              "start_time": "08:56",
+              "end_time": "09:21",
+              "cost": 16,
+              "distance": 12.53,
+              "price": 4,
+              "tickets": 4
+            },
+            {
+              "start": "Gongchen Bridge East-Metro Station",
+              "end": "Grand Canal Red Sandalwood Museum",
+              "mode": "walk",
+              "start_time": "09:21",
+              "end_time": "09:28",
+              "cost": 0,
+              "distance": 0.62,
+              "price": 0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "start_time": "13:29",
+          "end_time": "14:49",
+          "start": "Hangzhou East Railway Station",
+          "end": "Suzhou Station",
+          "price": 78.65,
+          "cost": 314.6,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Grand Canal Red Sandalwood Museum",
+              "end": "Gongchen Bridge East-Metro Station",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:07",
+              "cost": 0,
+              "distance": 0.62,
+              "price": 0
+            },
+            {
+              "start": "Gongchen Bridge East-Metro Station",
+              "end": "East Railway Station (East Square)-Metro Station",
+              "mode": "metro",
+              "start_time": "11:07",
+              "end_time": "11:21",
+              "cost": 12,
+              "distance": 7.01,
+              "price": 3,
+              "tickets": 4
+            },
+            {
+              "start": "East Railway Station (East Square)-Metro Station",
+              "end": "Hangzhou East Railway Station",
+              "mode": "walk",
+              "start_time": "11:21",
+              "end_time": "11:26",
+              "cost": 0,
+              "distance": 0.48,
+              "price": 0
+            }
+          ],
+          "TrainID": "G7320",
+          "type": "train"
+        }
+      ]
+    }
+  ],
+  "search_time_sec": 41.253050327301025,
+  "llm_inference_time_sec": 32.37649178504944,
+  "input_token_count": 54454,
+  "output_token_count": 9540,
+  "input_token_maxx": 7444,
+  "llm_rec_count": 23,
+  "llm_rec_format_error_count": 2,
+  "search_nodes": 7808,
+  "backtrack_count": 1206,
+  "constraints_validation_count": 1,
+  "commonsense_pass_count": 1,
+  "logical_pass_count": 1,
+  "all_constraints_pass": 1
+}

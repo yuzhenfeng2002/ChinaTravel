@@ -1,0 +1,404 @@
+{
+  "people_number": 1,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 572.8,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Dahuchun (Sichuan Middle Road Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 29.0,
+          "cost": 29.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Dahuchun (Sichuan Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:56",
+              "cost": 141.18,
+              "distance": 32.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 141.18
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dahuchun (Sichuan Middle Road Branch)",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:15",
+              "cost": 11.0,
+              "distance": 0.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 16.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:12",
+              "cost": 33.56,
+              "distance": 8.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.56
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum of Contemporary Art",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "Shanghai Museum of Contemporary Art",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "cost": 33.42,
+              "distance": 8.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 33.42
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "15:48",
+          "end_time": "16:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum of Contemporary Art",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:04",
+              "cost": 14.22,
+              "distance": 2.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.22
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Dongchang Road Ferry",
+          "start_time": "17:29",
+          "end_time": "18:29",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Dongchang Road Ferry",
+              "mode": "taxi",
+              "start_time": "16:48",
+              "end_time": "16:49",
+              "cost": 11.0,
+              "distance": 1.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "19:06",
+          "end_time": "19:51",
+          "price": 45.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Dongchang Road Ferry",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "18:29",
+              "end_time": "18:34",
+              "cost": 16.58,
+              "distance": 3.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.58
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "20:39",
+          "end_time": "23:09",
+          "price": 307.0,
+          "cost": 307.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "19:51",
+              "end_time": "19:53",
+              "cost": 11.0,
+              "distance": 1.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 28.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.79,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:49",
+              "cost": 11.0,
+              "distance": 0.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Botanical Garden",
+          "start_time": "10:14",
+          "end_time": "11:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Shanghai Botanical Garden",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:12",
+              "cost": 34.22,
+              "distance": 8.43,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.22
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Ningguo Vegetarian Restaurant (Huajing Road Branch)",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 75.0,
+          "cost": 75.0,
+          "transports": [
+            {
+              "start": "Shanghai Botanical Garden",
+              "end": "Ningguo Vegetarian Restaurant (Huajing Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:44",
+              "end_time": "11:49",
+              "cost": 17.72,
+              "distance": 3.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.72
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Longhua Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Ningguo Vegetarian Restaurant (Huajing Road Branch)",
+              "end": "Longhua Temple",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:25",
+              "cost": 28.67,
+              "distance": 6.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.67
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "China Art Museum",
+          "start_time": "16:27",
+          "end_time": "17:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Longhua Temple",
+              "end": "China Art Museum",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:06",
+              "cost": 19.43,
+              "distance": 4.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.43
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Haijinzi (Shaanxi South Road Branch)",
+          "start_time": "18:55",
+          "end_time": "19:40",
+          "price": 70.0,
+          "cost": 70.0,
+          "transports": [
+            {
+              "start": "China Art Museum",
+              "end": "Haijinzi (Shaanxi South Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:27",
+              "end_time": "17:35",
+              "cost": 23.68,
+              "distance": 5.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.68
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 598.43,
+          "transports": [
+            {
+              "start": "Haijinzi (Shaanxi South Road Branch)",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:40",
+              "end_time": "19:57",
+              "cost": 46.18,
+              "distance": 11.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 46.18
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.726290225982666,
+  "planner_version": "or_loop_v2"
+}

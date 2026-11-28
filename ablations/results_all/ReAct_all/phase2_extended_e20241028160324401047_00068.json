@@ -1,0 +1,216 @@
+{
+  "people_number": 1,
+  "start_city": "杭州",
+  "target_city": "广州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "08:49",
+          "end_time": "10:07",
+          "start": "杭州萧山机场",
+          "end": "广州白云机场",
+          "FlightID": "FL511",
+          "price": 527.69,
+          "cost": 527.69,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "广州民俗博物馆",
+          "type": "attraction",
+          "start_time": "10:30",
+          "end_time": "11:57",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州白云机场",
+              "end": "机场南-地铁站",
+              "mode": "walk",
+              "start_time": "10:07",
+              "end_time": "10:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            },
+            {
+              "start": "机场南-地铁站",
+              "end": "汉溪长隆-地铁站",
+              "mode": "metro",
+              "start_time": "10:30",
+              "end_time": "11:57",
+              "price": 8,
+              "cost": 8,
+              "distance": 43.69,
+              "tickets": 1
+            },
+            {
+              "start": "汉溪长隆-地铁站",
+              "end": "广州民俗博物馆",
+              "mode": "walk",
+              "start_time": "11:57",
+              "end_time": "12:14",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.49
+            }
+          ]
+        },
+        {
+          "position": "广州长隆度假区",
+          "type": "attraction",
+          "start_time": "12:30",
+          "end_time": "14:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州民俗博物馆",
+              "end": "汉溪长隆-地铁站",
+              "mode": "walk",
+              "start_time": "14:30",
+              "end_time": "14:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.49
+            },
+            {
+              "start": "汉溪长隆-地铁站",
+              "end": "文化公园-地铁站",
+              "mode": "metro",
+              "start_time": "14:47",
+              "end_time": "15:17",
+              "price": 5,
+              "cost": 5,
+              "distance": 15.33,
+              "tickets": 1
+            },
+            {
+              "start": "文化公园-地铁站",
+              "end": "广州长隆度假区",
+              "mode": "walk",
+              "start_time": "15:17",
+              "end_time": "15:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.29
+            }
+          ]
+        },
+        {
+          "position": "沙面岛滨江广场",
+          "type": "attraction",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "广州长隆度假区",
+              "end": "文化公园-地铁站",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.29
+            },
+            {
+              "start": "文化公园-地铁站",
+              "end": "鹭江-地铁站",
+              "mode": "metro",
+              "start_time": "16:33",
+              "end_time": "16:45",
+              "price": 3,
+              "cost": 3,
+              "distance": 6.26,
+              "tickets": 1
+            },
+            {
+              "start": "鹭江-地铁站",
+              "end": "沙面岛滨江广场",
+              "mode": "walk",
+              "start_time": "16:45",
+              "end_time": "16:56",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.93
+            }
+          ]
+        },
+        {
+          "position": "党公甜品店鹭江分店",
+          "type": "lunch",
+          "start_time": "17:15",
+          "end_time": "17:45",
+          "price": 11,
+          "cost": 11,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "沙面岛滨江广场",
+              "end": "党公甜品店鹭江分店",
+              "mode": "taxi",
+              "start_time": "17:10",
+              "end_time": "17:11",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.84,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:43",
+          "end_time": "21:01",
+          "start": "广州白云机场",
+          "end": "杭州萧山机场",
+          "FlightID": "FL291",
+          "price": 499.2,
+          "cost": 499.2,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "党公甜品店鹭江分店",
+              "end": "鹭江-地铁站",
+              "mode": "walk",
+              "start_time": "17:50",
+              "end_time": "17:52",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.18
+            },
+            {
+              "start": "鹭江-地铁站",
+              "end": "机场南-地铁站",
+              "mode": "metro",
+              "start_time": "17:52",
+              "end_time": "18:56",
+              "price": 7,
+              "cost": 7,
+              "distance": 32.26,
+              "tickets": 1
+            },
+            {
+              "start": "机场南-地铁站",
+              "end": "广州白云机场",
+              "mode": "walk",
+              "start_time": "18:56",
+              "end_time": "19:01",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

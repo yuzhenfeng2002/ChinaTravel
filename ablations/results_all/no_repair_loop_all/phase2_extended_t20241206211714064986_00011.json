@@ -1,0 +1,571 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "22:37",
+          "end_time": "00:07",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 571.07,
+          "cost": 571.07,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL391",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Nanjing Lukou International Airport",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "00:07",
+              "end_time": "01:17",
+              "cost": 207.3,
+              "distance": 47.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 207.3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Ming Palace Ruins Park",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Nanjing Ming Palace Ruins Park",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:35",
+              "cost": 57.61,
+              "distance": 13.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 57.61
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Presidential Palace",
+          "start_time": "11:01",
+          "end_time": "12:01",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Ming Palace Ruins Park",
+              "end": "Nanjing Presidential Palace",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:32",
+              "cost": 11.59,
+              "distance": 1.97,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.59
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:09",
+          "end_time": "13:09",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Nanjing Presidential Palace",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "12:01",
+              "end_time": "12:05",
+              "cost": 14.63,
+              "distance": 2.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.63
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Deji Art Museum",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Deji Art Museum",
+              "mode": "taxi",
+              "start_time": "13:09",
+              "end_time": "13:11",
+              "cost": 11.0,
+              "distance": 1.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Mu's Rose Wagyu Rice Bowl",
+          "start_time": "18:20",
+          "end_time": "19:05",
+          "price": 103.0,
+          "cost": 103.0,
+          "transports": [
+            {
+              "start": "Deji Art Museum",
+              "end": "Mu's Rose Wagyu Rice Bowl",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:02",
+              "cost": 11.0,
+              "distance": 1.46,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Deyun Club",
+          "start_time": "19:33",
+          "end_time": "21:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mu's Rose Wagyu Rice Bowl",
+              "end": "Nanjing Deyun Club",
+              "mode": "taxi",
+              "start_time": "19:05",
+              "end_time": "19:08",
+              "cost": 12.69,
+              "distance": 2.28,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.69
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "My Home Hotel (Nanjing East Military District General Courtyard Presidential Palace Branch)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "22:15",
+          "end_time": "23:42",
+          "price": 102.0,
+          "cost": 102.0,
+          "transports": [
+            {
+              "start": "Nanjing Deyun Club",
+              "end": "My Home Hotel (Nanjing East Military District General Courtyard Presidential Palace Branch)",
+              "mode": "taxi",
+              "start_time": "21:33",
+              "end_time": "21:38",
+              "cost": 16.42,
+              "distance": 3.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:51",
+          "end_time": "08:36",
+          "price": 11.0,
+          "cost": 11.0,
+          "transports": [
+            {
+              "start": "My Home Hotel (Nanjing East Military District General Courtyard Presidential Palace Branch)",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 17.82,
+              "cost": 17.82,
+              "distance": 3.75,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "China Qinhuai Lantern Festival Main Venue (Egret Island Park)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "China Qinhuai Lantern Festival Main Venue (Egret Island Park)",
+              "mode": "taxi",
+              "start_time": "08:36",
+              "end_time": "08:39",
+              "cost": 11.75,
+              "distance": 2.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.75
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Wang's Wonton (Jiqing Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "China Qinhuai Lantern Festival Main Venue (Egret Island Park)",
+              "end": "Wang's Wonton (Jiqing Road Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "cost": 13.77,
+              "distance": 2.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.77
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Brocade Museum",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Wonton (Jiqing Road Branch)",
+              "end": "Nanjing Brocade Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "cost": 16.66,
+              "distance": 3.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.66
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Encounter Museum - Nanjing Pavilion",
+          "start_time": "15:44",
+          "end_time": "16:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Brocade Museum",
+              "end": "Encounter Museum - Nanjing Pavilion",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:33",
+              "cost": 13.94,
+              "distance": 2.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.94
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Yuhuatai Martyrs' Cemetery",
+          "start_time": "16:51",
+          "end_time": "18:51",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Encounter Museum - Nanjing Pavilion",
+              "end": "Yuhuatai Martyrs' Cemetery",
+              "mode": "taxi",
+              "start_time": "16:44",
+              "end_time": "16:48",
+              "cost": 14.09,
+              "distance": 2.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.09
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "National Football Team Stinky Tofu (Mingwalang Branch)",
+          "start_time": "18:57",
+          "end_time": "19:57",
+          "price": 13.0,
+          "cost": 13.0,
+          "transports": [
+            {
+              "start": "Yuhuatai Martyrs' Cemetery",
+              "end": "National Football Team Stinky Tofu (Mingwalang Branch)",
+              "mode": "taxi",
+              "start_time": "18:51",
+              "end_time": "18:55",
+              "cost": 15.56,
+              "distance": 3.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.56
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "My Home Hotel (Nanjing East Military District General Courtyard Presidential Palace Branch)",
+          "room_type": 2,
+          "rooms": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 102.0,
+          "cost": 102.0,
+          "transports": [
+            {
+              "start": "National Football Team Stinky Tofu (Mingwalang Branch)",
+              "end": "My Home Hotel (Nanjing East Military District General Courtyard Presidential Palace Branch)",
+              "mode": "taxi",
+              "start_time": "19:57",
+              "end_time": "20:00",
+              "cost": 12.12,
+              "distance": 2.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Li's Halal Restaurant (Dading Lane Branch)",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 29.0,
+          "cost": 29.0,
+          "transports": [
+            {
+              "start": "My Home Hotel (Nanjing East Military District General Courtyard Presidential Palace Branch)",
+              "end": "Li's Halal Restaurant (Dading Lane Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:34",
+              "price": 14.78,
+              "cost": 14.78,
+              "distance": 2.88,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Egret Islet Park",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Li's Halal Restaurant (Dading Lane Branch)",
+              "end": "Egret Islet Park",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "08:37",
+              "cost": 12.14,
+              "distance": 2.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.14
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Halal Lotus Lake Cake and Dumpling Shop (Gongyuan West Street Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 17.0,
+          "cost": 17.0,
+          "transports": [
+            {
+              "start": "Egret Islet Park",
+              "end": "Halal Lotus Lake Cake and Dumpling Shop (Gongyuan West Street Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "cost": 11.0,
+              "distance": 1.18,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing International Expo Center",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Halal Lotus Lake Cake and Dumpling Shop (Gongyuan West Street Branch)",
+              "end": "Nanjing International Expo Center",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:10",
+              "cost": 28.66,
+              "distance": 6.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 28.66
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Jiangsu Grand Theatre",
+          "start_time": "17:13",
+          "end_time": "18:13",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing International Expo Center",
+              "end": "Jiangsu Grand Theatre",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:33",
+              "cost": 12.2,
+              "distance": 2.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.2
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Nanjing Hanbilou Shashalian Chinese Restaurant",
+          "start_time": "18:54",
+          "end_time": "19:39",
+          "price": 341.0,
+          "cost": 341.0,
+          "transports": [
+            {
+              "start": "Jiangsu Grand Theatre",
+              "end": "Nanjing Hanbilou Shashalian Chinese Restaurant",
+              "mode": "taxi",
+              "start_time": "18:13",
+              "end_time": "18:16",
+              "cost": 13.62,
+              "distance": 2.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.62
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "20:34",
+          "end_time": "22:04",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 577.68,
+          "cost": 577.68,
+          "transports": [
+            {
+              "start": "Nanjing Hanbilou Shashalian Chinese Restaurant",
+              "end": "Nanjing Lukou International Airport",
+              "mode": "taxi",
+              "start_time": "19:39",
+              "end_time": "20:34",
+              "cost": 161.68,
+              "distance": 37.11,
+              "type": "taxi",
+              "cars": 1,
+              "price": 161.68
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL686",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 25.366528034210205,
+  "planner_version": "or_loop_v2"
+}

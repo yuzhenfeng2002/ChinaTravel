@@ -1,0 +1,711 @@
+{
+  "people_number": 5,
+  "start_city": "重庆",
+  "target_city": "成都",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:28",
+          "end_time": "09:15",
+          "start": "重庆北站",
+          "end": "成都东站",
+          "TrainID": "C71",
+          "price": 118.87,
+          "cost": 594.35,
+          "tickets": 5,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "宽窄巷子",
+          "start_time": "13:15",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都东站",
+              "end": "成都东站-地铁站",
+              "mode": "walk",
+              "start_time": "09:20",
+              "end_time": "09:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.0
+            },
+            {
+              "start": "成都东站-地铁站",
+              "end": "新南门-地铁站",
+              "mode": "metro",
+              "start_time": "09:20",
+              "end_time": "09:32",
+              "price": 3,
+              "cost": 15,
+              "distance": 6.43,
+              "tickets": 5
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "隐栖堂酒店",
+              "mode": "walk",
+              "start_time": "09:32",
+              "end_time": "09:34",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "隐栖堂酒店",
+              "end": "新南门-地铁站",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "骡马市-地铁站",
+              "mode": "metro",
+              "start_time": "13:02",
+              "end_time": "13:07",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.62,
+              "tickets": 5
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "宽窄巷子",
+              "mode": "walk",
+              "start_time": "13:07",
+              "end_time": "13:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.68
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "锦里古街",
+          "start_time": "15:19",
+          "end_time": "18:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "宽窄巷子",
+              "end": "骡马市-地铁站",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.68
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "人民公园-地铁站",
+              "mode": "metro",
+              "start_time": "15:08",
+              "end_time": "15:10",
+              "price": 2,
+              "cost": 10,
+              "distance": 1.16,
+              "tickets": 5
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "锦里古街",
+              "mode": "walk",
+              "start_time": "15:10",
+              "end_time": "15:19",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.82
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "隐栖堂酒店(四川大学新南门地铁站店)",
+          "start_time": "18:15",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 298,
+          "cost": 894,
+          "transports": [
+            {
+              "start": "锦里古街",
+              "end": "人民公园-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:09",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.82
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "新南门-地铁站",
+              "mode": "metro",
+              "start_time": "18:09",
+              "end_time": "18:13",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.42,
+              "tickets": 5
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "隐栖堂酒店",
+              "mode": "walk",
+              "start_time": "18:13",
+              "end_time": "18:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "成都博物馆",
+          "start_time": "09:13",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "隐栖堂酒店",
+              "end": "新南门-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "骡马市-地铁站",
+              "mode": "metro",
+              "start_time": "09:02",
+              "end_time": "09:07",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.62,
+              "tickets": 5
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "成都博物馆",
+              "mode": "walk",
+              "start_time": "09:07",
+              "end_time": "09:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.56
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "四川博物院",
+          "start_time": "11:10",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都博物馆",
+              "end": "骡马市-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.56
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "中医大省医院-地铁站",
+              "mode": "metro",
+              "start_time": "11:06",
+              "end_time": "11:10",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.4,
+              "tickets": 5
+            },
+            {
+              "start": "中医大省医院-地铁站",
+              "end": "四川博物院",
+              "mode": "walk",
+              "start_time": "11:10",
+              "end_time": "11:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.08
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "隐栖堂酒店(四川大学新南门地铁站店)",
+          "start_time": "15:10",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 298,
+          "cost": 894,
+          "transports": [
+            {
+              "start": "四川博物院",
+              "end": "中医大省医院-地铁站",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.08
+            },
+            {
+              "start": "中医大省医院-地铁站",
+              "end": "新南门-地铁站",
+              "mode": "metro",
+              "start_time": "15:00",
+              "end_time": "15:08",
+              "price": 3,
+              "cost": 15,
+              "distance": 4.1,
+              "tickets": 5
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "隐栖堂酒店",
+              "mode": "walk",
+              "start_time": "15:08",
+              "end_time": "15:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "四川美术馆",
+          "start_time": "09:10",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "隐栖堂酒店",
+              "end": "新南门-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "骡马市-地铁站",
+              "mode": "metro",
+              "start_time": "09:02",
+              "end_time": "09:07",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.62,
+              "tickets": 5
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "四川美术馆",
+              "mode": "walk",
+              "start_time": "09:07",
+              "end_time": "09:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "刘湘墓",
+          "start_time": "12:12",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "四川美术馆",
+              "end": "骡马市-地铁站",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "骡马市-地铁站",
+              "end": "人民公园-地铁站",
+              "mode": "metro",
+              "start_time": "12:03",
+              "end_time": "12:05",
+              "price": 2,
+              "cost": 10,
+              "distance": 1.16,
+              "tickets": 5
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "刘湘墓",
+              "mode": "walk",
+              "start_time": "12:05",
+              "end_time": "12:12",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.61
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "隐栖堂酒店(四川大学新南门地铁站店)",
+          "start_time": "15:13",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 298,
+          "cost": 894,
+          "transports": [
+            {
+              "start": "刘湘墓",
+              "end": "人民公园-地铁站",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.61
+            },
+            {
+              "start": "人民公园-地铁站",
+              "end": "新南门-地铁站",
+              "mode": "metro",
+              "start_time": "15:07",
+              "end_time": "15:11",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.42,
+              "tickets": 5
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "隐栖堂酒店",
+              "mode": "walk",
+              "start_time": "15:11",
+              "end_time": "15:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "成都高新区展览中心福朋喜来登酒店",
+          "start_time": "09:31",
+          "end_time": "11:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "隐栖堂酒店",
+              "end": "新南门-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "世纪城-地铁站",
+              "mode": "metro",
+              "start_time": "09:02",
+              "end_time": "09:21",
+              "price": 4,
+              "cost": 20,
+              "distance": 9.94,
+              "tickets": 5
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "成都高新区展览中心福朋喜来登酒店",
+              "mode": "walk",
+              "start_time": "09:21",
+              "end_time": "09:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "青羊区图书馆",
+          "start_time": "11:44",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "成都高新区展览中心福朋喜来登酒店",
+              "end": "世纪城-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.89
+            },
+            {
+              "start": "世纪城-地铁站",
+              "end": "文化宫-地铁站",
+              "mode": "metro",
+              "start_time": "11:10",
+              "end_time": "11:38",
+              "price": 5,
+              "cost": 25,
+              "distance": 14.21,
+              "tickets": 5
+            },
+            {
+              "start": "文化宫-地铁站",
+              "end": "青羊区图书馆",
+              "mode": "walk",
+              "start_time": "11:38",
+              "end_time": "11:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.55
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "明虾汇川味虾餐厅(环球中心店)",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 88,
+          "cost": 440,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "青羊区图书馆",
+              "end": "文化宫-地铁站",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:06",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.55
+            },
+            {
+              "start": "文化宫-地铁站",
+              "end": "锦城广场-地铁站",
+              "mode": "metro",
+              "start_time": "16:06",
+              "end_time": "16:31",
+              "price": 4,
+              "cost": 20,
+              "distance": 12.82,
+              "tickets": 5
+            },
+            {
+              "start": "锦城广场-地铁站",
+              "end": "明虾汇川味虾餐厅(环球中心店)",
+              "mode": "walk",
+              "start_time": "16:31",
+              "end_time": "16:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.33
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "隐栖堂酒店(四川大学新南门地铁站店)",
+          "start_time": "18:23",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 3,
+          "price": 298,
+          "cost": 894,
+          "transports": [
+            {
+              "start": "明虾汇川味虾餐厅(环球中心店)",
+              "end": "锦城广场-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.33
+            },
+            {
+              "start": "锦城广场-地铁站",
+              "end": "新南门-地铁站",
+              "mode": "metro",
+              "start_time": "18:04",
+              "end_time": "18:21",
+              "price": 3,
+              "cost": 15,
+              "distance": 8.54,
+              "tickets": 5
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "隐栖堂酒店",
+              "mode": "walk",
+              "start_time": "18:21",
+              "end_time": "18:23",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "春熙路",
+          "start_time": "10:08",
+          "end_time": "15:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "隐栖堂酒店",
+              "end": "新南门-地铁站",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.19
+            },
+            {
+              "start": "新南门-地铁站",
+              "end": "市二医院-地铁站",
+              "mode": "metro",
+              "start_time": "10:02",
+              "end_time": "10:06",
+              "price": 2,
+              "cost": 10,
+              "distance": 2.01,
+              "tickets": 5
+            },
+            {
+              "start": "市二医院-地铁站",
+              "end": "春熙路",
+              "mode": "walk",
+              "start_time": "10:06",
+              "end_time": "10:08",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.22
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "17:25",
+          "end_time": "18:59",
+          "start": "成都东站",
+          "end": "重庆北站",
+          "TrainID": "G8717",
+          "price": 171.7,
+          "cost": 858.5,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "春熙路",
+              "end": "市二医院-地铁站",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:32",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.22
+            },
+            {
+              "start": "市二医院-地铁站",
+              "end": "成都东站-地铁站",
+              "mode": "metro",
+              "start_time": "15:32",
+              "end_time": "15:44",
+              "price": 3,
+              "cost": 15,
+              "distance": 6.41,
+              "tickets": 5
+            },
+            {
+              "start": "成都东站-地铁站",
+              "end": "成都东站",
+              "mode": "walk",
+              "start_time": "15:44",
+              "end_time": "15:44",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

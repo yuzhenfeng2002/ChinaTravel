@@ -1,0 +1,243 @@
+{
+  "people_number": 2,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 151.26,
+          "transports": [],
+          "tickets": 2,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 9.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "03:24",
+              "cost": 16.9,
+              "distance": 3.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.9
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Maple Bridge Scenic Area",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "Maple Bridge Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:23",
+              "cost": 25.58,
+              "distance": 5.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.58
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 22.0,
+          "transports": [
+            {
+              "start": "Maple Bridge Scenic Area",
+              "end": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:08",
+              "cost": 24.21,
+              "distance": 5.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.21
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "West Garden Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "end": "West Garden Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 23.59,
+              "distance": 5.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.59
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Museum",
+          "start_time": "15:14",
+          "end_time": "16:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "West Garden Temple",
+              "end": "Suzhou Museum",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:05",
+              "cost": 18.57,
+              "distance": 3.96,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.57
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Water Tour",
+          "start_time": "16:36",
+          "end_time": "19:06",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Museum",
+              "end": "Suzhou Water Tour",
+              "mode": "taxi",
+              "start_time": "16:14",
+              "end_time": "16:19",
+              "cost": 18.15,
+              "distance": 3.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.15
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+          "room_type": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 206.0,
+          "cost": 206.0,
+          "transports": [
+            {
+              "start": "Suzhou Water Tour",
+              "end": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "mode": "taxi",
+              "start_time": "19:06",
+              "end_time": "19:28",
+              "cost": 62.87,
+              "distance": 15.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.87
+            }
+          ],
+          "rooms": 1
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Madongpei Shaomai (Guangji Road Branch)",
+          "start_time": "07:56",
+          "end_time": "08:41",
+          "price": 14.0,
+          "cost": 28.0,
+          "transports": [
+            {
+              "start": "Suzhou Huaxi Meishi Hotel (Heiyi Wujiang Branch)",
+              "end": "Madongpei Shaomai (Guangji Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:56",
+              "price": 74.75,
+              "cost": 74.75,
+              "distance": 17.79,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "10:13",
+          "end_time": "12:46",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 151.26,
+          "transports": [
+            {
+              "start": "Madongpei Shaomai (Guangji Road Branch)",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "08:41",
+              "end_time": "08:43",
+              "cost": 11.0,
+              "distance": 1.43,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "K290",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 6.086858749389648,
+  "planner_version": "or_loop_v2"
+}

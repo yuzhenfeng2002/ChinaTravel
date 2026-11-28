@@ -1,0 +1,243 @@
+{
+  "people_number": 3,
+  "start_city": "Suzhou",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:37",
+          "end_time": "03:05",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [],
+          "tickets": 3,
+          "TrainID": "K8362",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 11.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Nanjing Station",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "start_time": "03:05",
+              "end_time": "03:16",
+              "cost": 32.17,
+              "distance": 7.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.17
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Mustard Seed Garden",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Mustard Seed Garden",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 11.0,
+              "distance": 1.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Confucius Temple Snack Square (East Archway Branch)",
+          "start_time": "11:05",
+          "end_time": "12:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mustard Seed Garden",
+              "end": "Confucius Temple Snack Square (East Archway Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "cost": 11.0,
+              "distance": 1.23,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:10",
+          "end_time": "13:10",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Confucius Temple Snack Square (East Archway Branch)",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "12:05",
+              "end_time": "12:10",
+              "cost": 16.84,
+              "distance": 3.47,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.84
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Presidential Palace",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Nanjing Presidential Palace",
+              "mode": "taxi",
+              "start_time": "13:10",
+              "end_time": "13:14",
+              "cost": 14.63,
+              "distance": 2.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.63
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Maple Raindrop (Fu Hou Gang Branch)",
+          "start_time": "15:34",
+          "end_time": "17:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Presidential Palace",
+              "end": "Maple Raindrop (Fu Hou Gang Branch)",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:33",
+              "cost": 13.49,
+              "distance": 2.51,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.49
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Maple Raindrop (Fu Hou Gang Branch)",
+              "end": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "mode": "taxi",
+              "start_time": "17:04",
+              "end_time": "17:06",
+              "cost": 11.0,
+              "distance": 1.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 76.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:28",
+              "cost": 36.53,
+              "distance": 9.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:30",
+          "end_time": "04:02",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Nanjing Station",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "01:17",
+              "end_time": "01:30",
+              "price": 36.72,
+              "cost": 36.72,
+              "distance": 9.15,
+              "cars": 1
+            }
+          ],
+          "tickets": 3,
+          "TrainID": "K1555",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 20.808881759643555,
+  "planner_version": "or_loop_v2"
+}

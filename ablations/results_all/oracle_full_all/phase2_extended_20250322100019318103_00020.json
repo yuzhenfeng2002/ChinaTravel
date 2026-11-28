@@ -1,0 +1,679 @@
+{
+  "people_number": 3,
+  "start_city": "Wuhan",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "00:33",
+          "end_time": "01:24",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 303.66,
+          "cost": 910.98,
+          "transports": [],
+          "tickets": 3,
+          "FlightID": "FL566",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 163.0,
+          "cost": 489.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "mode": "taxi",
+              "start_time": "01:24",
+              "end_time": "02:12",
+              "cost": 139.27,
+              "distance": 32.13,
+              "type": "taxi",
+              "cars": 1,
+              "price": 139.27
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Zhujiajiao Ancient Town Scenic Area",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Oriental Magnificent Hotel · MHaus Meilu Restaurant",
+              "end": "Zhujiajiao Ancient Town Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "09:19",
+              "cost": 189.02,
+              "distance": 43.18,
+              "type": "taxi",
+              "cars": 1,
+              "price": 189.02
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Four Springs Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 33.0,
+          "cost": 99.0,
+          "transports": [
+            {
+              "start": "Zhujiajiao Ancient Town Scenic Area",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:27",
+              "cost": 166.79,
+              "distance": 38.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 166.79
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Gongqing Forest Park",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai Gongqing Forest Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:21",
+              "cost": 60.63,
+              "distance": 14.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.63
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Le Caisa Pizza (Jing'an Joy City Branch)",
+          "start_time": "17:50",
+          "end_time": "18:35",
+          "price": 76.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Shanghai Gongqing Forest Park",
+              "end": "Le Caisa Pizza (Jing'an Joy City Branch)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:48",
+              "cost": 49.13,
+              "distance": 12.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 49.13
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Korea Street",
+          "start_time": "20:27",
+          "end_time": "22:57",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Le Caisa Pizza (Jing'an Joy City Branch)",
+              "end": "Korea Street",
+              "mode": "taxi",
+              "start_time": "18:35",
+              "end_time": "18:52",
+              "cost": 47.23,
+              "distance": 11.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 47.23
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "23:04",
+          "end_time": "24:00",
+          "price": 550.0,
+          "cost": 1100.0,
+          "transports": [
+            {
+              "start": "Korea Street",
+              "end": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+              "mode": "taxi",
+              "start_time": "22:57",
+              "end_time": "23:04",
+              "cost": 23.31,
+              "distance": 5.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.31
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "07:53",
+          "end_time": "08:38",
+          "price": 30.0,
+          "cost": 90.0,
+          "transports": [
+            {
+              "start": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "start_time": "06:23",
+              "end_time": "06:46",
+              "cost": 63.82,
+              "distance": 15.36,
+              "type": "taxi",
+              "cars": 1,
+              "price": 63.82
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Jing'an Temple",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Jing'an Temple",
+              "mode": "taxi",
+              "start_time": "08:38",
+              "end_time": "08:42",
+              "cost": 15.9,
+              "distance": 3.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.9
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 71.0,
+          "cost": 213.0,
+          "transports": [
+            {
+              "start": "Jing'an Temple",
+              "end": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:32",
+              "cost": 11.49,
+              "distance": 1.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.49
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai International Hotel · Fansheng Western Bakery (Huanghe Road Branch)",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:12",
+              "cost": 34.0,
+              "distance": 8.37,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dongchang Road Ferry",
+          "start_time": "15:10",
+          "end_time": "16:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Dongchang Road Ferry",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:07",
+              "cost": 21.65,
+              "distance": 4.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.65
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum of Contemporary Art",
+          "start_time": "16:14",
+          "end_time": "17:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dongchang Road Ferry",
+              "end": "Shanghai Museum of Contemporary Art",
+              "mode": "taxi",
+              "start_time": "16:10",
+              "end_time": "16:14",
+              "cost": 14.94,
+              "distance": 2.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.94
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Jingyunhua Roast Duck & Dim Sum (New World Store)",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 107.0,
+          "cost": 321.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum of Contemporary Art",
+              "end": "Jingyunhua Roast Duck & Dim Sum (New World Store)",
+              "mode": "taxi",
+              "start_time": "17:14",
+              "end_time": "17:14",
+              "cost": 11.0,
+              "distance": 0.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 550.0,
+          "cost": 1100.0,
+          "transports": [
+            {
+              "start": "Jingyunhua Roast Duck & Dim Sum (New World Store)",
+              "end": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:21",
+              "cost": 60.67,
+              "distance": 14.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 60.67
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 3,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Library",
+          "start_time": "09:01",
+          "end_time": "10:01",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+              "end": "Xujiahui Library",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:31",
+              "cost": 44.36,
+              "distance": 11.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 44.36
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Children's Museum",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xujiahui Library",
+              "end": "Shanghai Children's Museum",
+              "mode": "taxi",
+              "start_time": "10:01",
+              "end_time": "10:04",
+              "cost": 12.82,
+              "distance": 2.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.82
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Crazy Ones Spanish Paella (Metro City Branch)",
+          "start_time": "11:33",
+          "end_time": "12:18",
+          "price": 105.0,
+          "cost": 315.0,
+          "transports": [
+            {
+              "start": "Shanghai Children's Museum",
+              "end": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "cost": 11.87,
+              "distance": 2.05,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.87
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Catholic Church",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crazy Ones Spanish Paella (Metro City Branch)",
+              "end": "Xujiahui Catholic Church",
+              "mode": "taxi",
+              "start_time": "12:18",
+              "end_time": "12:18",
+              "cost": 11.0,
+              "distance": 0.63,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Lotus Eatery: Yunnan Ethnic Cuisine (Dingxi Road Branch)",
+          "start_time": "19:00",
+          "end_time": "20:00",
+          "price": 110.0,
+          "cost": 330.0,
+          "transports": [
+            {
+              "start": "Xujiahui Catholic Church",
+              "end": "Lotus Eatery: Yunnan Ethnic Cuisine (Dingxi Road Branch)",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:03",
+              "cost": 13.26,
+              "distance": 2.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.26
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "22:46",
+          "end_time": "25:16",
+          "price": 550.0,
+          "cost": 1100.0,
+          "transports": [
+            {
+              "start": "Lotus Eatery: Yunnan Ethnic Cuisine (Dingxi Road Branch)",
+              "end": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:14",
+              "cost": 37.49,
+              "distance": 9.37,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:50",
+          "end_time": "08:35",
+          "price": 108.0,
+          "cost": 324.0,
+          "transports": [
+            {
+              "start": "Boyue Hotel Shanghai Air China Hongqiao Airport",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "start_time": "06:20",
+              "end_time": "06:40",
+              "cost": 56.86,
+              "distance": 13.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 56.86
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Character Meet and Greet",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Disney Character Meet and Greet",
+              "mode": "taxi",
+              "start_time": "08:35",
+              "end_time": "09:07",
+              "cost": 91.57,
+              "distance": 21.53,
+              "type": "taxi",
+              "cars": 1,
+              "price": 91.57
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Wishing Star Park",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Character Meet and Greet",
+              "end": "Wishing Star Park",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:30",
+              "cost": 11.0,
+              "distance": 0.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+          "start_time": "12:01",
+          "end_time": "13:01",
+          "price": 104.0,
+          "cost": 312.0,
+          "transports": [
+            {
+              "start": "Wishing Star Park",
+              "end": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:54",
+              "cost": 67.58,
+              "distance": 16.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 67.58
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Wild Animal Park - Drive-Through Zone",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sanlin Benbang Restaurant (Zhonglin Street Branch)",
+              "end": "Shanghai Wild Animal Park - Drive-Through Zone",
+              "mode": "taxi",
+              "start_time": "13:01",
+              "end_time": "13:36",
+              "cost": 100.16,
+              "distance": 23.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 100.16
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "airplane",
+          "start_time": "17:28",
+          "end_time": "18:19",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 308.03,
+          "cost": 924.09,
+          "transports": [
+            {
+              "start": "Shanghai Wild Animal Park - Drive-Through Zone",
+              "end": "Shanghai Pudong International Airport",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:17",
+              "cost": 48.08,
+              "distance": 11.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 48.08
+            }
+          ],
+          "tickets": 3,
+          "FlightID": "FL063",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 48.91053128242493,
+  "planner_version": "or_loop_v2"
+}

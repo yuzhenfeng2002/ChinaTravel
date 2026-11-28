@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250324091253666121_00022",
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "days": 5,
+  "people_number": 5,
+  "nature_language": "We are 5 people traveling from Chongqing to Chengdu for 5 days.\nRequirements:\n1. The trip must last 5 days.\n2. The plan must be for 5 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 5 travelers.\n4. Include the following attraction types: Museum/Memorial Hall.\n5. Do not include any of these restaurants: Chaimen Hui (Zhonghai Branch) and Chengdu Kempinski Hotel · Yi Shi German Western Restaurant.\n6. Do not use walking as the primary mode of any in-city journey throughout the itinerary.\n7. The return intercity trip must depart no earlier than 22:21.\n8. Visit exactly 10 attractions during the trip.\n9. Stay at Chengdu Yuehuimei Hotel on day 3.\n10. Visit exactly 1 attraction on day 4.\n11. Dine at Chengdu Yuehuimei Hotel before visiting Ping'an Bridge Catholic Church.\n12. Do not include any of these attractions: Sichuan Jianchuan Museum Cluster, Chengdu People's Park, and Chengdu Sunac Land.\n13. Satisfy at least one of these two requirements (both are allowed): (A) Schedule the entire stay at Chengdu Yuehuimei Hotel within the time window from 12:00 to 24:00. (B) Visit Four Seasons Ski Resort on day 1.\n14. Satisfy at least one of these two requirements (both are allowed): (A) Day 3 must include breakfast and lunch. (B) Stay at the following hotels: Chengdu Yuehuimei Hotel.\n15. Schedule the entire stay at Chengdu Yuehuimei Hotel within the time window from 22:18 to 24:00.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==5)",
+    "result=(people_count(plan)==5)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=5: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=5: result=False",
+    "attraction_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_type_set.add(attraction_type(activity, target_city(plan)))\nresult=({\"Museum/Memorial Hall\"}<=attraction_type_set)",
+    "restaurant_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_name_set.add(activity_position(activity))\nresult=not({\"Chaimen Hui (Zhonghai Branch)\", \"Chengdu Kempinski Hotel · Yi Shi German Western Restaurant\"}&restaurant_name_set)",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=not({\"walk\"}&inner_city_transportation_set)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']:\n    result=(activity_start_time(activity)>=\"22:21\")",
+    "attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_count+=1\nresult=(attraction_count==10)",
+    "day_accommodation_name_set=set()\nfor activity in dayactivities(plan, 3):\n  if activity_type(activity)=='accommodation': day_accommodation_name_set.add(activity_position(activity))\nresult=({\"Chengdu Yuehuimei Hotel\"}<=day_accommodation_name_set)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 4):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==1)",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Chengdu Yuehuimei Hotel\": first_activity_seen=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Ping'an Bridge Catholic Church\" and first_activity_seen: result=True",
+    "attraction_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_name_set.add(activity_position(activity))\nresult=not({\"Sichuan Jianchuan Museum Cluster\", \"Chengdu People's Park\", \"Chengdu Sunac Land\"}&attraction_name_set)",
+    "result_list=[]\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Chengdu Yuehuimei Hotel\":\n    if activity_start_time(activity)>=\"12:00\" and activity_end_time(activity)<=\"24:00\": result=True\nresult_list.append(result)\nday_attraction_name_set=set()\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Four Seasons Ski Resort\"}<=day_attraction_name_set)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "result_list=[]\nday_meal_type_set=set()\nfor activity in dayactivities(plan, 3):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_meal_type_set.add(activity_type(activity))\nresult=({\"breakfast\", \"lunch\"}<=day_meal_type_set)\nresult_list.append(result)\naccommodation_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_name_set.add(activity_position(activity))\nresult=({\"Chengdu Yuehuimei Hotel\"}<=accommodation_name_set)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Chengdu Yuehuimei Hotel\":\n    if activity_start_time(activity)>=\"22:18\" and activity_end_time(activity)<=\"24:00\": result=True"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 5 days.",
+    "The plan must be for 5 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 5 travelers.",
+    "Include the following attraction types: Museum/Memorial Hall.",
+    "Do not include any of these restaurants: Chaimen Hui (Zhonghai Branch) and Chengdu Kempinski Hotel · Yi Shi German Western Restaurant.",
+    "Do not use walking as the primary mode of any in-city journey throughout the itinerary.",
+    "The return intercity trip must depart no earlier than 22:21.",
+    "Visit exactly 10 attractions during the trip.",
+    "Stay at Chengdu Yuehuimei Hotel on day 3.",
+    "Visit exactly 1 attraction on day 4.",
+    "Dine at Chengdu Yuehuimei Hotel before visiting Ping'an Bridge Catholic Church.",
+    "Do not include any of these attractions: Sichuan Jianchuan Museum Cluster, Chengdu People's Park, and Chengdu Sunac Land.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Schedule the entire stay at Chengdu Yuehuimei Hotel within the time window from 12:00 to 24:00. (B) Visit Four Seasons Ski Resort on day 1.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Day 3 must include breakfast and lunch. (B) Stay at the following hotels: Chengdu Yuehuimei Hotel.",
+    "Schedule the entire stay at Chengdu Yuehuimei Hotel within the time window from 22:18 to 24:00."
+  ]
+}

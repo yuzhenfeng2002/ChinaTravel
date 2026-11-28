@@ -1,0 +1,632 @@
+{
+  "people_number": 3,
+  "start_city": "武汉",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:47",
+          "end_time": "07:38",
+          "start": "武汉天河国际机场",
+          "end": "上海浦东国际机场",
+          "FlightID": "FL562",
+          "price": 299.16,
+          "cost": 299.16,
+          "tickets": 3,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "金茂大厦",
+          "start_time": "09:20",
+          "end_time": "10:00",
+          "price": 98,
+          "cost": 98,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "上海浦东国际机场",
+              "end": "浦东机场-地铁站",
+              "mode": "walk",
+              "start_time": "08:00",
+              "end_time": "08:15",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            },
+            {
+              "start": "浦东机场-地铁站",
+              "end": "浦东南路-地铁站",
+              "mode": "metro",
+              "start_time": "08:15",
+              "end_time": "09:14",
+              "price": 7,
+              "cost": 7,
+              "distance": 29.58,
+              "tickets": 3
+            },
+            {
+              "start": "浦东南路-地铁站",
+              "end": "金茂大厦",
+              "mode": "walk",
+              "start_time": "09:14",
+              "end_time": "09:17",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.28
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "金茂大厦88层观光厅",
+          "start_time": "10:05",
+          "end_time": "11:30",
+          "price": 98,
+          "cost": 98,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "金茂大厦",
+              "end": "金茂大厦88层观光厅",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "陆家嘴",
+          "start_time": "11:35",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "金茂大厦88层观光厅",
+              "end": "陆家嘴",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.1
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "HOMES 宴(滨江大道店)",
+          "start_time": "12:00",
+          "end_time": "12:30",
+          "price": 454,
+          "cost": 454,
+          "transports": [
+            {
+              "start": "陆家嘴",
+              "end": "HOMES 宴(滨江大道店)",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.05
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "上海环球金融中心",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 180,
+          "cost": 180,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "HOMES 宴(滨江大道店)",
+              "end": "上海环球金融中心",
+              "mode": "walk",
+              "start_time": "12:30",
+              "end_time": "12:31",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.11
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "上海观复博物馆",
+          "start_time": "14:02",
+          "end_time": "15:30",
+          "price": 88,
+          "cost": 88,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "上海环球金融中心",
+              "end": "上海观复博物馆",
+              "mode": "walk",
+              "start_time": "14:00",
+              "end_time": "14:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.23
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "EILEEN(环球金融中心店)",
+          "start_time": "15:40",
+          "end_time": "17:00",
+          "price": 298,
+          "cost": 298,
+          "transports": [
+            {
+              "start": "上海观复博物馆",
+              "end": "EILEEN(环球金融中心店)",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)",
+          "start_time": "19:51",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 303,
+          "cost": 303,
+          "transports": [
+            {
+              "start": "EILEEN(环球金融中心店)",
+              "end": "浦东南路-地铁站",
+              "mode": "walk",
+              "start_time": "19:10",
+              "end_time": "19:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.08
+            },
+            {
+              "start": "浦东南路-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "19:10",
+              "end_time": "19:47",
+              "price": 5,
+              "cost": 5,
+              "distance": 18.61,
+              "tickets": 3
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "mode": "walk",
+              "start_time": "19:47",
+              "end_time": "19:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "川沙公园",
+          "start_time": "09:05",
+          "end_time": "10:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "end": "川沙公园",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:02",
+              "price": 11,
+              "cost": 11,
+              "distance": 1.53
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "川沙古镇",
+          "start_time": "11:05",
+          "end_time": "11:55",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "川沙公园",
+              "end": "川沙古镇",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.73
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "皇宴会中餐厅",
+          "start_time": "12:10",
+          "end_time": "13:30",
+          "price": 433,
+          "cost": 433,
+          "transports": [
+            {
+              "start": "川沙古镇",
+              "end": "皇宴会中餐厅",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:04",
+              "price": 15.68,
+              "cost": 15.68,
+              "distance": 3.14
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)",
+          "start_time": "16:28",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 303,
+          "cost": 303,
+          "transports": [
+            {
+              "start": "皇宴会中餐厅",
+              "end": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "mode": "taxi",
+              "start_time": "16:25",
+              "end_time": "16:28",
+              "price": 13.62,
+              "cost": 13.62,
+              "distance": 2.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "外滩",
+          "start_time": "10:00",
+          "end_time": "11:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "陆家嘴-地铁站",
+              "mode": "metro",
+              "start_time": "09:04",
+              "end_time": "09:43",
+              "price": 5,
+              "cost": 5,
+              "distance": 19.54,
+              "tickets": 3
+            },
+            {
+              "start": "陆家嘴-地铁站",
+              "end": "外滩",
+              "mode": "walk",
+              "start_time": "09:43",
+              "end_time": "09:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.74
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "外滩建筑群",
+          "start_time": "11:35",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "外滩",
+              "end": "外滩建筑群",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.2
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "小疆山",
+          "start_time": "12:10",
+          "end_time": "13:00",
+          "price": 97,
+          "cost": 97,
+          "transports": [
+            {
+              "start": "外滩建筑群",
+              "end": "小疆山",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "黄浦江",
+          "start_time": "13:10",
+          "end_time": "14:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "小疆山",
+              "end": "黄浦江",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.4
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "和平饭店博物馆",
+          "start_time": "14:40",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "黄浦江",
+              "end": "和平饭店博物馆",
+              "mode": "walk",
+              "start_time": "14:30",
+              "end_time": "14:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.5
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "鱼香阁",
+          "start_time": "16:10",
+          "end_time": "17:30",
+          "price": 208,
+          "cost": 208,
+          "transports": [
+            {
+              "start": "和平饭店博物馆",
+              "end": "鱼香阁",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.4
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)",
+          "start_time": "18:40",
+          "end_time": "24:00",
+          "room_type": 2,
+          "rooms": 2,
+          "price": 303,
+          "cost": 303,
+          "transports": [
+            {
+              "start": "鱼香阁",
+              "end": "陆家嘴-地铁站",
+              "mode": "walk",
+              "start_time": "17:30",
+              "end_time": "17:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.6
+            },
+            {
+              "start": "陆家嘴-地铁站",
+              "end": "川沙-地铁站",
+              "mode": "metro",
+              "start_time": "17:40",
+              "end_time": "18:36",
+              "price": 5,
+              "cost": 5,
+              "distance": 19.54,
+              "tickets": 3
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "mode": "walk",
+              "start_time": "18:36",
+              "end_time": "18:40",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)",
+          "start_time": "08:00",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "上海比斯特购物村",
+          "start_time": "09:10",
+          "end_time": "11:50",
+          "price": 0,
+          "cost": 0,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "end": "上海比斯特购物村",
+              "mode": "taxi",
+              "start_time": "09:00",
+              "end_time": "09:06",
+              "price": 20.38,
+              "cost": 20.38,
+              "distance": 4.48
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "佳宏酒店(上海浦东机场川沙地铁站店)附近",
+          "start_time": "12:10",
+          "end_time": "13:00",
+          "price": 0,
+          "cost": 0,
+          "transports": [
+            {
+              "start": "上海比斯特购物村",
+              "end": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:06",
+              "price": 20.38,
+              "cost": 20.38,
+              "distance": 4.48
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "17:28",
+          "end_time": "18:19",
+          "start": "上海浦东国际机场",
+          "end": "武汉天河国际机场",
+          "FlightID": "FL063",
+          "price": 308.03,
+          "cost": 308.03,
+          "tickets": 3,
+          "transports": [
+            {
+              "start": "佳宏酒店(上海浦东机场川沙地铁站店)",
+              "end": "川沙-地铁站",
+              "mode": "walk",
+              "start_time": "15:30",
+              "end_time": "15:34",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.36
+            },
+            {
+              "start": "川沙-地铁站",
+              "end": "浦东机场-地铁站",
+              "mode": "metro",
+              "start_time": "15:34",
+              "end_time": "15:55",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.98,
+              "tickets": 3
+            },
+            {
+              "start": "浦东机场-地铁站",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "15:55",
+              "end_time": "16:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

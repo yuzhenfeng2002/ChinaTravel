@@ -1,0 +1,40 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "07:28",
+          "end_time": "09:41",
+          "start": "Chongqing West Railway Station",
+          "end": "Suzhou Station",
+          "price": 679.06,
+          "cost": 679.06,
+          "transports": [],
+          "tickets": 1,
+          "TrainID": "T238",
+          "direction": "outbound"
+        },
+        {
+          "type": "train",
+          "start_time": "11:40",
+          "end_time": "14:08",
+          "start": "Suzhou Station",
+          "end": "Chongqing West Railway Station",
+          "price": 679.06,
+          "cost": 679.06,
+          "transports": [],
+          "tickets": 1,
+          "TrainID": "T237",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 2.455594062805176,
+  "planner_version": "or_loop_v2"
+}

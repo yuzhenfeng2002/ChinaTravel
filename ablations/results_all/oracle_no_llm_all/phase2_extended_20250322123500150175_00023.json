@@ -1,0 +1,349 @@
+{
+  "people_number": 2,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 96.8,
+          "transports": [],
+          "tickets": 2,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 8.0,
+          "cost": 16.0,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "City Station-Metro Station",
+              "mode": "walk",
+              "start_time": "06:28",
+              "end_time": "06:30",
+              "cost": 0.0,
+              "distance": 0.21,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "City Station-Metro Station",
+              "end": "Longxiang Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "06:30",
+              "end_time": "06:33",
+              "cost": 4.0,
+              "distance": 1.96,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 2
+            },
+            {
+              "start": "Longxiang Bridge-Metro Station",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "walk",
+              "start_time": "06:33",
+              "end_time": "06:36",
+              "cost": 0.0,
+              "distance": 0.33,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Follow Coffee",
+          "start_time": "11:30",
+          "end_time": "12:15",
+          "price": 61.0,
+          "cost": 122.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Follow Coffee",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:23",
+              "cost": 0.0,
+              "distance": 0.7186254366980985,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Vegetarian Canteen (Jiefang Road Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 29.0,
+          "cost": 58.0,
+          "transports": [
+            {
+              "start": "Follow Coffee",
+              "end": "Vegetarian Canteen (Jiefang Road Branch)",
+              "mode": "walk",
+              "start_time": "12:15",
+              "end_time": "12:27",
+              "cost": 0.0,
+              "distance": 1.067405584774848,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Haoyi Hotel(Hangzhou West Lake Southern Song Yujie store)",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "23:30",
+          "end_time": "23:59",
+          "price": 259.0,
+          "cost": 518.0,
+          "transports": [
+            {
+              "start": "Vegetarian Canteen (Jiefang Road Branch)",
+              "end": "Haoyi Hotel(Hangzhou West Lake Southern Song Yujie store)",
+              "mode": "walk",
+              "start_time": "18:15",
+              "end_time": "18:25",
+              "cost": 0.0,
+              "distance": 0.8944707327659511,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Zhouping's Zongzi Shop",
+          "start_time": "07:45",
+          "end_time": "08:30",
+          "price": 13.0,
+          "cost": 26.0,
+          "transports": [
+            {
+              "start": "Haoyi Hotel(Hangzhou West Lake Southern Song Yujie store)",
+              "end": "Ding'an Road-Metro Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.32
+            },
+            {
+              "start": "Ding'an Road-Metro Station",
+              "end": "Jiangcheng Road-Metro Station",
+              "mode": "metro",
+              "type": "metro",
+              "start_time": "07:33",
+              "end_time": "07:35",
+              "price": 2.0,
+              "cost": 4.0,
+              "distance": 1.3,
+              "tickets": 2
+            },
+            {
+              "start": "Jiangcheng Road-Metro Station",
+              "end": "Zhouping's Zongzi Shop",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "07:35",
+              "end_time": "07:45",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.84
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Lingyin Temple",
+          "start_time": "09:20",
+          "end_time": "10:20",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhouping's Zongzi Shop",
+              "end": "Jiangcheng Road-Metro Station",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:40",
+              "cost": 0.0,
+              "distance": 0.84,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Jiangcheng Road-Metro Station",
+              "end": "Gudun Road-Metro Station",
+              "mode": "metro",
+              "start_time": "08:40",
+              "end_time": "08:55",
+              "cost": 6.0,
+              "distance": 7.92,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 2
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Lingyin Temple",
+              "mode": "walk",
+              "start_time": "08:55",
+              "end_time": "09:20",
+              "cost": 0.0,
+              "distance": 2.12,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "World's First Temple of Wealth",
+          "start_time": "10:27",
+          "end_time": "11:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "World's First Temple of Wealth",
+              "mode": "walk",
+              "start_time": "10:20",
+              "end_time": "10:27",
+              "cost": 0.0,
+              "distance": 0.6222472862749165,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Damele Pilaf (Huaxing Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 46.0,
+          "cost": 92.0,
+          "transports": [
+            {
+              "start": "World's First Temple of Wealth",
+              "end": "Gudun Road-Metro Station",
+              "mode": "walk",
+              "start_time": "11:27",
+              "end_time": "11:45",
+              "cost": 0.0,
+              "distance": 1.54,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gudun Road-Metro Station",
+              "end": "Gucui Road-Metro Station",
+              "mode": "metro",
+              "start_time": "11:45",
+              "end_time": "11:49",
+              "cost": 4.0,
+              "distance": 2.42,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 2
+            },
+            {
+              "start": "Gucui Road-Metro Station",
+              "end": "Damele Pilaf (Huaxing Road Branch)",
+              "mode": "walk",
+              "start_time": "11:49",
+              "end_time": "11:53",
+              "cost": 0.0,
+              "distance": 0.36,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "train",
+          "start_time": "17:55",
+          "end_time": "22:49",
+          "start": "Hangzhou South Railway Station",
+          "end": "Suzhou Station",
+          "price": 48.4,
+          "cost": 96.8,
+          "transports": [
+            {
+              "start": "Damele Pilaf (Huaxing Road Branch)",
+              "end": "Gucui Road-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "cost": 0.0,
+              "distance": 0.36,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gucui Road-Metro Station",
+              "end": "South Railway Station-Metro Station",
+              "mode": "metro",
+              "start_time": "13:04",
+              "end_time": "13:46",
+              "cost": 12.0,
+              "distance": 21.11,
+              "type": "metro",
+              "price": 6.0,
+              "tickets": 2
+            },
+            {
+              "start": "South Railway Station-Metro Station",
+              "end": "Hangzhou South Railway Station",
+              "mode": "walk",
+              "start_time": "13:46",
+              "end_time": "13:49",
+              "cost": 0.0,
+              "distance": 0.3,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "K336",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.942517042160034,
+  "planner_version": "or_loop_v2"
+}

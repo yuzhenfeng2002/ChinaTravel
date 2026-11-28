@@ -1,0 +1,761 @@
+{
+  "people_number": 3,
+  "start_city": "Shanghai",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "01:38",
+          "end_time": "03:09",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 607.72,
+          "cost": 1823.16,
+          "transports": [],
+          "tickets": 3,
+          "FlightID": "FL013",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 24.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "start_time": "03:09",
+              "end_time": "03:47",
+              "cost": 110.35,
+              "distance": 25.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 110.35
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Jujiao Beach",
+          "start_time": "09:33",
+          "end_time": "11:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Jujiao Beach",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "09:33",
+              "cost": 229.17,
+              "distance": 52.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 229.17
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Old Zhou's Shunde Double-Skin Milk",
+          "start_time": "12:51",
+          "end_time": "13:51",
+          "price": 20.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Jujiao Beach",
+              "end": "Old Zhou's Shunde Double-Skin Milk",
+              "mode": "taxi",
+              "start_time": "11:33",
+              "end_time": "12:51",
+              "cost": 230.32,
+              "distance": 52.36,
+              "type": "taxi",
+              "cars": 1,
+              "price": 230.32
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Maluan Mountain",
+          "start_time": "14:58",
+          "end_time": "15:58",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Old Zhou's Shunde Double-Skin Milk",
+              "end": "Maluan Mountain",
+              "mode": "taxi",
+              "start_time": "13:51",
+              "end_time": "14:36",
+              "cost": 130.83,
+              "distance": 30.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 130.83
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Chung Ying Street",
+          "start_time": "16:36",
+          "end_time": "18:36",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Maluan Mountain",
+              "end": "Chung Ying Street",
+              "mode": "taxi",
+              "start_time": "15:58",
+              "end_time": "16:20",
+              "cost": 61.37,
+              "distance": 14.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 61.37
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "FineRao Fanyin Light Vegetarian Cuisine (Ping An Financial Center Branch)",
+          "start_time": "19:04",
+          "end_time": "19:49",
+          "price": 107.0,
+          "cost": 321.0,
+          "transports": [
+            {
+              "start": "Chung Ying Street",
+              "end": "FineRao Fanyin Light Vegetarian Cuisine (Ping An Financial Center Branch)",
+              "mode": "taxi",
+              "start_time": "18:36",
+              "end_time": "19:04",
+              "cost": 79.84,
+              "distance": 18.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 79.84
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shenzhen Bay Park",
+          "start_time": "20:02",
+          "end_time": "22:32",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "FineRao Fanyin Light Vegetarian Cuisine (Ping An Financial Center Branch)",
+              "end": "Shenzhen Bay Park",
+              "mode": "taxi",
+              "start_time": "19:49",
+              "end_time": "20:02",
+              "cost": 35.93,
+              "distance": 8.92,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.93
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "23:02",
+          "end_time": "23:43",
+          "price": 298.0,
+          "cost": 894.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bay Park",
+              "end": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+              "mode": "taxi",
+              "start_time": "22:32",
+              "end_time": "22:53",
+              "cost": 58.12,
+              "distance": 14.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 58.12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Nanxianglou Art Hotel (Overseas Chinese Town Gankeng Ancient Town Branch) · Phoenix Hakka Restaurant",
+          "start_time": "07:49",
+          "end_time": "08:34",
+          "price": 98.0,
+          "cost": 294.0,
+          "transports": [
+            {
+              "start": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+              "end": "Nanxianglou Art Hotel (Overseas Chinese Town Gankeng Ancient Town Branch) · Phoenix Hakka Restaurant",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:45",
+              "price": 41.51,
+              "cost": 41.51,
+              "distance": 10.4,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nan'ao First Beach",
+          "start_time": "09:51",
+          "end_time": "11:51",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanxianglou Art Hotel (Overseas Chinese Town Gankeng Ancient Town Branch) · Phoenix Hakka Restaurant",
+              "end": "Nan'ao First Beach",
+              "mode": "taxi",
+              "start_time": "08:34",
+              "end_time": "09:35",
+              "cost": 179.98,
+              "distance": 41.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 179.98
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Shrimp Talk · Seafood Music Bistro",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 100.0,
+          "cost": 300.0,
+          "transports": [
+            {
+              "start": "Nan'ao First Beach",
+              "end": "Shrimp Talk · Seafood Music Bistro",
+              "mode": "taxi",
+              "start_time": "11:51",
+              "end_time": "11:57",
+              "cost": 20.06,
+              "distance": 4.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.06
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Guanhu Beach",
+          "start_time": "14:12",
+          "end_time": "15:42",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shrimp Talk · Seafood Music Bistro",
+              "end": "Guanhu Beach",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:12",
+              "cost": 34.72,
+              "distance": 8.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.72
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Yongshenglong Seafood Stall (Dapeng Branch)",
+          "start_time": "17:15",
+          "end_time": "18:00",
+          "price": 86.0,
+          "cost": 258.0,
+          "transports": [
+            {
+              "start": "Guanhu Beach",
+              "end": "Yongshenglong Seafood Stall (Dapeng Branch)",
+              "mode": "taxi",
+              "start_time": "15:42",
+              "end_time": "15:49",
+              "cost": 22.12,
+              "distance": 4.98,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.12
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Guihu Beach, Kwai Chung",
+          "start_time": "18:10",
+          "end_time": "21:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yongshenglong Seafood Stall (Dapeng Branch)",
+              "end": "Guihu Beach, Kwai Chung",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:07",
+              "cost": 22.16,
+              "distance": 4.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.16
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "22:01",
+          "end_time": "24:03",
+          "price": 298.0,
+          "cost": 894.0,
+          "transports": [
+            {
+              "start": "Guihu Beach, Kwai Chung",
+              "end": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+              "mode": "taxi",
+              "start_time": "21:10",
+              "end_time": "22:01",
+              "cost": 148.61,
+              "distance": 34.2,
+              "type": "taxi",
+              "cars": 1,
+              "price": 148.61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+          "start_time": "07:53",
+          "end_time": "08:38",
+          "price": 55.0,
+          "cost": 165.0,
+          "transports": [
+            {
+              "start": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+              "end": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:39",
+              "price": 26.54,
+              "cost": 26.54,
+              "distance": 6.24,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Yuanshan Scenic Area",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 15.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "end": "Yuanshan Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:38",
+              "end_time": "09:13",
+              "cost": 100.76,
+              "distance": 23.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 100.76
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Halal Yelimia Western Region Theme Restaurant (Liancheng Branch)",
+          "start_time": "13:00",
+          "end_time": "14:00",
+          "price": 89.0,
+          "cost": 267.0,
+          "transports": [
+            {
+              "start": "Yuanshan Scenic Area",
+              "end": "Halal Yelimia Western Region Theme Restaurant (Liancheng Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:54",
+              "cost": 68.91,
+              "distance": 16.49,
+              "type": "taxi",
+              "cars": 1,
+              "price": 68.91
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "China Merchants Shekou Cruise Home Port Tour",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Halal Yelimia Western Region Theme Restaurant (Liancheng Branch)",
+              "end": "China Merchants Shekou Cruise Home Port Tour",
+              "mode": "taxi",
+              "start_time": "14:00",
+              "end_time": "14:34",
+              "cost": 98.5,
+              "distance": 23.07,
+              "type": "taxi",
+              "cars": 1,
+              "price": 98.5
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "KUDDO COFFEE (G&G Creative Community Store)",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 31.0,
+          "cost": 93.0,
+          "transports": [
+            {
+              "start": "China Merchants Shekou Cruise Home Port Tour",
+              "end": "KUDDO COFFEE (G&G Creative Community Store)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:32",
+              "cost": 11.32,
+              "distance": 1.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.32
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Shekou Industrial Zone",
+          "start_time": "18:08",
+          "end_time": "19:08",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "KUDDO COFFEE (G&G Creative Community Store)",
+              "end": "Shekou Industrial Zone",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:45",
+              "cost": 11.0,
+              "distance": 0.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "The Ends of the Earth",
+          "start_time": "19:21",
+          "end_time": "21:21",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shekou Industrial Zone",
+              "end": "The Ends of the Earth",
+              "mode": "taxi",
+              "start_time": "19:08",
+              "end_time": "19:21",
+              "cost": 37.29,
+              "distance": 9.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 37.29
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "22:59",
+          "end_time": "24:55",
+          "price": 298.0,
+          "cost": 894.0,
+          "transports": [
+            {
+              "start": "The Ends of the Earth",
+              "end": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+              "mode": "taxi",
+              "start_time": "21:21",
+              "end_time": "21:37",
+              "cost": 43.72,
+              "distance": 10.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 43.72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "08:07",
+          "end_time": "08:52",
+          "price": 28.0,
+          "cost": 84.0,
+          "transports": [
+            {
+              "start": "Shenzhen Futian Huaqiang North Qiuguo Hotel",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:39",
+              "price": 27.69,
+              "cost": 27.69,
+              "distance": 6.57,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Beach",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Dameisha Beach",
+              "mode": "taxi",
+              "start_time": "08:52",
+              "end_time": "09:35",
+              "cost": 125.66,
+              "distance": 29.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 125.66
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Artisan Tradition (Vientiane City Jinwei Building Branch)",
+          "start_time": "12:32",
+          "end_time": "13:22",
+          "price": 100.0,
+          "cost": 300.0,
+          "transports": [
+            {
+              "start": "Dameisha Beach",
+              "end": "Artisan Tradition (Vientiane City Jinwei Building Branch)",
+              "mode": "taxi",
+              "start_time": "12:00",
+              "end_time": "12:32",
+              "cost": 92.91,
+              "distance": 21.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 92.91
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "East Chong",
+          "start_time": "14:35",
+          "end_time": "16:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Artisan Tradition (Vientiane City Jinwei Building Branch)",
+              "end": "East Chong",
+              "mode": "taxi",
+              "start_time": "13:22",
+              "end_time": "14:35",
+              "cost": 216.63,
+              "distance": 49.32,
+              "type": "taxi",
+              "cars": 1,
+              "price": 216.63
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Dameisha Seaside Park",
+          "start_time": "16:50",
+          "end_time": "17:50",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "East Chong",
+              "end": "Dameisha Seaside Park",
+              "mode": "taxi",
+              "start_time": "16:05",
+              "end_time": "16:50",
+              "cost": 132.63,
+              "distance": 30.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 132.63
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "West Lake Spring (Baihui Branch)",
+          "start_time": "18:22",
+          "end_time": "19:07",
+          "price": 156.0,
+          "cost": 468.0,
+          "transports": [
+            {
+              "start": "Dameisha Seaside Park",
+              "end": "West Lake Spring (Baihui Branch)",
+              "mode": "taxi",
+              "start_time": "17:50",
+              "end_time": "18:22",
+              "cost": 92.76,
+              "distance": 21.79,
+              "type": "taxi",
+              "cars": 1,
+              "price": 92.76
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Happy Harbor",
+          "start_time": "19:40",
+          "end_time": "21:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "West Lake Spring (Baihui Branch)",
+              "end": "Happy Harbor",
+              "mode": "taxi",
+              "start_time": "19:07",
+              "end_time": "19:40",
+              "cost": 95.86,
+              "distance": 22.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 95.86
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 1718.4,
+          "transports": [
+            {
+              "start": "Happy Harbor",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "taxi",
+              "start_time": "21:40",
+              "end_time": "21:58",
+              "cost": 50.85,
+              "distance": 12.48,
+              "type": "taxi",
+              "cars": 1,
+              "price": 50.85
+            }
+          ],
+          "tickets": 3,
+          "FlightID": "FL166",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 9.31745195388794,
+  "planner_version": "or_loop_v2"
+}

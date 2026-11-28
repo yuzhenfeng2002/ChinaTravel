@@ -1,0 +1,178 @@
+{
+  "people_number": 1,
+  "start_city": "重庆",
+  "target_city": "苏州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "06:21",
+          "end_time": "17:45",
+          "start": "重庆北站",
+          "end": "苏州站",
+          "TrainID": "D3074",
+          "price": 814.87,
+          "cost": 814.87,
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "山塘街",
+          "type": "attraction",
+          "transports": [
+            {
+              "start": "苏州站",
+              "end": "苏州火车站-地铁站",
+              "mode": "walk",
+              "start_time": "17:50",
+              "end_time": "17:51",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.13
+            },
+            {
+              "start": "苏州火车站-地铁站",
+              "end": "山塘街-地铁站",
+              "mode": "metro",
+              "start_time": "17:51",
+              "end_time": "17:53",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.48,
+              "tickets": 1
+            },
+            {
+              "start": "山塘街-地铁站",
+              "end": "山塘街",
+              "mode": "walk",
+              "start_time": "17:53",
+              "end_time": "18:02",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.82
+            }
+          ],
+          "price": 0,
+          "cost": 0,
+          "tickets": 1,
+          "start_time": "19:31",
+          "end_time": "21:00"
+        },
+        {
+          "position": "赵元章肉骨烧(山塘街店)",
+          "type": "dinner",
+          "transports": [
+            {
+              "start": "山塘街",
+              "end": "赵元章肉骨烧(山塘街店)",
+              "mode": "walk",
+              "start_time": "18:10",
+              "end_time": "18:21",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.96
+            }
+          ],
+          "price": 24,
+          "cost": 24,
+          "start_time": "18:30",
+          "end_time": "19:15"
+        },
+        {
+          "position": "苏州太阳广场酒店",
+          "type": "accommodation",
+          "transports": [
+            {
+              "start": "山塘街",
+              "end": "山塘街-地铁站",
+              "mode": "walk",
+              "start_time": "21:00",
+              "end_time": "21:09",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.82
+            },
+            {
+              "start": "山塘街-地铁站",
+              "end": "石路-地铁站",
+              "mode": "metro",
+              "start_time": "21:09",
+              "end_time": "21:10",
+              "price": 2,
+              "cost": 2,
+              "distance": 0.96,
+              "tickets": 1
+            },
+            {
+              "start": "石路-地铁站",
+              "end": "苏州太阳广场酒店",
+              "mode": "walk",
+              "start_time": "21:10",
+              "end_time": "21:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ],
+          "room_type": 1,
+          "rooms": 1,
+          "price": 296,
+          "cost": 296,
+          "start_time": "21:13",
+          "end_time": "24:00"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "11:40",
+          "end_time": "14:08",
+          "start": "苏州站",
+          "end": "重庆西站",
+          "TrainID": "T237",
+          "price": 679.06,
+          "cost": 679.06,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "苏州太阳广场酒店",
+              "end": "石路-地铁站",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "石路-地铁站",
+              "end": "苏州火车站-地铁站",
+              "mode": "metro",
+              "start_time": "10:33",
+              "end_time": "10:37",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.39,
+              "tickets": 1
+            },
+            {
+              "start": "苏州火车站-地铁站",
+              "end": "苏州站",
+              "mode": "walk",
+              "start_time": "10:37",
+              "end_time": "10:38",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.13
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

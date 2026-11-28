@@ -1,0 +1,410 @@
+{
+  "people_number": 1,
+  "start_city": "深圳",
+  "target_city": "上海",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "06:45",
+          "end_time": "08:16",
+          "start": "深圳宝安国际机场",
+          "end": "上海虹桥国际机场",
+          "price": 636.61,
+          "cost": 636.61,
+          "FlightID": "FL165",
+          "tickets": 1,
+          "transports": []
+        },
+        {
+          "position": "上海昆仑静安酒店",
+          "type": "accommodation",
+          "start_time": "09:04",
+          "end_time": "09:30",
+          "cost": 939,
+          "price": 939,
+          "room_type": 1,
+          "rooms": 1,
+          "transports": [
+            {
+              "start": "上海虹桥国际机场",
+              "end": "虹桥1号航站楼-地铁站",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:39",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.78
+            },
+            {
+              "start": "虹桥1号航站楼-地铁站",
+              "end": "静安寺-地铁站",
+              "mode": "metro",
+              "start_time": "08:39",
+              "end_time": "08:59",
+              "price": 4,
+              "cost": 4,
+              "distance": 10.09,
+              "tickets": 1
+            },
+            {
+              "start": "静安寺-地铁站",
+              "end": "上海昆仑静安酒店",
+              "mode": "walk",
+              "start_time": "08:59",
+              "end_time": "09:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            }
+          ]
+        },
+        {
+          "position": "人民公园",
+          "type": "attraction",
+          "start_time": "09:50",
+          "end_time": "10:50",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "上海昆仑静安酒店",
+              "end": "静安寺-地铁站",
+              "mode": "walk",
+              "start_time": "09:30",
+              "end_time": "09:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            },
+            {
+              "start": "静安寺-地铁站",
+              "end": "南京东路-地铁站",
+              "mode": "metro",
+              "start_time": "09:35",
+              "end_time": "09:42",
+              "price": 2,
+              "cost": 2,
+              "distance": 3.99,
+              "tickets": 1
+            },
+            {
+              "start": "南京东路-地铁站",
+              "end": "人民公园",
+              "mode": "walk",
+              "start_time": "09:42",
+              "end_time": "09:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.47
+            }
+          ]
+        },
+        {
+          "position": "纸片楼",
+          "type": "attraction",
+          "start_time": "11:10",
+          "end_time": "11:50",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "人民公园",
+              "end": "南京东路-地铁站",
+              "mode": "walk",
+              "start_time": "11:00",
+              "end_time": "11:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.47
+            },
+            {
+              "start": "南京东路-地铁站",
+              "end": "天潼路-地铁站",
+              "mode": "metro",
+              "start_time": "11:05",
+              "end_time": "11:06",
+              "price": 2,
+              "cost": 2,
+              "distance": 0.67,
+              "tickets": 1
+            },
+            {
+              "start": "天潼路-地铁站",
+              "end": "纸片楼",
+              "mode": "walk",
+              "start_time": "11:06",
+              "end_time": "11:10",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            }
+          ]
+        },
+        {
+          "position": "莱莱小笼·乔艾",
+          "type": "lunch",
+          "start_time": "12:15",
+          "end_time": "13:15",
+          "cost": 69,
+          "price": 69,
+          "transports": [
+            {
+              "start": "纸片楼",
+              "end": "天潼路-地铁站",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:04",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.38
+            },
+            {
+              "start": "天潼路-地铁站",
+              "end": "人民广场-地铁站",
+              "mode": "metro",
+              "start_time": "12:04",
+              "end_time": "12:06",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.41,
+              "tickets": 1
+            },
+            {
+              "start": "人民广场-地铁站",
+              "end": "莱莱小笼·乔艾",
+              "mode": "walk",
+              "start_time": "12:06",
+              "end_time": "12:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "position": "中共二大会址纪念馆",
+          "type": "attraction",
+          "start_time": "09:15",
+          "end_time": "11:00",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "上海昆仑静安酒店",
+              "end": "静安寺-地铁站",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.45
+            },
+            {
+              "start": "静安寺-地铁站",
+              "end": "人民广场-地铁站",
+              "mode": "metro",
+              "start_time": "09:05",
+              "end_time": "09:10",
+              "price": 2,
+              "cost": 2,
+              "distance": 2.92,
+              "tickets": 1
+            },
+            {
+              "start": "人民广场-地铁站",
+              "end": "中共二大会址纪念馆",
+              "mode": "walk",
+              "start_time": "09:10",
+              "end_time": "09:13",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "position": "Era of Life",
+          "type": "attraction",
+          "start_time": "12:10",
+          "end_time": "13:40",
+          "cost": 238,
+          "price": 238,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "中共二大会址纪念馆",
+              "end": "人民广场-地铁站",
+              "mode": "walk",
+              "start_time": "11:30",
+              "end_time": "11:33",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            },
+            {
+              "start": "人民广场-地铁站",
+              "end": "新闸路-地铁站",
+              "mode": "metro",
+              "start_time": "11:33",
+              "end_time": "11:34",
+              "price": 2,
+              "cost": 2,
+              "distance": 0.91,
+              "tickets": 1
+            },
+            {
+              "start": "新闸路-地铁站",
+              "end": "Era of Life",
+              "mode": "walk",
+              "start_time": "11:34",
+              "end_time": "11:38",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.41
+            }
+          ]
+        },
+        {
+          "position": "思南公馆",
+          "type": "attraction",
+          "start_time": "14:00",
+          "end_time": "14:25",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "Era of Life",
+              "end": "新闸路-地铁站",
+              "mode": "walk",
+              "start_time": "13:45",
+              "end_time": "13:49",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.41
+            },
+            {
+              "start": "新闸路-地铁站",
+              "end": "中共一大会址·黄陂南路-地铁站",
+              "mode": "metro",
+              "start_time": "13:49",
+              "end_time": "13:52",
+              "price": 2,
+              "cost": 2,
+              "distance": 1.67,
+              "tickets": 1
+            },
+            {
+              "start": "中共一大会址·黄陂南路-地铁站",
+              "end": "思南公馆",
+              "mode": "walk",
+              "start_time": "13:52",
+              "end_time": "13:57",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.44
+            }
+          ]
+        },
+        {
+          "position": "孙中山故居",
+          "type": "attraction",
+          "start_time": "14:35",
+          "end_time": "15:25",
+          "cost": 0,
+          "price": 0,
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "思南公馆",
+              "end": "孙中山故居",
+              "mode": "taxi",
+              "start_time": "14:30",
+              "end_time": "14:30",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.21,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "position": "东方景宴（思南公馆店）",
+          "type": "dinner",
+          "start_time": "15:35",
+          "end_time": "16:00",
+          "cost": 539,
+          "price": 539,
+          "transports": [
+            {
+              "start": "孙中山故居",
+              "end": "东方景宴（思南公馆店）",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:31",
+              "price": 11,
+              "cost": 11,
+              "distance": 0.96,
+              "tickets": 1
+            }
+          ]
+        },
+        {
+          "type": "airplane",
+          "start_time": "18:32",
+          "end_time": "20:03",
+          "start": "上海浦东国际机场",
+          "end": "深圳宝安国际机场",
+          "price": 582.65,
+          "cost": 582.65,
+          "FlightID": "FL018",
+          "tickets": 1,
+          "transports": [
+            {
+              "start": "东方景宴（思南公馆店）",
+              "end": "中共一大会址·新天地-地铁站",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:07",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.63
+            },
+            {
+              "start": "中共一大会址·新天地-地铁站",
+              "end": "浦东国际机场-地铁站",
+              "mode": "metro",
+              "start_time": "16:07",
+              "end_time": "17:11",
+              "price": 7,
+              "cost": 7,
+              "distance": 32.32,
+              "tickets": 1
+            },
+            {
+              "start": "浦东国际机场-地铁站",
+              "end": "上海浦东国际机场",
+              "mode": "walk",
+              "start_time": "17:11",
+              "end_time": "17:26",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.27
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "uid": "phase2_extended_m20241028164748425604_00062",
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "days": 3,
+  "people_number": 1,
+  "nature_language": "I am traveling from Chongqing to Chengdu for 3 days.\nRequirements:\n1. The trip must last 3 days.\n2. The plan must be for 1 traveler.\n3. Tickets for attractions, intercity transport, and metro rides must match 1 traveler.\n4. Satisfy at least one of these two requirements (both are allowed): (A) Keep the combined cost of all itinerary activities and in-city transportation within 1550 CNY. (B) Include at least 4 free attractions.\n5. Use metro as the primary mode for exactly 10 in-city journeys.\n6. Visit exactly 1 attraction on day 2.\n7. Keep all activity and transportation costs on day 2 within 186 CNY.\n8. Visit exactly 7 attractions on day 1.\n9. Include the following hotel feature types: Family Room.\n10. Satisfy at least one of these two requirements (both are allowed): (A) Include at least 4 free attractions. (B) Do not include any of these restaurant types: Barbecue.\n11. Schedule the entire meal at Rongrong Peking University Bedspread Noodles (Main Store) within the time window from 10:50 to 12:15.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==1)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=1: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=1: result=False",
+    "result_list=[]\ntotal_cost=0\nfor activity in allactivities(plan):\n  total_cost+=activity_cost(activity)\n  total_cost += innercity_transport_cost(activity_transports(activity))\nresult=(total_cost<=1550)\nresult_list.append(result)\nfree_attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_cost(activity)==0: free_attraction_count+=1\nresult=(free_attraction_count>=4)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "transport_journey_count=0\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))==\"metro\": transport_journey_count+=1\nresult=(transport_journey_count==10)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==1)",
+    "daily_cost=0\nfor activity in dayactivities(plan, 2):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=186)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==7)",
+    "accommodation_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_type_set.add(accommodation_type(activity, target_city(plan)))\nresult=({\"Family Room\"}<=accommodation_type_set)",
+    "result_list=[]\nfree_attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_cost(activity)==0: free_attraction_count+=1\nresult=(free_attraction_count>=4)\nresult_list.append(result)\nrestaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=not({\"Barbecue\"}&restaurant_type_set)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Rongrong Peking University Bedspread Noodles (Main Store)\":\n    if activity_start_time(activity)>=\"10:50\" and activity_end_time(activity)<=\"12:15\": result=True"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 3 days.",
+    "The plan must be for 1 traveler.",
+    "Tickets for attractions, intercity transport, and metro rides must match 1 traveler.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Keep the combined cost of all itinerary activities and in-city transportation within 1550 CNY. (B) Include at least 4 free attractions.",
+    "Use metro as the primary mode for exactly 10 in-city journeys.",
+    "Visit exactly 1 attraction on day 2.",
+    "Keep all activity and transportation costs on day 2 within 186 CNY.",
+    "Visit exactly 7 attractions on day 1.",
+    "Include the following hotel feature types: Family Room.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Include at least 4 free attractions. (B) Do not include any of these restaurant types: Barbecue.",
+    "Schedule the entire meal at Rongrong Peking University Bedspread Noodles (Main Store) within the time window from 10:50 to 12:15."
+  ]
+}

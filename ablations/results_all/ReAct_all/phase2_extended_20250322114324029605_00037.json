@@ -1,0 +1,442 @@
+{
+  "people_number": 4,
+  "start_city": "苏州",
+  "target_city": "杭州",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "02:29",
+          "end_time": "06:40",
+          "start": "苏州站",
+          "end": "杭州站",
+          "TrainID": "K1808",
+          "price": 48.4,
+          "cost": 48.4,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "灵隐寺",
+          "start_time": "07:45",
+          "end_time": "08:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "杭州站",
+              "end": "城站-地铁站",
+              "mode": "walk",
+              "start_time": "07:00",
+              "end_time": "07:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.21
+            },
+            {
+              "start": "城站-地铁站",
+              "end": "古荡路-地铁站",
+              "mode": "metro",
+              "start_time": "07:03",
+              "end_time": "07:30",
+              "price": 3,
+              "cost": 3,
+              "distance": 7.93,
+              "tickets": 4
+            },
+            {
+              "start": "古荡路-地铁站",
+              "end": "灵隐寺",
+              "mode": "walk",
+              "start_time": "07:30",
+              "end_time": "07:42",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.12
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "飞来峰造像",
+          "start_time": "08:30",
+          "end_time": "09:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "灵隐寺",
+              "end": "飞来峰造像",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:34",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.3
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "永福寺",
+          "start_time": "09:00",
+          "end_time": "09:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "飞来峰造像",
+              "end": "永福寺",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:05",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.37
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "飞来峰",
+          "start_time": "09:30",
+          "end_time": "10:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "永福寺",
+              "end": "飞来峰",
+              "mode": "walk",
+              "start_time": "09:30",
+              "end_time": "09:36",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.44
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "满觉陇",
+          "start_time": "11:00",
+          "end_time": "12:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "飞来峰",
+              "end": "古荡路-地铁站",
+              "mode": "walk",
+              "start_time": "10:00",
+              "end_time": "10:25",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.12
+            },
+            {
+              "start": "古荡路-地铁站",
+              "end": "水澄桥-地铁站",
+              "mode": "metro",
+              "start_time": "10:25",
+              "end_time": "10:45",
+              "price": 3,
+              "cost": 3,
+              "distance": 8.32,
+              "tickets": 4
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "满觉陇",
+              "mode": "walk",
+              "start_time": "10:45",
+              "end_time": "11:00",
+              "price": 0,
+              "cost": 0,
+              "distance": 3.6
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "西湖风景名胜区",
+          "start_time": "12:00",
+          "end_time": "12:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "满觉陇",
+              "end": "西湖风景名胜区",
+              "mode": "walk",
+              "start_time": "12:00",
+              "end_time": "12:03",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.18
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "西湖风景名胜区附近",
+          "start_time": "12:30",
+          "end_time": "13:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "西湖龙井茶文化景区",
+          "start_time": "13:30",
+          "end_time": "14:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "西湖风景名胜区",
+              "end": "西湖龙井茶文化景区",
+              "mode": "walk",
+              "start_time": "13:30",
+              "end_time": "13:35",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.41
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "石屋洞",
+          "start_time": "14:30",
+          "end_time": "15:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "西湖龙井茶文化景区",
+              "end": "石屋洞",
+              "mode": "walk",
+              "start_time": "14:30",
+              "end_time": "14:41",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.92
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "四眼井",
+          "start_time": "15:00",
+          "end_time": "16:00",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "石屋洞",
+              "end": "四眼井",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:09",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.7
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "百叶民宿(西湖店)",
+          "start_time": "22:05",
+          "end_time": "24:00",
+          "price": 149,
+          "cost": 149,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "四眼井",
+              "end": "百叶民宿(西湖店)",
+              "mode": "walk",
+              "start_time": "16:00",
+              "end_time": "16:11",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.85
+            }
+          ]
+        },
+        {
+          "type": "dinner",
+          "position": "周萍粽子铺",
+          "start_time": "18:36",
+          "end_time": "19:36",
+          "price": 13,
+          "cost": 13,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "水澄桥-地铁站",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:27",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "江城路-地铁站",
+              "mode": "metro",
+              "start_time": "18:27",
+              "end_time": "18:37",
+              "price": 3,
+              "cost": 3,
+              "distance": 4.58,
+              "tickets": 4
+            },
+            {
+              "start": "江城路-地铁站",
+              "end": "周萍粽子铺",
+              "mode": "walk",
+              "start_time": "18:37",
+              "end_time": "18:47",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.84
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "九溪烟树",
+          "start_time": "09:20",
+          "end_time": "10:30",
+          "price": 0,
+          "cost": 0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "九溪烟树",
+              "mode": "walk",
+              "start_time": "09:00",
+              "end_time": "09:20",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.74
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "百叶民宿(西湖店)",
+          "start_time": "22:05",
+          "end_time": "24:00",
+          "price": 149,
+          "cost": 149,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": [
+            {
+              "start": "九溪烟树",
+              "end": "百叶民宿(西湖店)",
+              "mode": "walk",
+              "start_time": "10:30",
+              "end_time": "10:50",
+              "price": 0,
+              "cost": 0,
+              "distance": 1.74
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "百叶民宿(西湖店)",
+          "start_time": "22:05",
+          "end_time": "24:00",
+          "price": 149,
+          "cost": 149,
+          "room_type": 1,
+          "rooms": 4,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "18:28",
+          "end_time": "19:53",
+          "start": "杭州东站",
+          "end": "苏州北站",
+          "TrainID": "G1378",
+          "price": 78.65,
+          "cost": 78.65,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "百叶民宿(西湖店)",
+              "end": "水澄桥-地铁站",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:57",
+              "price": 0,
+              "cost": 0,
+              "distance": 2.22
+            },
+            {
+              "start": "水澄桥-地铁站",
+              "end": "火车东站东广场-地铁站",
+              "mode": "metro",
+              "start_time": "16:57",
+              "end_time": "17:20",
+              "price": 4,
+              "cost": 4,
+              "distance": 11.72,
+              "tickets": 4
+            },
+            {
+              "start": "火车东站东广场-地铁站",
+              "end": "杭州东站",
+              "mode": "walk",
+              "start_time": "17:20",
+              "end_time": "17:24",
+              "price": 0,
+              "cost": 0,
+              "distance": 0.48
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

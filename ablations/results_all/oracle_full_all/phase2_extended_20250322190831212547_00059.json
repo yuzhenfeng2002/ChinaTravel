@@ -1,0 +1,534 @@
+{
+  "people_number": 4,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "transports": [],
+          "tickets": 4,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 8.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "City Station-Metro Station",
+              "mode": "walk",
+              "start_time": "06:28",
+              "end_time": "06:30",
+              "cost": 0.0,
+              "distance": 0.21,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "City Station-Metro Station",
+              "end": "Longxiang Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "06:30",
+              "end_time": "06:33",
+              "cost": 8.0,
+              "distance": 1.96,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 4
+            },
+            {
+              "start": "Longxiang Bridge-Metro Station",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "walk",
+              "start_time": "06:33",
+              "end_time": "06:36",
+              "cost": 0.0,
+              "distance": 0.33,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Dreamlike Shangtang",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Longxiang Bridge-Metro Station",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:18",
+              "cost": 0.0,
+              "distance": 0.33,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Longxiang Bridge-Metro Station",
+              "end": "Gaotingba-Metro Station",
+              "mode": "metro",
+              "start_time": "08:18",
+              "end_time": "08:34",
+              "cost": 12.0,
+              "distance": 8.44,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Gaotingba-Metro Station",
+              "end": "Dreamlike Shangtang",
+              "mode": "walk",
+              "start_time": "08:34",
+              "end_time": "08:37",
+              "cost": 0.0,
+              "distance": 0.32,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wushan Night Market",
+          "start_time": "18:00",
+          "end_time": "20:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Dreamlike Shangtang",
+              "end": "Gaotingba-Metro Station",
+              "mode": "walk",
+              "start_time": "15:00",
+              "end_time": "15:03",
+              "cost": 0.0,
+              "distance": 0.32,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gaotingba-Metro Station",
+              "end": "Wan'an Bridge-Metro Station",
+              "mode": "metro",
+              "start_time": "15:03",
+              "end_time": "15:20",
+              "cost": 12.0,
+              "distance": 8.5,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Wan'an Bridge-Metro Station",
+              "end": "Wushan Night Market",
+              "mode": "walk",
+              "start_time": "15:20",
+              "end_time": "15:28",
+              "cost": 0.0,
+              "distance": 0.69,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "23:00",
+          "end_time": "24:00",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Wushan Night Market",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "20:30",
+              "end_time": "20:39",
+              "cost": 25.73,
+              "distance": 6.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.73
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": []
+        },
+        {
+          "type": "attraction",
+          "position": "Qiantang River Night Cruise (Wulinmen Dock)",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Qiantang River Night Cruise (Wulinmen Dock)",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:26",
+              "cost": 31.44,
+              "distance": 7.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.44
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "21:01",
+          "end_time": "23:31",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Qiantang River Night Cruise (Wulinmen Dock)",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "19:30",
+              "end_time": "19:41",
+              "cost": 31.44,
+              "distance": 7.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.44
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Wulin Night Market",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Wulin Night Market",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:39",
+              "cost": 26.93,
+              "distance": 6.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.93
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zhejiang University (Yuquan Campus)",
+          "start_time": "19:08",
+          "end_time": "20:08",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wulin Night Market",
+              "end": "Wulin Square-Metro Station",
+              "mode": "walk",
+              "start_time": "18:00",
+              "end_time": "18:06",
+              "cost": 0.0,
+              "distance": 0.56,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Wulin Square-Metro Station",
+              "end": "Huanglong Sports Center-Metro Station",
+              "mode": "metro",
+              "start_time": "18:06",
+              "end_time": "18:12",
+              "cost": 8.0,
+              "distance": 3.34,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 4
+            },
+            {
+              "start": "Huanglong Sports Center-Metro Station",
+              "end": "Zhejiang University (Yuquan Campus)",
+              "mode": "walk",
+              "start_time": "18:12",
+              "end_time": "18:14",
+              "cost": 0.0,
+              "distance": 0.23,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "22:42",
+          "end_time": "25:12",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Zhejiang University (Yuquan Campus)",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "20:08",
+              "end_time": "20:16",
+              "cost": 25.23,
+              "distance": 5.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.23
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Bamboo Wisdom (Tianzhu Road Branch)",
+          "start_time": "08:13",
+          "end_time": "08:58",
+          "price": 58.0,
+          "cost": 232.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "mode": "taxi",
+              "start_time": "06:43",
+              "end_time": "06:48",
+              "cost": 17.51,
+              "distance": 3.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.51
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Hangzhou Olympic Sports Center Gymnasium",
+          "start_time": "11:31",
+          "end_time": "13:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "end": "Hangzhou Olympic Sports Center Gymnasium",
+              "mode": "taxi",
+              "start_time": "08:58",
+              "end_time": "09:17",
+              "cost": 52.39,
+              "distance": 12.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 52.39
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Leifeng Pagoda",
+          "start_time": "15:07",
+          "end_time": "16:07",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hangzhou Olympic Sports Center Gymnasium",
+              "end": "Qianjiang Century City-Metro Station",
+              "mode": "walk",
+              "start_time": "13:31",
+              "end_time": "13:37",
+              "cost": 0.0,
+              "distance": 0.53,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Qianjiang Century City-Metro Station",
+              "end": "Wushan Square-Metro Station",
+              "mode": "metro",
+              "start_time": "13:37",
+              "end_time": "13:52",
+              "cost": 12.0,
+              "distance": 7.82,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Wushan Square-Metro Station",
+              "end": "Leifeng Pagoda",
+              "mode": "walk",
+              "start_time": "13:52",
+              "end_time": "14:01",
+              "cost": 0.0,
+              "distance": 0.82,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Autumn Water Villa",
+          "start_time": "16:58",
+          "end_time": "18:58",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Leifeng Pagoda",
+              "end": "Wushan Square-Metro Station",
+              "mode": "walk",
+              "start_time": "16:07",
+              "end_time": "16:16",
+              "cost": 0.0,
+              "distance": 0.82,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Wushan Square-Metro Station",
+              "end": "Yellow Dragon Cave-Metro Station",
+              "mode": "metro",
+              "start_time": "16:16",
+              "end_time": "16:23",
+              "cost": 8.0,
+              "distance": 3.58,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 4
+            },
+            {
+              "start": "Yellow Dragon Cave-Metro Station",
+              "end": "Autumn Water Villa",
+              "mode": "walk",
+              "start_time": "16:23",
+              "end_time": "16:34",
+              "cost": 0.0,
+              "distance": 0.96,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "train",
+          "start_time": "19:58",
+          "end_time": "23:59",
+          "start": "Hangzhou South Railway Station",
+          "end": "Suzhou Station",
+          "price": 60.5,
+          "cost": 242.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Autumn Water Villa",
+              "end": "Yellow Dragon Cave-Metro Station",
+              "mode": "walk",
+              "start_time": "18:58",
+              "end_time": "19:09",
+              "cost": 0.0,
+              "distance": 0.96,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Yellow Dragon Cave-Metro Station",
+              "end": "South Railway Station-Metro Station",
+              "mode": "metro",
+              "start_time": "19:09",
+              "end_time": "19:45",
+              "cost": 20.0,
+              "distance": 18.27,
+              "type": "metro",
+              "price": 5.0,
+              "tickets": 4
+            },
+            {
+              "start": "South Railway Station-Metro Station",
+              "end": "Hangzhou South Railway Station",
+              "mode": "walk",
+              "start_time": "19:45",
+              "end_time": "19:48",
+              "cost": 0.0,
+              "distance": 0.3,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "TrainID": "T136",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 36.92181086540222,
+  "planner_version": "or_loop_v2"
+}

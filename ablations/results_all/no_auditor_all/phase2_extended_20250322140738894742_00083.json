@@ -1,0 +1,485 @@
+{
+  "people_number": 4,
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "03:23",
+          "end_time": "06:28",
+          "start": "Suzhou Station",
+          "end": "Hangzhou Railway Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "transports": [],
+          "tickets": 4,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "attraction",
+          "position": "Laxi Street Food Plaza",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Hangzhou Railway Station",
+              "end": "Laxi Street Food Plaza",
+              "mode": "taxi",
+              "start_time": "06:28",
+              "end_time": "06:36",
+              "cost": 24.77,
+              "distance": 5.73,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.77
+            }
+          ]
+        },
+        {
+          "type": "lunch",
+          "position": "Southern Eclectic Buns (Lakeside Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 8.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "Laxi Street Food Plaza",
+              "end": "Southern Eclectic Buns (Lakeside Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:11",
+              "cost": 31.04,
+              "distance": 7.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.04
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Zhouping's Zongzi Shop",
+          "start_time": "18:00",
+          "end_time": "19:00",
+          "price": 13.0,
+          "cost": 52.0,
+          "transports": [
+            {
+              "start": "Southern Eclectic Buns (Lakeside Branch)",
+              "end": "Zhouping's Zongzi Shop",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.46,
+              "distance": 1.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.46
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Dreamlike Shangtang",
+          "start_time": "20:26",
+          "end_time": "22:56",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhouping's Zongzi Shop",
+              "end": "Dreamlike Shangtang",
+              "mode": "taxi",
+              "start_time": "19:00",
+              "end_time": "19:15",
+              "cost": 42.59,
+              "distance": 10.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 42.59
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "23:15",
+          "end_time": "24:32",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Dreamlike Shangtang",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "22:56",
+              "end_time": "23:15",
+              "cost": 54.01,
+              "distance": 13.18,
+              "type": "taxi",
+              "cars": 1,
+              "price": 54.01
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Zhejiang Provincial Museum (Zhijiang Branch)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:39",
+              "price": 26.18,
+              "cost": 26.18,
+              "distance": 6.14,
+              "cars": 1
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Fuyang Dragon Scale Dam Scenic Area",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Zhejiang Provincial Museum (Zhijiang Branch)",
+              "end": "Fuyang Dragon Scale Dam Scenic Area",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "11:32",
+              "cost": 181.29,
+              "distance": 41.46,
+              "type": "taxi",
+              "cars": 1,
+              "price": 181.29
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "22:53",
+          "end_time": "23:59",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Fuyang Dragon Scale Dam Scenic Area",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "16:11",
+              "cost": 208.87,
+              "distance": 47.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 208.87
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Grandma Sun's Scallion Pancake Rolls",
+          "start_time": "07:37",
+          "end_time": "08:22",
+          "price": 10.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Grandma Sun's Scallion Pancake Rolls",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 18.41,
+              "cost": 18.41,
+              "distance": 3.92,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Lingyin Temple",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Grandma Sun's Scallion Pancake Rolls",
+              "end": "Lingyin Temple",
+              "mode": "taxi",
+              "start_time": "08:22",
+              "end_time": "08:31",
+              "cost": 26.36,
+              "distance": 6.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.36
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Mr. Zhou's Noodle House",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 20.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Lingyin Temple",
+              "end": "Mr. Zhou's Noodle House",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:39",
+              "cost": 26.22,
+              "distance": 6.15,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.22
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Autumn Water Villa",
+          "start_time": "16:10",
+          "end_time": "18:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mr. Zhou's Noodle House",
+              "end": "Autumn Water Villa",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.35,
+              "distance": 1.9,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.35
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wulin Night Market",
+          "start_time": "18:12",
+          "end_time": "20:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Autumn Water Villa",
+              "end": "Wulin Night Market",
+              "mode": "taxi",
+              "start_time": "18:10",
+              "end_time": "18:12",
+              "cost": 11.0,
+              "distance": 1.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Baiye Homestay (West Lake Branch)",
+          "room_type": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 149.0,
+          "cost": 596.0,
+          "transports": [
+            {
+              "start": "Wulin Night Market",
+              "end": "Baiye Homestay (West Lake Branch)",
+              "mode": "taxi",
+              "start_time": "20:12",
+              "end_time": "20:21",
+              "cost": 26.93,
+              "distance": 6.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.93
+            }
+          ],
+          "rooms": 4
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Bamboo Wisdom (Tianzhu Road Branch)",
+          "start_time": "07:35",
+          "end_time": "08:20",
+          "price": 58.0,
+          "cost": 232.0,
+          "transports": [
+            {
+              "start": "Baiye Homestay (West Lake Branch)",
+              "end": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:35",
+              "price": 17.51,
+              "cost": 17.51,
+              "distance": 3.66,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Leifeng Pagoda",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Bamboo Wisdom (Tianzhu Road Branch)",
+              "end": "Leifeng Pagoda",
+              "mode": "taxi",
+              "start_time": "08:20",
+              "end_time": "08:27",
+              "cost": 21.33,
+              "distance": 4.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.33
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Vegetarian Canteen (Jiefang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 29.0,
+          "cost": 116.0,
+          "transports": [
+            {
+              "start": "Leifeng Pagoda",
+              "end": "Vegetarian Canteen (Jiefang Road Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:33",
+              "cost": 13.87,
+              "distance": 2.62,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.87
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "North Peak Cable Car",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Vegetarian Canteen (Jiefang Road Branch)",
+              "end": "North Peak Cable Car",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:09",
+              "cost": 26.7,
+              "distance": 6.29,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.7
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "train",
+          "start_time": "17:55",
+          "end_time": "22:49",
+          "start": "Hangzhou South Railway Station",
+          "end": "Suzhou Station",
+          "price": 48.4,
+          "cost": 193.6,
+          "transports": [
+            {
+              "start": "North Peak Cable Car",
+              "end": "Hangzhou South Railway Station",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:29",
+              "cost": 81.98,
+              "distance": 19.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 81.98
+            }
+          ],
+          "tickets": 4,
+          "TrainID": "K336",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 16.47950291633606,
+  "planner_version": "or_loop_v2"
+}

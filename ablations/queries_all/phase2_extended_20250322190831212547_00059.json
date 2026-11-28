@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250322190831212547_00059",
+  "start_city": "Suzhou",
+  "target_city": "Hangzhou",
+  "days": 4,
+  "people_number": 4,
+  "nature_language": "We are 4 people traveling from Suzhou to Hangzhou for 4 days.\nRequirements:\n1. The trip must last 4 days.\n2. The plan must be for 4 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 4 travelers.\n4. Visit Spring Dawn at Su Causeway Stele Pavilion before staying at Baiye Homestay (West Lake Branch).\n5. Dine at Baiye Homestay (West Lake Branch) on day 2.\n6. Stay at exactly 1 different hotel.\n7. Dine at Baiye Homestay (West Lake Branch) exactly from 08:00 to 08:30.\n8. Visit Hangzhou Little Iceland before Fuyang Dragon Scale Dam Scenic Area.\n9. Satisfy at least one of these two requirements (both are allowed): (A) Visit Encounter Museum · Hangzhou Pavilion exactly from 18:14 to 18:30. (B) Whenever taking a taxi, use 1 taxi.\n10. Satisfy at least one of these two requirements (both are allowed): (A) Keep the total accommodation cost within 1804 CNY. (B) The return intercity trip must depart no earlier than 20:13.\n11. Schedule the entire stay at Baiye Homestay (West Lake Branch) within the time window from 21:38 to 24:00.\n12. Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary.\n13. Spend at least 495 minutes in total visiting attractions.\n14. Use taxi as the primary mode for exactly 3 in-city journeys.\n15. Satisfy at least one of these two requirements (both are allowed): (A) Visit Lingyin Temple before Hangzhou Little Iceland. (B) Do not use airplane for the outbound intercity trip.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==4)",
+    "result=(people_count(plan)==4)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=4: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=4: result=False",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Spring Dawn at Su Causeway Stele Pavilion\": first_activity_seen=True\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\" and first_activity_seen: result=True",
+    "day_restaurant_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_restaurant_name_set.add(activity_position(activity))\nresult=({\"Baiye Homestay (West Lake Branch)\"}<=day_restaurant_name_set)",
+    "distinct_accommodation_names=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': distinct_accommodation_names.add(activity_position(activity))\ndistinct_accommodation_count=0\nfor accommodation_name in distinct_accommodation_names:\n  distinct_accommodation_count+=1\nresult=(distinct_accommodation_count==1)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\":\n    if activity_start_time(activity)==\"08:00\" and activity_end_time(activity)==\"08:30\": result=True",
+    "seen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Hangzhou Little Iceland\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Fuyang Dragon Scale Dam Scenic Area\" and seen_first: result=True",
+    "result_list=[]\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Encounter Museum · Hangzhou Pavilion\":\n    if activity_start_time(activity)==\"18:14\" and activity_end_time(activity)==\"18:30\": result=True\nresult_list.append(result)\nresult=True\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "result_list=[]\naccommodation_cost=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_cost+=activity_cost(activity)\nresult=(accommodation_cost<=1804)\nresult_list.append(result)\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']:\n    result=(activity_start_time(activity)>=\"20:13\")\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\":\n    if activity_start_time(activity)>=\"21:38\" and activity_end_time(activity)<=\"24:00\": result=True",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=(inner_city_transportation_set<={\"metro\", \"taxi\"})",
+    "attraction_minutes=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_minutes+=activity_time(activity)\nresult=(attraction_minutes>=495)",
+    "transport_journey_count=0\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))==\"taxi\": transport_journey_count+=1\nresult=(transport_journey_count==3)",
+    "result_list=[]\nseen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Lingyin Temple\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Hangzhou Little Iceland\" and seen_first: result=True\nresult_list.append(result)\nintercity_activities=[]\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']: intercity_activities.append(activity)\nresult=False\nis_first_intercity=True\nfor activity in intercity_activities:\n  if is_first_intercity:\n    result=(intercity_transport_type(activity)!=\"airplane\")\n    is_first_intercity=False\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 4 days.",
+    "The plan must be for 4 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 4 travelers.",
+    "Visit Spring Dawn at Su Causeway Stele Pavilion before staying at Baiye Homestay (West Lake Branch).",
+    "Dine at Baiye Homestay (West Lake Branch) on day 2.",
+    "Stay at exactly 1 different hotel.",
+    "Dine at Baiye Homestay (West Lake Branch) exactly from 08:00 to 08:30.",
+    "Visit Hangzhou Little Iceland before Fuyang Dragon Scale Dam Scenic Area.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Visit Encounter Museum · Hangzhou Pavilion exactly from 18:14 to 18:30. (B) Whenever taking a taxi, use 1 taxi.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Keep the total accommodation cost within 1804 CNY. (B) The return intercity trip must depart no earlier than 20:13.",
+    "Schedule the entire stay at Baiye Homestay (West Lake Branch) within the time window from 21:38 to 24:00.",
+    "Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary.",
+    "Spend at least 495 minutes in total visiting attractions.",
+    "Use taxi as the primary mode for exactly 3 in-city journeys.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Visit Lingyin Temple before Hangzhou Little Iceland. (B) Do not use airplane for the outbound intercity trip."
+  ]
+}

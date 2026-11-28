@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250323020358563454_00070",
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "days": 3,
+  "people_number": 4,
+  "nature_language": "We are 4 people traveling from Shenzhen to Shanghai for 3 days.\nRequirements:\n1. The trip must last 3 days.\n2. The plan must be for 4 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 4 travelers.\n4. Visit exactly 10 attractions during the trip.\n5. Dine at the following restaurants: The St. Regis Shanghai Jingan · Yan Ting Chinese Restaurant and Ming Court at Cordis Shanghai Hongqiao.\n6. Visit exactly 6 attractions on day 2.\n7. Do not include any of these attraction types: natural scenery and University campus.\n8. Day 2 must include breakfast, lunch, and dinner.\n9. Visit exactly 2 attractions on day 1.\n10. Whenever taking a taxi, use 1 taxi.\n11. Stay at SuShi Qingshe Hotel (Hanzhong Road subway station) before visiting Era of Life.\n12. Each accommodation stay must reserve 4 rooms.\n13. Do not include any of these restaurants: Shun Ji Restaurant (Shaanxi South Road Branch) and Bright 919 (North Tibet Road Branch).\n14. Do not include any of these hotels: Hotel Lane Aura, GRAND KINGTOWN S HOTEL, and Wassim Hotel (Shanghai Pudong Theme Park).\n15. Visit Era of Life before Sinan Mansions.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==4)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=4: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=4: result=False",
+    "attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_count+=1\nresult=(attraction_count==10)",
+    "restaurant_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_name_set.add(activity_position(activity))\nresult=({\"The St. Regis Shanghai Jingan · Yan Ting Chinese Restaurant\", \"Ming Court at Cordis Shanghai Hongqiao\"}<=restaurant_name_set)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==6)",
+    "attraction_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_type_set.add(attraction_type(activity, target_city(plan)))\nresult=not({\"natural scenery\", \"University campus\"}&attraction_type_set)",
+    "day_meal_type_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_meal_type_set.add(activity_type(activity))\nresult=({\"breakfast\", \"lunch\", \"dinner\"}<=day_meal_type_set)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==2)",
+    "result=True\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))=='taxi'and taxi_cars(activity_transports(activity))!=1: result=False",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"SuShi Qingshe Hotel (Hanzhong Road subway station)\": first_activity_seen=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Era of Life\" and first_activity_seen: result=True",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and room_count(activity)!=4: result=False",
+    "restaurant_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_name_set.add(activity_position(activity))\nresult=not({\"Shun Ji Restaurant (Shaanxi South Road Branch)\", \"Bright 919 (North Tibet Road Branch)\"}&restaurant_name_set)",
+    "accommodation_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_name_set.add(activity_position(activity))\nresult=not({\"Hotel Lane Aura\", \"GRAND KINGTOWN S HOTEL\", \"Wassim Hotel (Shanghai Pudong Theme Park)\"}&accommodation_name_set)",
+    "seen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Era of Life\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Sinan Mansions\" and seen_first: result=True"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 3 days.",
+    "The plan must be for 4 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 4 travelers.",
+    "Visit exactly 10 attractions during the trip.",
+    "Dine at the following restaurants: The St. Regis Shanghai Jingan · Yan Ting Chinese Restaurant and Ming Court at Cordis Shanghai Hongqiao.",
+    "Visit exactly 6 attractions on day 2.",
+    "Do not include any of these attraction types: natural scenery and University campus.",
+    "Day 2 must include breakfast, lunch, and dinner.",
+    "Visit exactly 2 attractions on day 1.",
+    "Whenever taking a taxi, use 1 taxi.",
+    "Stay at SuShi Qingshe Hotel (Hanzhong Road subway station) before visiting Era of Life.",
+    "Each accommodation stay must reserve 4 rooms.",
+    "Do not include any of these restaurants: Shun Ji Restaurant (Shaanxi South Road Branch) and Bright 919 (North Tibet Road Branch).",
+    "Do not include any of these hotels: Hotel Lane Aura, GRAND KINGTOWN S HOTEL, and Wassim Hotel (Shanghai Pudong Theme Park).",
+    "Visit Era of Life before Sinan Mansions."
+  ]
+}

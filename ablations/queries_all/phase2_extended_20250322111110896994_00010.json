@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250322111110896994_00010",
+  "start_city": "Nanjing",
+  "target_city": "Shanghai",
+  "days": 3,
+  "people_number": 5,
+  "nature_language": "We are 5 people traveling from Nanjing to Shanghai for 3 days.\nRequirements:\n1. The trip must last 3 days.\n2. The plan must be for 5 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 5 travelers.\n4. Visit exactly 10 attractions during the trip.\n5. Satisfy at least one of these two requirements (both are allowed): (A) Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary. (B) Visit Juliet's Balcony before Dongba Donbar (Lujiazui Tourist Loop Line).\n6. Spend at least 720 minutes in total visiting attractions.\n7. Dine at Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station) on day 2.\n8. Satisfy at least one of these two requirements (both are allowed): (A) Keep all activity and transportation costs on day 3 within 586 CNY. (B) Do not use airplane for the outbound intercity trip.\n9. Do not use walking as the primary mode of any in-city journey throughout the itinerary.\n10. Visit both Water Realm Exploration and Maglev Train on day 2.\n11. Do not include any of these attraction types: Art museum and Red tourism sites.\n12. Keep the total duration of all in-city transport segments within 476 minutes.\n13. Visit exactly 6 attractions on day 1.\n14. Do not include any of these hotels: Yunhe Yebo Hotel (Shanghai Hongqiao Hub National Exhibition Center).\n15. Include at least 7 free attractions.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==5)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=5: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=5: result=False",
+    "attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_count+=1\nresult=(attraction_count==10)",
+    "result_list=[]\ninner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=(inner_city_transportation_set<={\"metro\", \"taxi\"})\nresult_list.append(result)\nseen_first=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Juliet's Balcony\": seen_first=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Dongba Donbar (Lujiazui Tourist Loop Line)\" and seen_first: result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "attraction_minutes=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_minutes+=activity_time(activity)\nresult=(attraction_minutes>=720)",
+    "day_restaurant_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: day_restaurant_name_set.add(activity_position(activity))\nresult=({\"Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)\"}<=day_restaurant_name_set)",
+    "result_list=[]\ndaily_cost=0\nfor activity in dayactivities(plan, 3):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=586)\nresult_list.append(result)\nintercity_activities=[]\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']: intercity_activities.append(activity)\nresult=False\nis_first_intercity=True\nfor activity in intercity_activities:\n  if is_first_intercity:\n    result=(intercity_transport_type(activity)!=\"airplane\")\n    is_first_intercity=False\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=not({\"walk\"}&inner_city_transportation_set)",
+    "day_attraction_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Water Realm Exploration\", \"Maglev Train\"}<=day_attraction_name_set)",
+    "attraction_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_type_set.add(attraction_type(activity, target_city(plan)))\nresult=not({\"Art museum\", \"Red tourism sites\"}&attraction_type_set)",
+    "innercity_travel_minutes=0\nfor activity in allactivities(plan):\n  innercity_travel_minutes+=innercity_transport_time(activity_transports(activity))\nresult=(innercity_travel_minutes<=476)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==6)",
+    "accommodation_name_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_name_set.add(activity_position(activity))\nresult=not({\"Yunhe Yebo Hotel (Shanghai Hongqiao Hub National Exhibition Center)\"}&accommodation_name_set)",
+    "free_attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_cost(activity)==0: free_attraction_count+=1\nresult=(free_attraction_count>=7)"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 3 days.",
+    "The plan must be for 5 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 5 travelers.",
+    "Visit exactly 10 attractions during the trip.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary. (B) Visit Juliet's Balcony before Dongba Donbar (Lujiazui Tourist Loop Line).",
+    "Spend at least 720 minutes in total visiting attractions.",
+    "Dine at Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station) on day 2.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Keep all activity and transportation costs on day 3 within 586 CNY. (B) Do not use airplane for the outbound intercity trip.",
+    "Do not use walking as the primary mode of any in-city journey throughout the itinerary.",
+    "Visit both Water Realm Exploration and Maglev Train on day 2.",
+    "Do not include any of these attraction types: Art museum and Red tourism sites.",
+    "Keep the total duration of all in-city transport segments within 476 minutes.",
+    "Visit exactly 6 attractions on day 1.",
+    "Do not include any of these hotels: Yunhe Yebo Hotel (Shanghai Hongqiao Hub National Exhibition Center).",
+    "Include at least 7 free attractions."
+  ]
+}

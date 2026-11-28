@@ -1,0 +1,49 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "start_time": "07:28",
+          "end_time": "09:41",
+          "start": "Chongqing West Railway Station",
+          "end": "Suzhou Station",
+          "price": 679.06,
+          "cost": 679.06,
+          "tickets": 1,
+          "transports": [],
+          "TrainID": "T238",
+          "type": "train"
+        },
+        {
+          "start_time": "11:40",
+          "end_time": "14:08",
+          "start": "Suzhou Station",
+          "end": "Chongqing West Railway Station",
+          "price": 679.06,
+          "cost": 679.06,
+          "tickets": 1,
+          "transports": [],
+          "TrainID": "T236",
+          "type": "train"
+        }
+      ]
+    }
+  ],
+  "search_time_sec": 27.773677825927734,
+  "llm_inference_time_sec": 26.695966958999634,
+  "input_token_count": 29648,
+  "output_token_count": 3876,
+  "input_token_maxx": 3317,
+  "llm_rec_count": 10,
+  "llm_rec_format_error_count": 1,
+  "search_nodes": 74,
+  "backtrack_count": 63,
+  "constraints_validation_count": 1,
+  "commonsense_pass_count": 1,
+  "logical_pass_count": 1,
+  "all_constraints_pass": 1
+}

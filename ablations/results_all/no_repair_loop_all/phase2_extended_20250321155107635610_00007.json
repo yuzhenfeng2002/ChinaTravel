@@ -1,0 +1,594 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 2291.2,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Dahuchun (Sichuan Middle Road Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 29.0,
+          "cost": 116.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Dahuchun (Sichuan Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "01:56",
+              "cost": 141.18,
+              "distance": 32.55,
+              "type": "taxi",
+              "cars": 1,
+              "price": 141.18
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Maglev Train",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 50.0,
+          "cost": 200.0,
+          "transports": [
+            {
+              "start": "Dahuchun (Sichuan Middle Road Branch)",
+              "end": "Maglev Train",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:27",
+              "cost": 32.81,
+              "distance": 8.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.81
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Imperial Court Courtyard (Lujiabang Road Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 80.0,
+          "cost": 320.0,
+          "transports": [
+            {
+              "start": "Maglev Train",
+              "end": "Imperial Court Courtyard (Lujiabang Road Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:11",
+              "cost": 31.0,
+              "distance": 7.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Duoyun Bookstore · Flagship Store",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Imperial Court Courtyard (Lujiabang Road Branch)",
+              "end": "Duoyun Bookstore · Flagship Store",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "cost": 17.52,
+              "distance": 3.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.52
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Lujiazui Library in Pudong New Area",
+          "start_time": "15:45",
+          "end_time": "17:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Duoyun Bookstore · Flagship Store",
+              "end": "Lujiazui Library in Pudong New Area",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:02",
+              "cost": 11.0,
+              "distance": 1.59,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+          "start_time": "18:12",
+          "end_time": "18:57",
+          "price": 16.0,
+          "cost": 64.0,
+          "transports": [
+            {
+              "start": "Lujiazui Library in Pudong New Area",
+              "end": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:51",
+              "cost": 21.0,
+              "distance": 4.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "1933 Old Millfun",
+          "start_time": "19:45",
+          "end_time": "21:45",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Long Journey Shaved Ice (Kongjiang Road Branch)",
+              "end": "1933 Old Millfun",
+              "mode": "taxi",
+              "start_time": "18:57",
+              "end_time": "19:04",
+              "cost": 22.98,
+              "distance": 5.22,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.98
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "22:06",
+          "end_time": "23:21",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "1933 Old Millfun",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "21:45",
+              "end_time": "21:51",
+              "cost": 20.07,
+              "distance": 4.39,
+              "type": "taxi",
+              "cars": 1,
+              "price": 20.07
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 28.0,
+          "cost": 112.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.79,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Bicester Village Shanghai",
+          "start_time": "10:14",
+          "end_time": "11:44",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Mei Xin Dim Sum Shop (North Shaanxi Road Branch)",
+              "end": "Bicester Village Shanghai",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "09:24",
+              "cost": 101.28,
+              "distance": 23.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 101.28
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "TVB Garden Cafe",
+          "start_time": "12:30",
+          "end_time": "13:15",
+          "price": 107.0,
+          "cost": 428.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Bicester Village Shanghai",
+              "end": "TVB Garden Cafe",
+              "mode": "taxi",
+              "start_time": "11:44",
+              "end_time": "12:02",
+              "cost": 50.94,
+              "distance": 12.5,
+              "type": "taxi",
+              "cars": 1,
+              "price": 50.94
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "TVB Garden Cafe",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:34",
+              "cost": 53.21,
+              "distance": 13.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 53.21
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Century Park",
+          "start_time": "16:27",
+          "end_time": "17:27",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Century Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:20",
+              "cost": 55.21,
+              "distance": 13.45,
+              "type": "taxi",
+              "cars": 1,
+              "price": 55.21
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Past Progressive Dining: 90s Memory Museum",
+          "start_time": "18:29",
+          "end_time": "19:14",
+          "price": 100.0,
+          "cost": 400.0,
+          "transports": [
+            {
+              "start": "Century Park",
+              "end": "Past Progressive Dining: 90s Memory Museum",
+              "mode": "taxi",
+              "start_time": "17:27",
+              "end_time": "17:39",
+              "cost": 34.11,
+              "distance": 8.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 34.11
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Xujiahui Library",
+          "start_time": "19:40",
+          "end_time": "20:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Past Progressive Dining: 90s Memory Museum",
+              "end": "Xujiahui Library",
+              "mode": "taxi",
+              "start_time": "19:14",
+              "end_time": "19:18",
+              "cost": 14.74,
+              "distance": 2.87,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.74
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+          "room_type": 1,
+          "rooms": 4,
+          "start_time": "21:13",
+          "end_time": "23:43",
+          "price": 307.0,
+          "cost": 1228.0,
+          "transports": [
+            {
+              "start": "Xujiahui Library",
+              "end": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "mode": "taxi",
+              "start_time": "20:40",
+              "end_time": "20:47",
+              "cost": 22.63,
+              "distance": 5.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.63
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "SuShi Qingshe Hotel (Hanzhong Road subway station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:32",
+              "price": 11.3,
+              "cost": 11.3,
+              "distance": 1.89,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Shanghai Museum",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:52",
+              "cost": 12.25,
+              "distance": 2.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.25
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Hoping Fat Tea Cafe (People's Square Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 84.0,
+          "cost": 336.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum",
+              "end": "Hoping Fat Tea Cafe (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:30",
+              "cost": 11.0,
+              "distance": 0.42,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Zootopia",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Hoping Fat Tea Cafe (People's Square Branch)",
+              "end": "Zootopia",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:31",
+              "cost": 88.2,
+              "distance": 20.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 88.2
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Wishing Star Park",
+          "start_time": "15:34",
+          "end_time": "17:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zootopia",
+              "end": "Wishing Star Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:01",
+              "cost": 11.0,
+              "distance": 0.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "18:02",
+          "end_time": "19:02",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wishing Star Park",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "17:34",
+              "end_time": "18:02",
+              "cost": 81.56,
+              "distance": 19.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 81.56
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "dinner",
+          "position": "Oriental Pearl Coca-Cola Happy Restaurant",
+          "start_time": "19:10",
+          "end_time": "19:55",
+          "price": 195.0,
+          "cost": 780.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Oriental Pearl Coca-Cola Happy Restaurant",
+              "mode": "taxi",
+              "start_time": "19:02",
+              "end_time": "19:03",
+              "cost": 11.0,
+              "distance": 0.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Oriental Pearl Coca-Cola Happy Restaurant",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "19:55",
+              "end_time": "20:18",
+              "cost": 66.19,
+              "distance": 15.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 66.19
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 26.78899383544922,
+  "planner_version": "or_loop_v2"
+}

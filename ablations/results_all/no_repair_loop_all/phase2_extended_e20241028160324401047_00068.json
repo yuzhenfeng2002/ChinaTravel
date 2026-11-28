@@ -1,0 +1,168 @@
+{
+  "people_number": 1,
+  "start_city": "Hangzhou",
+  "target_city": "Guangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "02:01",
+          "end_time": "03:19",
+          "start": "Hangzhou Xiaoshan International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 506.26,
+          "cost": 506.26,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL517",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Lilin Restaurant (Xihua Road Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 61.0,
+          "cost": 61.0,
+          "transports": [
+            {
+              "start": "Guangzhou Baiyun International Airport",
+              "end": "Lilin Restaurant (Xihua Road Branch)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "04:02",
+              "cost": 123.83,
+              "distance": 28.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 123.83
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Chen Clan Ancestral Hall",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lilin Restaurant (Xihua Road Branch)",
+              "end": "Chen Clan Ancestral Hall",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:15",
+              "cost": 11.0,
+              "distance": 0.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "36 Small",
+          "start_time": "12:15",
+          "end_time": "13:15",
+          "price": 34.0,
+          "cost": 34.0,
+          "transports": [
+            {
+              "start": "Chen Clan Ancestral Hall",
+              "end": "36 Small",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "cost": 11.0,
+              "distance": 1.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Zoo",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "36 Small",
+              "end": "Guangzhou Zoo",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:23",
+              "cost": 24.91,
+              "distance": 5.78,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.91
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Hakka Cuisine (Victory Plaza Branch)",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 72.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Guangzhou Zoo",
+              "end": "Hakka Cuisine (Victory Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:02",
+              "cost": 11.0,
+              "distance": 1.6,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "19:43",
+          "end_time": "21:01",
+          "start": "Guangzhou Baiyun International Airport",
+          "end": "Hangzhou Xiaoshan International Airport",
+          "price": 499.2,
+          "cost": 499.2,
+          "transports": [
+            {
+              "start": "Hakka Cuisine (Victory Plaza Branch)",
+              "end": "Guangzhou Baiyun International Airport",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:56",
+              "cost": 120.45,
+              "distance": 27.95,
+              "type": "taxi",
+              "cars": 1,
+              "price": 120.45
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL291",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 15.464914083480835,
+  "planner_version": "or_loop_v2"
+}

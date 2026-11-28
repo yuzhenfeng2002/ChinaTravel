@@ -1,0 +1,571 @@
+{
+  "people_number": 1,
+  "start_city": "Chongqing",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "22:37",
+          "end_time": "00:07",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Nanjing Lukou International Airport",
+          "price": 571.07,
+          "cost": 571.07,
+          "transports": [],
+          "tickets": 1,
+          "FlightID": "FL391",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Li's Halal Restaurant (Dading Lane Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 29.0,
+          "cost": 29.0,
+          "transports": [
+            {
+              "start": "Nanjing Lukou International Airport",
+              "end": "Li's Halal Restaurant (Dading Lane Branch)",
+              "mode": "taxi",
+              "start_time": "00:07",
+              "end_time": "00:58",
+              "cost": 148.26,
+              "distance": 34.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 148.26
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Liji Alley Comfort Women Station Site Memorial Hall",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Li's Halal Restaurant (Dading Lane Branch)",
+              "end": "Nanjing Liji Alley Comfort Women Station Site Memorial Hall",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:19",
+              "cost": 14.87,
+              "distance": 2.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 14.87
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Nanjing Liji Alley Comfort Women Station Site Memorial Hall",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:04",
+              "cost": 15.25,
+              "distance": 3.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.25
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Ming Palace Ruins Park",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Nanjing Ming Palace Ruins Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:07",
+              "cost": 21.53,
+              "distance": 4.81,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.53
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Egret Islet Park",
+          "start_time": "16:10",
+          "end_time": "18:10",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Ming Palace Ruins Park",
+              "end": "Egret Islet Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:05",
+              "cost": 16.53,
+              "distance": 3.38,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.53
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Lu's Plum Blossom Cake (Laomendong Branch)",
+          "start_time": "18:20",
+          "end_time": "19:05",
+          "price": 9.0,
+          "cost": 9.0,
+          "transports": [
+            {
+              "start": "Egret Islet Park",
+              "end": "Lu's Plum Blossom Cake (Laomendong Branch)",
+              "mode": "taxi",
+              "start_time": "18:10",
+              "end_time": "18:12",
+              "cost": 11.67,
+              "distance": 1.99,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.67
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Deyun Club",
+          "start_time": "19:33",
+          "end_time": "21:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Lu's Plum Blossom Cake (Laomendong Branch)",
+              "end": "Nanjing Deyun Club",
+              "mode": "taxi",
+              "start_time": "19:05",
+              "end_time": "19:06",
+              "cost": 11.0,
+              "distance": 0.95,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "22:15",
+          "end_time": "23:42",
+          "price": 76.0,
+          "cost": 76.0,
+          "transports": [
+            {
+              "start": "Nanjing Deyun Club",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "21:33",
+              "end_time": "21:55",
+              "cost": 62.32,
+              "distance": 15.03,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:51",
+          "end_time": "08:36",
+          "price": 11.0,
+          "cost": 11.0,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:51",
+              "price": 60.01,
+              "cost": 60.01,
+              "distance": 14.51,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Presidential Palace",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Nanjing Presidential Palace",
+              "mode": "taxi",
+              "start_time": "08:36",
+              "end_time": "08:42",
+              "cost": 19.35,
+              "distance": 4.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.35
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 6.0,
+          "transports": [
+            {
+              "start": "Nanjing Presidential Palace",
+              "end": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:35",
+              "cost": 16.76,
+              "distance": 3.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.76
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "end": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 19.0,
+              "distance": 4.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Rooster Crowing Temple",
+          "start_time": "15:38",
+          "end_time": "16:38",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Memorial Hall of the Victims in Nanjing Massacre by Japanese Invaders",
+              "end": "Rooster Crowing Temple",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:38",
+              "cost": 24.62,
+              "distance": 5.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 24.62
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Deji Art Museum",
+          "start_time": "16:46",
+          "end_time": "18:46",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rooster Crowing Temple",
+              "end": "Deji Art Museum",
+              "mode": "taxi",
+              "start_time": "16:38",
+              "end_time": "16:41",
+              "cost": 11.92,
+              "distance": 2.06,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.92
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "National Football Team Stinky Tofu (Mingwalang Branch)",
+          "start_time": "18:49",
+          "end_time": "19:49",
+          "price": 13.0,
+          "cost": 13.0,
+          "transports": [
+            {
+              "start": "Deji Art Museum",
+              "end": "National Football Team Stinky Tofu (Mingwalang Branch)",
+              "mode": "taxi",
+              "start_time": "18:46",
+              "end_time": "18:48",
+              "cost": 11.0,
+              "distance": 1.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "rooms": 1,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 76.0,
+          "cost": 76.0,
+          "transports": [
+            {
+              "start": "National Football Team Stinky Tofu (Mingwalang Branch)",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "19:49",
+              "end_time": "20:07",
+              "cost": 51.64,
+              "distance": 12.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 51.64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Wang's Wonton (Jiqing Road Branch)",
+          "start_time": "07:51",
+          "end_time": "08:36",
+          "price": 12.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Wang's Wonton (Jiqing Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:51",
+              "price": 58.41,
+              "cost": 58.41,
+              "distance": 14.16,
+              "cars": 1
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Museum",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Wonton (Jiqing Road Branch)",
+              "end": "Nanjing Museum",
+              "mode": "taxi",
+              "start_time": "08:36",
+              "end_time": "08:45",
+              "cost": 26.28,
+              "distance": 6.17,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.28
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "lunch",
+          "position": "Halal Lotus Lake Cake and Dumpling Shop (Gongyuan West Street Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 17.0,
+          "cost": 17.0,
+          "transports": [
+            {
+              "start": "Nanjing Museum",
+              "end": "Halal Lotus Lake Cake and Dumpling Shop (Gongyuan West Street Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:07",
+              "cost": 21.82,
+              "distance": 4.89,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.82
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "Confucius Temple Snack Square (East Archway Branch)",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Halal Lotus Lake Cake and Dumpling Shop (Gongyuan West Street Branch)",
+              "end": "Confucius Temple Snack Square (East Archway Branch)",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:01",
+              "cost": 11.0,
+              "distance": 1.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "attraction",
+          "position": "China Qinhuai Lantern Festival Main Venue (Egret Island Park)",
+          "start_time": "17:01",
+          "end_time": "18:01",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Confucius Temple Snack Square (East Archway Branch)",
+              "end": "China Qinhuai Lantern Festival Main Venue (Egret Island Park)",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "cost": 11.0,
+              "distance": 0.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "dinner",
+          "position": "Go with the Flow Cafe (Shigu Road Branch)",
+          "start_time": "18:33",
+          "end_time": "19:18",
+          "price": 32.0,
+          "cost": 32.0,
+          "transports": [
+            {
+              "start": "China Qinhuai Lantern Festival Main Venue (Egret Island Park)",
+              "end": "Go with the Flow Cafe (Shigu Road Branch)",
+              "mode": "taxi",
+              "start_time": "18:01",
+              "end_time": "18:04",
+              "cost": 13.58,
+              "distance": 2.54,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.58
+            }
+          ],
+          "tickets": 1
+        },
+        {
+          "type": "airplane",
+          "start_time": "20:34",
+          "end_time": "22:04",
+          "start": "Nanjing Lukou International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 577.68,
+          "cost": 577.68,
+          "transports": [
+            {
+              "start": "Go with the Flow Cafe (Shigu Road Branch)",
+              "end": "Nanjing Lukou International Airport",
+              "mode": "taxi",
+              "start_time": "19:18",
+              "end_time": "20:10",
+              "cost": 152.82,
+              "distance": 35.14,
+              "type": "taxi",
+              "cars": 1,
+              "price": 152.82
+            }
+          ],
+          "tickets": 1,
+          "FlightID": "FL686",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.42093324661255,
+  "planner_version": "or_loop_v2"
+}

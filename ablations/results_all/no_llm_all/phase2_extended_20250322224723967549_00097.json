@@ -1,0 +1,404 @@
+{
+  "people_number": 2,
+  "start_city": "Wuhan",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:02",
+          "end_time": "00:15",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 442.14,
+          "cost": 884.28,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL617",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 6.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "00:15",
+              "end_time": "01:38",
+              "cost": 245.57,
+              "distance": 55.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 245.57
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sichuan Art Museum",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Sichuan Art Museum",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:16",
+              "cost": 11.0,
+              "distance": 0.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+          "start_time": "11:00",
+          "end_time": "11:50",
+          "price": 23.0,
+          "cost": 46.0,
+          "transports": [
+            {
+              "start": "Sichuan Art Museum",
+              "end": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:01",
+              "cost": 11.0,
+              "distance": 1.25,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Panda Theme Post Office",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wensu Garden (Qingyang District Renmin Middle Road Branch)",
+              "end": "Panda Theme Post Office",
+              "mode": "taxi",
+              "start_time": "11:50",
+              "end_time": "11:51",
+              "cost": 11.0,
+              "distance": 1.27,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Xi Lai Shu Yun Garden",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Panda Theme Post Office",
+              "end": "Xi Lai Shu Yun Garden",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:00",
+              "cost": 11.0,
+              "distance": 0.54,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Shufeng Yayun Sichuan Opera Theater",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "price": 120.0,
+          "cost": 240.0,
+          "transports": [
+            {
+              "start": "Xi Lai Shu Yun Garden",
+              "end": "Shufeng Yayun Sichuan Opera Theater",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:31",
+              "cost": 11.0,
+              "distance": 0.74,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+          "start_time": "18:01",
+          "end_time": "19:01",
+          "price": 5.0,
+          "cost": 10.0,
+          "transports": [
+            {
+              "start": "Shufeng Yayun Sichuan Opera Theater",
+              "end": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "mode": "taxi",
+              "start_time": "18:00",
+              "end_time": "18:01",
+              "cost": 11.0,
+              "distance": 0.69,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "start_time": "22:48",
+          "end_time": "23:16",
+          "price": 158.0,
+          "cost": 316.0,
+          "transports": [
+            {
+              "start": "Deng's New Generation Sweet Oil Glutinous Rice Balls",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "19:01",
+              "end_time": "19:02",
+              "cost": 11.0,
+              "distance": 1.3,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+          "start_time": "07:33",
+          "end_time": "08:18",
+          "price": 9.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 12.4,
+              "cost": 12.4,
+              "distance": 2.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "08:18",
+              "end_time": "08:40",
+              "cost": 62.21,
+              "distance": 15.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.21
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Fourth Aunt Feng's Stewed Beef with Ox Feet · Intangible Cultural Heritage Designated Store",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 40.0,
+          "cost": 80.0,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Fourth Aunt Feng's Stewed Beef with Ox Feet · Intangible Cultural Heritage Designated Store",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:51",
+              "cost": 59.34,
+              "distance": 14.36,
+              "type": "taxi",
+              "cars": 1,
+              "price": 59.34
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu People's Park",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Fourth Aunt Feng's Stewed Beef with Ox Feet · Intangible Cultural Heritage Designated Store",
+              "end": "Chengdu People's Park",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 18.82,
+              "distance": 4.04,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.82
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Shu Banquet Ode",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu People's Park",
+              "end": "Shu Banquet Ode",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:39",
+              "cost": 27.13,
+              "distance": 6.41,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.13
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Friend's Visit Small Seafood (Taisheng South Road Branch)",
+          "start_time": "17:00",
+          "end_time": "17:45",
+          "price": 87.0,
+          "cost": 174.0,
+          "transports": [
+            {
+              "start": "Shu Banquet Ode",
+              "end": "Friend's Visit Small Seafood (Taisheng South Road Branch)",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "16:56",
+              "cost": 21.88,
+              "distance": 4.91,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.88
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "18:09",
+          "end_time": "19:39",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Friend's Visit Small Seafood (Taisheng South Road Branch)",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "17:45",
+              "end_time": "17:48",
+              "cost": 11.98,
+              "distance": 2.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.98
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:35",
+          "end_time": "23:48",
+          "start": "Chengdu Tianfu International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 443.37,
+          "cost": 886.74,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Chengdu Tianfu International Airport",
+              "mode": "taxi",
+              "start_time": "19:39",
+              "end_time": "20:57",
+              "cost": 231.05,
+              "distance": 52.52,
+              "type": "taxi",
+              "cars": 1,
+              "price": 231.05
+            }
+          ],
+          "tickets": 2,
+          "FlightID": "FL466",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.132447957992554,
+  "planner_version": "or_loop_v2"
+}

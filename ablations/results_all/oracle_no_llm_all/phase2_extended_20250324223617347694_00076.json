@@ -1,0 +1,456 @@
+{
+  "people_number": 5,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [],
+          "tickets": 5,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "03:24",
+              "cost": 33.8,
+              "distance": 3.49,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.9
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "True Interest Garden",
+          "start_time": "08:45",
+          "end_time": "09:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "True Interest Garden",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:45",
+              "cost": 173.64,
+              "distance": 20.47,
+              "type": "taxi",
+              "cars": 2,
+              "price": 86.82
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 55.0,
+          "transports": [
+            {
+              "start": "True Interest Garden",
+              "end": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "mode": "taxi",
+              "start_time": "09:15",
+              "end_time": "09:39",
+              "cost": 138.7,
+              "distance": 16.59,
+              "type": "taxi",
+              "cars": 2,
+              "price": 69.35
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "West Garden Temple",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "end": "West Garden Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 47.18,
+              "distance": 5.4,
+              "type": "taxi",
+              "cars": 2,
+              "price": 23.59
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Water Tour",
+          "start_time": "15:05",
+          "end_time": "17:05",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "West Garden Temple",
+              "end": "Suzhou Water Tour",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:05",
+              "cost": 33.94,
+              "distance": 3.5,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.97
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Sparrow Coffee",
+          "start_time": "17:30",
+          "end_time": "18:15",
+          "price": 32.0,
+          "cost": 160.0,
+          "transports": [
+            {
+              "start": "Suzhou Water Tour",
+              "end": "Sparrow Coffee",
+              "mode": "taxi",
+              "start_time": "17:05",
+              "end_time": "17:06",
+              "cost": 22.0,
+              "distance": 1.14,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Ancient Canal Cruise (New City Bridge Pier)",
+          "start_time": "18:23",
+          "end_time": "20:23",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sparrow Coffee",
+              "end": "Suzhou Ancient Canal Cruise (New City Bridge Pier)",
+              "mode": "taxi",
+              "start_time": "18:15",
+              "end_time": "18:16",
+              "cost": 22.0,
+              "distance": 1.14,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Neqta Suzhou East Taihu Lake",
+          "room_type": 1,
+          "start_time": "21:56",
+          "end_time": "23:59",
+          "price": 319.0,
+          "cost": 1595.0,
+          "transports": [
+            {
+              "start": "Suzhou Ancient Canal Cruise (New City Bridge Pier)",
+              "end": "Neqta Suzhou East Taihu Lake",
+              "mode": "taxi",
+              "start_time": "20:23",
+              "end_time": "20:50",
+              "cost": 153.12,
+              "distance": 18.19,
+              "type": "taxi",
+              "cars": 2,
+              "price": 76.56
+            }
+          ],
+          "rooms": 5
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Madongpei Shaomai (Guangji Road Branch)",
+          "start_time": "08:00",
+          "end_time": "08:45",
+          "price": 14.0,
+          "cost": 70.0,
+          "transports": [
+            {
+              "start": "Neqta Suzhou East Taihu Lake",
+              "end": "Madongpei Shaomai (Guangji Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:00",
+              "price": 86.77,
+              "cost": 173.54,
+              "distance": 20.46,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Maple Bridge Scenic Area",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Madongpei Shaomai (Guangji Road Branch)",
+              "end": "Maple Bridge Scenic Area",
+              "mode": "taxi",
+              "start_time": "08:45",
+              "end_time": "08:49",
+              "cost": 28.96,
+              "distance": 2.79,
+              "type": "taxi",
+              "cars": 2,
+              "price": 14.48
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Maple Bridge Scenic Area",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:03",
+              "cost": 27.56,
+              "distance": 2.59,
+              "type": "taxi",
+              "cars": 2,
+              "price": 13.78
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Museum",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "end": "Suzhou Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "cost": 35.3,
+              "distance": 3.7,
+              "type": "taxi",
+              "cars": 2,
+              "price": 17.65
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+          "start_time": "15:35",
+          "end_time": "17:35",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Museum",
+              "end": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:31",
+              "cost": 22.0,
+              "distance": 0.87,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Do My Best Creative Meals (Lion Forest Store)",
+          "start_time": "17:45",
+          "end_time": "18:30",
+          "price": 65.0,
+          "cost": 325.0,
+          "transports": [
+            {
+              "start": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "end": "Do My Best Creative Meals (Lion Forest Store)",
+              "mode": "taxi",
+              "start_time": "17:35",
+              "end_time": "17:36",
+              "cost": 22.0,
+              "distance": 1.05,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Eslite Bookstore (Eslite Life Suzhou Store)",
+          "start_time": "19:12",
+          "end_time": "20:12",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Do My Best Creative Meals (Lion Forest Store)",
+              "end": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "mode": "taxi",
+              "start_time": "18:30",
+              "end_time": "18:42",
+              "cost": 67.86,
+              "distance": 8.35,
+              "type": "taxi",
+              "cars": 2,
+              "price": 33.93
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Neqta Suzhou East Taihu Lake",
+          "room_type": 1,
+          "start_time": "20:57",
+          "end_time": "23:27",
+          "price": 319.0,
+          "cost": 1595.0,
+          "transports": [
+            {
+              "start": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "end": "Neqta Suzhou East Taihu Lake",
+              "mode": "taxi",
+              "start_time": "20:12",
+              "end_time": "20:48",
+              "cost": 208.4,
+              "distance": 24.33,
+              "type": "taxi",
+              "cars": 2,
+              "price": 104.2
+            }
+          ],
+          "rooms": 5
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+          "start_time": "07:59",
+          "end_time": "08:44",
+          "price": 12.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Neqta Suzhou East Taihu Lake",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:59",
+              "price": 82.78,
+              "cost": 165.56,
+              "distance": 19.57,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "train",
+          "start_time": "10:13",
+          "end_time": "12:46",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "08:44",
+              "end_time": "08:47",
+              "cost": 25.48,
+              "distance": 2.3,
+              "type": "taxi",
+              "cars": 2,
+              "price": 12.74
+            }
+          ],
+          "tickets": 5,
+          "TrainID": "K290",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 4.365438938140869,
+  "planner_version": "or_loop_v2"
+}

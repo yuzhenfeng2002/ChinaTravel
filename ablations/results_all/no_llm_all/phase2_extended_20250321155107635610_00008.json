@@ -1,0 +1,433 @@
+{
+  "people_number": 4,
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:37",
+          "end_time": "01:08",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Pudong International Airport",
+          "price": 572.8,
+          "cost": 2291.2,
+          "transports": [],
+          "tickets": 4,
+          "FlightID": "FL166",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 108.0,
+          "cost": 432.0,
+          "transports": [
+            {
+              "start": "Shanghai Pudong International Airport",
+              "end": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "mode": "taxi",
+              "start_time": "01:08",
+              "end_time": "02:00",
+              "cost": 150.73,
+              "distance": 34.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 150.73
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Sightseeing Night Market (Venice Water City Night)",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Shanghai Jing'an Kempinski Hotel All Suites · 1Eins Bistro & Lounge",
+              "end": "Sightseeing Night Market (Venice Water City Night)",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:26",
+              "cost": 31.69,
+              "distance": 7.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 31.69
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Jiao Tong University",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sightseeing Night Market (Venice Water City Night)",
+              "end": "Shanghai Jiao Tong University",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:39",
+              "cost": 27.65,
+              "distance": 6.56,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.65
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "23:08",
+          "end_time": "24:01",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Shanghai Jiao Tong University",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:37",
+              "cost": 106.13,
+              "distance": 24.76,
+              "type": "taxi",
+              "cars": 1,
+              "price": 106.13
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Valley Sand Noodle Shop",
+          "start_time": "08:04",
+          "end_time": "08:49",
+          "price": 30.0,
+          "cost": 120.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Valley Sand Noodle Shop",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:04",
+              "price": 97.97,
+              "cost": 97.97,
+              "distance": 22.95,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Fudan University",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Valley Sand Noodle Shop",
+              "end": "Fudan University",
+              "mode": "taxi",
+              "start_time": "08:49",
+              "end_time": "08:58",
+              "cost": 27.1,
+              "distance": 6.4,
+              "type": "taxi",
+              "cars": 1,
+              "price": 27.1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Four Springs Restaurant",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 33.0,
+          "cost": 132.0,
+          "transports": [
+            {
+              "start": "Fudan University",
+              "end": "Four Springs Restaurant",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:43",
+              "cost": 36.92,
+              "distance": 9.21,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.92
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Museum of Contemporary Art",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Springs Restaurant",
+              "end": "Shanghai Museum of Contemporary Art",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:07",
+              "cost": 22.54,
+              "distance": 5.1,
+              "type": "taxi",
+              "cars": 1,
+              "price": 22.54
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "West Bund Art Center",
+          "start_time": "16:03",
+          "end_time": "18:33",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Shanghai Museum of Contemporary Art",
+              "end": "West Bund Art Center",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:10",
+              "cost": 29.63,
+              "distance": 7.12,
+              "type": "taxi",
+              "cars": 1,
+              "price": 29.63
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Shanghai Urban History Development Exhibition Hall",
+          "start_time": "19:32",
+          "end_time": "20:32",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "West Bund Art Center",
+              "end": "Shanghai Urban History Development Exhibition Hall",
+              "mode": "taxi",
+              "start_time": "18:33",
+              "end_time": "18:46",
+              "cost": 35.15,
+              "distance": 8.7,
+              "type": "taxi",
+              "cars": 1,
+              "price": 35.15
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "accommodation",
+          "position": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+          "room_type": 2,
+          "start_time": "21:05",
+          "end_time": "23:35",
+          "price": 303.0,
+          "cost": 606.0,
+          "transports": [
+            {
+              "start": "Shanghai Urban History Development Exhibition Hall",
+              "end": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "mode": "taxi",
+              "start_time": "20:32",
+              "end_time": "21:01",
+              "cost": 83.51,
+              "distance": 19.73,
+              "type": "taxi",
+              "cars": 1,
+              "price": 83.51
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Cloudrise Art Museum",
+          "start_time": "10:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Jiahong Hotel (Shanghai Pudong Airport, Chuansha Metro Station)",
+              "end": "Cloudrise Art Museum",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "08:07",
+              "price": 107.19,
+              "cost": 107.19,
+              "distance": 25.0,
+              "cars": 1
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "lunch",
+          "position": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 45.0,
+          "cost": 180.0,
+          "transports": [
+            {
+              "start": "Cloudrise Art Museum",
+              "end": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "11:34",
+              "cost": 15.19,
+              "distance": 3.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.19
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Tribute to the Master: Picasso Art Center",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Crave Three Feet Crab Roe Soup Dumplings (People's Square Branch)",
+              "end": "Tribute to the Master: Picasso Art Center",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.13,
+              "distance": 1.84,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.13
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Timing 632 Art Space (Shanghai Tower Branch)",
+          "start_time": "15:48",
+          "end_time": "16:48",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Tribute to the Master: Picasso Art Center",
+              "end": "Timing 632 Art Space (Shanghai Tower Branch)",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:48",
+              "cost": 140.24,
+              "distance": 32.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 140.24
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "attraction",
+          "position": "Disney Town",
+          "start_time": "17:34",
+          "end_time": "18:34",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Timing 632 Art Space (Shanghai Tower Branch)",
+              "end": "Disney Town",
+              "mode": "taxi",
+              "start_time": "16:48",
+              "end_time": "17:28",
+              "cost": 115.87,
+              "distance": 26.93,
+              "type": "taxi",
+              "cars": 1,
+              "price": 115.87
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "airplane",
+          "start_time": "21:44",
+          "end_time": "23:15",
+          "start": "Shanghai Hongqiao International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 598.43,
+          "cost": 2393.72,
+          "transports": [
+            {
+              "start": "Disney Town",
+              "end": "Shanghai Hongqiao International Airport",
+              "mode": "taxi",
+              "start_time": "18:34",
+              "end_time": "19:21",
+              "cost": 137.27,
+              "distance": 31.68,
+              "type": "taxi",
+              "cars": 1,
+              "price": 137.27
+            }
+          ],
+          "tickets": 4,
+          "FlightID": "FL017",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 3.870493173599243,
+  "planner_version": "or_loop_v2"
+}

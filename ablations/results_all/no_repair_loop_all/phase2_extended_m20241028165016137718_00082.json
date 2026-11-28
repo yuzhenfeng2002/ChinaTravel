@@ -1,0 +1,312 @@
+{
+  "people_number": 4,
+  "start_city": "Nanjing",
+  "target_city": "Wuhan",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "09:56",
+          "end_time": "14:40",
+          "start": "Nanjing South Railway Station",
+          "end": "Wuhan Station",
+          "price": 274.02,
+          "cost": 1096.08,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 4,
+          "TrainID": "D2216"
+        },
+        {
+          "type": "attraction",
+          "position": "Aquatic Life Museum",
+          "start_time": "15:30",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Wuhan Station",
+              "end": "Wuhan Station East Square-Metro Station",
+              "mode": "walk",
+              "start_time": "14:40",
+              "end_time": "14:42",
+              "cost": 0.0,
+              "distance": 0.19,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Wuhan Station East Square-Metro Station",
+              "end": "Zhongnan Hospital-Metro Station",
+              "mode": "metro",
+              "start_time": "14:42",
+              "end_time": "14:59",
+              "cost": 12.0,
+              "distance": 8.69,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Zhongnan Hospital-Metro Station",
+              "end": "Aquatic Life Museum",
+              "mode": "walk",
+              "start_time": "14:59",
+              "end_time": "15:08",
+              "cost": 0.0,
+              "distance": 0.79,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "21:49",
+          "end_time": "23:35",
+          "price": 37.0,
+          "cost": 74.0,
+          "transports": [
+            {
+              "start": "Aquatic Life Museum",
+              "end": "Zhongnan Hospital-Metro Station",
+              "mode": "walk",
+              "start_time": "16:30",
+              "end_time": "16:39",
+              "cost": 0.0,
+              "distance": 0.79,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Zhongnan Hospital-Metro Station",
+              "end": "Guangbutun-Metro Station",
+              "mode": "metro",
+              "start_time": "16:39",
+              "end_time": "16:46",
+              "cost": 8.0,
+              "distance": 3.87,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 4
+            },
+            {
+              "start": "Guangbutun-Metro Station",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "walk",
+              "start_time": "16:46",
+              "end_time": "16:47",
+              "cost": 0.0,
+              "distance": 0.1,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Sweet Hotel",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 4,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Guangbutun-Metro Station",
+              "mode": "walk",
+              "start_time": "06:00",
+              "end_time": "06:01",
+              "cost": 0.0,
+              "distance": 0.1,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Guangbutun-Metro Station",
+              "end": "Huazhong University of Science and Technology-Metro Station",
+              "mode": "metro",
+              "start_time": "06:01",
+              "end_time": "06:11",
+              "cost": 12.0,
+              "distance": 5.08,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Huazhong University of Science and Technology-Metro Station",
+              "end": "Sweet Hotel",
+              "mode": "walk",
+              "start_time": "06:11",
+              "end_time": "06:15",
+              "cost": 0.0,
+              "distance": 0.35,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+          "room_type": 2,
+          "rooms": 2,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 37.0,
+          "cost": 74.0,
+          "transports": [
+            {
+              "start": "Sweet Hotel",
+              "end": "Huazhong University of Science and Technology-Metro Station",
+              "mode": "walk",
+              "start_time": "08:15",
+              "end_time": "08:19",
+              "cost": 0.0,
+              "distance": 0.35,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Huazhong University of Science and Technology-Metro Station",
+              "end": "Guangbutun-Metro Station",
+              "mode": "metro",
+              "start_time": "08:19",
+              "end_time": "08:29",
+              "cost": 12.0,
+              "distance": 5.08,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 4
+            },
+            {
+              "start": "Guangbutun-Metro Station",
+              "end": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "mode": "walk",
+              "start_time": "08:29",
+              "end_time": "08:30",
+              "cost": 0.0,
+              "distance": 0.1,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+          "start_time": "07:59",
+          "end_time": "08:59",
+          "price": 5.0,
+          "cost": 20.0,
+          "transports": [
+            {
+              "start": "Ivory International Youth Hostel (Wuhan University Huazhong Normal University Shop)",
+              "end": "Guangbutun-Metro Station",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.1
+            },
+            {
+              "start": "Guangbutun-Metro Station",
+              "end": "Sanyang Road-Metro Station",
+              "mode": "metro",
+              "type": "metro",
+              "start_time": "07:31",
+              "end_time": "07:51",
+              "price": 4.0,
+              "cost": 16.0,
+              "distance": 10.39,
+              "tickets": 4
+            },
+            {
+              "start": "Sanyang Road-Metro Station",
+              "end": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "mode": "walk",
+              "type": "walk",
+              "start_time": "07:51",
+              "end_time": "07:59",
+              "price": 0.0,
+              "cost": 0.0,
+              "distance": 0.67
+            }
+          ],
+          "tickets": 4
+        },
+        {
+          "type": "train",
+          "start_time": "10:15",
+          "end_time": "13:20",
+          "start": "Wuhan Station",
+          "end": "Nanjing South Railway Station",
+          "price": 274.02,
+          "cost": 1096.08,
+          "transports": [
+            {
+              "start": "Yiyuan Road Unique-Flavored Baked Cake (Fengshang Times Plaza Branch)",
+              "end": "Sanyang Road-Metro Station",
+              "mode": "walk",
+              "start_time": "08:59",
+              "end_time": "09:07",
+              "cost": 0.0,
+              "distance": 0.67,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Sanyang Road-Metro Station",
+              "end": "Wuhan Station East Square-Metro Station",
+              "mode": "metro",
+              "start_time": "09:07",
+              "end_time": "09:31",
+              "cost": 16.0,
+              "distance": 12.07,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 4
+            },
+            {
+              "start": "Wuhan Station East Square-Metro Station",
+              "end": "Wuhan Station",
+              "mode": "walk",
+              "start_time": "09:31",
+              "end_time": "09:33",
+              "cost": 0.0,
+              "distance": 0.19,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "direction": "return",
+          "tickets": 4,
+          "TrainID": "D3044"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 6.426929712295532,
+  "planner_version": "or_loop_v2"
+}

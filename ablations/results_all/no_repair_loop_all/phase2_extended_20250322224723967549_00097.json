@@ -1,0 +1,243 @@
+{
+  "people_number": 2,
+  "start_city": "Wuhan",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "23:02",
+          "end_time": "00:15",
+          "start": "Wuhan Tianhe International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 442.14,
+          "cost": 884.28,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL617",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 6.0,
+          "cost": 12.0,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "00:15",
+              "end_time": "01:38",
+              "cost": 245.57,
+              "distance": 55.75,
+              "type": "taxi",
+              "cars": 1,
+              "price": 245.57
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Chengdu Yuehuimei Hotel",
+          "room_type": 1,
+          "start_time": "22:48",
+          "end_time": "23:16",
+          "price": 158.0,
+          "cost": 316.0,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Chengdu Yuehuimei Hotel",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:15",
+              "cost": 11.0,
+              "distance": 0.38,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "rooms": 2
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+          "start_time": "07:33",
+          "end_time": "08:18",
+          "price": 9.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Chengdu Yuehuimei Hotel",
+              "end": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 12.4,
+              "cost": 12.4,
+              "distance": 2.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Jiaolong Port · Seaside City",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Su Xiaomeng Beef Pancake Shop (Tianfu Square Branch)",
+              "end": "Jiaolong Port · Seaside City",
+              "mode": "taxi",
+              "start_time": "08:18",
+              "end_time": "08:40",
+              "cost": 62.21,
+              "distance": 15.0,
+              "type": "taxi",
+              "cars": 1,
+              "price": 62.21
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Pengzhen Guanyin Pavilion Old Teahouse",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 13.0,
+          "cost": 26.0,
+          "transports": [
+            {
+              "start": "Jiaolong Port · Seaside City",
+              "end": "Pengzhen Guanyin Pavilion Old Teahouse",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:37",
+              "cost": 23.11,
+              "distance": 5.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.11
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Manjushri Temple",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pengzhen Guanyin Pavilion Old Teahouse",
+              "end": "Manjushri Temple",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:34",
+              "cost": 96.92,
+              "distance": 22.72,
+              "type": "taxi",
+              "cars": 1,
+              "price": 96.92
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Music Flower Valley",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Manjushri Temple",
+              "end": "Music Flower Valley",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:49",
+              "cost": 54.37,
+              "distance": 13.26,
+              "type": "taxi",
+              "cars": 1,
+              "price": 54.37
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu People's Park",
+          "start_time": "18:09",
+          "end_time": "19:39",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Music Flower Valley",
+              "end": "Chengdu People's Park",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "17:12",
+              "cost": 65.38,
+              "distance": 15.71,
+              "type": "taxi",
+              "cars": 1,
+              "price": 65.38
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:35",
+          "end_time": "23:48",
+          "start": "Chengdu Tianfu International Airport",
+          "end": "Wuhan Tianhe International Airport",
+          "price": 443.37,
+          "cost": 886.74,
+          "transports": [
+            {
+              "start": "Chengdu People's Park",
+              "end": "Chengdu Tianfu International Airport",
+              "mode": "taxi",
+              "start_time": "19:39",
+              "end_time": "21:02",
+              "cost": 244.18,
+              "distance": 55.44,
+              "type": "taxi",
+              "cars": 1,
+              "price": 244.18
+            }
+          ],
+          "tickets": 2,
+          "FlightID": "FL466",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 5.455625057220459,
+  "planner_version": "or_loop_v2"
+}

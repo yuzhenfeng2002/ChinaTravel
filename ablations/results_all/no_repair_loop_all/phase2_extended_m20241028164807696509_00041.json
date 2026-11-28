@@ -1,0 +1,594 @@
+{
+  "people_number": 2,
+  "start_city": "Chengdu",
+  "target_city": "Guangzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "02:00",
+          "end_time": "03:32",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Guangzhou Baiyun International Airport",
+          "price": 636.71,
+          "cost": 1273.42,
+          "transports": [],
+          "tickets": 2,
+          "FlightID": "FL436",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Qiang Ji Dim Sum",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 29.0,
+          "cost": 58.0,
+          "transports": [
+            {
+              "start": "Guangzhou Baiyun International Airport",
+              "end": "Qiang Ji Dim Sum",
+              "mode": "taxi",
+              "start_time": "03:32",
+              "end_time": "04:28",
+              "cost": 164.19,
+              "distance": 37.67,
+              "type": "taxi",
+              "cars": 1,
+              "price": 164.19
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sun Yat-sen University (South Campus)",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Qiang Ji Dim Sum",
+              "end": "Sun Yat-sen University (South Campus)",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:24",
+              "cost": 26.94,
+              "distance": 6.35,
+              "type": "taxi",
+              "cars": 1,
+              "price": 26.94
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Danggong Dessert Shop (Lujiang Branch)",
+          "start_time": "12:15",
+          "end_time": "13:15",
+          "price": 11.0,
+          "cost": 22.0,
+          "transports": [
+            {
+              "start": "Sun Yat-sen University (South Campus)",
+              "end": "Danggong Dessert Shop (Lujiang Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "cost": 11.0,
+              "distance": 0.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Pearl River Night Cruise: Canton Tower to Sun Yat-sen University Pier",
+          "start_time": "14:00",
+          "end_time": "16:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Danggong Dessert Shop (Lujiang Branch)",
+              "end": "Pearl River Night Cruise: Canton Tower to Sun Yat-sen University Pier",
+              "mode": "taxi",
+              "start_time": "13:15",
+              "end_time": "13:17",
+              "cost": 11.0,
+              "distance": 1.57,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Haixinsha West Area Pier for Pearl River Night Cruise",
+          "start_time": "16:40",
+          "end_time": "17:40",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Pearl River Night Cruise: Canton Tower to Sun Yat-sen University Pier",
+              "end": "Haixinsha West Area Pier for Pearl River Night Cruise",
+              "mode": "taxi",
+              "start_time": "16:30",
+              "end_time": "16:33",
+              "cost": 13.73,
+              "distance": 2.58,
+              "type": "taxi",
+              "cars": 1,
+              "price": 13.73
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Haixin Bridge",
+          "start_time": "17:50",
+          "end_time": "18:50",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Haixinsha West Area Pier for Pearl River Night Cruise",
+              "end": "Haixin Bridge",
+              "mode": "taxi",
+              "start_time": "17:40",
+              "end_time": "17:40",
+              "cost": 11.0,
+              "distance": 0.54,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Apricot Bliss Desserts",
+          "start_time": "18:59",
+          "end_time": "19:59",
+          "price": 23.0,
+          "cost": 46.0,
+          "transports": [
+            {
+              "start": "Haixin Bridge",
+              "end": "Apricot Bliss Desserts",
+              "mode": "taxi",
+              "start_time": "18:50",
+              "end_time": "18:58",
+              "cost": 25.17,
+              "distance": 5.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 25.17
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Haijun Hotel",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "20:38",
+          "end_time": "23:08",
+          "price": 259.0,
+          "cost": 518.0,
+          "transports": [
+            {
+              "start": "Apricot Bliss Desserts",
+              "end": "Haijun Hotel",
+              "mode": "taxi",
+              "start_time": "19:59",
+              "end_time": "20:04",
+              "cost": 17.44,
+              "distance": 3.64,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+          "start_time": "08:13",
+          "end_time": "08:58",
+          "price": 20.0,
+          "cost": 40.0,
+          "transports": [
+            {
+              "start": "Haijun Hotel",
+              "end": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 13.12,
+              "cost": 13.12,
+              "distance": 2.41,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Chen Clan Ancestral Hall",
+          "start_time": "09:30",
+          "end_time": "12:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Silver Note Rice Noodle Roll Shop (Shangjiu Road Branch)",
+              "end": "Chen Clan Ancestral Hall",
+              "mode": "taxi",
+              "start_time": "08:58",
+              "end_time": "09:00",
+              "cost": 11.2,
+              "distance": 1.86,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.2
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Rising Step by Step Bowl Cakes",
+          "start_time": "12:33",
+          "end_time": "13:33",
+          "price": 13.0,
+          "cost": 26.0,
+          "transports": [
+            {
+              "start": "Chen Clan Ancestral Hall",
+              "end": "Rising Step by Step Bowl Cakes",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:33",
+              "cost": 12.1,
+              "distance": 2.11,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Guangzhou Zoo",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Rising Step by Step Bowl Cakes",
+              "end": "Guangzhou Zoo",
+              "mode": "taxi",
+              "start_time": "13:33",
+              "end_time": "13:41",
+              "cost": 23.38,
+              "distance": 5.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.38
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Great Buddha Ancient Temple",
+          "start_time": "17:06",
+          "end_time": "18:06",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Guangzhou Zoo",
+              "end": "Great Buddha Ancient Temple",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:06",
+              "cost": 19.77,
+              "distance": 4.31,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.77
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Australian-Thai Cuisine (Dongshan Branch)",
+          "start_time": "18:30",
+          "end_time": "19:15",
+          "price": 45.0,
+          "cost": 90.0,
+          "transports": [
+            {
+              "start": "Great Buddha Ancient Temple",
+              "end": "Australian-Thai Cuisine (Dongshan Branch)",
+              "mode": "taxi",
+              "start_time": "18:06",
+              "end_time": "18:09",
+              "cost": 12.95,
+              "distance": 2.36,
+              "type": "taxi",
+              "cars": 1,
+              "price": 12.95
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Yuexiu Park",
+          "start_time": "20:59",
+          "end_time": "21:59",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Australian-Thai Cuisine (Dongshan Branch)",
+              "end": "Yuexiu Park",
+              "mode": "taxi",
+              "start_time": "19:15",
+              "end_time": "19:20",
+              "cost": 17.49,
+              "distance": 3.65,
+              "type": "taxi",
+              "cars": 1,
+              "price": 17.49
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "accommodation",
+          "position": "Haijun Hotel",
+          "room_type": 1,
+          "rooms": 2,
+          "start_time": "23:20",
+          "end_time": "25:42",
+          "price": 259.0,
+          "cost": 518.0,
+          "transports": [
+            {
+              "start": "Yuexiu Park",
+              "end": "Haijun Hotel",
+              "mode": "taxi",
+              "start_time": "21:59",
+              "end_time": "22:04",
+              "cost": 16.53,
+              "distance": 3.38,
+              "type": "taxi",
+              "cars": 1,
+              "price": 16.53
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Minghua Bakery",
+          "start_time": "08:11",
+          "end_time": "08:56",
+          "price": 26.0,
+          "cost": 52.0,
+          "transports": [
+            {
+              "start": "Haijun Hotel",
+              "end": "Minghua Bakery",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:31",
+              "price": 11.0,
+              "cost": 11.0,
+              "distance": 1.08,
+              "cars": 1
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sacred Heart Cathedral of Guangzhou",
+          "start_time": "09:30",
+          "end_time": "10:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Minghua Bakery",
+              "end": "Sacred Heart Cathedral of Guangzhou",
+              "mode": "taxi",
+              "start_time": "08:56",
+              "end_time": "08:56",
+              "cost": 11.0,
+              "distance": 0.34,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Canton Customs Museum",
+          "start_time": "10:31",
+          "end_time": "11:31",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sacred Heart Cathedral of Guangzhou",
+              "end": "Canton Customs Museum",
+              "mode": "taxi",
+              "start_time": "10:30",
+              "end_time": "10:31",
+              "cost": 11.0,
+              "distance": 1.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "lunch",
+          "position": "Xia Nü Delicacies",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 21.0,
+          "cost": 42.0,
+          "transports": [
+            {
+              "start": "Canton Customs Museum",
+              "end": "Xia Nü Delicacies",
+              "mode": "taxi",
+              "start_time": "11:31",
+              "end_time": "11:32",
+              "cost": 11.0,
+              "distance": 1.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Sun Yat-sen's Grand Marshal's Mansion Memorial Hall",
+          "start_time": "14:00",
+          "end_time": "17:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia Nü Delicacies",
+              "end": "Sun Yat-sen's Grand Marshal's Mansion Memorial Hall",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 11.05,
+              "distance": 1.82,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.05
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "attraction",
+          "position": "Haixinsha Asian Games Park",
+          "start_time": "17:09",
+          "end_time": "18:09",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Sun Yat-sen's Grand Marshal's Mansion Memorial Hall",
+              "end": "Haixinsha Asian Games Park",
+              "mode": "taxi",
+              "start_time": "17:00",
+              "end_time": "17:06",
+              "cost": 21.03,
+              "distance": 4.66,
+              "type": "taxi",
+              "cars": 1,
+              "price": 21.03
+            }
+          ],
+          "tickets": 2
+        },
+        {
+          "type": "dinner",
+          "position": "Pizza Marzano (Tianhui Plaza Branch)",
+          "start_time": "19:00",
+          "end_time": "20:00",
+          "price": 103.0,
+          "cost": 206.0,
+          "tickets": 2,
+          "transports": [
+            {
+              "start": "Haixinsha Asian Games Park",
+              "end": "Pizza Marzano (Tianhui Plaza Branch)",
+              "mode": "taxi",
+              "start_time": "18:09",
+              "end_time": "18:09",
+              "cost": 11.0,
+              "distance": 0.16,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.0
+            }
+          ]
+        },
+        {
+          "type": "train",
+          "start_time": "22:45",
+          "end_time": "18:44",
+          "start": "Guangzhou North Railway Station",
+          "end": "Chengdu West Railway Station",
+          "price": 615.47,
+          "cost": 1230.94,
+          "transports": [
+            {
+              "start": "Pizza Marzano (Tianhui Plaza Branch)",
+              "end": "Guangzhou North Railway Station",
+              "mode": "taxi",
+              "start_time": "20:00",
+              "end_time": "20:47",
+              "cost": 137.64,
+              "distance": 31.77,
+              "type": "taxi",
+              "cars": 1,
+              "price": 137.64
+            }
+          ],
+          "tickets": 2,
+          "TrainID": "Z586",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 21.477176904678345,
+  "planner_version": "or_loop_v2"
+}

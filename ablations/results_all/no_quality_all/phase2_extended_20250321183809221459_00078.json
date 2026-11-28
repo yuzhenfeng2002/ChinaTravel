@@ -1,0 +1,243 @@
+{
+  "people_number": 3,
+  "start_city": "Suzhou",
+  "target_city": "Nanjing",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "00:37",
+          "end_time": "03:05",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [],
+          "tickets": 3,
+          "TrainID": "K8362",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Xia's Morning Delights",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 11.0,
+          "cost": 33.0,
+          "transports": [
+            {
+              "start": "Nanjing Station",
+              "end": "Xia's Morning Delights",
+              "mode": "taxi",
+              "start_time": "03:05",
+              "end_time": "03:16",
+              "cost": 32.17,
+              "distance": 7.85,
+              "type": "taxi",
+              "cars": 1,
+              "price": 32.17
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Presidential Palace",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Xia's Morning Delights",
+              "end": "Nanjing Presidential Palace",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:21",
+              "cost": 19.35,
+              "distance": 4.19,
+              "type": "taxi",
+              "cars": 1,
+              "price": 19.35
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Intangible Cultural Heritage Hall · Nanjing Intangible Cultural Heritage Experience Center",
+          "start_time": "10:04",
+          "end_time": "11:04",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Presidential Palace",
+              "end": "Intangible Cultural Heritage Hall · Nanjing Intangible Cultural Heritage Experience Center",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:04",
+              "cost": 15.47,
+              "distance": 3.08,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.47
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Zhu's Plum Blossom Cake",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Intangible Cultural Heritage Hall · Nanjing Intangible Cultural Heritage Experience Center",
+              "end": "Zhu's Plum Blossom Cake",
+              "mode": "taxi",
+              "start_time": "11:04",
+              "end_time": "11:09",
+              "cost": 18.26,
+              "distance": 3.88,
+              "type": "taxi",
+              "cars": 1,
+              "price": 18.26
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Liji Alley Comfort Women Station Site Memorial Hall",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Zhu's Plum Blossom Cake",
+              "end": "Nanjing Liji Alley Comfort Women Station Site Memorial Hall",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:04",
+              "cost": 15.25,
+              "distance": 3.01,
+              "type": "taxi",
+              "cars": 1,
+              "price": 15.25
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "attraction",
+          "position": "Nanjing Ming Palace Ruins Park",
+          "start_time": "15:08",
+          "end_time": "18:08",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Nanjing Liji Alley Comfort Women Station Site Memorial Hall",
+              "end": "Nanjing Ming Palace Ruins Park",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:02",
+              "cost": 11.48,
+              "distance": 1.94,
+              "type": "taxi",
+              "cars": 1,
+              "price": 11.48
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+          "start_time": "18:35",
+          "end_time": "19:20",
+          "price": 6.0,
+          "cost": 18.0,
+          "transports": [
+            {
+              "start": "Nanjing Ming Palace Ruins Park",
+              "end": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "mode": "taxi",
+              "start_time": "18:08",
+              "end_time": "18:15",
+              "cost": 23.03,
+              "distance": 5.24,
+              "type": "taxi",
+              "cars": 1,
+              "price": 23.03
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Nanjing BuildHome Cinema apartment",
+          "room_type": 1,
+          "start_time": "21:23",
+          "end_time": "23:20",
+          "price": 76.0,
+          "cost": 228.0,
+          "transports": [
+            {
+              "start": "Master Zuo's Plum Blossom Cake (Tongjia Lane Branch)",
+              "end": "Nanjing BuildHome Cinema apartment",
+              "mode": "taxi",
+              "start_time": "19:20",
+              "end_time": "19:33",
+              "cost": 36.53,
+              "distance": 9.09,
+              "type": "taxi",
+              "cars": 1,
+              "price": 36.53
+            }
+          ],
+          "rooms": 3
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:30",
+          "end_time": "04:02",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 226.89,
+          "transports": [
+            {
+              "start": "Nanjing BuildHome Cinema apartment",
+              "end": "Nanjing Station",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "01:17",
+              "end_time": "01:30",
+              "price": 36.72,
+              "cost": 36.72,
+              "distance": 9.15,
+              "cars": 1
+            }
+          ],
+          "tickets": 3,
+          "TrainID": "K1555",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 22.707969903945923,
+  "planner_version": "or_loop_v2"
+}

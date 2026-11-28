@@ -1,0 +1,361 @@
+{
+  "people_number": 3,
+  "start_city": "Shanghai",
+  "target_city": "Shenzhen",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "02:56",
+          "end_time": "04:27",
+          "start": "Shanghai Pudong International Airport",
+          "end": "Shenzhen Bao'an International Airport",
+          "price": 565.32,
+          "cost": 1695.96,
+          "transports": [],
+          "direction": "outbound",
+          "tickets": 3,
+          "FlightID": "FL020"
+        },
+        {
+          "type": "breakfast",
+          "position": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+          "start_time": "07:30",
+          "end_time": "08:30",
+          "price": 55.0,
+          "cost": 165.0,
+          "transports": [
+            {
+              "start": "Shenzhen Bao'an International Airport",
+              "end": "Airport East-Metro Station",
+              "mode": "walk",
+              "start_time": "04:27",
+              "end_time": "04:32",
+              "cost": 0.0,
+              "distance": 0.45,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Airport East-Metro Station",
+              "end": "Futian Port-Metro Station",
+              "mode": "metro",
+              "start_time": "04:32",
+              "end_time": "05:29",
+              "cost": 21.0,
+              "distance": 29.0,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 3
+            },
+            {
+              "start": "Futian Port-Metro Station",
+              "end": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "mode": "walk",
+              "start_time": "05:29",
+              "end_time": "05:33",
+              "cost": 0.0,
+              "distance": 0.39,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "lunch",
+          "position": "Old Zhou's Shunde Double-Skin Milk",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 20.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Hong Kong Mingxingfang Tea Restaurant (Shuiwei Branch)",
+              "end": "Futian Port-Metro Station",
+              "mode": "walk",
+              "start_time": "08:30",
+              "end_time": "08:34",
+              "cost": 0.0,
+              "distance": 0.39,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Futian Port-Metro Station",
+              "end": "Meicun-Metro Station",
+              "mode": "metro",
+              "start_time": "08:34",
+              "end_time": "08:45",
+              "cost": 9.0,
+              "distance": 5.91,
+              "type": "metro",
+              "price": 3.0,
+              "tickets": 3
+            },
+            {
+              "start": "Meicun-Metro Station",
+              "end": "Old Zhou's Shunde Double-Skin Milk",
+              "mode": "walk",
+              "start_time": "08:45",
+              "end_time": "08:47",
+              "cost": 0.0,
+              "distance": 0.24,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 693.0,
+          "transports": [
+            {
+              "start": "Old Zhou's Shunde Double-Skin Milk",
+              "end": "Meicun-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:02",
+              "cost": 0.0,
+              "distance": 0.24,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Meicun-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "13:02",
+              "end_time": "13:22",
+              "cost": 12.0,
+              "distance": 10.36,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 3
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "13:22",
+              "end_time": "13:30",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "lunch",
+          "position": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 24.0,
+          "cost": 72.0,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:46",
+              "price": 45.09,
+              "cost": 45.09,
+              "distance": 11.2,
+              "cars": 1
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "dinner",
+          "position": "Joyful Gathering (Jingtian Branch)",
+          "start_time": "18:00",
+          "end_time": "19:30",
+          "price": 28.0,
+          "cost": 84.0,
+          "transports": [
+            {
+              "start": "Xinyiwei Chaoshan Rice Noodle King (Meilin Branch)",
+              "end": "Meicun-Metro Station",
+              "mode": "walk",
+              "start_time": "13:00",
+              "end_time": "13:06",
+              "cost": 0.0,
+              "distance": 0.53,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Meicun-Metro Station",
+              "end": "Xiangmei North-Metro Station",
+              "mode": "metro",
+              "start_time": "13:06",
+              "end_time": "13:11",
+              "cost": 6.0,
+              "distance": 2.59,
+              "type": "metro",
+              "price": 2.0,
+              "tickets": 3
+            },
+            {
+              "start": "Xiangmei North-Metro Station",
+              "end": "Joyful Gathering (Jingtian Branch)",
+              "mode": "walk",
+              "start_time": "13:11",
+              "end_time": "13:16",
+              "cost": 0.0,
+              "distance": 0.43,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "tickets": 3
+        },
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 693.0,
+          "transports": [
+            {
+              "start": "Joyful Gathering (Jingtian Branch)",
+              "end": "Xiangmei North-Metro Station",
+              "mode": "walk",
+              "start_time": "19:30",
+              "end_time": "19:35",
+              "cost": 0.0,
+              "distance": 0.43,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Xiangmei North-Metro Station",
+              "end": "Gankeng-Metro Station",
+              "mode": "metro",
+              "start_time": "19:35",
+              "end_time": "20:00",
+              "cost": 12.0,
+              "distance": 12.84,
+              "type": "metro",
+              "price": 4.0,
+              "tickets": 3
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "mode": "walk",
+              "start_time": "20:00",
+              "end_time": "20:08",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "room_type": 1,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 231.0,
+          "cost": 693.0,
+          "transports": []
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+          "start_time": "06:30",
+          "end_time": "07:15",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 3,
+          "transports": []
+        },
+        {
+          "type": "airplane",
+          "start_time": "16:16",
+          "end_time": "17:47",
+          "start": "Shenzhen Bao'an International Airport",
+          "end": "Shanghai Hongqiao International Airport",
+          "price": 559.04,
+          "cost": 1677.12,
+          "transports": [
+            {
+              "start": "Overseas Chinese Town Nanyang Inn (Gankeng Ancient Town Shop)",
+              "end": "Gankeng-Metro Station",
+              "mode": "walk",
+              "start_time": "07:15",
+              "end_time": "07:23",
+              "cost": 0.0,
+              "distance": 0.75,
+              "type": "walk",
+              "price": 0.0
+            },
+            {
+              "start": "Gankeng-Metro Station",
+              "end": "Airport East-Metro Station",
+              "mode": "metro",
+              "start_time": "07:23",
+              "end_time": "08:21",
+              "cost": 21.0,
+              "distance": 29.11,
+              "type": "metro",
+              "price": 7.0,
+              "tickets": 3
+            },
+            {
+              "start": "Airport East-Metro Station",
+              "end": "Shenzhen Bao'an International Airport",
+              "mode": "walk",
+              "start_time": "08:21",
+              "end_time": "08:26",
+              "cost": 0.0,
+              "distance": 0.45,
+              "type": "walk",
+              "price": 0.0
+            }
+          ],
+          "direction": "return",
+          "tickets": 3,
+          "FlightID": "FL162"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 8.171864986419678,
+  "planner_version": "or_loop_v2"
+}

@@ -1,0 +1,38 @@
+{
+  "uid": "phase2_extended_20250322201643676309_00002",
+  "start_city": "Shenzhen",
+  "target_city": "Shanghai",
+  "days": 2,
+  "people_number": 1,
+  "nature_language": "I am traveling from Shenzhen to Shanghai for 2 days.\nRequirements:\n1. The trip must last 2 days.\n2. The plan must be for 1 traveler.\n3. Tickets for attractions, intercity transport, and metro rides must match 1 traveler.\n4. Satisfy at least one of these two requirements (both are allowed): (A) Stay at exactly 1 different hotel. (B) Keep the total accommodation cost within 1101 CNY.\n5. Use metro as the primary mode for exactly 4 in-city journeys.\n6. Do not include any of these restaurant types: Jiangsu-Zhejiang cuisine and Snacks.\n7. Satisfy at least one of these two requirements (both are allowed): (A) Visit both Site of the Second National Congress of the Communist Party of China Memorial Hall and Era of Life on day 2. (B) Schedule the entire visit to Era of Life within the time window from 13:36 to 15:21.\n8. Schedule the entire visit to Shanghai Library within the time window from 19:41 to 20:45.\n9. Satisfy at least one of these two requirements (both are allowed): (A) Dine at J Prime Steak and Seafood Restaurant (People's Square Branch) exactly from 17:00 to 18:00. (B) Visit Era of Life on day 2.\n10. Keep all activity and transportation costs on day 1 within 2341 CNY.\n11. Stay at Kempinski The One Suites Hotel Shanghai Downtown before visiting Sinan Mansions.\n12. The outbound intercity trip must depart no later than 04:02.\n13. Visit exactly 10 attractions during the trip.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==2)",
+    "result=(people_count(plan)==1)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=1: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=1: result=False",
+    "result_list=[]\ndistinct_accommodation_names=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': distinct_accommodation_names.add(activity_position(activity))\ndistinct_accommodation_count=0\nfor accommodation_name in distinct_accommodation_names:\n  distinct_accommodation_count+=1\nresult=(distinct_accommodation_count==1)\nresult_list.append(result)\naccommodation_cost=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': accommodation_cost+=activity_cost(activity)\nresult=(accommodation_cost<=1101)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "transport_journey_count=0\nfor activity in allactivities(plan):\n  if innercity_transport_type(activity_transports(activity))==\"metro\": transport_journey_count+=1\nresult=(transport_journey_count==4)",
+    "restaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=not({\"Jiangsu-Zhejiang cuisine\", \"Snacks\"}&restaurant_type_set)",
+    "result_list=[]\nday_attraction_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Site of the Second National Congress of the Communist Party of China Memorial Hall\", \"Era of Life\"}<=day_attraction_name_set)\nresult_list.append(result)\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Era of Life\":\n    if activity_start_time(activity)>=\"13:36\" and activity_end_time(activity)<=\"15:21\": result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Shanghai Library\":\n    if activity_start_time(activity)>=\"19:41\" and activity_end_time(activity)<=\"20:45\": result=True",
+    "result_list=[]\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"J Prime Steak and Seafood Restaurant (People's Square Branch)\":\n    if activity_start_time(activity)==\"17:00\" and activity_end_time(activity)==\"18:00\": result=True\nresult_list.append(result)\nday_attraction_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Era of Life\"}<=day_attraction_name_set)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "daily_cost=0\nfor activity in dayactivities(plan, 1):\n  daily_cost+=activity_cost(activity)\n  daily_cost+=innercity_transport_cost(activity_transports(activity))\nresult=(daily_cost<=2341)",
+    "first_activity_seen=False\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Kempinski The One Suites Hotel Shanghai Downtown\": first_activity_seen=True\n  if activity_type(activity)=='attraction' and activity_position(activity)==\"Sinan Mansions\" and first_activity_seen: result=True",
+    "result=False\noutbound_intercity_found=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane'] and not outbound_intercity_found:\n    result=(activity_start_time(activity)<=\"04:02\")\n    outbound_intercity_found=True",
+    "attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_count+=1\nresult=(attraction_count==10)"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 2 days.",
+    "The plan must be for 1 traveler.",
+    "Tickets for attractions, intercity transport, and metro rides must match 1 traveler.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Stay at exactly 1 different hotel. (B) Keep the total accommodation cost within 1101 CNY.",
+    "Use metro as the primary mode for exactly 4 in-city journeys.",
+    "Do not include any of these restaurant types: Jiangsu-Zhejiang cuisine and Snacks.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Visit both Site of the Second National Congress of the Communist Party of China Memorial Hall and Era of Life on day 2. (B) Schedule the entire visit to Era of Life within the time window from 13:36 to 15:21.",
+    "Schedule the entire visit to Shanghai Library within the time window from 19:41 to 20:45.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Dine at J Prime Steak and Seafood Restaurant (People's Square Branch) exactly from 17:00 to 18:00. (B) Visit Era of Life on day 2.",
+    "Keep all activity and transportation costs on day 1 within 2341 CNY.",
+    "Stay at Kempinski The One Suites Hotel Shanghai Downtown before visiting Sinan Mansions.",
+    "The outbound intercity trip must depart no later than 04:02.",
+    "Visit exactly 10 attractions during the trip."
+  ]
+}

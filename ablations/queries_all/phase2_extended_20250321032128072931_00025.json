@@ -1,0 +1,42 @@
+{
+  "uid": "phase2_extended_20250321032128072931_00025",
+  "start_city": "Chengdu",
+  "target_city": "Hangzhou",
+  "days": 3,
+  "people_number": 5,
+  "nature_language": "We are 5 people traveling from Chengdu to Hangzhou for 3 days.\nRequirements:\n1. The trip must last 3 days.\n2. The plan must be for 5 travelers.\n3. Tickets for attractions, intercity transport, and metro rides must match 5 travelers.\n4. Satisfy at least one of these two requirements (both are allowed): (A) Schedule the entire meal at Zhejiang's Authentic Jiangnan Flavors within the time window from 11:15 to 12:40. (B) Spend at least 540 minutes in total visiting attractions.\n5. Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary.\n6. Satisfy at least one of these two requirements (both are allowed): (A) Keep the combined cost of all itinerary activities and in-city transportation within 11651 CNY. (B) Schedule the entire stay at Baiye Homestay (West Lake Branch) within the time window from 21:37 to 24:00.\n7. Visit both Zhejiang University (Zhijiang Campus) and West Lake Longjing Tea Cultural Scenic Area on day 2.\n8. Stay at exactly 1 different hotel.\n9. Stay at Baiye Homestay (West Lake Branch) exactly from 22:03 to 24:00.\n10. Include at least 5 free attractions.\n11. Visit exactly 1 attraction on day 1.\n12. Do not use walking as the primary mode of any in-city journey throughout the itinerary.\n13. Do not include any of these restaurant types: coffee shop.\n14. The return intercity trip must depart no earlier than 11:59.\n15. The outbound intercity trip must depart no later than 06:21.",
+  "hard_logic_py": [
+    "result=(day_count(plan)==3)",
+    "result=(people_count(plan)==5)",
+    "result=True\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['attraction', 'airplane', 'train'] and activity_tickets(activity)!=5: result=False\n  if innercity_transport_type(activity_transports(activity))=='metro'and metro_tickets(activity_transports(activity))!=5: result=False",
+    "result_list=[]\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner'] and activity_position(activity)==\"Zhejiang's Authentic Jiangnan Flavors\":\n    if activity_start_time(activity)>=\"11:15\" and activity_end_time(activity)<=\"12:40\": result=True\nresult_list.append(result)\nattraction_minutes=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction': attraction_minutes+=activity_time(activity)\nresult=(attraction_minutes>=540)\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=(inner_city_transportation_set<={\"metro\", \"taxi\"})",
+    "result_list=[]\ntotal_cost=0\nfor activity in allactivities(plan):\n  total_cost+=activity_cost(activity)\n  total_cost += innercity_transport_cost(activity_transports(activity))\nresult=(total_cost<=11651)\nresult_list.append(result)\nresult=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\":\n    if activity_start_time(activity)>=\"21:37\" and activity_end_time(activity)<=\"24:00\": result=True\nresult_list.append(result)\nresult=False\nfor r in result_list:\n  result=result or r",
+    "day_attraction_name_set=set()\nfor activity in dayactivities(plan, 2):\n  if activity_type(activity)=='attraction': day_attraction_name_set.add(activity_position(activity))\nresult=({\"Zhejiang University (Zhijiang Campus)\", \"West Lake Longjing Tea Cultural Scenic Area\"}<=day_attraction_name_set)",
+    "distinct_accommodation_names=set()\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation': distinct_accommodation_names.add(activity_position(activity))\ndistinct_accommodation_count=0\nfor accommodation_name in distinct_accommodation_names:\n  distinct_accommodation_count+=1\nresult=(distinct_accommodation_count==1)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity)=='accommodation' and activity_position(activity)==\"Baiye Homestay (West Lake Branch)\":\n    if activity_start_time(activity)==\"22:03\" and activity_end_time(activity)==\"24:00\": result=True",
+    "free_attraction_count=0\nfor activity in allactivities(plan):\n  if activity_type(activity)=='attraction' and activity_cost(activity)==0: free_attraction_count+=1\nresult=(free_attraction_count>=5)",
+    "day_attraction_count=0\nfor activity in dayactivities(plan, 1):\n  if activity_type(activity)=='attraction': day_attraction_count+=1\nresult=(day_attraction_count==1)",
+    "inner_city_transportation_set=set()\nfor activity in allactivities(plan):\n  if activity_transports(activity)!=[]: inner_city_transportation_set.add(innercity_transport_type(activity_transports(activity)))\nresult=not({\"walk\"}&inner_city_transportation_set)",
+    "restaurant_type_set=set()\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['breakfast', 'lunch', 'dinner']: restaurant_type_set.add(restaurant_type(activity, target_city(plan)))\nresult=not({\"coffee shop\"}&restaurant_type_set)",
+    "result=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane']:\n    result=(activity_start_time(activity)>=\"11:59\")",
+    "result=False\noutbound_intercity_found=False\nfor activity in allactivities(plan):\n  if activity_type(activity) in ['train', 'airplane'] and not outbound_intercity_found:\n    result=(activity_start_time(activity)<=\"06:21\")\n    outbound_intercity_found=True"
+  ],
+  "hard_logic_nl": [
+    "The trip must last 3 days.",
+    "The plan must be for 5 travelers.",
+    "Tickets for attractions, intercity transport, and metro rides must match 5 travelers.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Schedule the entire meal at Zhejiang's Authentic Jiangnan Flavors within the time window from 11:15 to 12:40. (B) Spend at least 540 minutes in total visiting attractions.",
+    "Use only metro and taxi as the primary modes of in-city journeys throughout the itinerary.",
+    "Satisfy at least one of these two requirements (both are allowed): (A) Keep the combined cost of all itinerary activities and in-city transportation within 11651 CNY. (B) Schedule the entire stay at Baiye Homestay (West Lake Branch) within the time window from 21:37 to 24:00.",
+    "Visit both Zhejiang University (Zhijiang Campus) and West Lake Longjing Tea Cultural Scenic Area on day 2.",
+    "Stay at exactly 1 different hotel.",
+    "Stay at Baiye Homestay (West Lake Branch) exactly from 22:03 to 24:00.",
+    "Include at least 5 free attractions.",
+    "Visit exactly 1 attraction on day 1.",
+    "Do not use walking as the primary mode of any in-city journey throughout the itinerary.",
+    "Do not include any of these restaurant types: coffee shop.",
+    "The return intercity trip must depart no earlier than 11:59.",
+    "The outbound intercity trip must depart no later than 06:21."
+  ]
+}

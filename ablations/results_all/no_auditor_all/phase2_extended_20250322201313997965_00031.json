@@ -1,0 +1,629 @@
+{
+  "people_number": 5,
+  "start_city": "Chongqing",
+  "target_city": "Chengdu",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "airplane",
+          "start_time": "05:04",
+          "end_time": "05:23",
+          "start": "Chongqing Jiangbei International Airport",
+          "end": "Chengdu Tianfu International Airport",
+          "price": 290.94,
+          "cost": 1454.7,
+          "transports": [],
+          "tickets": 5,
+          "FlightID": "FL369",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 6.0,
+          "cost": 30.0,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu International Airport",
+              "end": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "mode": "taxi",
+              "start_time": "05:23",
+              "end_time": "06:46",
+              "cost": 491.14,
+              "distance": 55.75,
+              "type": "taxi",
+              "cars": 2,
+              "price": 245.57
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Jiuyanqiao Pier Historic Site",
+          "start_time": "10:00",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Second Brother Qiu's Guokui (Jinsi Street Branch)",
+              "end": "Jiuyanqiao Pier Historic Site",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:20",
+              "cost": 34.94,
+              "distance": 3.65,
+              "type": "taxi",
+              "cars": 2,
+              "price": 17.47
+            }
+          ]
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 5,
+          "start_time": "11:30",
+          "end_time": "12:30",
+          "price": 589.0,
+          "cost": 2945.0,
+          "transports": [
+            {
+              "start": "Jiuyanqiao Pier Historic Site",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:16",
+              "cost": 87.2,
+              "distance": 10.87,
+              "type": "taxi",
+              "cars": 2,
+              "price": 43.6
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Tianfu Art Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Chengdu Tianfu Art Museum",
+              "mode": "taxi",
+              "start_time": "12:30",
+              "end_time": "12:57",
+              "cost": 156.78,
+              "distance": 18.6,
+              "type": "taxi",
+              "cars": 2,
+              "price": 78.39
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Global Center",
+          "start_time": "15:28",
+          "end_time": "17:58",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Tianfu Art Museum",
+              "end": "Chengdu Global Center",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:24",
+              "cost": 136.2,
+              "distance": 16.31,
+              "type": "taxi",
+              "cars": 2,
+              "price": 68.1
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Ping'an Bridge Catholic Church",
+          "start_time": "18:16",
+          "end_time": "20:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Global Center",
+              "end": "Ping'an Bridge Catholic Church",
+              "mode": "taxi",
+              "start_time": "17:58",
+              "end_time": "18:13",
+              "cost": 84.34,
+              "distance": 10.55,
+              "type": "taxi",
+              "cars": 2,
+              "price": 42.17
+            }
+          ],
+          "tickets": 5
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 5,
+          "start_time": "22:10",
+          "end_time": "23:59",
+          "price": 589.0,
+          "cost": 2945.0,
+          "transports": [
+            {
+              "start": "Ping'an Bridge Catholic Church",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "20:40",
+              "end_time": "20:59",
+              "cost": 106.42,
+              "distance": 13.0,
+              "type": "taxi",
+              "cars": 2,
+              "price": 53.21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "St. Regis Chengdu · Xiu Restaurant",
+          "start_time": "07:32",
+          "end_time": "08:17",
+          "price": 191.0,
+          "cost": 955.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "St. Regis Chengdu · Xiu Restaurant",
+              "mode": "taxi",
+              "start_time": "06:02",
+              "end_time": "06:20",
+              "cost": 97.88,
+              "distance": 12.05,
+              "type": "taxi",
+              "cars": 2,
+              "price": 48.94
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Golden Dragon Great Wall",
+          "start_time": "09:30",
+          "end_time": "11:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "St. Regis Chengdu · Xiu Restaurant",
+              "end": "Golden Dragon Great Wall",
+              "mode": "taxi",
+              "start_time": "08:17",
+              "end_time": "09:22",
+              "cost": 381.5,
+              "distance": 43.57,
+              "type": "taxi",
+              "cars": 2,
+              "price": 190.75
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+          "start_time": "12:36",
+          "end_time": "13:36",
+          "price": 18.0,
+          "cost": 90.0,
+          "transports": [
+            {
+              "start": "Golden Dragon Great Wall",
+              "end": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "mode": "taxi",
+              "start_time": "11:30",
+              "end_time": "12:36",
+              "cost": 390.36,
+              "distance": 44.55,
+              "type": "taxi",
+              "cars": 2,
+              "price": 195.18
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Obibi Shuse Chayan (Kui Xing Lou Branch)",
+              "end": "Chengdu Museum",
+              "mode": "taxi",
+              "start_time": "13:36",
+              "end_time": "13:38",
+              "cost": 22.0,
+              "distance": 1.62,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "East Suburb Memory Art District",
+          "start_time": "15:14",
+          "end_time": "16:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Museum",
+              "end": "East Suburb Memory Art District",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:11",
+              "cost": 62.12,
+              "distance": 7.53,
+              "type": "taxi",
+              "cars": 2,
+              "price": 31.06
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Night Cruise on the Jinjiang River",
+          "start_time": "17:32",
+          "end_time": "19:02",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "East Suburb Memory Art District",
+              "end": "Chengdu Night Cruise on the Jinjiang River",
+              "mode": "taxi",
+              "start_time": "16:14",
+              "end_time": "16:24",
+              "cost": 58.46,
+              "distance": 7.01,
+              "type": "taxi",
+              "cars": 2,
+              "price": 29.23
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 5,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 589.0,
+          "cost": 2945.0,
+          "transports": [
+            {
+              "start": "Chengdu Night Cruise on the Jinjiang River",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "19:02",
+              "end_time": "19:18",
+              "cost": 87.66,
+              "distance": 10.92,
+              "type": "taxi",
+              "cars": 2,
+              "price": 43.83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "activities": [
+        {
+          "type": "attraction",
+          "position": "Guangyan Temple",
+          "start_time": "08:50",
+          "end_time": "09:50",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Guangyan Temple",
+              "mode": "taxi",
+              "start_time": "07:20",
+              "end_time": "08:47",
+              "cost": 517.06,
+              "distance": 58.63,
+              "type": "taxi",
+              "cars": 2,
+              "price": 258.53
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Flower Village",
+          "start_time": "10:45",
+          "end_time": "11:45",
+          "price": 29.0,
+          "cost": 145.0,
+          "tickets": 5,
+          "transports": [
+            {
+              "start": "Guangyan Temple",
+              "end": "Flower Village",
+              "mode": "taxi",
+              "start_time": "09:50",
+              "end_time": "09:58",
+              "cost": 49.02,
+              "distance": 5.66,
+              "type": "taxi",
+              "cars": 2,
+              "price": 24.51
+            }
+          ]
+        },
+        {
+          "type": "attraction",
+          "position": "Tianfu Humanities and Arts Library",
+          "start_time": "16:46",
+          "end_time": "19:16",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Flower Village",
+              "end": "Tianfu Humanities and Arts Library",
+              "mode": "taxi",
+              "start_time": "11:45",
+              "end_time": "12:50",
+              "cost": 381.68,
+              "distance": 43.59,
+              "type": "taxi",
+              "cars": 2,
+              "price": 190.84
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+          "room_type": 2,
+          "rooms": 5,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 589.0,
+          "cost": 2945.0,
+          "transports": [
+            {
+              "start": "Tianfu Humanities and Arts Library",
+              "end": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "mode": "taxi",
+              "start_time": "19:16",
+              "end_time": "19:43",
+              "cost": 155.7,
+              "distance": 18.48,
+              "type": "taxi",
+              "cars": 2,
+              "price": 77.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Chengdu Kempinski Hotel · Yi Shi German Western Restaurant",
+          "start_time": "07:39",
+          "end_time": "08:24",
+          "price": 146.0,
+          "cost": 730.0,
+          "transports": [
+            {
+              "start": "Four Points by Sheraton Chengdu High-tech Zone Exhibition Center",
+              "end": "Chengdu Kempinski Hotel · Yi Shi German Western Restaurant",
+              "mode": "taxi",
+              "start_time": "06:09",
+              "end_time": "06:19",
+              "cost": 60.24,
+              "distance": 7.26,
+              "type": "taxi",
+              "cars": 2,
+              "price": 30.12
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Two Kings Temple",
+          "start_time": "09:55",
+          "end_time": "10:55",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Chengdu Kempinski Hotel · Yi Shi German Western Restaurant",
+              "end": "Two Kings Temple",
+              "mode": "taxi",
+              "start_time": "08:24",
+              "end_time": "09:55",
+              "cost": 540.98,
+              "distance": 61.29,
+              "type": "taxi",
+              "cars": 2,
+              "price": 270.49
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Gather 'Round: Round Table Coffee Bar",
+          "start_time": "12:20",
+          "end_time": "13:20",
+          "price": 27.0,
+          "cost": 135.0,
+          "transports": [
+            {
+              "start": "Two Kings Temple",
+              "end": "Gather 'Round: Round Table Coffee Bar",
+              "mode": "taxi",
+              "start_time": "10:55",
+              "end_time": "12:20",
+              "cost": 500.66,
+              "distance": 56.81,
+              "type": "taxi",
+              "cars": 2,
+              "price": 250.33
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Liu Bei's Tomb",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Gather 'Round: Round Table Coffee Bar",
+              "end": "Liu Bei's Tomb",
+              "mode": "taxi",
+              "start_time": "13:20",
+              "end_time": "13:22",
+              "cost": 22.0,
+              "distance": 1.75,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Stone Scripture Temple",
+          "start_time": "15:49",
+          "end_time": "16:49",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Liu Bei's Tomb",
+              "end": "Stone Scripture Temple",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:49",
+              "cost": 287.18,
+              "distance": 33.09,
+              "type": "taxi",
+              "cars": 2,
+              "price": 143.59
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Chengdu Hanging Glass Art Museum",
+          "start_time": "17:35",
+          "end_time": "20:35",
+          "price": 38.8,
+          "cost": 194.0,
+          "transports": [
+            {
+              "start": "Stone Scripture Temple",
+              "end": "Chengdu Hanging Glass Art Museum",
+              "mode": "taxi",
+              "start_time": "16:49",
+              "end_time": "17:35",
+              "cost": 268.74,
+              "distance": 31.04,
+              "type": "taxi",
+              "cars": 2,
+              "price": 134.37
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "airplane",
+          "start_time": "22:20",
+          "end_time": "22:39",
+          "start": "Chengdu Shuangliu International Airport",
+          "end": "Chongqing Jiangbei International Airport",
+          "price": 279.92,
+          "cost": 1399.6,
+          "transports": [
+            {
+              "start": "Chengdu Hanging Glass Art Museum",
+              "end": "Chengdu Shuangliu International Airport",
+              "mode": "taxi",
+              "start_time": "20:35",
+              "end_time": "21:00",
+              "cost": 144.48,
+              "distance": 17.23,
+              "type": "taxi",
+              "cars": 2,
+              "price": 72.24
+            }
+          ],
+          "tickets": 5,
+          "FlightID": "FL444",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 17.850011110305786,
+  "planner_version": "or_loop_v2"
+}

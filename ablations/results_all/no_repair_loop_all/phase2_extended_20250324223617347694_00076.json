@@ -1,0 +1,479 @@
+{
+  "people_number": 5,
+  "start_city": "Nanjing",
+  "target_city": "Suzhou",
+  "itinerary": [
+    {
+      "day": 1,
+      "activities": [
+        {
+          "type": "train",
+          "start_time": "01:04",
+          "end_time": "03:19",
+          "start": "Nanjing Station",
+          "end": "Suzhou Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [],
+          "tickets": 5,
+          "TrainID": "K8354",
+          "direction": "outbound"
+        },
+        {
+          "type": "breakfast",
+          "position": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+          "start_time": "07:30",
+          "end_time": "08:15",
+          "price": 9.0,
+          "cost": 45.0,
+          "transports": [
+            {
+              "start": "Suzhou Station",
+              "end": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "mode": "taxi",
+              "start_time": "03:19",
+              "end_time": "03:24",
+              "cost": 33.8,
+              "distance": 3.49,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.9
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Water Tour",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Wang's Linji Baked Pancake (Shuangta Main Store)",
+              "end": "Suzhou Water Tour",
+              "mode": "taxi",
+              "start_time": "08:15",
+              "end_time": "08:17",
+              "cost": 22.76,
+              "distance": 1.91,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.38
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 11.0,
+          "cost": 55.0,
+          "transports": [
+            {
+              "start": "Suzhou Water Tour",
+              "end": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:04",
+              "cost": 29.9,
+              "distance": 2.93,
+              "type": "taxi",
+              "cars": 2,
+              "price": 14.95
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Fengmen Hengjie",
+          "start_time": "14:00",
+          "end_time": "15:30",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suyang Xu's Mung Bean Soup (Canglang New Town Branch)",
+              "end": "Fengmen Hengjie",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:08",
+              "cost": 48.96,
+              "distance": 5.65,
+              "type": "taxi",
+              "cars": 2,
+              "price": 24.48
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Eslite Bookstore (Eslite Life Suzhou Store)",
+          "start_time": "16:14",
+          "end_time": "18:14",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Fengmen Hengjie",
+              "end": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "mode": "taxi",
+              "start_time": "15:30",
+              "end_time": "15:39",
+              "cost": 55.86,
+              "distance": 6.64,
+              "type": "taxi",
+              "cars": 2,
+              "price": 27.93
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Quantum Creation · Origin (Ligongdi Branch)",
+          "start_time": "18:22",
+          "end_time": "19:07",
+          "price": 500.0,
+          "cost": 2500.0,
+          "transports": [
+            {
+              "start": "Eslite Bookstore (Eslite Life Suzhou Store)",
+              "end": "Quantum Creation · Origin (Ligongdi Branch)",
+              "mode": "taxi",
+              "start_time": "18:14",
+              "end_time": "18:19",
+              "cost": 33.66,
+              "distance": 3.47,
+              "type": "taxi",
+              "cars": 2,
+              "price": 16.83
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "East Garden",
+          "start_time": "19:17",
+          "end_time": "20:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Quantum Creation · Origin (Ligongdi Branch)",
+              "end": "East Garden",
+              "mode": "taxi",
+              "start_time": "19:07",
+              "end_time": "19:15",
+              "cost": 47.24,
+              "distance": 5.41,
+              "type": "taxi",
+              "cars": 2,
+              "price": 23.62
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Zeyiju Jingshe (Suzhou Guanqian Street Pingjiang Road)",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:49",
+          "end_time": "23:19",
+          "price": 250.0,
+          "cost": 750.0,
+          "transports": [
+            {
+              "start": "East Garden",
+              "end": "Zeyiju Jingshe (Suzhou Guanqian Street Pingjiang Road)",
+              "mode": "taxi",
+              "start_time": "20:17",
+              "end_time": "20:20",
+              "cost": 23.78,
+              "distance": 2.05,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Madongpei Shaomai (Guangji Road Branch)",
+          "start_time": "07:56",
+          "end_time": "08:41",
+          "price": 14.0,
+          "cost": 70.0,
+          "transports": [
+            {
+              "start": "Zeyiju Jingshe (Suzhou Guanqian Street Pingjiang Road)",
+              "end": "Madongpei Shaomai (Guangji Road Branch)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 13.14,
+              "cost": 26.28,
+              "distance": 2.41,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "West Garden Temple",
+          "start_time": "09:30",
+          "end_time": "11:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Madongpei Shaomai (Guangji Road Branch)",
+              "end": "West Garden Temple",
+              "mode": "taxi",
+              "start_time": "08:41",
+              "end_time": "08:42",
+              "cost": 22.0,
+              "distance": 0.88,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "lunch",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+          "start_time": "12:00",
+          "end_time": "13:00",
+          "price": 12.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "West Garden Temple",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "mode": "taxi",
+              "start_time": "11:00",
+              "end_time": "11:01",
+              "cost": 22.0,
+              "distance": 1.15,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Museum",
+          "start_time": "14:00",
+          "end_time": "15:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 12 Store)",
+              "end": "Suzhou Museum",
+              "mode": "taxi",
+              "start_time": "13:00",
+              "end_time": "13:05",
+              "cost": 35.3,
+              "distance": 3.7,
+              "type": "taxi",
+              "cars": 2,
+              "price": 17.65
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Pingtan",
+          "start_time": "15:41",
+          "end_time": "16:41",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Museum",
+              "end": "Suzhou Pingtan",
+              "mode": "taxi",
+              "start_time": "15:00",
+              "end_time": "15:02",
+              "cost": 22.0,
+              "distance": 1.34,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+          "start_time": "17:17",
+          "end_time": "18:17",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Suzhou Pingtan",
+              "end": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "mode": "taxi",
+              "start_time": "16:41",
+              "end_time": "16:41",
+              "cost": 22.0,
+              "distance": 0.49,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "dinner",
+          "position": "Hongxin Tower · Exquisite Suzhou Cuisine · Squirrel Mandarin Fish (Guanqian Street Branch)",
+          "start_time": "18:54",
+          "end_time": "19:39",
+          "price": 40.0,
+          "cost": 200.0,
+          "transports": [
+            {
+              "start": "Pipa Yu Pingtan Teahouse (Suzhou Pingjiang Road Branch)",
+              "end": "Hongxin Tower · Exquisite Suzhou Cuisine · Squirrel Mandarin Fish (Guanqian Street Branch)",
+              "mode": "taxi",
+              "start_time": "18:17",
+              "end_time": "18:19",
+              "cost": 22.42,
+              "distance": 1.86,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.21
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "accommodation",
+          "position": "Zeyiju Jingshe (Suzhou Guanqian Street Pingjiang Road)",
+          "room_type": 2,
+          "rooms": 3,
+          "start_time": "20:30",
+          "end_time": "23:00",
+          "price": 250.0,
+          "cost": 750.0,
+          "transports": [
+            {
+              "start": "Hongxin Tower · Exquisite Suzhou Cuisine · Squirrel Mandarin Fish (Guanqian Street Branch)",
+              "end": "Zeyiju Jingshe (Suzhou Guanqian Street Pingjiang Road)",
+              "mode": "taxi",
+              "start_time": "19:39",
+              "end_time": "19:39",
+              "cost": 22.0,
+              "distance": 0.33,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "breakfast",
+          "position": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+          "start_time": "07:55",
+          "end_time": "08:40",
+          "price": 12.0,
+          "cost": 60.0,
+          "transports": [
+            {
+              "start": "Zeyiju Jingshe (Suzhou Guanqian Street Pingjiang Road)",
+              "end": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+              "mode": "taxi",
+              "type": "taxi",
+              "start_time": "07:30",
+              "end_time": "07:33",
+              "price": 13.57,
+              "cost": 27.14,
+              "distance": 2.53,
+              "cars": 2
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "attraction",
+          "position": "Suzhou Art Museum (Renmin Road)",
+          "start_time": "09:00",
+          "end_time": "10:00",
+          "price": 0.0,
+          "cost": 0.0,
+          "transports": [
+            {
+              "start": "Yiming Fresh Milk Bar (Shilu Metro Exit 10 Store)",
+              "end": "Suzhou Art Museum (Renmin Road)",
+              "mode": "taxi",
+              "start_time": "08:40",
+              "end_time": "08:44",
+              "cost": 30.84,
+              "distance": 3.06,
+              "type": "taxi",
+              "cars": 2,
+              "price": 15.42
+            }
+          ],
+          "tickets": 5
+        },
+        {
+          "type": "train",
+          "start_time": "10:13",
+          "end_time": "12:46",
+          "start": "Suzhou Station",
+          "end": "Nanjing Station",
+          "price": 75.63,
+          "cost": 378.15,
+          "transports": [
+            {
+              "start": "Suzhou Art Museum (Renmin Road)",
+              "end": "Suzhou Station",
+              "mode": "taxi",
+              "start_time": "10:00",
+              "end_time": "10:01",
+              "cost": 22.0,
+              "distance": 1.19,
+              "type": "taxi",
+              "cars": 2,
+              "price": 11.0
+            }
+          ],
+          "tickets": 5,
+          "TrainID": "K290",
+          "direction": "return"
+        }
+      ]
+    }
+  ],
+  "elapsed_time(sec)": 23.060171842575073,
+  "planner_version": "or_loop_v2"
+}

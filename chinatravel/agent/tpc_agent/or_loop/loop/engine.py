@@ -1362,8 +1362,8 @@ def _config(values: Mapping[str, Any]) -> Dict[str, Any]:
         "warm_start_max_candidates": int(values.get("warm_start_max_candidates", os.environ.get("TPC_V2_WARM_START_MAX_CANDIDATES", 1))),
         "log_level": values.get("log_level", os.environ.get("TPC_V2_LOG_LEVEL", "INFO")),
         "enable_llm_edit": _env_bool("TPC_V2_ENABLE_LLM_EDIT", values.get("enable_llm_edit", False)),
-        "llm_edit_rounds": int(values.get("llm_edit_rounds", os.environ.get("TPC_V2_LLM_EDIT_ROUNDS", 3))),
-        "llm_edit_max_tokens": int(values.get("llm_edit_max_tokens", os.environ.get("TPC_V2_LLM_EDIT_MAX_TOKENS", 1500))),
+        "llm_edit_rounds": int(values.get("llm_edit_rounds", os.environ.get("TPC_V2_LLM_EDIT_ROUNDS", 5))),
+        "llm_edit_max_tokens": int(values.get("llm_edit_max_tokens", os.environ.get("TPC_V2_LLM_EDIT_MAX_TOKENS", 3000))),
         "llm_edit_timeout": float(values.get("llm_edit_timeout", os.environ.get("TPC_V2_LLM_EDIT_TIMEOUT", 45.0))),
     }
 

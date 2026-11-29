@@ -124,6 +124,7 @@ class EditPlan:
     def __init__(self, plan: Mapping[str, Any]):
         self.plan: Dict[str, Any] = copy.deepcopy(dict(plan))
         self.plan.setdefault("itinerary", [])
+        self.last_placed: Optional[int] = None
         self._next = 1
         for day in self.days:
             day.setdefault("activities", [])
@@ -150,6 +151,7 @@ class EditPlan:
         clone = EditPlan.__new__(EditPlan)
         clone.plan = copy.deepcopy(self.plan)
         clone._next = self._next
+        clone.last_placed = None
         return clone
 
     @property
@@ -320,11 +322,16 @@ def apply_ops(
     id_map: Mapping[str, int],
     resolver: Any,
     max_ops: int = 24,
+    chain: Optional[Dict[int, int]] = None,
 ) -> Tuple[EditPlan, Locks, List[OpResult], List[Dict[str, Any]]]:
     """Apply operations to copies of the plan and locks.
 
     Invalid operations are skipped with an error message; valid ones are applied in order.
+    Ids refer to the plan as shown, so several operations placed "after" the same activity
+    keep the order in which they are listed: ``chain`` maps that activity to the one most
+    recently placed after it (pass the same dict across calls to keep this across calls).
     """
+    chain = {} if chain is None else chain
     plan = eplan.copy()
     new_locks = locks.copy()
     results: List[OpResult] = []
@@ -345,7 +352,16 @@ def apply_ops(
                 continue
             # Each operation is atomic: it is applied to copies and kept only if it succeeds.
             trial_plan, trial_locks = plan.copy(), new_locks.copy()
+            anchor = id_map.get(str(raw.get("after") or "").strip().upper()) if name in ("insert", "move") else None
+            if anchor is not None and anchor in chain:
+                anchor_found, last_found = trial_plan.find(anchor), trial_plan.find(chain[anchor])
+                if anchor_found and last_found and anchor_found[0] == last_found[0]:
+                    raw = dict(raw)
+                    raw["_after_eid"] = chain[anchor]
+            trial_plan.last_placed = None
             message = _APPLY[name](trial_plan, trial_locks, raw, id_map, resolver)
+            if anchor is not None and trial_plan.last_placed is not None:
+                chain[anchor] = trial_plan.last_placed
             plan, new_locks = trial_plan, trial_locks
             results.append(OpResult(index, name, "ok", message or ""))
         except EditError as exc:
@@ -357,6 +373,8 @@ def apply_ops(
 
 
 def _ref(raw: Mapping[str, Any], key: str, id_map: Mapping[str, int], required: bool = True) -> Optional[int]:
+    if raw.get("_{}_eid".format(key)) is not None:
+        return int(raw["_{}_eid".format(key)])
     value = raw.get(key)
     if value in (None, "", "start", "end"):
         if required:
@@ -497,6 +515,7 @@ def _op_insert(plan: EditPlan, locks: Locks, raw: Mapping[str, Any], id_map: Map
             raise EditError("mode must be taxi, metro or walk")
         activity["_mode"] = mode
     note = plan.place(day - 1, activity, after=after, before=before, start=start)
+    plan.last_placed = activity["_eid"]
     _apply_lock(plan, locks, activity["_eid"], _lock_fields(raw), raw)
     return "added {} on day {}{}".format(canonical, day, "; " + note if note else "")
 
@@ -542,6 +561,7 @@ def _op_move(plan: EditPlan, locks: Locks, raw: Mapping[str, Any], id_map: Mappi
     activity["transports"] = []
     activity["_moved"] = True
     note = plan.place(day - 1, activity, after=after, before=before, start=start)
+    plan.last_placed = eid
     _apply_lock(plan, locks, eid, _lock_fields(raw), raw)
     return "moved {} to day {}{}".format(activity.get("position"), day, "; " + note if note else "")
 

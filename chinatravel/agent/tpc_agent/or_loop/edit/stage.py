@@ -201,8 +201,8 @@ def run_llm_edit_stage(
     lang: str = "en",
 ) -> Dict[str, Any]:
     started = time.time()
-    rounds = int(config.get("llm_edit_rounds", 3))
-    max_tokens = int(config.get("llm_edit_max_tokens", 1500))
+    rounds = int(config.get("llm_edit_rounds", 5))
+    max_tokens = int(config.get("llm_edit_max_tokens", 3000))
     llm_timeout = float(config.get("llm_edit_timeout", 45.0))
     log: Dict[str, Any] = {"enabled": True, "rounds": [], "accepted_rounds": 0}
     if not _is_usable_llm(backbone_llm):
@@ -243,7 +243,7 @@ def run_llm_edit_stage(
         }
         messages = _build_messages(task, view, current_eval, feedback, queries, candidates)
         record["prompt_chars"] = sum(len(m["content"]) for m in messages)
-        record["prompt"] = messages[-1]["content"][:12000]
+        record["prompt"] = messages[-1]["content"][:40000]
         t0 = time.time()
         try:
             raw = _call_llm(backbone_llm, messages, max_tokens, min(llm_timeout, remaining - 10.0))
@@ -252,7 +252,7 @@ def run_llm_edit_stage(
             log["rounds"].append(record)
             break
         record["llm_s"] = round(time.time() - t0, 2)
-        record["raw"] = str(raw)[:6000]
+        record["raw"] = str(raw)[:20000]
         parsed = parse_json_object(raw)
         record["requirements"] = parsed.get("requirements") if isinstance(parsed.get("requirements"), list) else None
         ops = parsed.get("ops") if isinstance(parsed.get("ops"), list) else []
@@ -283,10 +283,13 @@ def run_llm_edit_stage(
             # Keep, in order, the operations that can be scheduled; drop the ones that cause conflicts.
             record["conflicts"] = conflicts[:10]
             partial_plan, partial_locks, kept, dropped = current, locks, [], []
+            chain: Dict[int, int] = {}
             for item in op_results:
                 if item.status != "ok" or item.op == "query":
                     continue
-                trial, trial_locks, single, _ = apply_ops(partial_plan, partial_locks, [ops[item.index]], id_map, catalog)
+                trial_chain = dict(chain)
+                trial, trial_locks, single, _ = apply_ops(partial_plan, partial_locks, [ops[item.index]], id_map, catalog,
+                                                          chain=trial_chain)
                 if not single or single[0].status != "ok":
                     dropped.append("op {} {}: {}".format(item.index + 1, item.op, single[0].message if single else "failed"))
                     continue
@@ -294,7 +297,7 @@ def run_llm_edit_stage(
                 if trial_conflicts:
                     dropped.append("op {} {}: {}".format(item.index + 1, item.op, "; ".join(trial_conflicts[:2])))
                     continue
-                partial_plan, partial_locks = trial, trial_locks
+                partial_plan, partial_locks, chain = trial, trial_locks, trial_chain
                 kept.append(item.index + 1)
             record["kept_ops"], record["dropped_ops"] = kept, dropped[:10]
             if not kept:

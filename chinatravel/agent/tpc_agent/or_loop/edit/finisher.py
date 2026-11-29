@@ -115,8 +115,16 @@ class Finisher:
                         elif old and to_min(old[0].get("start_time")) is not None:
                             depart = to_min(old[0].get("start_time"))
                         else:
-                            depart = max(5 * 60, (departure or 0) - 120)
+                            depart = max(0, (departure or 0) - 120)
                         legs, _ = self.leg(activity, previous_position, location, depart, lock.mode)
+                        if legs and previous_end is None and departure is not None:
+                            # Nothing earlier on this day: leaving earlier is free, so do it if needed.
+                            late = (to_min(legs[-1].get("end_time")) or 0) - departure
+                            if late > 0:
+                                earlier = max(0, depart - late - 10)
+                                retry, _ = self.leg(activity, previous_position, location, earlier, lock.mode)
+                                if retry and (to_min(retry[-1].get("end_time")) or 0) <= departure:
+                                    legs = retry
                         if not legs:
                             conflicts.append("{}: no {} route to {}".format(_label(key, activity), lock.mode or "", location))
                         else:
@@ -149,6 +157,15 @@ class Finisher:
                         elif want is not None and want < depart:
                             depart = max(5 * 60, want - 60)
                     legs, _ = self.leg(activity, previous_position, position, depart, lock.mode)
+                    if legs and previous_end is None:
+                        # First trip of the day: if it arrives after the wanted start, leave earlier.
+                        want = lock.time[0] if lock.time else activity.get("_want")
+                        arrival = to_min(legs[-1].get("end_time"))
+                        if want is not None and arrival is not None and arrival > want:
+                            earlier = max(0, depart - (arrival - want) - 5)
+                            retry, _ = self.leg(activity, previous_position, position, earlier, lock.mode)
+                            if retry and (to_min(retry[-1].get("end_time")) or 0) <= want:
+                                legs = retry
                     if not legs:
                         conflicts.append("{}: no {}route from {}".format(
                             _label(key, activity), (lock.mode + " ") if lock.mode else "", previous_position))

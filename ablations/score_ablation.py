@@ -18,8 +18,64 @@ import contextlib
 import io
 import json
 import os
+import re
 import sys
 from pathlib import Path
+
+
+def constraint_type(dsl):
+    """Coarse type of one hard_logic_py constraint, from the DSL functions it uses."""
+    text = str(dsl or "")
+    calls = set(re.findall(r"\b([a-z_]+)\(", text))
+    any_of = " (any-of)" if "result_list" in text else ""
+    if calls <= {"day_count"} and "day_count" in calls:
+        return "basic: days"
+    if calls <= {"people_count"} and "people_count" in calls:
+        return "basic: people"
+    if "metro_tickets" in calls or "activity_tickets" in calls:
+        return "basic: tickets per person"
+    if "taxi_cars" in calls:
+        return "basic: taxi cars"
+    if "poi_distance" in calls:
+        return "hotel near POI" + any_of
+    if calls & {"activity_start_time", "activity_end_time", "activity_time"} and "activity_cost" not in calls:
+        return "visit time window" + any_of
+    if "innercity_transport_distance" in calls:
+        return "local mode by distance" + any_of
+    if calls & {"intercity_transport_origin", "intercity_transport_type", "intercity_transport_destination"} and "activity_cost" not in calls:
+        return "intercity mode" + any_of
+    if "room_type" in calls and "activity_cost" not in calls:
+        return "room type" + any_of
+    if "room_count" in calls and "activity_cost" not in calls:
+        return "room count" + any_of
+    if "accommodation_type" in calls and "activity_cost" not in calls:
+        return "hotel feature" + any_of
+    if "attraction_type" in calls and "activity_cost" not in calls:
+        return "attraction type" + any_of
+    if "restaurant_type" in calls and "activity_cost" not in calls:
+        return "cuisine" + any_of
+    if "activity_cost" in calls or "innercity_transport_cost" in calls:
+        if "innercity_transport_cost" in calls and "activity_cost" not in calls:
+            return "budget: local transport" + any_of
+        if "attraction" in text and "accommodation" not in text and "breakfast" not in text:
+            return "budget: attractions" + any_of
+        if "breakfast" in text and "attraction" not in text:
+            return "budget: restaurants" + any_of
+        if "accommodation" in text and "attraction" not in text and "breakfast" not in text:
+            return "budget: hotel" + any_of
+        if "airplane" in text or "train" in text:
+            return "budget: intercity" + any_of
+        return "budget: total/other" + any_of
+    if "innercity_transport_type" in calls or "'transportation'" in text:
+        return "local transport mode" + any_of
+    if "activity_position" in calls:
+        if "accommodation" in text:
+            return "hotel name" + any_of
+        if "breakfast" in text or "lunch" in text or "dinner" in text:
+            return "restaurant name" + any_of
+        if "attraction" in text:
+            return "attraction name" + any_of
+    return "other" + any_of
 
 
 def load_queries(query_dir):
@@ -65,6 +121,9 @@ def score_method(uids, queries, plans, lang):
         per_query_pref = {
             uid: cal_default_pr_score([uid], queries, plans, all_pass) for uid in uids
         }
+        # Diagnostic (not official): preference metrics over every plan that
+        # passes the environment checks, so quality is visible when FPR is low.
+        env_pref = cal_default_pr_score(uids, queries, plans, list(env_pass))
     dav, att, ddr = (float(x) * 100 for x in pref)
     overall = (
         0.1 * mic_epr + 0.1 * mac_epr + 0.25 * c_lpr
@@ -74,13 +133,25 @@ def score_method(uids, queries, plans, lang):
         "MicEPR": mic_epr, "MacEPR": mac_epr, "C-LPR": c_lpr, "FPR": fpr,
         "DAV": dav, "ATT": att, "DDR": ddr, "Overall": overall,
         "n_pass": len(all_pass),
+        "DAV_env": float(env_pref[0]) * 100, "ATT_env": float(env_pref[1]) * 100,
+        "DDR_env": float(env_pref[2]) * 100,
     }
 
     # Per-query detail: the evaluator's tables hold one row per query.
     env_rows = {str(r["data_id"]): r for r in env_table.to_dict(orient="records")}
     logic_rows = {str(r["data_id"]): r for r in logic_table.to_dict(orient="records")}
     per_query = {}
+    per_constraint = []
     for uid in uids:
+        dsl_list = queries[uid].get("hard_logic_py") or []
+        logic_row_c = logic_rows.get(uid, {})
+        for idx, dsl in enumerate(dsl_list):
+            value = logic_row_c.get("logic_py_{}".format(idx))
+            ok = None if value is None or value != value else int(value) == 1
+            per_constraint.append({
+                "uid": uid, "idx": idx, "type": constraint_type(dsl),
+                "passed": ok, "dsl": " ; ".join(line.strip() for line in str(dsl).splitlines() if line.strip()),
+            })
         env_row = env_rows.get(uid, {})
         failed_checks = [k for k, v in env_row.items() if k != "data_id" and v and v == v]
         logic_row = logic_rows.get(uid, {})
@@ -101,7 +172,14 @@ def score_method(uids, queries, plans, lang):
             "final_pass": uid in all_pass,
             "DAV": q_dav, "ATT": q_att, "DDR": q_ddr,
         }
-    return aggregate, per_query
+    passed_share = [
+        r["constraints_passed"] / r["constraints"] for r in per_query.values() if r["constraints"]
+    ]
+    aggregate["CSR"] = 100.0 * sum(passed_share) / len(passed_share) if passed_share else 0.0
+    aggregate["le1_fail"] = sum(
+        1 for r in per_query.values() if r["env_pass"] and r["constraints"] - r["constraints_passed"] <= 1
+    )
+    return aggregate, per_query, per_constraint
 
 
 def harness_rows(logs_root, method):
@@ -184,9 +262,13 @@ def main():
     uids = sorted(queries)
     table = {}
     detail = []
+    constraint_rows = []
     for method in args.methods:
         plans = load_plans(Path(args.results_root) / method, uids)
-        row, per_query = score_method(uids, queries, plans, args.lang)
+        row, per_query, per_constraint = score_method(uids, queries, plans, args.lang)
+        for item in per_constraint:
+            item["config"] = method
+        constraint_rows.extend(per_constraint)
         row.update(runtime_stats(args.logs_root, method))
         llm_total, llm_per_query = llm_usage(args.logs_root, method)
         row.update(llm_total)
@@ -220,8 +302,49 @@ def main():
                 "n/a" if row["llm_ok"] is None else "{}/{}".format(row["llm_ok"], row["llm_err"]),
             )
         )
+    lines += [
+        "",
+        "Finer view: CSR = mean share of each query's constraints satisfied; <=1 fail = queries",
+        "that pass the environment checks and miss at most one constraint; DAV*/ATT*/DDR* =",
+        "preference metrics over all environment-valid plans (diagnostic, not official).",
+        "",
+        "| Config | CSR | <=1 fail | DAV* | ATT* | DDR* |",
+        "|---|---|---|---|---|---|",
+    ]
+    for method, row in table.items():
+        lines.append("| {} | {:.1f} | {}/{} | {:.1f} | {:.1f} | {:.1f} |".format(
+            method, row["CSR"], row["le1_fail"], row["n"], row["DAV_env"], row["ATT_env"], row["DDR_env"]))
+
+    # Pass rate by constraint type, and which type is the only failure in near misses.
+    types = sorted({r["type"] for r in constraint_rows})
+    by_type = ["| Constraint type | n | " + " | ".join(table) + " |", "|---" * (len(table) + 2) + "|"]
+    for ctype in types:
+        cells, count = [], 0
+        for method in table:
+            rows_m = [r for r in constraint_rows if r["config"] == method and r["type"] == ctype]
+            count = max(count, len(rows_m))
+            judged = [r for r in rows_m if r["passed"] is not None]
+            cells.append("{:.0f}%".format(100.0 * sum(r["passed"] for r in judged) / len(judged)) if judged else "-")
+        by_type.append("| {} | {} | {} |".format(ctype, count, " | ".join(cells)))
+    blockers = ["", "Queries failing exactly one constraint, by the type of that constraint:", "",
+                "| Constraint type | " + " | ".join(table) + " |", "|---" * (len(table) + 1) + "|"]
+    single = {}
+    for method in table:
+        failed = {}
+        for r in constraint_rows:
+            if r["config"] == method and r["passed"] is False:
+                failed.setdefault(r["uid"], []).append(r["type"])
+        for uid, ftypes in failed.items():
+            if len(ftypes) == 1:
+                single.setdefault(ftypes[0], {}).setdefault(method, 0)
+                single[ftypes[0]][method] += 1
+    for ctype in sorted(single, key=lambda t: -sum(single[t].values())):
+        blockers.append("| {} | {} |".format(ctype, " | ".join(str(single[ctype].get(m, 0)) for m in table)))
+    by_type_text = "\n".join(["Pass rate by constraint type (all queries):", ""] + by_type + blockers)
     text = "\n".join(lines)
     print(text)
+    print()
+    print(by_type_text)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out + ".md").write_text(text + "\n", encoding="utf-8")
@@ -233,6 +356,12 @@ def main():
             writer.writeheader()
             writer.writerows(detail)
         print("Per-query results: {}_per_query.csv".format(args.out))
+        with open(args.out + "_per_constraint.csv", "w", newline="", encoding="utf-8") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["config", "uid", "idx", "type", "passed", "dsl"])
+            writer.writeheader()
+            writer.writerows(constraint_rows)
+        Path(args.out + "_by_type.md").write_text(by_type_text + "\n", encoding="utf-8")
+        print("Per-constraint results: {}_per_constraint.csv; by type: {}_by_type.md".format(args.out, args.out))
 
 
 if __name__ == "__main__":
